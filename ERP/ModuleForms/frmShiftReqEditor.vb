@@ -62,11 +62,6 @@ Public Class frmShiftReqEditor
             gvReq.Columns.Add(fldWorkingHrs)
             gvReq.Columns("fldWorkingHrs" & groupNo).FormatString = "{0:N3}"
 
-            'Dim model As New GridViewTextBoxColumn("Model")
-            'model.FieldName = "fldModel" & groupNo
-            'model.Width = 200
-            'gvReq.Columns.Add(model)
-
             Dim fldCT As New GridViewDecimalColumn("C.T")
             fldCT.FieldName = "fldCT" & groupNo
             fldCT.Width = 80
