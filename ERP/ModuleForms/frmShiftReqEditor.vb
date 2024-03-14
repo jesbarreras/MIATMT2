@@ -809,7 +809,7 @@ Public Class frmShiftReqEditor
         Try
 
             Dim hour2 As Decimal = 0
-            Dim actualGroup As Integer = 0
+            Dim actualGroup As Nullable(Of Integer)
             Dim demandQty As Decimal = 0
             Dim backlogQty As Decimal = 0
             Dim inventoryQty As Decimal = 0
@@ -853,32 +853,35 @@ Public Class frmShiftReqEditor
                 EndingStock = inventoryQty + backlogQty - demandQty + ProdPlan
 
                 gvReq.CurrentRow.Cells("fldProdPlan" & groupNo).Value = Math.Truncate(ProdPlan)
+
                 gvReq.CurrentRow.Cells("fldEndingStock" & groupNo).Value = Math.Truncate(EndingStock)
 
                 actualGroup = Convert.ToInt32(gvReq.CurrentRow.Cells("fldActualGroup" & groupNo).Value)
 
-                CapacityPerDay = hour2 * actualGroup
 
-                ReqWorkingDays = ProdPlan / CapacityPerDay
 
-                EQNoOfDays = EndingStock / (demandQty / ReqWorkingDays)
+                'CapacityPerDay = hour2 * actualGroup
 
-                TargetEndInv = (demandQty / 20) * 3
+                'ReqWorkingDays = ProdPlan / CapacityPerDay
 
-                DailyTarget = demandQty / normalDaysQty
+                'EQNoOfDays = EndingStock / (demandQty / ReqWorkingDays)
 
-                gvReq.CurrentRow.Cells("fldReqWorkingDays" & groupNo).Value = Math.Truncate(ReqWorkingDays)
-                gvReq.CurrentRow.Cells("fldEqNoOfDays" & groupNo).Value = Math.Truncate(EQNoOfDays)
-                gvReq.CurrentRow.Cells("fldTargetEndingInventory" & groupNo).Value = Math.Truncate(TargetEndInv)
-                gvReq.CurrentRow.Cells("fldDailyTarget" & groupNo).Value = Math.Truncate(DailyTarget)
+                'TargetEndInv = (demandQty / 20) * 3
 
-                WorkingHrsPerGroup = Convert.ToDecimal(gvReq.CurrentRow.Cells("WorkingHrsPerGroup").Value)
-                OA = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldOA").Value)
-                CT = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldCT").Value)
+                'DailyTarget = demandQty / normalDaysQty
 
-                ReqdGroup = ProdPlan / normalDaysQty / WorkingHrsPerGroup * 3600 * OA / CT
+                'gvReq.CurrentRow.Cells("fldReqWorkingDays" & groupNo).Value = Math.Truncate(ReqWorkingDays)
+                'gvReq.CurrentRow.Cells("fldEqNoOfDays" & groupNo).Value = Math.Truncate(EQNoOfDays)
+                'gvReq.CurrentRow.Cells("fldTargetEndingInventory" & groupNo).Value = Math.Truncate(TargetEndInv)
+                'gvReq.CurrentRow.Cells("fldDailyTarget" & groupNo).Value = Math.Truncate(DailyTarget)
 
-                gvReq.CurrentRow.Cells("fldReqGroup" & groupNo).Value = Math.Truncate(ReqdGroup)
+                'WorkingHrsPerGroup = Convert.ToDecimal(gvReq.CurrentRow.Cells("WorkingHrsPerGroup").Value)
+                'OA = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldOA").Value)
+                'CT = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldCT").Value)
+
+                'ReqdGroup = ProdPlan / normalDaysQty / WorkingHrsPerGroup * 3600 * OA / CT
+
+                'gvReq.CurrentRow.Cells("fldReqGroup" & groupNo).Value = Math.Truncate(ReqdGroup)
 
                 dateStart = dateStart.AddMonths(1)
                 groupNo = groupNo + 1
