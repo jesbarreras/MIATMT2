@@ -844,9 +844,7 @@ Public Class frmShiftReqEditor
                     normalDaysQty = Convert.ToInt32(dr.Item("fldNormal"))
                 End If
 
-                'safetyQty = (demandNextMonthQty / normalDaysQty) * 3
-
-                ProdPlan = safetyQty + demandQty + backlogQty - inventoryQty '((demandQty + backlogQty) - inventoryQty) + safetyQty
+                ProdPlan = safetyQty + demandQty + backlogQty - inventoryQty
 
                 If ProdPlan < 0 Then
                     ProdPlan = 0
