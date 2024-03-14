@@ -1,0 +1,3063 @@
+﻿Imports Telerik.WinControls.UI
+Imports MySql.Data.MySqlClient
+Imports Telerik.WinControls
+Imports Org.BouncyCastle.Crypto
+Imports Telerik.Reporting.Charting.Styles
+Imports Telerik.WinForms.Controls.Spreadsheet.Dialogs
+Imports Org.BouncyCastle.Crypto.Encodings
+Imports Telerik.Pivot.Core
+'Imports Telerik.Windows.Documents.Spreadsheet.Expressions.Functions
+
+Public Class KillSwitch
+
+    Shared Function addBSSAssyProcess(ByVal mainId As Integer, ByVal processCode As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblProdOutputSubProcess (fldMainId, fldProcessCode) VALUES (@fldMainId, @fldProcessCode)"
+            myCmd.Parameters.AddWithValue("@fldMainId", mainId)
+            myCmd.Parameters.AddWithValue("@fldProcessCode", processCode)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addLinePartition(ByVal mainId As Integer, ByVal dateFrom As DateTime, ByVal dateTo As DateTime) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblProdOutputPartition (fldMainId, fldFrom, fldTo) VALUES (@fldMainId, @fldFrom, @fldTo)"
+            myCmd.Parameters.AddWithValue("@fldMainId", mainId)
+            myCmd.Parameters.AddWithValue("@fldFrom", dateFrom)
+            myCmd.Parameters.AddWithValue("@fldTo", dateTo)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addProdOutputGroup(ByVal title As String, ByVal recDate As Date, ByVal subLeader As String, ByVal teamLeader As String, ByVal whseCode As String, ByVal line As String, ByVal PartName As String, ByVal ItemCode As String, ByVal Shift As String, ByVal MaterialHandler As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblProductionOutputGroup (fldTitle, fldDate, fldSubLeader, fldTeamLeader, fldWhseCode, fldLine, fldDateAdded, fldAddedBy, fldPartName, fldItemCode, fldShift, fldMaterialHandler) VALUES (@fldTitle, @fldDate, @fldSubLeader, @fldTeamLeader, @fldWhseCode, @fldLine, @fldDateAdded, @fldAddedBy, @fldPartName, @fldItemCode, @fldShift, @fldMaterialHandler)"
+            myCmd.Parameters.AddWithValue("@fldTitle", title)
+            myCmd.Parameters.AddWithValue("@fldDate", recDate)
+
+            If subLeader.TrimStart.TrimEnd = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldSubLeader", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSubLeader", subLeader.TrimStart.TrimEnd)
+            End If
+
+            If teamLeader.TrimStart.TrimEnd = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldTeamLeader", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldTeamLeader", teamLeader.TrimStart.TrimEnd)
+            End If
+
+            myCmd.Parameters.AddWithValue("@fldWhseCode", whseCode)
+            myCmd.Parameters.AddWithValue("@fldLine", line)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", DateTime.Today)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", currentUser.Item("fldUsername"))
+            myCmd.Parameters.AddWithValue("@fldPartName", PartName)
+            myCmd.Parameters.AddWithValue("@fldItemCode", ItemCode)
+            myCmd.Parameters.AddWithValue("@fldShift", Shift)
+            myCmd.Parameters.AddWithValue("@fldMaterialHandler", MaterialHandler)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteProdOutputGroup(ByVal parIdArray As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblProductionOutputGroup WHERE fldId IN
+                                (
+                                SELECT fldId 
+                                from
+	                                (SELECT fldId FROM tblProductionOutputGroup WHERE FIND_IN_SET(fldId, @parIdArray) ) X
+                                )"
+
+            myCmd.Parameters.AddWithValue("@parIdArray", parIdArray)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addProdOutputGroupProc(ByVal fldMainId As Integer, ByVal fldProcessCode As String, ByVal fldNoOfPersons As Integer, ByVal fldLineTimePartition As String, ByVal fldAOprTime As Decimal, ByVal fldStartUp As Decimal, ByVal fldPlanDowntime As Decimal, ByVal fldUnPlanDowntime As Decimal, ByVal fldCustomer As String, ByVal fldFGNo As String, ByVal fldLotNo As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblProdOutputSubProcess (fldMainId, fldProcessCode, fldNoOfPersons, fldLineTimePartition, fldAOprTime, fldStartUp, fldPlanDowntime, fldUnPlanDowntime, fldCustomer, fldFGNo, fldLotNo, fldDateAdded, fldAddedBy) VALUES (@fldMainId, @fldProcessCode, @fldNoOfPersons, @fldLineTimePartition, @fldAOprTime, @fldStartUp, @fldPlanDowntime, @fldUnPlanDowntime, @fldCustomer, @fldFGNo, @fldLotNo, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldMainId", fldMainId)
+            myCmd.Parameters.AddWithValue("@fldProcessCode", fldProcessCode)
+            myCmd.Parameters.AddWithValue("@fldNoOfPersons", fldNoOfPersons)
+            myCmd.Parameters.AddWithValue("@fldLineTimePartition", fldLineTimePartition)
+            myCmd.Parameters.AddWithValue("@fldAOprTime", fldAOprTime)
+            myCmd.Parameters.AddWithValue("@fldStartUp", fldStartUp)
+            myCmd.Parameters.AddWithValue("@fldPlanDowntime", fldPlanDowntime)
+            myCmd.Parameters.AddWithValue("@fldUnPlanDowntime", fldUnPlanDowntime)
+
+            If fldCustomer = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldCustomer", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldCustomer", fldCustomer)
+            End If
+
+            If fldFGNo = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldFGNo", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldFGNo", fldFGNo)
+            End If
+
+            If fldLotNo = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldLotNo", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldLotNo", fldLotNo)
+            End If
+
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", currentUser.Item("fldUsername"))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addActivity(ByVal activity As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblActivity (fldActivity, fldAddedBy, fldDateAdded) VALUES (@fldActivity, @fldAddedBy, @fldDateAdded)"
+            myCmd.Parameters.AddWithValue("@fldActivity", activity.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function updateActivity(ByVal id As Integer, ByVal activity As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblActivity SET fldActivity = @fldActivity WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldActivity", activity.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addEntry(ByVal entry As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblEntry (fldEntry, fldAddedBy, fldDateAdded) VALUES (@fldEntry, @fldAddedBy, @fldDateAdded)"
+            myCmd.Parameters.AddWithValue("@fldEntry", entry.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function updateEntry(ByVal id As Integer, ByVal entry As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblEntry SET fldEntry = @fldEntry WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldEntry", entry.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addTypeOfAmount(ByVal typeOfAmount As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblAmount (fldTypeOfAmount, fldAddedBy, fldDateAdded) VALUES (@fldTypeOfAmount, @fldAddedBy, @fldDateAdded)"
+            myCmd.Parameters.AddWithValue("@fldTypeOfAmount", typeOfAmount.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function updateTypeOfAmount(ByVal id As Integer, ByVal typeOfAmount As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblAmount SET fldTypeOfAmount = @fldTypeOfAmount WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldTypeOfAmount", typeOfAmount.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addJournalEntry(ByVal amountType As Integer, ByVal entryType As Integer, ByVal activity As Integer, ByVal journalEntry As String, ByVal debitCode As String, ByVal creditCode As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblJE (fldAmountType, fldEntryType, fldActivity, fldJournalEntry, fldDebitAccountCode, fldCreditAccountCode, fldDateAdded, fldAddedBy) VALUE (@fldAmountType, @fldEntryType, @fldActivity, @fldJournalEntry, @fldDebitAccountCode, @fldCreditAccountCode, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldAmountType", amountType)
+            myCmd.Parameters.AddWithValue("@fldEntryType", entryType)
+            myCmd.Parameters.AddWithValue("@fldActivity", activity)
+            myCmd.Parameters.AddWithValue("@fldJournalEntry", journalEntry.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDebitAccountCode", debitCode)
+            myCmd.Parameters.AddWithValue("@fldCreditAccountCode", creditCode)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addProcAlloc(ByVal amountType As Integer, ByVal prodQty As Decimal, ByVal prodAmt As Decimal, ByVal salesQty As Decimal, ByVal endInvQty As Decimal, ByVal monthYear As Date) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblProcAlloc (fldAmountType, fldProdQty, fldProdAmt, fldSalesQty, fldEndInvQty, fldMonthYear, fldDateAdded, fldAddedBy) VALUE (@fldAmountType, @fldProdQty, @fldProdAmt, @fldSalesQty, @fldEndInvQty, @fldMonthYear, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldAmountType", amountType)
+            myCmd.Parameters.AddWithValue("@fldProdQty", prodQty)
+            myCmd.Parameters.AddWithValue("@fldProdAmt", prodAmt)
+            myCmd.Parameters.AddWithValue("@fldSalesQty", salesQty)
+            myCmd.Parameters.AddWithValue("@fldEndInvQty", endInvQty)
+            myCmd.Parameters.AddWithValue("@fldMonthYear", monthYear)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addIMDailyReportHeader(ByVal id As String, ByVal drType As String, ByVal itemCode As String, ByVal recDate As Date, ByVal lotNo As String, ByVal group As String, ByVal machineCode As String, ByVal lineCode As String, ByVal tl1 As String, ByVal tl2 As String, ByVal tl3 As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDRH (fldId, fldType, fldItem, fldDate, fldLot, fldGroup, fldMachine, fldLine, fldTL1, fldTL2, fldTL3, fldDateAdded, fldAddedBy) VALUE (@fldId, @fldType, @fldItem, @fldDate, @fldLot, @fldGroup, @fldMachine, @fldLine, @fldTL1, @fldTL2, @fldTL3, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldType", drType)
+            myCmd.Parameters.AddWithValue("@fldItem", itemCode)
+            myCmd.Parameters.AddWithValue("@fldDate", recDate)
+            myCmd.Parameters.AddWithValue("@fldLot", lotNo)
+            myCmd.Parameters.AddWithValue("@fldGroup", group)
+            myCmd.Parameters.AddWithValue("@fldMachine", machineCode)
+            myCmd.Parameters.AddWithValue("@fldLine", lineCode)
+            myCmd.Parameters.AddWithValue("@fldTL1", tl1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTL2", tl2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTL3", tl3.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteIMDailyReportHeader(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDRH WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblDRMLE WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblDRDD WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblDRHPSM WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblDROD WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblDRRMLN WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblDRCSQ WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblDRDS WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblDRMSR WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDRManpowerAndLineEfficiency(ByVal id As Integer, ByVal shift As String, ByVal emp As String, ByVal status As Boolean, ByVal LTPStart As DateTime, ByVal LTPEnd As DateTime, ByVal operationTime As Decimal, ByVal interuptTime As Decimal, ByVal noOfPersons As Decimal, ByVal goodQty As Decimal, ByVal assyScrapQty As Decimal, ByVal sample1Qty As Decimal, ByVal sample2Qty As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDRMLE (fldMainId, fldShift, fldEmpNo, fldStatus, fldLTPStart, fldLTPEnd, fldOPRTime, fldInteruptTime, fldNoOfPersons, fldGoodQty, fldAssyScrapQty, fldSample1Qty, fldSample2Qty) VALUE (@fldMainId, @fldShift, @fldEmpNo, @fldStatus, @fldLTPStart, @fldLTPEnd, @fldOPRTime, @fldInteruptTime, @fldNoOfPersons, @fldGoodQty, @fldAssyScrapQty, @fldSample1Qty, @fldSample2Qty)"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldEmpNo", emp.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldStatus", status)
+            myCmd.Parameters.AddWithValue("@fldLTPStart", LTPStart)
+            myCmd.Parameters.AddWithValue("@fldLTPEnd", LTPEnd)
+            myCmd.Parameters.AddWithValue("@fldOPRTime", operationTime)
+            myCmd.Parameters.AddWithValue("@fldInteruptTime", interuptTime)
+            myCmd.Parameters.AddWithValue("@fldNoOfPersons", noOfPersons)
+            myCmd.Parameters.AddWithValue("@fldGoodQty", goodQty)
+            myCmd.Parameters.AddWithValue("@fldAssyScrapQty", assyScrapQty)
+            myCmd.Parameters.AddWithValue("@fldSample1Qty", sample1Qty)
+            myCmd.Parameters.AddWithValue("@fldSample2Qty", sample2Qty)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDRDefects(ByVal id As Integer, ByVal defects As String, ByVal shift1 As Decimal, ByVal shift2 As Decimal, ByVal shift3 As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDRDD (fldMainId, fldDefects, fldShift1, fldShift2, fldShift3) VALUE (@fldMainId, @fldDefects, @fldShift1, @fldShift2, @fldShift3)"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.Parameters.AddWithValue("@fldDefects", defects.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldShift1", shift1)
+            myCmd.Parameters.AddWithValue("@fldShift2", shift2)
+            myCmd.Parameters.AddWithValue("@fldShift3", shift3)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDRHourlyProdStatus(ByVal id As Integer, ByVal shift As String, ByVal timeStart As DateTime, ByVal timeEnd As DateTime, ByVal plan As Decimal, ByVal actual As Decimal, ByVal checkedBy As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDRHPSM (fldMainId, fldShift, fldTimeStart, fldTimeEnd, fldPlan, fldActual, fldCheckedBy) VALUE (@fldMainId, @fldShift, @fldTimeStart, @fldTimeEnd, @fldPlan, @fldActual, @fldCheckedBy)"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldTimeStart", timeStart)
+            myCmd.Parameters.AddWithValue("@fldTimeEnd", timeEnd)
+            myCmd.Parameters.AddWithValue("@fldPlan", plan)
+            myCmd.Parameters.AddWithValue("@fldActual", actual)
+            myCmd.Parameters.AddWithValue("@fldCheckedBy", checkedBy.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDRMaterialScrap(ByVal id As String, ByVal item As String, ByVal shift1 As Decimal, ByVal shift2 As Decimal, ByVal shift3 As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDRMSR (fldMainId, fldItemName, fldShift1, fldShift2, fldShift3) VALUES (@fldMainId, @fldItemName, @fldShift1, @fldShift2, @fldShift3)"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.Parameters.AddWithValue("@fldItemName", item.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldShift1", shift1)
+            myCmd.Parameters.AddWithValue("@fldShift2", shift2)
+            myCmd.Parameters.AddWithValue("@fldShift3", shift3)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDROthDetails(ByVal id As Integer, ByVal othDetails As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDROD (fldMainId, fldContent) VALUE (@fldMainId, @fldContent)"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.Parameters.AddWithValue("@fldContent", othDetails.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDRLotNo(ByVal id As Integer, ByVal shift As String, ByVal timeFrom As DateTime, ByVal timeTo As DateTime, ByVal startBoxNo As String, ByVal endBoxNo As String, ByVal item1 As String, ByVal item2 As String, ByVal item3 As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDRRMLN (fldMainId, fldShift, fldTimeStart, fldTimeEnd, fldStartBoxNo, fldEndBoxNo, fldItem1, fldItem2, fldItem3) VALUE (@fldMainId, @fldShift, @fldTimeStart, @fldTimeEnd, @fldStartBoxNo, @fldEndBoxNo, @fldItem1, @fldItem2, @fldItem3)"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldTimeStart", timeFrom)
+            myCmd.Parameters.AddWithValue("@fldTimeEnd", timeTo)
+            myCmd.Parameters.AddWithValue("@fldStartBoxNo", startBoxNo.TrimStart)
+            myCmd.Parameters.AddWithValue("@fldEndBoxNo", endBoxNo.TrimStart)
+            myCmd.Parameters.AddWithValue("@fldItem1", item1)
+            myCmd.Parameters.AddWithValue("@fldItem2", item2)
+            myCmd.Parameters.AddWithValue("@fldItem3", item3)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDRLotNo2(ByVal id As Integer, ByVal shift As String, ByVal timeFrom As DateTime, ByVal timeTo As DateTime, ByVal startBoxNo As String, ByVal endBoxNo As String, ByVal item1 As String, ByVal item2 As String, ByVal item3 As String, ByVal materialDefect As Decimal, ByVal assyScrap As Decimal, ByVal sample1 As Decimal, ByVal sample2 As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDRRMLN (fldMainId, fldShift, fldTimeStart, fldTimeEnd, fldStartBoxNo, fldEndBoxNo, fldItem1, fldItem2, fldItem3, fldMaterialDefect, fldAssyScrap, fldSample1, fldSample2) VALUE (@fldMainId, @fldShift, @fldTimeStart, @fldTimeEnd, @fldStartBoxNo, @fldEndBoxNo, @fldItem1, @fldItem2, @fldItem3, @fldMaterialDefect, @fldAssyScrap, @fldSample1, @fldSample2)"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldTimeStart", timeFrom)
+            myCmd.Parameters.AddWithValue("@fldTimeEnd", timeTo)
+            myCmd.Parameters.AddWithValue("@fldStartBoxNo", startBoxNo.TrimStart)
+            myCmd.Parameters.AddWithValue("@fldEndBoxNo", endBoxNo.TrimStart)
+            myCmd.Parameters.AddWithValue("@fldItem1", item1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldItem2", item2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldItem3", item3.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMaterialDefect", materialDefect)
+            myCmd.Parameters.AddWithValue("@fldAssyScrap", assyScrap)
+            myCmd.Parameters.AddWithValue("@fldSample1", sample1)
+            myCmd.Parameters.AddWithValue("@fldSample2", sample2)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDRComponentScrap(ByVal id As Integer, ByVal shift As String, ByVal dept As String, ByVal type As String, ByVal item1 As String, ByVal item2 As String, ByVal item3 As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDRCSQ (fldMainId, fldShift, fldContent1, fldContent2, fldItem1, fldItem2, fldItem3) VALUE (@fldMainId, @fldShift, @fldContent1, @fldContent2, @fldItem1, @fldItem2, @fldItem3)"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldContent1", dept)
+            myCmd.Parameters.AddWithValue("@fldContent2", type)
+            myCmd.Parameters.AddWithValue("@fldItem1", item1)
+            myCmd.Parameters.AddWithValue("@fldItem2", item2)
+            myCmd.Parameters.AddWithValue("@fldItem3", item3)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDRDisposalSlip(ByVal id As Integer, ByVal item1 As String, ByVal item2 As String, ByVal shift1 As Decimal, ByVal shift2 As Decimal, ByVal shift3 As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDRDS (fldMainId, fldName1, fldName2, fldShift1, fldShift2, fldShift3) VALUE (@fldMainId, @fldName1, @fldName2, @fldShift1, @fldShift2, @fldShift3)"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.Parameters.AddWithValue("@fldName1", item1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldName2", item2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldShift1", shift1)
+            myCmd.Parameters.AddWithValue("@fldShift2", shift2)
+            myCmd.Parameters.AddWithValue("@fldShift3", shift3)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDRManpowerAndLineEfficiency(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDRMLE WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDRDefects(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDRDD WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDRHourlyProdStatus(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDRHPSM WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDRMaterialScrap(ByVal id As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDRMSR WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDRDisposalSlip(ByVal id As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDRDS WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDROthDetails(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDROD WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDRLotNo(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDRRMLN WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDRComponentScrap(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDRCSQ WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editDRHeader(ByVal id As String, ByVal itemCode As String, ByVal recDate As Date, ByVal lot As String, ByVal myGroup As String, ByVal machine As String, ByVal line As String, ByVal tl1 As String, ByVal tl2 As String, ByVal tl3 As String, ByVal rm1 As String, ByVal rm2 As String, ByVal rm3 As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblDRH SET fldItem = @fldItem, fldDate = @fldDate, fldLot = @fldLot, fldGroup = @fldGroup, fldMachine = @fldMachine, fldLine = @fldLine, fldTL1 = @fldTL1, fldTL2 = @fldTL2, fldTL3 = @fldTL3, fldRM1 = @fldRM1, fldRM2 = @fldRM2, fldRM3 = @fldRM3 WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldItem", itemCode)
+            myCmd.Parameters.AddWithValue("@fldDate", recDate)
+            myCmd.Parameters.AddWithValue("@fldLot", lot.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldGroup", myGroup.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMachine", machine)
+            myCmd.Parameters.AddWithValue("@fldLine", line)
+            myCmd.Parameters.AddWithValue("@fldTL1", tl1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTL2", tl2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTL3", tl3.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldRM1", rm1)
+            myCmd.Parameters.AddWithValue("@fldRM2", rm2)
+            myCmd.Parameters.AddWithValue("@fldRM3", rm3)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editDRManpowerAndLineEfficiency(ByVal id As String, ByVal shift As String, ByVal emp As String, ByVal status As Boolean, ByVal LTPStart As TimeSpan, ByVal LTPEnd As TimeSpan, ByVal operationTime As Decimal, ByVal interuptTime As Decimal, ByVal noOfPersons As Decimal, ByVal goodQty As Decimal, ByVal assyScrapQty As Decimal, ByVal sample1Qty As Decimal, ByVal sample2Qty As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblDRMLE SET fldShift = fldShift, fldEmpNo = @fldEmpNo, fldStatus = @fldStatus, fldLTPStart = @fldLTPStart, fldLTPEnd = @fldLTPEnd, fldOPRTime = @fldOPRTime, fldInteruptTime = @fldInteruptTime, fldNoOfPersons = @fldNoOfPersons, fldGoodQty = @fldGoodQty, fldAssyScrapQty = @fldAssyScrapQty, fldSample1Qty = @fldSample1Qty, fldSample2Qty = @fldSample2Qty WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldEmpNo", emp.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldStatus", status)
+            myCmd.Parameters.AddWithValue("@fldLTPStart", LTPStart)
+            myCmd.Parameters.AddWithValue("@fldLTPEnd", LTPEnd)
+            myCmd.Parameters.AddWithValue("@fldOPRTime", operationTime)
+            myCmd.Parameters.AddWithValue("@fldInteruptTime", interuptTime)
+            myCmd.Parameters.AddWithValue("@fldNoOfPersons", noOfPersons)
+            myCmd.Parameters.AddWithValue("@fldGoodQty", goodQty)
+            myCmd.Parameters.AddWithValue("@fldAssyScrapQty", assyScrapQty)
+            myCmd.Parameters.AddWithValue("@fldSample1Qty", sample1Qty)
+            myCmd.Parameters.AddWithValue("@fldSample2Qty", sample2Qty)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editDRDefects(ByVal id As String, ByVal defects As String, ByVal shift1 As Decimal, ByVal shift2 As Decimal, ByVal shift3 As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblDRDD SET fldDefects = @fldDefects, fldShift1 = @fldShift1, fldShift2 = @fldShift2, fldShift3 = @fldShift3 WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldDefects", defects.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldShift1", shift1)
+            myCmd.Parameters.AddWithValue("@fldShift2", shift2)
+            myCmd.Parameters.AddWithValue("@fldShift3", shift3)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editDRHourlyProdStatus(ByVal id As String, ByVal shift As String, ByVal timeStart As TimeSpan, ByVal timeEnd As TimeSpan, ByVal plan As Decimal, ByVal actual As Decimal, ByVal checkedBy As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblDRHPSM SET fldShift = @fldShift, fldTimeStart = @fldTimeStart, fldTimeEnd = @fldTimeEnd, fldPlan = @fldPlan, fldActual = @fldActual, fldCheckedBy = @fldCheckedBy WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldTimeStart", timeStart)
+            myCmd.Parameters.AddWithValue("@fldTimeEnd", timeEnd)
+            myCmd.Parameters.AddWithValue("@fldPlan", plan)
+            myCmd.Parameters.AddWithValue("@fldActual", actual)
+            myCmd.Parameters.AddWithValue("@fldCheckedBy", checkedBy.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editDRMaterialScrap(ByVal id As String, ByVal item As String, ByVal shift1 As Decimal, ByVal shift2 As Decimal, ByVal shift3 As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblDRMSR SET fldItemName = @fldItemName, fldShift1 = @fldShift1, fldShift2 = @fldShift2, fldShift3 = @fldShift3 WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldItemName", item.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldShift1", shift1)
+            myCmd.Parameters.AddWithValue("@fldShift2", shift2)
+            myCmd.Parameters.AddWithValue("@fldShift3", shift3)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editDRDisposal(ByVal id As String, ByVal item1 As String, ByVal item2 As String, ByVal shift1 As Decimal, ByVal shift2 As Decimal, ByVal shift3 As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblDRDS SET fldName1 = @fldName1, fldName2 = @fldName2, fldShift1 = @fldShift1, fldShift2 = @fldShift2, fldShift3 = @fldShift3 WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldName1", item1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldName2", item2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldShift1", shift1)
+            myCmd.Parameters.AddWithValue("@fldShift2", shift2)
+            myCmd.Parameters.AddWithValue("@fldShift3", shift3)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editDROthDetails(ByVal id As String, ByVal othDetails As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblDROD SET fldContent = @fldContent WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldContent", othDetails.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editDRLotNo(ByVal id As String, ByVal shift As String, ByVal timeFrom As TimeSpan, ByVal timeTo As TimeSpan, ByVal startBoxNo As String, ByVal endBoxNo As String, ByVal item1 As String, ByVal item2 As String, ByVal item3 As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblDRRMLN SET fldId = @fldId, fldShift = @fldShift, fldTimeStart = @fldTimeStart, fldTimeEnd = @fldTimeEnd, fldStartBoxNo = @fldStartBoxNo, fldEndBoxNo = @fldEndBoxNo, fldItem1 = @fldItem1, fldItem2 = @fldItem2, fldItem3 = @fldItem3 WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldTimeStart", timeFrom)
+            myCmd.Parameters.AddWithValue("@fldTimeEnd", timeTo)
+            myCmd.Parameters.AddWithValue("@fldStartBoxNo", startBoxNo.TrimStart)
+            myCmd.Parameters.AddWithValue("@fldEndBoxNo", endBoxNo.TrimStart)
+            myCmd.Parameters.AddWithValue("@fldItem1", item1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldItem2", item2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldItem3", item3.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editDRLotNo2(ByVal id As String, ByVal shift As String, ByVal timeFrom As TimeSpan, ByVal timeTo As TimeSpan, ByVal startBoxNo As String, ByVal endBoxNo As String, ByVal item1 As String, ByVal item2 As String, ByVal item3 As String, ByVal materialDefects As Decimal, ByVal assyScrap As Decimal, ByVal sample1 As Decimal, ByVal sample2 As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblDRRMLN SET fldId = @fldId, fldShift = @fldShift, fldTimeStart = @fldTimeStart, fldTimeEnd = @fldTimeEnd, fldStartBoxNo = @fldStartBoxNo, fldEndBoxNo = @fldEndBoxNo, fldItem1 = @fldItem1, fldItem2 = @fldItem2, fldItem3 = @fldItem3, fldMaterialDefect = @fldMaterialDefect, fldAssyScrap = @fldAssyScrap, fldSample1 = @fldSample1, fldSample2 = @fldSample2 WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldTimeStart", timeFrom)
+            myCmd.Parameters.AddWithValue("@fldTimeEnd", timeTo)
+            myCmd.Parameters.AddWithValue("@fldStartBoxNo", startBoxNo.TrimStart)
+            myCmd.Parameters.AddWithValue("@fldEndBoxNo", endBoxNo.TrimStart)
+            myCmd.Parameters.AddWithValue("@fldItem1", item1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldItem2", item2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldItem3", item3.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMaterialDefect", materialDefects)
+            myCmd.Parameters.AddWithValue("@fldAssyScrap", assyScrap)
+            myCmd.Parameters.AddWithValue("@fldSample1", sample1)
+            myCmd.Parameters.AddWithValue("@fldSample2", sample2)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editDRComponentScrap(ByVal id As String, ByVal shift As String, ByVal dept As String, ByVal type As String, ByVal item1 As String, ByVal item2 As String, ByVal item3 As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblDRCSQ SET fldShift = @fldShift, fldContent1 = @fldContent1, fldContent2 = @fldContent2, fldItem1 = @fldItem1, fldItem2 = @fldItem2, fldItem3 = @fldItem3 WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldContent1", dept)
+            myCmd.Parameters.AddWithValue("@fldContent2", type)
+            myCmd.Parameters.AddWithValue("@fldItem1", item1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldItem2", item2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldItem3", item3.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addPriceRep(ByVal fldParent As String,
+                                ByVal fldFatherPartName As String,
+                                ByVal fldSubParent As String,
+                                ByVal fldModel As String,
+                                ByVal fldMatType As String,
+                                ByVal fldCode As String,
+                                ByVal fldCompDescription As String,
+                                ByVal fldWhse As String,
+                                ByVal fldSupplier As String,
+                                ByVal fldQuantity As Decimal,
+                                ByVal fldUnit As String,
+                                ByVal fldLatestDemand As Decimal,
+                                ByVal fldPriceBudJPY As Decimal,
+                                ByVal fldPriceBudUSD As Decimal,
+                                ByVal fldPriceBudPHP As Decimal,
+                                ByVal fldPriceActJPY As Decimal,
+                                ByVal fldPriceActUSD As Decimal,
+                                ByVal fldPriceActPHP As Decimal,
+                                ByVal fldSAPAvgPrice As Decimal,
+                                ByVal fldCustomer As String,
+                                ByVal fldCurrency As String,
+                                ByVal fldSalesPrice As Decimal,
+                                ByVal fldPackCost As Decimal,
+                                ByVal fldShipCost As Decimal,
+                                ByVal fldDepCost As Decimal,
+                                ByVal fldFAScode As String
+                                ) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblPriceRep 
+                                (fldUser, fldParent, fldFatherPartName, fldSubParent, fldModel, fldMatType, fldCode, fldCompDescription, fldWhse, fldSupplier, fldQuantity, fldUnit, fldLatestDemand, fldPriceBudJPY, fldPriceBudUSD, fldPriceBudPHP, fldPriceActJPY, fldPriceActUSD, fldPriceActPHP, fldSAPAvgPrice, fldCustomer, fldCurrency, fldSalesPrice, fldPackCost, fldShipCost, fldDepCost, fldFAScode, fldLabCost) 
+                                VALUES 
+                                (@fldUser, @fldParent, @fldFatherPartName, @fldSubParent, @fldModel, @fldMatType, @fldCode, @fldCompDescription, @fldWhse, @fldSupplier, @fldQuantity, @fldUnit, @fldLatestDemand, @fldPriceBudJPY, @fldPriceBudUSD, @fldPriceBudPHP, @fldPriceActJPY, @fldPriceActUSD, @fldPriceActPHP, @fldSAPAvgPrice, @fldCustomer, @fldCurrency, @fldSalesPrice, @fldPackCost, @fldShipCost, @fldDepCost, @fldFAScode, @fldLabCost)"
+
+            myCmd.Parameters.AddWithValue("@fldUser", Convert.ToString(currentUser("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldParent", fldParent)
+            myCmd.Parameters.AddWithValue("@fldFatherPartName", fldFatherPartName)
+            myCmd.Parameters.AddWithValue("@fldSubParent", fldSubParent)
+            myCmd.Parameters.AddWithValue("@fldModel", fldModel)
+            myCmd.Parameters.AddWithValue("@fldMatType", fldMatType)
+            myCmd.Parameters.AddWithValue("@fldCode", fldCode)
+            myCmd.Parameters.AddWithValue("@fldCompDescription", fldCompDescription)
+            myCmd.Parameters.AddWithValue("@fldWhse", fldWhse)
+            myCmd.Parameters.AddWithValue("@fldSupplier", fldSupplier)
+            myCmd.Parameters.AddWithValue("@fldQuantity", fldQuantity)
+            myCmd.Parameters.AddWithValue("@fldUnit", fldUnit)
+            myCmd.Parameters.AddWithValue("@fldLatestDemand", fldLatestDemand)
+            myCmd.Parameters.AddWithValue("@fldPriceBudJPY", fldPriceBudJPY)
+            myCmd.Parameters.AddWithValue("@fldPriceBudUSD", fldPriceBudUSD)
+            myCmd.Parameters.AddWithValue("@fldPriceBudPHP", fldPriceBudPHP)
+            myCmd.Parameters.AddWithValue("@fldPriceActJPY", fldPriceActJPY)
+            myCmd.Parameters.AddWithValue("@fldPriceActUSD", fldPriceActUSD)
+            myCmd.Parameters.AddWithValue("@fldPriceActPHP", fldPriceActPHP)
+            myCmd.Parameters.AddWithValue("@fldSAPAvgPrice", fldSAPAvgPrice)
+            myCmd.Parameters.AddWithValue("@fldCustomer", fldCustomer)
+            myCmd.Parameters.AddWithValue("@fldCurrency", fldCurrency)
+            myCmd.Parameters.AddWithValue("@fldSalesPrice", fldSalesPrice)
+            myCmd.Parameters.AddWithValue("@fldPackCost", fldPackCost)
+            myCmd.Parameters.AddWithValue("@fldShipCost", fldShipCost)
+            myCmd.Parameters.AddWithValue("@fldDepCost", fldDepCost)
+            myCmd.Parameters.AddWithValue("@fldFAScode", fldFAScode)
+            myCmd.Parameters.AddWithValue("@fldLabCost", getLaborCost(fldParent))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function getLaborCost(ByVal father As String) As Decimal
+        getLaborCost = 0
+
+        Dim row As DataRow = Slipknot.rowSelectManual("SELECT SUM(fldLabCost) AS loveCost FROM tblPriceRep2 WHERE fldParent = '" & father & "' AND fldUser = '" & Convert.ToString(currentUser("fldUsername")) & "'  ")
+
+        If Convert.ToString(row.Item("loveCost")) <> String.Empty Then
+            getLaborCost = Convert.ToDecimal(row.Item("loveCost"))
+        End If
+
+        Return getLaborCost
+    End Function
+
+    Shared Function addPriceRep2(ByVal fldParent As String,
+                                 ByVal fldSubParent As String,
+                                 ByVal fldCode As String,
+                                 ByVal fldLabCost As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblPriceRep2 
+                                (fldUser, fldParent, fldSubParent, fldCode, fldLabCost) 
+                                VALUES 
+                                (@fldUser, @fldParent, @fldSubParent, @fldCode, @fldLabCost)"
+
+            myCmd.Parameters.AddWithValue("@fldUser", Convert.ToString(currentUser("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldParent", fldParent)
+            myCmd.Parameters.AddWithValue("@fldSubParent", fldSubParent)
+            myCmd.Parameters.AddWithValue("@fldCode", fldCode)
+            myCmd.Parameters.AddWithValue("@fldLabCost", fldLabCost)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addItemCost(ByVal itemCode As String, ByVal customerCode As String, ByVal dateEffect As Date, ByVal packCost As Decimal, ByVal shipCost As Decimal, ByVal depCost As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+
+            Dim newItemCode As String = itemCode
+
+            Dim customerRow As DataRow = Slipknot.rowSelectManual("SELECT fldNewItemCode FROM tblPartNoHistory WHERE fldItemCode = '" & itemCode & "' AND fldCustomerCode = '" & customerCode & "' ORDER BY fldEffectivityDate DESC LIMIT 1")
+
+            If customerRow IsNot Nothing Then
+                newItemCode = Convert.ToString(customerRow.Item("fldNewItemCode"))
+            Else
+                If aedType = 0 Then
+                    RadMessageBox.Show("Item Code and customer not found in masterlist", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+                Else
+                    errorMessage = "Item Code and customer not found in masterlist"
+                End If
+
+                Return False
+
+                Exit Function
+            End If
+
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblItemCost 
+                                (fldItemCode, fldNewItemCode, fldCustomerCode, fldEffectDate, fldPackCost, fldShipCost, fldDepCost, fldAddedBy, fldDateAdded) 
+                                VALUES 
+                                (@fldItemCode, @fldNewItemCode, @fldCustomerCode, @fldEffectDate, @fldPackCost, @fldShipCost, @fldDepCost, @fldAddedBy, @fldDateAdded)"
+
+            myCmd.Parameters.AddWithValue("@fldItemCode", itemCode)
+            myCmd.Parameters.AddWithValue("@fldNewItemCode", newItemCode)
+            myCmd.Parameters.AddWithValue("@fldCustomerCode", customerCode)
+            myCmd.Parameters.AddWithValue("@fldEffectDate", dateEffect)
+            myCmd.Parameters.AddWithValue("@fldPackCost", packCost)
+            myCmd.Parameters.AddWithValue("@fldShipCost", shipCost)
+            myCmd.Parameters.AddWithValue("@fldDepCost", depCost)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            Else
+                errorMessage = ex.Message
+            End If
+
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteItemCost(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblItemCost WHERE fldId = @fldId"
+
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deletePriceRep() As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblPriceRep WHERE fldUser = @fldUser"
+            myCmd.Parameters.AddWithValue("@fldUser", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblPriceRep2 WHERE fldUser = @fldUser"
+            myCmd.Parameters.AddWithValue("@fldUser", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addPriceSource(ByVal fldPartNo As String,
+                                 ByVal fldPrice As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblPriceSource 
+                                (fldCustPartNo, fldPrice) 
+                                VALUES 
+                                (@fldCustPartNo, @fldPrice)"
+
+            myCmd.Parameters.AddWithValue("@fldCustPartNo", fldPartNo)
+            myCmd.Parameters.AddWithValue("@fldPrice", fldPrice)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            Else
+                errorMessage = ex.Message
+            End If
+
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addQRReg(ByVal name As String, ByVal space1 As Integer, ByVal space2 As Integer, ByVal space3 As Integer, ByVal space4 As Integer, ByVal space5 As Integer, ByVal space6 As Integer, ByVal space7 As Integer, ByVal space8 As Integer, ByVal space9 As Integer, ByVal space10 As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblQRReg (fldName, fldSpace1, fldSpace2, fldSpace3, fldSpace4, fldSpace5, fldSpace6, fldSpace7, fldSpace8, fldSpace9, fldSpace10) VALUES (@fldName, @fldSpace1, @fldSpace2, @fldSpace3, @fldSpace4, @fldSpace5, @fldSpace6, @fldSpace7, @fldSpace8, @fldSpace9, @fldSpace10)"
+            myCmd.Parameters.AddWithValue("@fldName", name.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldSpace1", space1)
+            myCmd.Parameters.AddWithValue("@fldSpace2", space2)
+            myCmd.Parameters.AddWithValue("@fldSpace3", space3)
+            myCmd.Parameters.AddWithValue("@fldSpace4", space4)
+            myCmd.Parameters.AddWithValue("@fldSpace5", space5)
+            myCmd.Parameters.AddWithValue("@fldSpace6", space6)
+            myCmd.Parameters.AddWithValue("@fldSpace7", space7)
+            myCmd.Parameters.AddWithValue("@fldSpace8", space8)
+            myCmd.Parameters.AddWithValue("@fldSpace9", space9)
+            myCmd.Parameters.AddWithValue("@fldSpace10", space10)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addResinInfoLabel(ByVal Desc As String, ByVal partNo As String, ByVal grade As String, ByVal madeBy As String, ByVal receivedDate As Date) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldDesc, fldPartNo, fldGrade, fldMade, fldReceivedDate, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldDesc, @fldPartNo, @fldGrade, @fldMade, @fldReceivedDate, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldType", "Resin Info")
+            myCmd.Parameters.AddWithValue("@fldDesc", Desc.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
+            myCmd.Parameters.AddWithValue("@fldGrade", grade.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMade", madeBy.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldReceivedDate", receivedDate)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addIMMachineLabel(ByVal Desc As String, ByVal partNo As String, ByVal grade As String, ByVal dryingTemp As Decimal, ByVal dryingTime As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldDesc, fldPartNo, fldGrade, fldDryingTemp, fldDryingTime, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldDesc, @fldPartNo, @fldGrade, @fldDryingTemp, @fldDryingTime, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldType", "IM Machine Label")
+            myCmd.Parameters.AddWithValue("@fldDesc", Desc.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
+            myCmd.Parameters.AddWithValue("@fldGrade", grade.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDryingTemp", dryingTemp)
+            myCmd.Parameters.AddWithValue("@fldDryingTime", dryingTime.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addResinMaterialWithdrawalKanban(ByVal id As String, ByVal Desc As String, ByVal partNo As String, ByVal grade As String, ByVal madeBy As String, ByVal machineNo As String, ByVal useFor As String, ByVal stdQty As Decimal, ByVal uom As String, ByVal kgs As Decimal, ByVal issuanceType As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblLabels (fldId, fldType, fldDesc, fldPartNo, fldGrade, fldMade, fldMachineNo, fldUsedFor, fldStdQty, fldUnit, fldKgs, fldIssuanceType, fldDateAdded, fldAddedBy) VALUES (@fldId, @fldType, @fldDesc, @fldPartNo, @fldGrade, @fldMade, @fldMachineNo, @fldUsedFor, @fldStdQty, @fldUnit, @fldKgs, @fldIssuanceType, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldType", "Resin Material Withdrawal Kanban")
+            myCmd.Parameters.AddWithValue("@fldDesc", Desc.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
+            myCmd.Parameters.AddWithValue("@fldGrade", grade.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMade", madeBy.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMachineNo", machineNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldUsedFor", useFor.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldStdQty", stdQty)
+            myCmd.Parameters.AddWithValue("@fldUnit", uom)
+            myCmd.Parameters.AddWithValue("@fldKgs", kgs)
+            myCmd.Parameters.AddWithValue("@fldIssuanceType", issuanceType)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addIMProcessingKanban(ByVal id As String, ByVal partNo As String, ByVal Desc As String, ByVal machineNo As String, ByVal rmNo As String, ByVal grade As String, ByVal stdQty As Decimal, ByVal cycleTime As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblLabels (fldId, fldType, fldPartNo, fldDesc, fldMachineNo, fldRMNo, fldGrade, fldStdQty, fldCycleTime, fldDateAdded, fldAddedBy) VALUES (@fldId, @fldType, @fldPartNo, @fldDesc, @fldMachineNo, @fldRMNo, @fldGrade, @fldStdQty, @fldCycleTime, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldType", "IM Vertical Processing Kanban")
+            myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
+            myCmd.Parameters.AddWithValue("@fldDesc", Desc.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMachineNo", machineNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldRMNo", rmNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldGrade", grade.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldStdQty", stdQty)
+            myCmd.Parameters.AddWithValue("@fldCycleTime", cycleTime)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addIMHorizontalProcessingKanban(ByVal id As String, ByVal partNo As String, ByVal Desc As String, ByVal machineNo As String, ByVal groupNo As Integer, ByVal rmNo As String, ByVal grade As String, ByVal stdQty As Decimal, ByVal cycleTime As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblLabels (fldId, fldType, fldPartNo, fldDesc, fldMachineNo, fldGroupNo, fldRMNo, fldGrade, fldStdQty, fldCycleTime, fldDateAdded, fldAddedBy) VALUES (@fldId, @fldType, @fldPartNo, @fldDesc, @fldMachineNo, @fldGroupNo, @fldRMNo, @fldGrade, @fldStdQty, @fldCycleTime, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldType", "IM Horizontal Processing Kanban")
+            myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
+            myCmd.Parameters.AddWithValue("@fldDesc", Desc.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMachineNo", machineNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldGroupNo", groupNo)
+            myCmd.Parameters.AddWithValue("@fldRMNo", rmNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldGrade", grade.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldStdQty", stdQty)
+            myCmd.Parameters.AddWithValue("@fldCycleTime", cycleTime)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addBSSAssyProcessingKanban(ByVal id As String, ByVal partNo As String, ByVal Desc As String, ByVal machineNo As String, ByVal rmNo As String, ByVal grade As String, ByVal stdQty As Decimal, ByVal cycleTime As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblLabels (fldId, fldType, fldPartNo, fldDesc, fldMachineNo, fldRMNo, fldGrade, fldStdQty, fldCycleTime, fldDateAdded, fldAddedBy) VALUES (@fldId, @fldType, @fldPartNo, @fldDesc, @fldMachineNo, @fldRMNo, @fldGrade, @fldStdQty, @fldCycleTime, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldType", "BSS Assy Processing Kanban")
+            myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
+            myCmd.Parameters.AddWithValue("@fldDesc", Desc.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMachineNo", machineNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldRMNo", rmNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldGrade", grade.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldStdQty", stdQty)
+            myCmd.Parameters.AddWithValue("@fldCycleTime", cycleTime)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addProdOutput(ByVal partNo As String, ByVal line As String, ByVal location As String, ByVal shift As String, ByVal category As String, ByVal qty As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblProductionOutput (fldPartNo, fldLineNo, fldLocation, fldShift, fldOutputCategory, fldQty, fldEmpAdded, fldDateAdded) VALUES (@fldPartNo, @fldLineNo, @fldLocation, @fldShift, @fldOutputCategory, @fldQty, @fldEmpAdded, @fldDateAdded)"
+            myCmd.Parameters.AddWithValue("@fldPartNo", partNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldLineNo", line)
+            myCmd.Parameters.AddWithValue("@fldLocation", location)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldOutputCategory", category)
+            myCmd.Parameters.AddWithValue("@fldQty", qty)
+            myCmd.Parameters.AddWithValue("@fldEmpAdded", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editProdOutput(ByVal id As String, ByVal partNo As String, ByVal line As String, ByVal location As String, ByVal shift As String, ByVal category As String, ByVal qty As Decimal, ByVal remarks As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblProductionOutput SET fldPartNo = @fldPartNo, fldLineNo = @fldLineNo, fldLocation = @fldLocation, fldShift = @fldShift, fldOutputCategory = @fldOutputCategory, fldQty = @fldQty, fldLastUpdateBy = @fldLastUpdateBy, fldLastUpdate = @fldLastUpdate, fldUpdateRemarks = @fldUpdateRemarks WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
+            myCmd.Parameters.AddWithValue("@fldLineNo", line)
+            myCmd.Parameters.AddWithValue("@fldLocation", location)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
+            myCmd.Parameters.AddWithValue("@fldOutputCategory", category)
+            myCmd.Parameters.AddWithValue("@fldQty", qty)
+            myCmd.Parameters.AddWithValue("@fldUpdateRemarks", remarks.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldLastUpdateBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldLastUpdate", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function isPackingListOpen(ByVal ID As String) As Boolean
+
+        Dim what As Boolean = True
+
+        Dim row As DataRow = Slipknot.rowSelectManual("SELECT fldStatus FROM tblHeaderPL WHERE fldID = '" & ID & "' ")
+
+        If row IsNot Nothing Then
+
+            If Convert.ToString(row.Item("fldStatus")) = "CLOSED" Then
+                what = False
+            Else
+                what = True
+            End If
+
+        Else
+            what = False
+        End If
+
+        Return what
+    End Function
+
+    Shared Function updateModelList(ByVal id As Integer, ByVal modelName As String, ByVal colorCode As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblModelList SET fldModelName = @fldModelName, fldKanbanColor = @fldKanbanColor WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldModelName", modelName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldKanbanColor", colorCode.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addAdditionalInfo(ByVal itemCode As String, ByVal matType As String, ByVal matGrade As String, ByVal madeBy As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblItemCodeAdditionalInfo (fldItemCode, fldDesc, fldGrade, fldMade, fldAddedBy, fldDateAdded) VALUES (@fldItemCode, @fldDesc, @fldGrade, @fldMade, @fldAddedBy, @fldDateAdded)"
+            myCmd.Parameters.AddWithValue("@fldItemCode", itemCode)
+            myCmd.Parameters.AddWithValue("@fldDesc", matType.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldGrade", matGrade.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMade", madeBy.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editAdditionalInfo(ByVal id As String, ByVal itemCode As String, ByVal matType As String, ByVal matGrade As String, ByVal madeBy As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblItemCodeAdditionalInfo SET fldItemCode = @fldItemCode, fldDesc = @fldDesc, fldGrade = @fldGrade, fldMade = @fldMade WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldItemCode", itemCode)
+            myCmd.Parameters.AddWithValue("@fldDesc", matType.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldGrade", matGrade.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMade", madeBy.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addLabelTemplate(ByVal name As String, ByVal labelType As String,
+                                     ByVal label1 As String, ByVal label2 As String, ByVal label3 As String, ByVal label4 As String, ByVal label5 As String, ByVal label6 As String, ByVal label7 As String, ByVal label8 As String, ByVal label9 As String, ByVal label10 As String, ByVal label11 As String,
+                                     ByVal val1 As String, ByVal val2 As String, ByVal val3 As String, ByVal val4 As String, ByVal val5 As String, ByVal val6 As String, ByVal val7 As String, ByVal val8 As String, ByVal val9 As String, ByVal val10 As String, ByVal val11 As String,
+                                     ByVal fontLabel1 As String, ByVal fontLabel2 As String, ByVal fontLabel3 As String, ByVal fontLabel4 As String, ByVal fontLabel5 As String, ByVal fontLabel6 As String, ByVal fontLabel7 As String, ByVal fontLabel8 As String, ByVal fontLabel9 As String, ByVal fontLabel10 As String, ByVal fontLabel11 As String,
+                                     ByVal fontVal1 As String, ByVal fontVal2 As String, ByVal fontVal3 As String, ByVal fontVal4 As String, ByVal fontVal5 As String, ByVal fontVal6 As String, ByVal fontVal7 As String, ByVal fontVal8 As String, ByVal fontVal9 As String, ByVal fontVal10 As String, ByVal fontVal11 As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblLabelTemplates 
+                                (
+                                fldName, fldLabelType, 
+                                fldColorLabel1, fldColorLabel2, fldColorLabel3, fldColorLabel4, fldColorLabel5, fldColorLabel6, fldColorLabel7, fldColorLabel8, fldColorLabel9, fldColorLabel10, fldColorLabel11, 
+                                fldColorVal1, fldColorVal2, fldColorVal3, fldColorVal4, fldColorVal5, fldColorVal6, fldColorVal7, fldColorVal8, fldColorVal9, fldColorVal10, fldColorVal11, 
+                                fldFontColorLabel1, fldFontColorLabel2, fldFontColorLabel3, fldFontColorLabel4, fldFontColorLabel5, fldFontColorLabel6, fldFontColorLabel7, fldFontColorLabel8, fldFontColorLabel9, fldFontColorLabel10, fldFontColorLabel11,
+                                fldFontColorVal1, fldFontColorVal2, fldFontColorVal3, fldFontColorVal4, fldFontColorVal5, fldFontColorVal6, fldFontColorVal7, fldFontColorVal8, fldFontColorVal9, fldFontColorVal10, fldFontColorVal11,
+                                fldDateAdded, fldAddedBy
+                                ) 
+                                VALUES 
+                                (@fldName, @fldLabelType, 
+                                @fldColorLabel1, @fldColorLabel2, @fldColorLabel3, @fldColorLabel4, @fldColorLabel5, @fldColorLabel6, @fldColorLabel7, @fldColorLabel8, @fldColorLabel9, @fldColorLabel10, @fldColorLabel11, 
+                                @fldColorVal1, @fldColorVal2, @fldColorVal3, @fldColorVal4, @fldColorVal5, @fldColorVal6, @fldColorVal7, @fldColorVal8, @fldColorVal9, @fldColorVal10, @fldColorVal11, 
+                                @fldFontColorLabel1, @fldFontColorLabel2, @fldFontColorLabel3, @fldFontColorLabel4, @fldFontColorLabel5, @fldFontColorLabel6, @fldFontColorLabel7, @fldFontColorLabel8, @fldFontColorLabel9, @fldFontColorLabel10, @fldFontColorLabel11,
+                                @fldFontColorVal1, @fldFontColorVal2, @fldFontColorVal3, @fldFontColorVal4, @fldFontColorVal5, @fldFontColorVal6, @fldFontColorVal7, @fldFontColorVal8, @fldFontColorVal9, @fldFontColorVal10, @fldFontColorVal11,
+
+                                @fldDateAdded, @fldAddedBy)"
+
+            myCmd.Parameters.AddWithValue("@fldName", name.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldLabelType", labelType)
+            myCmd.Parameters.AddWithValue("@fldColorLabel1", label1)
+            myCmd.Parameters.AddWithValue("@fldColorLabel2", label2)
+            myCmd.Parameters.AddWithValue("@fldColorLabel3", label3)
+            myCmd.Parameters.AddWithValue("@fldColorLabel4", label4)
+            myCmd.Parameters.AddWithValue("@fldColorLabel5", label5)
+            myCmd.Parameters.AddWithValue("@fldColorLabel6", label6)
+            myCmd.Parameters.AddWithValue("@fldColorLabel7", label7)
+            myCmd.Parameters.AddWithValue("@fldColorLabel8", label8)
+            myCmd.Parameters.AddWithValue("@fldColorLabel9", label9)
+            myCmd.Parameters.AddWithValue("@fldColorLabel10", label10)
+            myCmd.Parameters.AddWithValue("@fldColorLabel11", label11)
+            myCmd.Parameters.AddWithValue("@fldColorVal1", val1)
+            myCmd.Parameters.AddWithValue("@fldColorVal2", val2)
+            myCmd.Parameters.AddWithValue("@fldColorVal3", val3)
+            myCmd.Parameters.AddWithValue("@fldColorVal4", val4)
+            myCmd.Parameters.AddWithValue("@fldColorVal5", val5)
+            myCmd.Parameters.AddWithValue("@fldColorVal6", val6)
+            myCmd.Parameters.AddWithValue("@fldColorVal7", val7)
+            myCmd.Parameters.AddWithValue("@fldColorVal8", val8)
+            myCmd.Parameters.AddWithValue("@fldColorVal9", val9)
+            myCmd.Parameters.AddWithValue("@fldColorVal10", val10)
+            myCmd.Parameters.AddWithValue("@fldColorVal11", val11)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel1", fontLabel1)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel2", fontLabel2)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel3", fontLabel3)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel4", fontLabel4)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel5", fontLabel5)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel6", fontLabel6)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel7", fontLabel7)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel8", fontLabel8)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel9", fontLabel9)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel10", fontLabel10)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel11", fontLabel11)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal1", fontVal1)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal2", fontVal2)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal3", fontVal3)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal4", fontVal4)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal5", fontVal5)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal6", fontVal6)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal7", fontVal7)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal8", fontVal8)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal9", fontVal9)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal10", fontVal10)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal11", fontVal11)
+
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function updateLabelTemplate(ByVal id As String, ByVal name As String, ByVal labelType As String,
+                                              ByVal label1 As String, ByVal label2 As String, ByVal label3 As String, ByVal label4 As String, ByVal label5 As String, ByVal label6 As String, ByVal label7 As String, ByVal label8 As String, ByVal label9 As String, ByVal label10 As String, ByVal label11 As String,
+                                              ByVal val1 As String, ByVal val2 As String, ByVal val3 As String, ByVal val4 As String, ByVal val5 As String, ByVal val6 As String, ByVal val7 As String, ByVal val8 As String, ByVal val9 As String, ByVal val10 As String, ByVal val11 As String,
+                                              ByVal fontLabel1 As String, ByVal fontLabel2 As String, ByVal fontLabel3 As String, ByVal fontLabel4 As String, ByVal fontLabel5 As String, ByVal fontLabel6 As String, ByVal fontLabel7 As String, ByVal fontLabel8 As String, ByVal fontLabel9 As String, ByVal fontLabel10 As String, ByVal fontLabel11 As String,
+                                              ByVal fontVal1 As String, ByVal fontVal2 As String, ByVal fontVal3 As String, ByVal fontVal4 As String, ByVal fontVal5 As String, ByVal fontVal6 As String, ByVal fontVal7 As String, ByVal fontVal8 As String, ByVal fontVal9 As String, ByVal fontVal10 As String, ByVal fontVal11 As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE 
+                                 tblLabelTemplates 
+                                 SET 
+                                 fldName = @fldName, 
+                                 fldLabelType = @fldLabelType, 
+                                 fldColorLabel1 = @fldColorLabel1, 
+                                 fldColorLabel2 = @fldColorLabel2, 
+                                 fldColorLabel3 = @fldColorLabel3,
+                                 fldColorLabel4 = @fldColorLabel4, 
+                                 fldColorLabel5 = @fldColorLabel5, 
+                                 fldColorLabel6 = @fldColorLabel6, 
+                                 fldColorLabel7 = @fldColorLabel7, 
+                                 fldColorLabel8 = @fldColorLabel8, 
+                                 fldColorLabel9 = @fldColorLabel9,
+                                 fldColorLabel10 = @fldColorLabel10,
+                                 fldColorLabel11 = @fldColorLabel11,
+                                 fldColorVal1 = @fldColorVal1, 
+                                 fldColorVal2 = @fldColorVal2, 
+                                 fldColorVal3 = @fldColorVal3, 
+                                 fldColorVal4 = @fldColorVal4, 
+                                 fldColorVal5 = @fldColorVal5, 
+                                 fldColorVal6 = @fldColorVal6,
+                                 fldColorVal7 = @fldColorVal7,
+                                 fldColorVal8 = @fldColorVal8,
+                                 fldColorVal9 = @fldColorVal9,
+                                 fldColorVal10 = @fldColorVal10,
+                                 fldColorVal11 = @fldColorVal11,                                 
+                                 fldFontColorLabel1 = @fldFontColorLabel1,
+                                 fldFontColorLabel2 = @fldFontColorLabel2,
+                                 fldFontColorLabel3 = @fldFontColorLabel3,
+                                 fldFontColorLabel4 = @fldFontColorLabel4,
+                                 fldFontColorLabel5 = @fldFontColorLabel5,
+                                 fldFontColorLabel6 = @fldFontColorLabel6,
+                                 fldFontColorLabel7 = @fldFontColorLabel7,
+                                 fldFontColorLabel8 = @fldFontColorLabel8,
+                                 fldFontColorLabel9 = @fldFontColorLabel9,
+                                 fldFontColorLabel10 = @fldFontColorLabel10,
+                                 fldFontColorLabel11 = @fldFontColorLabel11,
+                                 fldFontColorVal1 = @fldFontColorVal1,
+                                 fldFontColorVal2 = @fldFontColorVal2,
+                                 fldFontColorVal3 = @fldFontColorVal3,
+                                 fldFontColorVal4 = @fldFontColorVal4,
+                                 fldFontColorVal5 = @fldFontColorVal5,
+                                 fldFontColorVal6 = @fldFontColorVal6,
+                                 fldFontColorVal7 = @fldFontColorVal7,
+                                 fldFontColorVal8 = @fldFontColorVal8,
+                                 fldFontColorVal9 = @fldFontColorVal9,
+                                 fldFontColorVal10 = @fldFontColorVal10,
+                                 fldFontColorVal11 = @fldFontColorVal11                                 
+                                 WHERE fldId = @fldId"
+
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldName", name.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldLabelType", labelType)
+            myCmd.Parameters.AddWithValue("@fldColorLabel1", label1)
+            myCmd.Parameters.AddWithValue("@fldColorLabel2", label2)
+            myCmd.Parameters.AddWithValue("@fldColorLabel3", label3)
+            myCmd.Parameters.AddWithValue("@fldColorLabel4", label4)
+            myCmd.Parameters.AddWithValue("@fldColorLabel5", label5)
+            myCmd.Parameters.AddWithValue("@fldColorLabel6", label6)
+            myCmd.Parameters.AddWithValue("@fldColorLabel7", label7)
+            myCmd.Parameters.AddWithValue("@fldColorLabel8", label8)
+            myCmd.Parameters.AddWithValue("@fldColorLabel9", label9)
+            myCmd.Parameters.AddWithValue("@fldColorLabel10", label10)
+            myCmd.Parameters.AddWithValue("@fldColorLabel11", label11)
+            myCmd.Parameters.AddWithValue("@fldColorVal1", val1)
+            myCmd.Parameters.AddWithValue("@fldColorVal2", val2)
+            myCmd.Parameters.AddWithValue("@fldColorVal3", val3)
+            myCmd.Parameters.AddWithValue("@fldColorVal4", val4)
+            myCmd.Parameters.AddWithValue("@fldColorVal5", val5)
+            myCmd.Parameters.AddWithValue("@fldColorVal6", val6)
+            myCmd.Parameters.AddWithValue("@fldColorVal7", val7)
+            myCmd.Parameters.AddWithValue("@fldColorVal8", val8)
+            myCmd.Parameters.AddWithValue("@fldColorVal9", val9)
+            myCmd.Parameters.AddWithValue("@fldColorVal10", val10)
+            myCmd.Parameters.AddWithValue("@fldColorVal11", val11)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel1", fontLabel1)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel2", fontLabel2)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel3", fontLabel3)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel4", fontLabel4)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel5", fontLabel5)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel6", fontLabel6)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel7", fontLabel7)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel8", fontLabel8)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel9", fontLabel9)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel10", fontLabel10)
+            myCmd.Parameters.AddWithValue("@fldFontColorLabel11", fontLabel11)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal1", fontVal1)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal2", fontVal2)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal3", fontVal3)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal4", fontVal4)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal5", fontVal5)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal6", fontVal6)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal7", fontVal7)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal8", fontVal8)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal9", fontVal9)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal10", fontVal10)
+            myCmd.Parameters.AddWithValue("@fldFontColorVal11", fontVal11)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addShiftReqH(ByVal line As String, ByVal workingHrs As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblASRH (fldLine, fldWorkingHrs, fldDateAdded, fldAddedBy) VALUES (@fldLine, @fldWorkingHrs, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldLine", line.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldWorkingHrs", workingHrs)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", "")
+            'myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addShiftReqDataH(ByVal mainId As String, ByVal initHID As String, ByVal line As String, ByVal workingHrs As Decimal, ByVal recDate As Date, ByVal groupNo As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblShiftReqDataH (fldMainId, fldInitHID, fldLine, fldWorkingHrs, fldDate, fldGroupNo) VALUES (@fldMainId, @fldInitHID, @fldLine, @fldWorkingHrs, @fldDate, @fldGroupNo)"
+            myCmd.Parameters.AddWithValue("@fldMainId", mainId)
+            myCmd.Parameters.AddWithValue("@fldInitHID", initHID)
+            myCmd.Parameters.AddWithValue("@fldLine", line)
+            myCmd.Parameters.AddWithValue("@fldWorkingHrs", workingHrs)
+            myCmd.Parameters.AddWithValue("@fldDate", recDate)
+            myCmd.Parameters.AddWithValue("@fldGroupNo", groupNo)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addShiftReqDataD(ByVal mainId As String, ByVal initHID As String, ByVal CT As Decimal, ByVal OA As Decimal, ByVal recDate As Date) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblShiftReqDataD (fldMainId, fldInitHID, fldCT, fldOA, fldDate) VALUES (@fldMainId, @fldInitHID, @fldCT, @fldOA, @fldDate)"
+            myCmd.Parameters.AddWithValue("@fldMainId", mainId)
+            myCmd.Parameters.AddWithValue("@fldInitHID", initHID)
+            myCmd.Parameters.AddWithValue("@fldCT", CT)
+            myCmd.Parameters.AddWithValue("@fldOA", OA)
+            myCmd.Parameters.AddWithValue("@fldDate", recDate)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addShiftReqDataM(ByVal mainId As String, ByVal modelCode As String, ByVal recDate As Date) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblShiftReqDataM (fldMainId, fldModelCode, fldDate) VALUES (@fldMainId, @fldModelCode, @fldDate)"
+            myCmd.Parameters.AddWithValue("@fldMainId", mainId)
+            myCmd.Parameters.AddWithValue("@fldModelCode", modelCode)
+            myCmd.Parameters.AddWithValue("@fldDate", recDate)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function updateShiftDatesWithContent(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblShiftRecDates SET fldWithContent = @fldWithContent WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldWithContent", True)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function updateShiftDatesSaved(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblShiftRecDates SET fldSaved = @fldSaved WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldSaved", True)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function updateShiftReqDataD(ByVal id As String, ByVal invQty As Decimal, ByVal backlog As Decimal, ByVal demand As Decimal, ByVal reqWorkingDays As Decimal, ByVal safety As Decimal) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblShiftReqDataD SET fldInvQty = @fldInvQty, fldBacklog = @fldBacklog, fldDemand = @fldDemand, fldReqWorkingDays = @fldReqWorkingDays, fldSafety = @fldSafety WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldInvQty", invQty)
+            myCmd.Parameters.AddWithValue("@fldBacklog", backlog)
+            myCmd.Parameters.AddWithValue("@fldDemand", demand)
+            myCmd.Parameters.AddWithValue("@fldReqWorkingDays", reqWorkingDays)
+            myCmd.Parameters.AddWithValue("@fldSafety", safety)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addShiftReqD(ByVal id As String, ByVal mainId As String, ByVal CT As String, ByVal OA As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblASRD (fldId, fldMainId, fldCT, fldOA) VALUES (@fldId, @fldMainId, @fldCT, @fldOA)"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldMainId", mainId)
+            myCmd.Parameters.AddWithValue("@fldCT", CT)
+            myCmd.Parameters.AddWithValue("@fldOA", OA)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addShiftReqModels(ByVal id As String, ByVal model As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblASRM (fldMainId, fldModelCode) VALUES (@fldMainId, @fldModelCode)"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+            myCmd.Parameters.AddWithValue("@fldModelCode", model)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteShiftReqH(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblASRH WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblASRD WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteShiftReqD(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblASRD WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblASRM WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function updateCustomer(ByVal id As String, ByVal desc As String, ByVal location As String, ByVal etdFEAP As String, ByVal sched As String, ByVal etdManila As Integer, ByVal eta As Integer, ByVal destination As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblCustomer SET fldDescription = @fldDescription, fldLocation = @fldLocation, fldETD1 = @fldETD1, fldSched = @fldSched, fldETD2 = @fldETD2, fldETA = @fldETA, fldDestination = @fldDestination WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldDescription", desc.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldLocation", location.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldETD1", etdFEAP.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldSched", sched.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldETD2", etdManila)
+            myCmd.Parameters.AddWithValue("@fldETA", eta)
+            myCmd.Parameters.AddWithValue("@fldDestination", destination)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addShipCalendar(ByVal customer As String, ByVal etdFEAP As Date) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            Dim etdManila As Nullable(Of Date) = Nothing
+            Dim etaDestination As Nullable(Of Date) = Nothing
+
+            Dim row As DataRow = Slipknot.rowSelectManual("SELECT fldETD2, fldETA FROM tblCustomer WHERE fldCustomerCode = '" & customer & "' ")
+
+            If row IsNot Nothing Then
+                etdManila = etdFEAP.AddDays(Convert.ToInt32(row.Item("fldETD2")))
+                etaDestination = Convert.ToDateTime(etdManila).AddDays(Convert.ToInt32(row.Item("fldETA")))
+            End If
+
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblShipmentCalendar (fldCustomer, fldETDFEAP, fldETDManila, fldETADestination, fldDateAdded, fldAddedBy) VALUES (@fldCustomer, @fldETDFEAP, @fldETDManila, @fldETADestination, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldCustomer", customer)
+            myCmd.Parameters.AddWithValue("@fldETDFEAP", etdFEAP)
+            myCmd.Parameters.AddWithValue("@fldETDManila", etdManila)
+            myCmd.Parameters.AddWithValue("@fldETADestination", etaDestination)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDemandSourceHeader(ByVal id As String, ByVal name As String, ByVal customer As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblPPDSH (fldId, fldName, fldCustomer, fldAddedBy, fldDateAdded) VALUES (@fldId, @fldName, @fldCustomer, @fldAddedBy, @fldDateAdded)"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldName", name.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCustomer", customer)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDemandSourceETA(ByVal id As String, ByVal itemCode As String, ByVal itemPerBox As Decimal, ByVal qtyPerBox As Decimal, ByVal etaDate As Date, ByVal value As Decimal, ByVal row As Integer, ByVal col As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblPPDSETA (fldParId, fldItemCode, fldItemPerBox, fldQtyPerBox, fldDate, fldValue, fldRow, fldCol) VALUES (@fldParId, @fldItemCode, @fldItemPerBox, @fldQtyPerBox, @fldDate, @fldValue, @fldRow, @fldCol)"
+            myCmd.Parameters.AddWithValue("@fldParId", id)
+            myCmd.Parameters.AddWithValue("@fldItemCode", itemCode)
+            myCmd.Parameters.AddWithValue("@fldItemPerBox", itemPerBox)
+            myCmd.Parameters.AddWithValue("@fldQtyPerBox", qtyPerBox)
+            myCmd.Parameters.AddWithValue("@fldDate", etaDate)
+            myCmd.Parameters.AddWithValue("@fldValue", value)
+            myCmd.Parameters.AddWithValue("@fldRow", row)
+            myCmd.Parameters.AddWithValue("@fldCol", col)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDemandSourceWeekly(ByVal id As String, ByVal itemCode As String, ByVal itemPerBox As Decimal, ByVal qtyPerBox As Decimal, ByVal etdFEAP As Date, ByVal etdManila As Date, ByVal etaCustomer As Date, ByVal value As Decimal, ByVal row As Integer, ByVal col As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblPPDSW (fldParId, fldItemCode, fldItemPerBox, fldQtyPerBox, fldETDFEAP, fldETDManila, fldETACustomer, fldValue, fldRow, fldCol) VALUES (@fldParId, @fldItemCode, @fldItemPerBox, @fldQtyPerBox, @fldETDFEAP, @fldETDManila, @fldETACustomer, @fldValue, @fldRow, @fldCol)"
+            myCmd.Parameters.AddWithValue("@fldParId", id)
+            myCmd.Parameters.AddWithValue("@fldItemCode", itemCode)
+            myCmd.Parameters.AddWithValue("@fldItemPerBox", itemPerBox)
+            myCmd.Parameters.AddWithValue("@fldQtyPerBox", qtyPerBox)
+            myCmd.Parameters.AddWithValue("@fldETDFEAP", etdFEAP)
+            myCmd.Parameters.AddWithValue("@fldETDManila", etdManila)
+            myCmd.Parameters.AddWithValue("@fldETACustomer", etaCustomer)
+            myCmd.Parameters.AddWithValue("@fldValue", value)
+            myCmd.Parameters.AddWithValue("@fldRow", row)
+            myCmd.Parameters.AddWithValue("@fldCol", col)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDemandSourceETDFEAP(ByVal id As String, ByVal itemCode As String, ByVal itemPerBox As Decimal, ByVal qtyPerBox As Decimal, ByVal etaDate As Date, ByVal value As Decimal, ByVal row As Integer, ByVal col As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblPPDSETDFEAP (fldParId, fldItemCode, fldItemPerBox, fldQtyPerBox, fldDate, fldValue, fldRow, fldCol) VALUES (@fldParId, @fldItemCode, @fldItemPerBox, @fldQtyPerBox, @fldDate, @fldValue, @fldRow, @fldCol)"
+            myCmd.Parameters.AddWithValue("@fldParId", id)
+            myCmd.Parameters.AddWithValue("@fldItemCode", itemCode)
+            myCmd.Parameters.AddWithValue("@fldItemPerBox", itemPerBox)
+            myCmd.Parameters.AddWithValue("@fldQtyPerBox", qtyPerBox)
+            myCmd.Parameters.AddWithValue("@fldDate", etaDate)
+            myCmd.Parameters.AddWithValue("@fldValue", value)
+            myCmd.Parameters.AddWithValue("@fldRow", row)
+            myCmd.Parameters.AddWithValue("@fldCol", col)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDemandSourceETDManila(ByVal id As String, ByVal itemCode As String, ByVal itemPerBox As Decimal, ByVal qtyPerBox As Decimal, ByVal etaDate As Date, ByVal value As Decimal, ByVal row As Integer, ByVal col As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblPPDSETDM (fldParId, fldItemCode, fldItemPerBox, fldQtyPerBox, fldDate, fldValue, fldRow, fldCol) VALUES (@fldParId, @fldItemCode, @fldItemPerBox, @fldQtyPerBox, @fldDate, @fldValue, @fldRow, @fldCol)"
+            myCmd.Parameters.AddWithValue("@fldParId", id)
+            myCmd.Parameters.AddWithValue("@fldItemCode", itemCode)
+            myCmd.Parameters.AddWithValue("@fldItemPerBox", itemPerBox)
+            myCmd.Parameters.AddWithValue("@fldQtyPerBox", qtyPerBox)
+            myCmd.Parameters.AddWithValue("@fldDate", etaDate)
+            myCmd.Parameters.AddWithValue("@fldValue", value)
+            myCmd.Parameters.AddWithValue("@fldRow", row)
+            myCmd.Parameters.AddWithValue("@fldCol", col)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDemandSourceIntransit(ByVal id As String, ByVal itemCode As String, ByVal itemPerBox As Decimal, ByVal qtyPerBox As Decimal, ByVal etaDate As Date, ByVal valueIntransit As Decimal, ByVal valueSales As Decimal, ByVal row As Integer, ByVal col As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblPPDSIT (fldParId, fldItemCode, fldItemPerBox, fldQtyPerBox, fldDate, fldValueInTransit, fldValueSales, fldRow, fldCol) VALUES (@fldParId, @fldItemCode, @fldItemPerBox, @fldQtyPerBox, @fldDate, @fldValueInTransit, @fldValueSales, @fldRow, @fldCol)"
+            myCmd.Parameters.AddWithValue("@fldParId", id)
+            myCmd.Parameters.AddWithValue("@fldItemCode", itemCode)
+            myCmd.Parameters.AddWithValue("@fldItemPerBox", itemPerBox)
+            myCmd.Parameters.AddWithValue("@fldQtyPerBox", qtyPerBox)
+            myCmd.Parameters.AddWithValue("@fldDate", etaDate)
+            myCmd.Parameters.AddWithValue("@fldValueInTransit", valueIntransit)
+            myCmd.Parameters.AddWithValue("@fldValueSales", valueSales)
+            myCmd.Parameters.AddWithValue("@fldRow", row)
+            myCmd.Parameters.AddWithValue("@fldCol", col)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addShiftRecDates(ByVal dateStart As Date, ByVal dateEnd As Date, ByVal source As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblShiftRecDates (fldFrom, fldTo, fldSource, fldDateAdded, fldAddedBy) VALUES (@fldFrom, @fldTo, @fldSource, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldFrom", dateStart)
+            myCmd.Parameters.AddWithValue("@fldTo", dateEnd)
+            myCmd.Parameters.AddWithValue("@fldSource", source)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addReqShiftData(ByVal mainId As String, ByVal line As String, ByVal workingHrs As Decimal, ByVal CT As Decimal, ByVal OA As Decimal, ByVal recDate As Date) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblShiftReqData (fldMainId, fldLine, fldWorkingHrs, fldCT, fldOA, fldDate) VALUES (@fldMainId, @fldLine, @fldWorkingHrs, @fldCT, @fldOA, @fldDate)"
+            myCmd.Parameters.AddWithValue("@fldMainId", mainId)
+            myCmd.Parameters.AddWithValue("@fldLine", line)
+            myCmd.Parameters.AddWithValue("@fldWorkingHrs", workingHrs)
+            myCmd.Parameters.AddWithValue("@fldCT", CT)
+            myCmd.Parameters.AddWithValue("@fldOA", OA)
+            myCmd.Parameters.AddWithValue("@fldDate", recDate)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteShiftReq(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE T0, T1, T2, T3
+                                 FROM tblShiftRecDates T0 
+                                 LEFT JOIN tblShiftReqDataH T1 ON T0.fldId = T1.fldMainId     
+                                 LEFT JOIN tblShiftReqDataD T2 ON T1.fldInitHID = T2.fldMainId AND T1.fldDate = T2.fldDate
+                                 LEFT JOIN tblShiftReqDataM T3 ON T3.fldMainId = T2.fldInitHID AND T3.fldDate = T2.fldDate 
+                                 WHERE
+                                 T0.fldId = @fldId"
+
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            conn.Close()
+
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDemandSource(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblPPDSH WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblPPDSETA WHERE fldParId = @fldParId"
+            myCmd.Parameters.AddWithValue("@fldParId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblPPDSW WHERE fldParId = @fldParId"
+            myCmd.Parameters.AddWithValue("@fldParId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblPPDSETDFEAP WHERE fldParId = @fldParId"
+            myCmd.Parameters.AddWithValue("@fldParId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblPPDSETDM WHERE fldParId = @fldParId"
+            myCmd.Parameters.AddWithValue("@fldParId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblPPDSIT WHERE fldParId = @fldParId"
+            myCmd.Parameters.AddWithValue("@fldParId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblDemandGroupItems WHERE fldItemId = @fldItemId"
+            myCmd.Parameters.AddWithValue("@fldItemId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addFFCLotControl(partNo As String, customerPartNo As String, mt1 As String, mt2 As String, leadwireColor As String, recLength As String, customer As String) As Boolean
+        Dim Success As Boolean = True
+
+        Dim myCmd As New MySqlCommand()
+        Dim conn As New MySqlConnection(globalVariables.ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldPartNo, fldCustomerPartNo, fldMT1, fldMT2, fldColor, fldLength, fldCustomer, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldPartNo, @fldCustomerPartNo, @fldMT1, @fldMT2, @fldColor, @fldLength, @fldCustomer, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldType", "FFC Lot Control")
+            myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
+            myCmd.Parameters.AddWithValue("@fldCustomerPartNo", customerPartNo)
+            myCmd.Parameters.AddWithValue("@fldMT1", mt1)
+            myCmd.Parameters.AddWithValue("@fldMT2", mt2)
+            myCmd.Parameters.AddWithValue("@fldColor", leadwireColor)
+            myCmd.Parameters.AddWithValue("@fldLength", recLength)
+            myCmd.Parameters.AddWithValue("@fldCustomer", customer)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            conn.Close()
+        Catch ex As Exception
+            Success = False
+            RadMessageBox.Show("Function error: " & ex.Message, "WARNING", System.Windows.Forms.MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+        End Try
+
+        Return Success
+    End Function
+
+    Shared Function addFGKanban(ByVal customerPartNo As String, ByVal itemCode As String, ByVal stdQty As String, ByVal customerCode As String, ByVal location As String, ByVal srcLine As String, ByVal partition As String, ByVal purpose As String, ByVal PONumber As String, ByVal remarks As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldCustomerPartNo, fldPartNo, fldCustomQty, fldCustomer, fldLocation, fldSRCLine, fldPartition, fldPurpose, fldPONo, fldRemarks, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldCustomerPartNo, @fldPartNo, @fldCustomQty, @fldCustomer, @fldLocation, @fldSRCLine, @fldPartition, @fldPurpose, @fldPONo, @fldRemarks, @fldDateAdded, @fldAddedBy)"
+
+            myCmd.Parameters.AddWithValue("@fldType", "FG Kanban")
+
+            If customerPartNo.TrimStart.TrimEnd = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldCustomerPartNo", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldCustomerPartNo", customerPartNo.TrimStart.TrimEnd)
+            End If
+
+            myCmd.Parameters.AddWithValue("@fldPartNo", itemCode.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCustomQty", stdQty)
+            myCmd.Parameters.AddWithValue("@fldCustomer", customerCode)
+            myCmd.Parameters.AddWithValue("@fldLocation", location.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldSRCLine", srcLine.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPartition", partition.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPurpose", purpose.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPONo", PONumber.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldRemarks", remarks.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now())
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+
+            RadMessageBox.Show(ex.Message, "ERROR", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addCalendarDaysCount(ByVal monthYear As Date, ByVal normal As Integer, ByVal co As Integer, ByVal special As Integer, ByVal sunday As Integer) As Boolean
+        Dim Success As Boolean = True
+
+        Dim myCmd As New MySqlCommand()
+        Dim conn As New MySqlConnection(globalVariables.ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblCalendarDaysCount (fldMonthYear, fldNormal, fldCo, fldSpecial, fldSunday, fldDateAdded, fldAddedBy) VALUES (@fldMonthYear, @fldNormal, @fldCo, @fldSpecial, @fldSunday, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldMonthYear", monthYear)
+            myCmd.Parameters.AddWithValue("@fldNormal", normal)
+            myCmd.Parameters.AddWithValue("@fldCo", co)
+            myCmd.Parameters.AddWithValue("@fldSpecial", special)
+            myCmd.Parameters.AddWithValue("@fldSunday", sunday)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            conn.Close()
+        Catch ex As Exception
+            Success = False
+            RadMessageBox.Show("Function error: " & ex.Message, "WARNING", System.Windows.Forms.MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+        End Try
+
+        Return Success
+    End Function
+
+    Shared Function addDemandGroup(ByVal groupName As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDemandGroup (fldGroupName, fldDateAdded, fldAddedBy) VALUES (@fldGroupName, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldGroupName", groupName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDemandGroup(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDemandGroup WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblDemandGroupItems WHERE fldMainId = @fldMainId"
+            myCmd.Parameters.AddWithValue("@fldMainId", id)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addDemandGroupItem(ByVal mainId As String, ByVal itemId As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblDemandGroupItems (fldMainId, fldItemId, fldDateAdded, fldAddedBy) VALUES (@fldMainId, @fldItemId, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldMainId", mainId)
+            myCmd.Parameters.AddWithValue("@fldItemId", itemId)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDemandGroupItem(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblDemandGroupItems WHERE fldId = @fldId"
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+End Class

@@ -1,0 +1,154 @@
+﻿Imports System.ComponentModel
+Imports Telerik.WinControls
+Imports Telerik.WinControls.UI
+Public Class FrmDemandGroup
+
+    Private myData As DataTable
+    Private Sub FrmDemandGroup_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+        Slipknot.changeTheme(Me)
+
+        readyGrid()
+
+    End Sub
+
+    Private Sub readyGrid()
+
+        Dim fldId As New GridViewTextBoxColumn("ID")
+        fldId.FieldName = "fldId"
+        fldId.IsVisible = False
+        gvData.Columns.Add(fldId)
+
+        Dim fldGroupName As New GridViewTextBoxColumn("Group Name")
+        fldGroupName.FieldName = "fldGroupName"
+        fldGroupName.Width = 200
+        gvData.Columns.Add(fldGroupName)
+
+        Dim fldDateAdded As New GridViewDateTimeColumn("Date Added")
+        fldDateAdded.FieldName = "fldDateAdded"
+        fldDateAdded.Width = 150
+        fldDateAdded.Format = DateTimePickerFormat.Custom
+        fldDateAdded.CustomFormat = "MMM dd, yyyy HH:mm"
+        gvData.Columns.Add(fldDateAdded)
+        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy HH:mm}"
+
+        Dim fldAddedBy As New GridViewTextBoxColumn("Added By")
+        fldAddedBy.FieldName = "fldAddedBy"
+        fldAddedBy.Width = 100
+        gvData.Columns.Add(fldAddedBy)
+
+        gvData.ReadOnly = True
+        gvData.AllowAddNewRow = False
+        gvData.AllowDeleteRow = False
+        gvData.EnableFiltering = True
+        gvData.ShowFilteringRow = False
+        gvData.ShowGroupPanel = False
+        gvData.MultiSelect = False
+
+        gvData.TableElement.RowHeight = 25
+
+    End Sub
+
+    Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
+
+        If txtGroupName.Text.TrimStart.TrimEnd = String.Empty Then
+
+            RadMessageBox.Show("Invalid group name", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            Exit Sub
+
+        End If
+
+        If KillSwitch.addDemandGroup(txtGroupName.Text) Then
+
+            txtGroupName.Clear()
+            txtGroupName.Focus()
+
+            If bwLoadData.IsBusy = False Then
+                bwLoadData.RunWorkerAsync()
+            End If
+
+        End If
+
+    End Sub
+
+    Private Sub bwLoadData_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadData.DoWork
+
+        myData = Slipknot.dbSelectManual("SELECT * FROM tblDemandGroup")
+
+    End Sub
+
+    Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
+        gvData.DataSource = myData
+    End Sub
+
+    Private Sub FrmDemandGroup_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        bwLoadData.RunWorkerAsync()
+    End Sub
+
+    Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
+
+        If bwLoadData.IsBusy = False Then
+            bwLoadData.RunWorkerAsync()
+        End If
+
+    End Sub
+
+    Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            If RadMessageBox.Show("Are you sure you want to delete this record?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+
+                If KillSwitch.deleteDemandGroup(Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)) Then
+
+                    If bwLoadData.IsBusy = False Then
+                        bwLoadData.RunWorkerAsync()
+                    End If
+
+                End If
+
+            End If
+
+        End If
+
+    End Sub
+
+    Private Sub gvData_RowsChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.RowsChanged
+        leCountRec.Text = gvData.ChildRows.Count.ToString
+    End Sub
+
+    Private Sub gvData_FilterChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.FilterChanged
+        leCountRec.Text = gvData.ChildRows.Count.ToString
+    End Sub
+
+    Private Sub miEnableFiltering_Click(sender As Object, e As EventArgs) Handles miEnableFiltering.Click
+        If miEnableFiltering.IsChecked Then
+            gvData.ShowFilteringRow = True
+        Else
+            gvData.ShowFilteringRow = False
+        End If
+    End Sub
+
+    Private Sub miEnableGrouping_Click(sender As Object, e As EventArgs) Handles miEnableGrouping.Click
+        If miEnableGrouping.IsChecked Then
+            gvData.ShowGroupPanel = True
+        Else
+            gvData.ShowGroupPanel = False
+        End If
+    End Sub
+
+    Private Sub cbbOpen_Click(sender As Object, e As EventArgs) Handles cbbOpen.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            If Slipknot.IsFormOpen(FrmAddDemandGroup) Then
+                FrmAddDemandGroup.Focus()
+            Else
+                FrmAddDemandGroup.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+                FrmAddDemandGroup.Show(Me)
+            End If
+
+        End If
+
+    End Sub
+End Class

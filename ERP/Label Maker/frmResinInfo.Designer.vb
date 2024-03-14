@@ -1,0 +1,552 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class FrmResinInfo
+    Inherits Telerik.WinControls.UI.RadForm
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()>
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()>
+    Private Sub InitializeComponent()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmResinInfo))
+        Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
+        Me.RadLabel6 = New Telerik.WinControls.UI.RadLabel()
+        Me.seCount = New Telerik.WinControls.UI.RadSpinEditor()
+        Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel4 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel3 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel2 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel1 = New Telerik.WinControls.UI.RadLabel()
+        Me.dtpReceivedDate = New Telerik.WinControls.UI.RadDateTimePicker()
+        Me.txtMadeBy = New Telerik.WinControls.UI.RadTextBox()
+        Me.txtGrade = New Telerik.WinControls.UI.RadTextBox()
+        Me.txtDesc = New Telerik.WinControls.UI.RadTextBox()
+        Me.mcbItemCode = New Telerik.WinControls.UI.RadMultiColumnComboBox()
+        Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
+        Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
+        Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
+        Me.RadLabelElement3 = New Telerik.WinControls.UI.RadLabelElement()
+        Me.lePermission = New Telerik.WinControls.UI.RadLabelElement()
+        Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
+        Me.gvData = New Telerik.WinControls.UI.RadGridView()
+        Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
+        Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
+        Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbAddRecord = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
+        Me.CommandBarSeparator5 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbView = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbTemplates = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarLabel1 = New Telerik.WinControls.UI.CommandBarLabel()
+        Me.cbbddTemplate = New Telerik.WinControls.UI.CommandBarDropDownList()
+        Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
+        Me.bwOperation = New System.ComponentModel.BackgroundWorker()
+        CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.RadPanel1.SuspendLayout()
+        CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.seCount, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel4, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel3, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dtpReceivedDate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtMadeBy, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtGrade, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtDesc, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbItemCode, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbItemCode.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbItemCode.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'RadPanel1
+        '
+        Me.RadPanel1.BackColor = System.Drawing.Color.Silver
+        Me.RadPanel1.Controls.Add(Me.RadLabel6)
+        Me.RadPanel1.Controls.Add(Me.seCount)
+        Me.RadPanel1.Controls.Add(Me.RadLabel5)
+        Me.RadPanel1.Controls.Add(Me.RadLabel4)
+        Me.RadPanel1.Controls.Add(Me.RadLabel3)
+        Me.RadPanel1.Controls.Add(Me.RadLabel2)
+        Me.RadPanel1.Controls.Add(Me.RadLabel1)
+        Me.RadPanel1.Controls.Add(Me.dtpReceivedDate)
+        Me.RadPanel1.Controls.Add(Me.txtMadeBy)
+        Me.RadPanel1.Controls.Add(Me.txtGrade)
+        Me.RadPanel1.Controls.Add(Me.txtDesc)
+        Me.RadPanel1.Controls.Add(Me.mcbItemCode)
+        Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 0)
+        Me.RadPanel1.Name = "RadPanel1"
+        Me.RadPanel1.Size = New System.Drawing.Size(896, 103)
+        Me.RadPanel1.TabIndex = 0
+        '
+        'RadLabel6
+        '
+        Me.RadLabel6.Location = New System.Drawing.Point(430, 70)
+        Me.RadLabel6.Name = "RadLabel6"
+        Me.RadLabel6.Size = New System.Drawing.Size(39, 18)
+        Me.RadLabel6.TabIndex = 11
+        Me.RadLabel6.Text = "Count:"
+        '
+        'seCount
+        '
+        Me.seCount.Location = New System.Drawing.Point(475, 67)
+        Me.seCount.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
+        Me.seCount.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
+        Me.seCount.Name = "seCount"
+        Me.seCount.NullableValue = New Decimal(New Integer() {1, 0, 0, 0})
+        Me.seCount.ShowUpDownButtons = False
+        Me.seCount.Size = New System.Drawing.Size(141, 24)
+        Me.seCount.TabIndex = 10
+        Me.seCount.Value = New Decimal(New Integer() {1, 0, 0, 0})
+        '
+        'RadLabel5
+        '
+        Me.RadLabel5.Location = New System.Drawing.Point(389, 43)
+        Me.RadLabel5.Name = "RadLabel5"
+        Me.RadLabel5.Size = New System.Drawing.Size(80, 18)
+        Me.RadLabel5.TabIndex = 9
+        Me.RadLabel5.Text = "Received Date:"
+        '
+        'RadLabel4
+        '
+        Me.RadLabel4.Location = New System.Drawing.Point(417, 13)
+        Me.RadLabel4.Name = "RadLabel4"
+        Me.RadLabel4.Size = New System.Drawing.Size(52, 18)
+        Me.RadLabel4.TabIndex = 8
+        Me.RadLabel4.Text = "Made By:"
+        '
+        'RadLabel3
+        '
+        Me.RadLabel3.Location = New System.Drawing.Point(75, 73)
+        Me.RadLabel3.Name = "RadLabel3"
+        Me.RadLabel3.Size = New System.Drawing.Size(39, 18)
+        Me.RadLabel3.TabIndex = 7
+        Me.RadLabel3.Text = "Grade:"
+        '
+        'RadLabel2
+        '
+        Me.RadLabel2.Location = New System.Drawing.Point(19, 44)
+        Me.RadLabel2.Name = "RadLabel2"
+        Me.RadLabel2.Size = New System.Drawing.Size(95, 18)
+        Me.RadLabel2.TabIndex = 6
+        Me.RadLabel2.Text = "Label Description:"
+        '
+        'RadLabel1
+        '
+        Me.RadLabel1.Location = New System.Drawing.Point(65, 14)
+        Me.RadLabel1.Name = "RadLabel1"
+        Me.RadLabel1.Size = New System.Drawing.Size(49, 18)
+        Me.RadLabel1.TabIndex = 5
+        Me.RadLabel1.Text = "Part No.:"
+        '
+        'dtpReceivedDate
+        '
+        Me.dtpReceivedDate.CalendarSize = New System.Drawing.Size(290, 320)
+        Me.dtpReceivedDate.Location = New System.Drawing.Point(475, 40)
+        Me.dtpReceivedDate.Name = "dtpReceivedDate"
+        Me.dtpReceivedDate.Size = New System.Drawing.Size(141, 24)
+        Me.dtpReceivedDate.TabIndex = 4
+        Me.dtpReceivedDate.TabStop = False
+        Me.dtpReceivedDate.Text = "September 19, 2023"
+        Me.dtpReceivedDate.Value = New Date(2023, 9, 19, 14, 25, 9, 861)
+        '
+        'txtMadeBy
+        '
+        Me.txtMadeBy.Location = New System.Drawing.Point(475, 10)
+        Me.txtMadeBy.Name = "txtMadeBy"
+        Me.txtMadeBy.ReadOnly = True
+        Me.txtMadeBy.Size = New System.Drawing.Size(141, 24)
+        Me.txtMadeBy.TabIndex = 3
+        '
+        'txtGrade
+        '
+        Me.txtGrade.Location = New System.Drawing.Point(120, 70)
+        Me.txtGrade.Name = "txtGrade"
+        Me.txtGrade.ReadOnly = True
+        Me.txtGrade.Size = New System.Drawing.Size(141, 24)
+        Me.txtGrade.TabIndex = 2
+        '
+        'txtDesc
+        '
+        Me.txtDesc.Location = New System.Drawing.Point(120, 40)
+        Me.txtDesc.Name = "txtDesc"
+        Me.txtDesc.ReadOnly = True
+        Me.txtDesc.Size = New System.Drawing.Size(141, 24)
+        Me.txtDesc.TabIndex = 1
+        '
+        'mcbItemCode
+        '
+        '
+        'mcbItemCode.NestedRadGridView
+        '
+        Me.mcbItemCode.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.mcbItemCode.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.mcbItemCode.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.mcbItemCode.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.mcbItemCode.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.mcbItemCode.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.mcbItemCode.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.mcbItemCode.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.mcbItemCode.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.mcbItemCode.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.mcbItemCode.EditorControl.Name = "NestedRadGridView"
+        Me.mcbItemCode.EditorControl.ReadOnly = True
+        Me.mcbItemCode.EditorControl.ShowGroupPanel = False
+        Me.mcbItemCode.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.mcbItemCode.EditorControl.TabIndex = 0
+        Me.mcbItemCode.Location = New System.Drawing.Point(120, 10)
+        Me.mcbItemCode.Name = "mcbItemCode"
+        Me.mcbItemCode.Size = New System.Drawing.Size(207, 24)
+        Me.mcbItemCode.TabIndex = 0
+        Me.mcbItemCode.TabStop = False
+        '
+        'RadStatusStrip1
+        '
+        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadLabelElement3, Me.lePermission, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 423)
+        Me.RadStatusStrip1.Name = "RadStatusStrip1"
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(896, 24)
+        Me.RadStatusStrip1.TabIndex = 1
+        '
+        'RadLabelElement1
+        '
+        Me.RadLabelElement1.Name = "RadLabelElement1"
+        Me.RadStatusStrip1.SetSpring(Me.RadLabelElement1, False)
+        Me.RadLabelElement1.Text = "Number of Record(s):"
+        Me.RadLabelElement1.TextWrap = True
+        '
+        'leCountRec
+        '
+        Me.leCountRec.Name = "leCountRec"
+        Me.RadStatusStrip1.SetSpring(Me.leCountRec, True)
+        Me.leCountRec.Text = "0"
+        Me.leCountRec.TextWrap = True
+        '
+        'RadLabelElement3
+        '
+        Me.RadLabelElement3.Name = "RadLabelElement3"
+        Me.RadStatusStrip1.SetSpring(Me.RadLabelElement3, False)
+        Me.RadLabelElement3.Text = "Permission:"
+        Me.RadLabelElement3.TextWrap = True
+        '
+        'lePermission
+        '
+        Me.lePermission.Name = "lePermission"
+        Me.RadStatusStrip1.SetSpring(Me.lePermission, False)
+        Me.lePermission.Text = "lePermission"
+        Me.lePermission.TextWrap = True
+        '
+        'CommandBarSeparator4
+        '
+        Me.CommandBarSeparator4.Name = "CommandBarSeparator4"
+        Me.RadStatusStrip1.SetSpring(Me.CommandBarSeparator4, False)
+        Me.CommandBarSeparator4.VisibleInOverflowMenu = False
+        '
+        'RadProgressBarElement1
+        '
+        Me.RadProgressBarElement1.AutoSize = False
+        Me.RadProgressBarElement1.Bounds = New System.Drawing.Rectangle(0, 0, 100, 18)
+        Me.RadProgressBarElement1.Name = "RadProgressBarElement1"
+        Me.RadProgressBarElement1.SeparatorColor1 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor2 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor3 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor4 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorGradientAngle = 0
+        Me.RadProgressBarElement1.SeparatorGradientPercentage1 = 0.4!
+        Me.RadProgressBarElement1.SeparatorGradientPercentage2 = 0.6!
+        Me.RadProgressBarElement1.SeparatorNumberOfColors = 2
+        Me.RadStatusStrip1.SetSpring(Me.RadProgressBarElement1, False)
+        Me.RadProgressBarElement1.StepWidth = 14
+        Me.RadProgressBarElement1.SweepAngle = 90
+        Me.RadProgressBarElement1.Text = ""
+        '
+        'gvData
+        '
+        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.gvData.Location = New System.Drawing.Point(0, 186)
+        '
+        '
+        '
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.gvData.Name = "gvData"
+        Me.gvData.Size = New System.Drawing.Size(896, 237)
+        Me.gvData.TabIndex = 2
+        '
+        'RadCommandBar1
+        '
+        Me.RadCommandBar1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.RadCommandBar1.Location = New System.Drawing.Point(0, 103)
+        Me.RadCommandBar1.Name = "RadCommandBar1"
+        Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
+        Me.RadCommandBar1.Size = New System.Drawing.Size(896, 83)
+        Me.RadCommandBar1.TabIndex = 4
+        '
+        'CommandBarRowElement1
+        '
+        Me.CommandBarRowElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarRowElement1.MinSize = New System.Drawing.Size(25, 25)
+        Me.CommandBarRowElement1.Name = "CommandBarRowElement1"
+        Me.CommandBarRowElement1.Strips.AddRange(New Telerik.WinControls.UI.CommandBarStripElement() {Me.CommandBarStripElement1})
+        Me.CommandBarRowElement1.Text = ""
+        Me.CommandBarRowElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarRowElement1.UseCompatibleTextRendering = False
+        '
+        'CommandBarStripElement1
+        '
+        Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarStripElement1.DisplayName = "Tool Bar"
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddRecord, Me.cbbDelete, Me.CommandBarSeparator3, Me.cbddOptions, Me.CommandBarSeparator5, Me.cbbView, Me.cbbTemplates, Me.CommandBarLabel1, Me.cbbddTemplate})
+        Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
+        Me.CommandBarStripElement1.StretchHorizontally = True
+        Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarStripElement1.UseCompatibleTextRendering = False
+        '
+        'cbbRefresh
+        '
+        Me.cbbRefresh.AutoSize = False
+        Me.cbbRefresh.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbRefresh.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbRefresh.DisplayName = "Refresh"
+        Me.cbbRefresh.DrawText = True
+        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
+        Me.cbbRefresh.Name = "cbbRefresh"
+        Me.cbbRefresh.Text = "Refresh"
+        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbRefresh.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbRefresh.UseCompatibleTextRendering = False
+        '
+        'CommandBarSeparator1
+        '
+        Me.CommandBarSeparator1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarSeparator1.DisplayName = "Separator 1"
+        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
+        Me.CommandBarSeparator1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarSeparator1.UseCompatibleTextRendering = False
+        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
+        '
+        'cbbAddRecord
+        '
+        Me.cbbAddRecord.AutoSize = False
+        Me.cbbAddRecord.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbAddRecord.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbAddRecord.DisplayName = "Add Record"
+        Me.cbbAddRecord.DrawText = True
+        Me.cbbAddRecord.Image = CType(resources.GetObject("cbbAddRecord.Image"), System.Drawing.Image)
+        Me.cbbAddRecord.Name = "cbbAddRecord"
+        Me.cbbAddRecord.Text = "Add Record"
+        Me.cbbAddRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbAddRecord.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbAddRecord.UseCompatibleTextRendering = False
+        '
+        'cbbDelete
+        '
+        Me.cbbDelete.AutoSize = False
+        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbDelete.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbDelete.DisplayName = "Delete Record"
+        Me.cbbDelete.DrawText = True
+        Me.cbbDelete.Image = CType(resources.GetObject("cbbDelete.Image"), System.Drawing.Image)
+        Me.cbbDelete.Name = "cbbDelete"
+        Me.cbbDelete.Text = "Delete Record"
+        Me.cbbDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbDelete.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbDelete.UseCompatibleTextRendering = False
+        '
+        'CommandBarSeparator3
+        '
+        Me.CommandBarSeparator3.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarSeparator3.DisplayName = "Separator 2"
+        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
+        Me.CommandBarSeparator3.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarSeparator3.UseCompatibleTextRendering = False
+        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
+        '
+        'cbddOptions
+        '
+        Me.cbddOptions.AutoSize = False
+        Me.cbddOptions.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbddOptions.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbddOptions.DisplayName = "Options"
+        Me.cbddOptions.DrawText = True
+        Me.cbddOptions.Image = CType(resources.GetObject("cbddOptions.Image"), System.Drawing.Image)
+        Me.cbddOptions.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miEnableFiltering, Me.miEnableGrouping})
+        Me.cbddOptions.Name = "cbddOptions"
+        Me.cbddOptions.Text = "Options"
+        Me.cbddOptions.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbddOptions.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbddOptions.UseCompatibleTextRendering = False
+        '
+        'miEnableFiltering
+        '
+        Me.miEnableFiltering.CheckOnClick = True
+        Me.miEnableFiltering.Name = "miEnableFiltering"
+        Me.miEnableFiltering.Text = "Enable Filtering"
+        '
+        'miEnableGrouping
+        '
+        Me.miEnableGrouping.CheckOnClick = True
+        Me.miEnableGrouping.Name = "miEnableGrouping"
+        Me.miEnableGrouping.Text = "Enable Grouping"
+        '
+        'CommandBarSeparator5
+        '
+        Me.CommandBarSeparator5.DisplayName = "Separator 3"
+        Me.CommandBarSeparator5.Name = "CommandBarSeparator5"
+        Me.CommandBarSeparator5.VisibleInOverflowMenu = False
+        '
+        'cbbView
+        '
+        Me.cbbView.DisplayName = "View Label"
+        Me.cbbView.DrawText = True
+        Me.cbbView.Image = CType(resources.GetObject("cbbView.Image"), System.Drawing.Image)
+        Me.cbbView.Name = "cbbView"
+        Me.cbbView.Text = "View label"
+        Me.cbbView.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbTemplates
+        '
+        Me.cbbTemplates.DisplayName = "Templates"
+        Me.cbbTemplates.DrawText = True
+        Me.cbbTemplates.Image = CType(resources.GetObject("cbbTemplates.Image"), System.Drawing.Image)
+        Me.cbbTemplates.Name = "cbbTemplates"
+        Me.cbbTemplates.Text = "Templates"
+        Me.cbbTemplates.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'CommandBarLabel1
+        '
+        Me.CommandBarLabel1.DisplayName = "Applied Template Label"
+        Me.CommandBarLabel1.Name = "CommandBarLabel1"
+        Me.CommandBarLabel1.Text = "Applied Template:"
+        '
+        'cbbddTemplate
+        '
+        Me.cbbddTemplate.AutoSize = False
+        Me.cbbddTemplate.Bounds = New System.Drawing.Rectangle(0, 0, 200, 24)
+        Me.cbbddTemplate.DisplayName = "Template"
+        Me.cbbddTemplate.DropDownAnimationEnabled = True
+        Me.cbbddTemplate.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        Me.cbbddTemplate.MaxDropDownItems = 0
+        Me.cbbddTemplate.Name = "cbbddTemplate"
+        Me.cbbddTemplate.PositionOffset = New System.Drawing.SizeF(0!, 15.0!)
+        Me.cbbddTemplate.Text = ""
+        '
+        'bwLoadData
+        '
+        Me.bwLoadData.WorkerReportsProgress = True
+        '
+        'bwOperation
+        '
+        Me.bwOperation.WorkerReportsProgress = True
+        '
+        'FrmResinInfo
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(896, 447)
+        Me.Controls.Add(Me.gvData)
+        Me.Controls.Add(Me.RadCommandBar1)
+        Me.Controls.Add(Me.RadStatusStrip1)
+        Me.Controls.Add(Me.RadPanel1)
+        Me.Name = "FrmResinInfo"
+        Me.ShowIcon = False
+        Me.Text = "Resin Info Label"
+        CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.RadPanel1.ResumeLayout(False)
+        Me.RadPanel1.PerformLayout()
+        CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.seCount, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel4, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel3, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dtpReceivedDate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtMadeBy, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtGrade, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtDesc, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbItemCode.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbItemCode.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbItemCode, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+        Me.PerformLayout()
+
+    End Sub
+
+    Friend WithEvents RadPanel1 As Telerik.WinControls.UI.RadPanel
+    Friend WithEvents RadStatusStrip1 As Telerik.WinControls.UI.RadStatusStrip
+    Friend WithEvents RadLabelElement1 As Telerik.WinControls.UI.RadLabelElement
+    Friend WithEvents leCountRec As Telerik.WinControls.UI.RadLabelElement
+    Friend WithEvents gvData As Telerik.WinControls.UI.RadGridView
+    Friend WithEvents RadLabel5 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents RadLabel4 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents RadLabel3 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents RadLabel2 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents RadLabel1 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents dtpReceivedDate As Telerik.WinControls.UI.RadDateTimePicker
+    Friend WithEvents txtMadeBy As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtGrade As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtDesc As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents mcbItemCode As Telerik.WinControls.UI.RadMultiColumnComboBox
+    Friend WithEvents RadCommandBar1 As Telerik.WinControls.UI.RadCommandBar
+    Friend WithEvents CommandBarRowElement1 As Telerik.WinControls.UI.CommandBarRowElement
+    Friend WithEvents CommandBarStripElement1 As Telerik.WinControls.UI.CommandBarStripElement
+    Friend WithEvents cbbRefresh As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents CommandBarSeparator1 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents cbbAddRecord As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents cbbDelete As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents CommandBarSeparator3 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents cbddOptions As Telerik.WinControls.UI.CommandBarDropDownButton
+    Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
+    Friend WithEvents bwOperation As System.ComponentModel.BackgroundWorker
+    Friend WithEvents RadLabelElement3 As Telerik.WinControls.UI.RadLabelElement
+    Friend WithEvents lePermission As Telerik.WinControls.UI.RadLabelElement
+    Friend WithEvents CommandBarSeparator4 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
+    Friend WithEvents miEnableFiltering As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents miEnableGrouping As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents CommandBarSeparator5 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents cbbView As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents RadLabel6 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents seCount As Telerik.WinControls.UI.RadSpinEditor
+    Friend WithEvents cbbTemplates As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents CommandBarLabel1 As Telerik.WinControls.UI.CommandBarLabel
+    Friend WithEvents cbbddTemplate As Telerik.WinControls.UI.CommandBarDropDownList
+End Class
+

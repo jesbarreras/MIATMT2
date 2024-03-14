@@ -1,0 +1,109 @@
+﻿Imports MySql.Data.MySqlClient
+Imports Telerik.Reporting
+Imports System.Data.SqlClient
+Module globalVariables
+
+    Public ConnString As String = "server=" & My.Settings.setServerHost & ";" & "uid=" & My.Settings.setDBUID & ";" & "pwd=" & My.Settings.setDBPWD & ";" & "Convert Zero Datetime=True;" & "database=" & My.Settings.setDBName & ";"
+
+    Public ConnStringMH As String = "server=192.168.191.252;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbManHour;"
+    'Public ConnStringLCS As String = "server=192.168.191.252;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbLotProducer;"
+    Public ConnStringLCS As String = "server=192.168.191.252;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbLotProducer;"
+
+    'Public Sapsap As String = "Data Source=192.168.191.48;Initial Catalog=Furukawa_Live2020;User ID=sa;Password=FURUK@w@SQL@dmin; Connection Timeout=500;"
+
+    Public Sapsap As String = "Server=192.168.191.48;Database=Furukawa_Live2022;User Id=SA;Password=FURUK@w@SQL@dmin" '"Data Source=192.168.191.48;Initial Catalog=Furukawa_Live2022;User ID=SA;Password=FURUK@w@SQL@dmin; Connection Timeout=500;"
+
+    Public myParamSAP As New List(Of SqlParameter)
+    Public myCmdSAP As New SqlCommand
+    Public aedTypeSAP As Integer = 0
+    Public myAdapterSAP As New SqlDataAdapter
+
+    Public currentUser As DataRow = Nothing
+
+    Public myParam As New List(Of MySqlParameter)
+    Public myCmd As New MySqlCommand
+    Public myAdapter As New MySqlDataAdapter
+
+    Public dtReportData As DataTable
+
+    Public delay As Integer = 50
+
+    Public publicText As String
+
+    Public illegalChar As String = "'""`^"
+
+    Public aedType As Integer = 0
+
+    Public reportType As Integer
+
+    Public confirmCode As Boolean = False
+
+    Public errorMessage As String
+
+    Public dtPickedData As New DataTable
+
+    Public poBase As Boolean = False
+
+    Public kanbanType As String
+
+    Public currentSelectedId As Integer = Nothing
+
+    Public myReportParam As New List(Of Parameter)
+
+    Public dtLayerSRC As New DataTable
+    Public dtLayer1 As New DataTable
+    Public dtLayer2 As New DataTable
+    Public dtLayer3 As New DataTable
+    Public dtLayer4 As New DataTable
+    Public dtLayer5 As New DataTable
+    Public dtLayer6 As New DataTable
+    Public dtLayer7 As New DataTable
+    Public dtLayer8 As New DataTable
+
+    '---------BSS Production output group
+    Public MainID As String
+    Public POSPExist As String
+    Public BSSProdOutputAction As String
+    Public FGNoSelected As String
+    Public ShiftSelect As String
+    Public BSSSampleCategory As String
+    Public BSSItemCode As String
+    Public BSSMainProcess As String
+    Public BSSAProcess As String
+    Public BFID As String
+    Public BSSItemSub As String
+
+    '---------SRC Daily Report
+    Public DailyRepID As Integer
+    Public ModelCode As String
+    Public DailyRepShift As String
+    Public DailyRepEditTimePart As String
+    Public DailyRepNewOPTime As Integer
+    Public AssyDownTimeID As Integer
+    Public AssyDownTimeModel As String
+    Public AssyDownTimeLine As String
+    Public AssyDownTimeDate As Date
+    Public AssyDownTimeShift As String
+    Public SRCReportType As String
+
+    'Sales Report
+
+    Public SalesReportMonth As Integer
+    Public SalesReportYear As Integer
+    Public SalesReportCustCode As Integer
+    Public SalesReportCustName As String
+
+    Public XpointMain As Integer
+    Public YpointMain As Integer
+
+    Public HeaderName As String
+
+    'Andon Report
+
+    Public AndonReportID As Integer
+    Public AndonModelType
+    Public EnterPassEmployeeNo As String
+
+    Public Test2 As String
+
+End Module
