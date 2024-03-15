@@ -347,6 +347,9 @@ Public Class frmShiftReqEditor
         Dim hour1 As Decimal
         Dim hour2 As Decimal
         Dim models() As String
+        Dim prodPlan As String = Nothing
+        Dim CapacityPerDay As Double = 0
+        Dim actualGroup As Decimal = 0
         Dim fldReqWorkingDays As Decimal
         Dim recDate As Date
 
@@ -385,14 +388,6 @@ Public Class frmShiftReqEditor
 
                     sqlGroupNo = Convert.ToInt32(dtAll.Rows(i).Item("fldGroupNo"))
                     line = Convert.ToString(dtAll.Rows(i).Item("fldLine"))
-                    'If Convert.ToString(dtAll.Rows(i).Item("fldLine")) <> line Then
-                    '    line = Convert.ToString(dtAll.Rows(i).Item("fldLine"))
-                    'Else
-                    '    line = ""
-                    'End If
-
-                    'x.Rows.Add(line)
-
                     model = Convert.ToString(dtAll.Rows(i).Item("model"))
                     fldRecId = Convert.ToString(dtAll.Rows(i).Item("fldRecId"))
                     fldInvQty = Convert.ToDecimal(dtAll.Rows(i).Item("fldInvQty"))
@@ -436,58 +431,6 @@ Public Class frmShiftReqEditor
                                                                                                 LEFT JOIN tblItemPerModel T1 ON T0.fldItemCode = T1.fldItemCode
                                                                                                 WHERE FIND_IN_SET(T0.fldParId, '" & idArrays & "') AND T1.fldModel = '" & s & "' AND DATE_FORMAT(T0.fldDate, '%b-%Y') = '" & recDate.ToString("MMM-yyyy") & "' ")
 
-                                    'Dim drSafety As DataRow = Slipknot.rowSelectManual("SELECT 
-                                    '                                                    SUM(T0.fldValue) AS sumValue 
-                                    '                                                    FROM tblPPDSW T0 
-                                    '                                                    LEFT JOIN tblItemPerModel T1 ON T0.fldItemCode = T1.fldItemCode
-                                    '                                                    WHERE                                                                                         
-                                    '                                                    FIND_IN_SET(T0.fldParId, '" & idArrays & "') AND T1.fldModel = '" & s & "' 
-                                    '                                                    AND DATE_FORMAT(T0.fldETDFEAP, '%b-%Y') = '" & recDate.AddMonths(1).ToString("MMM-yyyy") & "' 
-                                    '                                                    AND IF(WEEK(LAST_DAY(T0.fldETDFEAP)) - WEEK(DATE_SUB(LAST_DAY(T0.fldETDFEAP), INTERVAL DAYOFMONTH(LAST_DAY(T0.fldETDFEAP)) - 1 DAY)) < 5, WEEK(T0.fldETDFEAP) - WEEK(DATE_SUB(T0.fldETDFEAP, INTERVAL DAYOFMONTH(T0.fldETDFEAP) - 1 DAY)) = 0, WEEK(T0.fldETDFEAP) - WEEK(DATE_SUB(T0.fldETDFEAP, INTERVAL DAYOFMONTH(T0.fldETDFEAP) - 1 DAY)) = 1)
-                                    '                                                    ")
-
-                                    'Dim drSafety As DataRow = Slipknot.rowSelectManual("SELECT 
-                                    '                                                    SUM(T0.fldValue) AS sumValue 
-                                    '                                                    FROM tblPPDSW T0 
-                                    '                                                    LEFT JOIN tblItemPerModel T1 ON T0.fldItemCode = T1.fldItemCode
-                                    '                                                    WHERE                                                                                         
-                                    '                                                    FIND_IN_SET(T0.fldParId, '526549') AND T1.fldModel = 'M-0145' AND DATE_FORMAT(T0.fldETDFEAP, '%b-%Y') = 'Mar-2024' AND WEEK(T0.fldETDFEAP) - WEEK(DATE_SUB(T0.fldETDFEAP, INTERVAL DAYOFMONTH(T0.fldETDFEAP) - 1 DAY)) = 1
-                                    '                                                    ")
-
-                                    'Dim drSafety As DataRow = Slipknot.rowSelectManual("
-                                    '                                                    SELECT 
-                                    '                                                    SUM(T0.fldValue) AS sumValue 
-                                    '                                                    FROM tblPPDSW T0 
-                                    '                                                    LEFT JOIN tblItemPerModel T1 ON T0.fldItemCode = T1.fldItemCode
-                                    '                                                    WHERE                                                                                         
-                                    '                                                    FIND_IN_SET(T0.fldParId, '" & idArrays & "') AND T1.fldModel = '" & s & "' 
-                                    '                                                    AND DATE_FORMAT(T0.fldETDFEAP, '%b-%Y') = '" & recDate.AddMonths(1).ToString("MMM-yyyy") & "'                                                                                                                                                                             
-                                    '                                                    ")
-
-                                    'Dim drSafety As DataRow = Slipknot.rowSelectManual("
-                                    '                                                    SELECT
-                                    '                                                    SUM(Y.fldValue) AS sumValue
-                                    '                                                    FROM
-                                    '                                                    (SELECT
-                                    '                                                    X.fldValue,
-                                    '                                                    @row_number := IF(@current_group = X.fldItemCode, @row_number + 1, 1) AS row_num,
-                                    '                                                    @current_group := X.fldItemCode AS dummy
-                                    '                                                    FROM
-                                    '                                                    (SELECT 
-                                    '                                                    T0.fldItemCode,
-                                    '                                                    T0.fldValue
-                                    '                                                    FROM tblPPDSW T0 
-                                    '                                                    LEFT JOIN tblItemPerModel T1 ON T0.fldItemCode = T1.fldItemCode
-                                    '                                                    WHERE                                                                                         
-                                    '                                                    FIND_IN_SET(T0.fldParId, '" & idArrays & "') 
-                                    '                                                    AND T1.fldModel = '" & s & "' 
-                                    '                                                    AND DATE_FORMAT(T0.fldETDFEAP, '%b-%Y') = '" & recDate.AddMonths(1).ToString("MMM-yyyy") & "') X
-                                    '                                                    JOIN 
-                                    '                                                    (SELECT @row_number := 0, @current_group := NULL) AS init) Y
-                                    '                                                    WHERE
-                                    '                                                    Y.row_num = 1
-                                    '                                                    ")
-
                                     Slipknot.addParameter("parIdArrays", idArrays)
                                     Slipknot.addParameter("parModel", s)
                                     Slipknot.addParameter("parDateYear", recDate.AddMonths(1).ToString("MMM-yyyy"))
@@ -521,11 +464,19 @@ Public Class frmShiftReqEditor
                     Try
                         hour1 = 3600 / Convert.ToDecimal(dtAll.Rows(i).Item("fldCT")) * ((1 * (Convert.ToDecimal(dtAll.Rows(i).Item("fldOA")) / 100)))
                         hour2 = hour1 * fldWorkingHrs
+
+                        prodPlan = safetyPerWeek + demandPerModel + fldBacklog - fldInvQty
+
+
                     Catch ex As Exception
 
                     End Try
 
                     Try
+
+                        If prodPlan = String.Empty Then
+                            prodPlan = 0
+                        End If
 
                         dataArray(0) = dtAll.Rows(i).Item("fldId")
                         dataArray(1) = line
@@ -541,6 +492,7 @@ Public Class frmShiftReqEditor
                             dataArray(9) = fldInvQty
                             dataArray(10) = fldBacklog
                             dataArray(11) = demandPerModel
+                            dataArray(12) = prodPlan
                             dataArray(21) = fldReqWorkingDays
                             dataArray(22) = safetyPerWeek
                         End If
@@ -555,6 +507,7 @@ Public Class frmShiftReqEditor
                             dataArray(30) = fldInvQty
                             dataArray(31) = fldBacklog
                             dataArray(32) = demandPerModel
+                            dataArray(33) = prodPlan
                             dataArray(42) = fldReqWorkingDays
                             dataArray(43) = safetyPerWeek
                         End If
@@ -569,6 +522,7 @@ Public Class frmShiftReqEditor
                             dataArray(51) = fldInvQty
                             dataArray(52) = fldBacklog
                             dataArray(53) = demandPerModel
+                            dataArray(54) = prodPlan
                             dataArray(63) = fldReqWorkingDays
                             dataArray(64) = safetyPerWeek
                         End If
@@ -583,6 +537,7 @@ Public Class frmShiftReqEditor
                             dataArray(72) = fldInvQty
                             dataArray(73) = fldBacklog
                             dataArray(74) = demandPerModel
+                            dataArray(75) = prodPlan
                             dataArray(84) = fldReqWorkingDays
                             dataArray(85) = safetyPerWeek
                         End If
@@ -597,6 +552,7 @@ Public Class frmShiftReqEditor
                             dataArray(93) = fldInvQty
                             dataArray(94) = fldBacklog
                             dataArray(95) = demandPerModel
+                            dataArray(96) = prodPlan
                             dataArray(105) = fldReqWorkingDays
                             dataArray(106) = safetyPerWeek
                         End If
@@ -611,6 +567,7 @@ Public Class frmShiftReqEditor
                             dataArray(114) = fldInvQty
                             dataArray(115) = fldBacklog
                             dataArray(116) = demandPerModel
+                            dataArray(117) = prodPlan
                             dataArray(126) = fldReqWorkingDays
                             dataArray(127) = safetyPerWeek
                         End If
@@ -625,6 +582,7 @@ Public Class frmShiftReqEditor
                             dataArray(135) = fldInvQty
                             dataArray(136) = fldBacklog
                             dataArray(137) = demandPerModel
+                            dataArray(138) = prodPlan
                             dataArray(147) = fldReqWorkingDays
                             dataArray(148) = safetyPerWeek
                         End If
@@ -639,6 +597,7 @@ Public Class frmShiftReqEditor
                             dataArray(156) = fldInvQty
                             dataArray(157) = fldBacklog
                             dataArray(158) = demandPerModel
+                            dataArray(159) = prodPlan
                             dataArray(168) = fldReqWorkingDays
                             dataArray(169) = safetyPerWeek
                         End If
@@ -653,6 +612,7 @@ Public Class frmShiftReqEditor
                             dataArray(177) = fldInvQty
                             dataArray(178) = fldBacklog
                             dataArray(179) = demandPerModel
+                            dataArray(180) = prodPlan
                             dataArray(189) = fldReqWorkingDays
                             dataArray(190) = safetyPerWeek
                         End If
@@ -667,6 +627,7 @@ Public Class frmShiftReqEditor
                             dataArray(198) = fldInvQty
                             dataArray(199) = fldBacklog
                             dataArray(110) = demandPerModel
+                            dataArray(111) = prodPlan
                             dataArray(120) = fldReqWorkingDays
                             dataArray(121) = safetyPerWeek
                         End If
@@ -681,6 +642,7 @@ Public Class frmShiftReqEditor
                             dataArray(129) = fldInvQty
                             dataArray(130) = fldBacklog
                             dataArray(131) = demandPerModel
+                            dataArray(132) = prodPlan
                             dataArray(141) = fldReqWorkingDays
                             dataArray(142) = safetyPerWeek
                         End If
@@ -695,6 +657,7 @@ Public Class frmShiftReqEditor
                             dataArray(144) = fldInvQty
                             dataArray(145) = fldBacklog
                             dataArray(146) = demandPerModel
+                            dataArray(147) = prodPlan
                             dataArray(156) = fldReqWorkingDays
                             dataArray(157) = safetyPerWeek
                         End If
