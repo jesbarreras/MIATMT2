@@ -783,91 +783,120 @@ Public Class frmShiftReqEditor
         Dim dateStart As Date = dtpFrom.Value
         Dim groupNo As Integer = 1
 
-        Try
+        'Try
 
-            Dim hour2 As Decimal = 0
-            Dim actualGroup As Nullable(Of Integer)
-            Dim demandQty As Decimal = 0
-            Dim backlogQty As Decimal = 0
-            Dim inventoryQty As Decimal = 0
-            Dim demandNextMonthQty As Decimal = 0
-            Dim normalDaysQty As Decimal = 0
-            Dim safetyQty As Decimal = 0
-            Dim WorkingHrsPerGroup As Decimal = 0
-            Dim OA As Decimal = 0
-            Dim CT As Decimal = 0
+        Dim hour2 As Decimal = 0
+        Dim actualGroup As Integer = 0
+        Dim demandQty As Decimal = 0
+        Dim backlogQty As Decimal = 0
+        Dim inventoryQty As Decimal = 0
+        Dim demandNextMonthQty As Decimal = 0
+        Dim normalDaysQty As Decimal = 0
+        Dim safetyQty As Decimal = 0
+        Dim WorkingHrsPerGroup As Decimal = 0
+        Dim OA As Decimal = 0
+        Dim CT As Decimal = 0
 
-            Dim CapacityPerDay As Decimal = 0
-            Dim ProdPlan As Decimal = 0
-            Dim EndingStock As Decimal = 0
-            Dim ReqWorkingDays As Decimal = 0
-            Dim EQNoOfDays As Decimal = 0
-            Dim TargetEndInv As Decimal = 0
-            Dim DailyTarget As Decimal = 0
-            Dim ReqdGroup As Decimal = 0
+        Dim CapacityPerDay As Decimal = 0
+        Dim ProdPlan As Decimal = 0
+        Dim EndingStock As Decimal = 0
+        Dim ReqWorkingDays As Decimal = 0
+        Dim EQNoOfDays As Decimal = 0
+        Dim TargetEndInv As Decimal = 0
+        Dim DailyTarget As Decimal = 0
+        Dim ReqdGroup As Decimal = 0
 
-            Do While dateStart <= dtpTo.Value
+        Do While dateStart <= dtpTo.Value
 
-                hour2 = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldHour2" & groupNo).Value)
-                demandQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldDemand" & groupNo).Value)
-                backlogQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldBackLog" & groupNo).Value)
-                inventoryQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldInventory" & groupNo).Value)
+            hour2 = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldHour2" & groupNo).Value)
+            demandQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldDemand" & groupNo).Value)
+            backlogQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldBackLog" & groupNo).Value)
+            inventoryQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldInventory" & groupNo).Value)
+
+            Try
                 demandNextMonthQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldDemand" & groupNo + 1).Value)
-                safetyQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("safety" & groupNo).Value)
+            Catch ex As Exception
 
-                Dim dr As DataRow = Slipknot.rowSelectManual("SELECT fldNormal FROM tblCalendarDaysCount WHERE DATE_FORMAT(fldMonthYear, '%b, %Y') = '" & dateStart.ToString("MMM, yyyy") & "'")
+            End Try
 
-                If dr IsNot Nothing Then
-                    normalDaysQty = Convert.ToInt32(dr.Item("fldNormal"))
-                End If
+            safetyQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("safety" & groupNo).Value)
 
-                ProdPlan = safetyQty + demandQty + backlogQty - inventoryQty
+            Dim dr As DataRow = Slipknot.rowSelectManual("SELECT fldNormal FROM tblCalendarDaysCount WHERE DATE_FORMAT(fldMonthYear, '%b, %Y') = '" & dateStart.ToString("MMM, yyyy") & "'")
 
-                If ProdPlan < 0 Then
-                    ProdPlan = 0
-                End If
+            If dr IsNot Nothing Then
+                normalDaysQty = Convert.ToInt32(dr.Item("fldNormal"))
+            End If
 
-                EndingStock = inventoryQty + backlogQty - demandQty + ProdPlan
+            ProdPlan = safetyQty + demandQty + backlogQty - inventoryQty
 
-                gvReq.CurrentRow.Cells("fldProdPlan" & groupNo).Value = Math.Truncate(ProdPlan)
+            If ProdPlan < 0 Then
+                ProdPlan = 0
+            End If
 
-                gvReq.CurrentRow.Cells("fldEndingStock" & groupNo).Value = Math.Truncate(EndingStock)
+            EndingStock = inventoryQty + backlogQty - demandQty + ProdPlan
 
+            gvReq.CurrentRow.Cells("fldProdPlan" & groupNo).Value = Math.Truncate(ProdPlan)
+            gvReq.CurrentRow.Cells("fldEndingStock" & groupNo).Value = Math.Truncate(EndingStock)
+
+            Try
                 actualGroup = Convert.ToInt32(gvReq.CurrentRow.Cells("fldActualGroup" & groupNo).Value)
+            Catch ex As Exception
 
+            End Try
 
+            CapacityPerDay = hour2 * actualGroup
 
-                'CapacityPerDay = hour2 * actualGroup
+            If CapacityPerDay <> 0 Then
+                ReqWorkingDays = ProdPlan / CapacityPerDay
+            End If
 
-                'ReqWorkingDays = ProdPlan / CapacityPerDay
+            If ReqWorkingDays <> 0 Then
+                EQNoOfDays = EndingStock / (demandQty / ReqWorkingDays)
+            End If
 
-                'EQNoOfDays = EndingStock / (demandQty / ReqWorkingDays)
+            TargetEndInv = (demandQty / 20) * 3
 
-                'TargetEndInv = (demandQty / 20) * 3
+            If normalDaysQty <> 0 Then
+                DailyTarget = demandQty / normalDaysQty
+            End If
 
-                'DailyTarget = demandQty / normalDaysQty
+            gvReq.CurrentRow.Cells("fldReqWorkingDays" & groupNo).Value = Math.Truncate(ReqWorkingDays)
+            gvReq.CurrentRow.Cells("fldEqNoOfDays" & groupNo).Value = Math.Truncate(EQNoOfDays)
+            gvReq.CurrentRow.Cells("fldTargetEndingInventory" & groupNo).Value = Math.Truncate(TargetEndInv)
+            gvReq.CurrentRow.Cells("fldDailyTarget" & groupNo).Value = Math.Truncate(DailyTarget)
 
-                'gvReq.CurrentRow.Cells("fldReqWorkingDays" & groupNo).Value = Math.Truncate(ReqWorkingDays)
-                'gvReq.CurrentRow.Cells("fldEqNoOfDays" & groupNo).Value = Math.Truncate(EQNoOfDays)
-                'gvReq.CurrentRow.Cells("fldTargetEndingInventory" & groupNo).Value = Math.Truncate(TargetEndInv)
-                'gvReq.CurrentRow.Cells("fldDailyTarget" & groupNo).Value = Math.Truncate(DailyTarget)
+            Try
+                WorkingHrsPerGroup = Convert.ToDecimal(gvReq.CurrentRow.Cells("WorkingHrsPerGroup").Value)
+            Catch ex As Exception
 
-                'WorkingHrsPerGroup = Convert.ToDecimal(gvReq.CurrentRow.Cells("WorkingHrsPerGroup").Value)
-                'OA = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldOA").Value)
-                'CT = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldCT").Value)
+            End Try
 
-                'ReqdGroup = ProdPlan / normalDaysQty / WorkingHrsPerGroup * 3600 * OA / CT
+            Try
+                OA = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldOA").Value)
+            Catch ex As Exception
 
-                'gvReq.CurrentRow.Cells("fldReqGroup" & groupNo).Value = Math.Truncate(ReqdGroup)
+            End Try
 
-                dateStart = dateStart.AddMonths(1)
-                groupNo = groupNo + 1
+            Try
+                CT = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldCT").Value)
+            Catch ex As Exception
 
-            Loop
+            End Try
 
-        Catch ex As Exception
+            If normalDaysQty <> 0 And WorkingHrsPerGroup <> 0 And CT <> 0 Then
+                ReqdGroup = ProdPlan / normalDaysQty / WorkingHrsPerGroup * 3600 * OA / CT
+            End If
 
-        End Try
+            gvReq.CurrentRow.Cells("fldReqGroup" & groupNo).Value = Math.Truncate(ReqdGroup)
+
+            dateStart = dateStart.AddMonths(1)
+            groupNo = groupNo + 1
+
+        Loop
+
+        'Catch ex As Exception
+
+        'End Try
 
     End Sub
 
