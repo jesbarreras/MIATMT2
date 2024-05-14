@@ -62,13 +62,13 @@ Partial Class frmShiftReqEditor
         Me.gvReq.Controls.Add(Me.dtpFrom)
         Me.gvReq.Controls.Add(Me.txtId)
         Me.gvReq.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvReq.Location = New System.Drawing.Point(0, 54)
+        Me.gvReq.Location = New System.Drawing.Point(0, 79)
         '
         '
         '
         Me.gvReq.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvReq.Name = "gvReq"
-        Me.gvReq.Size = New System.Drawing.Size(1077, 481)
+        Me.gvReq.Size = New System.Drawing.Size(1077, 456)
         Me.gvReq.TabIndex = 1
         Me.gvReq.ThemeName = "VisualStudio2012Light"
         '
@@ -118,7 +118,7 @@ Partial Class frmShiftReqEditor
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1077, 54)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1077, 79)
         Me.RadCommandBar1.TabIndex = 2
         '
         'CommandBarRowElement1

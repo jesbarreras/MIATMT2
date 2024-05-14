@@ -464,14 +464,15 @@ Public Class frmShiftReqEditor
                     End If
 
                     Try
-                        hour1 = 3600 / Convert.ToDecimal(dtAll.Rows(i).Item("fldCT")) * ((1 * (Convert.ToDecimal(dtAll.Rows(i).Item("fldOA")) / 100)))
-                        hour2 = hour1 * fldWorkingHrs
 
-                        prodPlan = safetyPerWeek + demandPerModel + fldBacklog - fldInvQty
+                        'hour1 = 3600 / Convert.ToDecimal(dtAll.Rows(i).Item("fldCT")) * ((1 * (Convert.ToDecimal(dtAll.Rows(i).Item("fldOA")) / 100)))
+                        'hour2 = hour1 * fldWorkingHrs
 
-                        EndingStock = fldInvQty + fldBacklog - demandPerModel + prodPlan
+                        'prodPlan = safetyPerWeek + demandPerModel + fldBacklog - fldInvQty
 
-                        EQNoOfDays = EndingStock / (demandPerModel / fldReqWorkingDays)
+                        'EndingStock = fldInvQty + fldBacklog - demandPerModel + prodPlan
+
+                        'EQNoOfDays = EndingStock / (demandPerModel / fldReqWorkingDays)
 
                     Catch ex As Exception
 
@@ -479,9 +480,9 @@ Public Class frmShiftReqEditor
 
                     Try
 
-                        If prodPlan = String.Empty Then
-                            prodPlan = 0
-                        End If
+                        'If prodPlan = String.Empty Then
+                        '    prodPlan = 0
+                        'End If
 
                         dataArray(0) = dtAll.Rows(i).Item("fldId")
                         dataArray(1) = line

@@ -2314,7 +2314,7 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function updateShiftReqDataD(ByVal id As String, ByVal invQty As Decimal, ByVal backlog As Decimal, ByVal demand As Decimal, ByVal reqWorkingDays As Decimal, ByVal safety As Decimal) As Boolean
+    Shared Function updateShiftReqDataD(ByVal id As String, ByVal invQty As Decimal, ByVal backlog As Decimal, ByVal demand As Decimal, ByVal prodPlan As Decimal, ByVal eqNoOfDays As Decimal, ByVal endingStock As Decimal, ByVal targetEnding As Decimal, ByVal dailyTarget As Decimal, ByVal actualGroup As Decimal, ByVal reqDGroup As Decimal, ByVal adjustedGroup As Decimal, ByVal shortage As Decimal, ByVal reqWorkingDays As Decimal, ByVal safety As Decimal) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -2323,11 +2323,39 @@ Public Class KillSwitch
             conn.Open()
             myCmd.Connection = conn
 
-            myCmd.CommandText = "UPDATE tblShiftReqDataD SET fldInvQty = @fldInvQty, fldBacklog = @fldBacklog, fldDemand = @fldDemand, fldReqWorkingDays = @fldReqWorkingDays, fldSafety = @fldSafety WHERE fldId = @fldId"
+            myCmd.CommandText = "UPDATE 
+                                 tblShiftReqDataD 
+                                 SET 
+                                 fldInvQty = @fldInvQty, 
+                                 fldBacklog = @fldBacklog, 
+                                 fldDemand = @fldDemand,
+                                 fldProdPlan = @fldProdPlan,
+                                 fldEqNoOfDays = @fldEqNoOfDays,
+                                 fldEndingStock = @fldEndingStock,
+                                 fldTargetEnding = @fldTargetEnding,
+                                 fldDailyTarget = @fldDailyTarget,
+                                 fldActualGroup = @fldActualGroup,
+                                 fldReqDGroup = @fldReqDGroup,
+                                 fldAdjustedGroup = @fldAdjustedGroup,
+                                 fldShortage = @fldShortage,                                 
+                                 fldReqWorkingDays = @fldReqWorkingDays, 
+                                 fldSafety = @fldSafety 
+                                 WHERE 
+                                 fldId = @fldId"
+
             myCmd.Parameters.AddWithValue("@fldId", id)
             myCmd.Parameters.AddWithValue("@fldInvQty", invQty)
             myCmd.Parameters.AddWithValue("@fldBacklog", backlog)
             myCmd.Parameters.AddWithValue("@fldDemand", demand)
+            myCmd.Parameters.AddWithValue("@fldProdPlan", prodPlan)
+            myCmd.Parameters.AddWithValue("@fldEqNoOfDays", eqNoOfDays)
+            myCmd.Parameters.AddWithValue("@fldEndingStock", endingStock)
+            myCmd.Parameters.AddWithValue("@fldTargetEnding", targetEnding)
+            myCmd.Parameters.AddWithValue("@fldDailyTarget", dailyTarget)
+            myCmd.Parameters.AddWithValue("@fldActualGroup", actualGroup)
+            myCmd.Parameters.AddWithValue("@fldReqDGroup", reqDGroup)
+            myCmd.Parameters.AddWithValue("@fldAdjustedGroup", adjustedGroup)
+            myCmd.Parameters.AddWithValue("@fldShortage", shortage)
             myCmd.Parameters.AddWithValue("@fldReqWorkingDays", reqWorkingDays)
             myCmd.Parameters.AddWithValue("@fldSafety", safety)
 
