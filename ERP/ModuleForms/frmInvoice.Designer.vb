@@ -85,7 +85,7 @@ Partial Class FrmInvoice
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 58)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1091, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1091, 58)
         Me.RadCommandBar1.TabIndex = 1
         '
         'CommandBarRowElement1
@@ -359,7 +359,7 @@ Partial Class FrmInvoice
         Me.gvData.AutoScroll = True
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
         Me.gvData.Font = New System.Drawing.Font("Segoe UI", 8.25!)
-        Me.gvData.Location = New System.Drawing.Point(0, 141)
+        Me.gvData.Location = New System.Drawing.Point(0, 116)
         '
         '
         '
@@ -372,7 +372,7 @@ Partial Class FrmInvoice
         Me.gvData.Name = "gvData"
         Me.gvData.ReadOnly = True
         Me.gvData.ShowGroupPanel = False
-        Me.gvData.Size = New System.Drawing.Size(1091, 402)
+        Me.gvData.Size = New System.Drawing.Size(1091, 427)
         Me.gvData.TabIndex = 2
         '
         'bwLoadData

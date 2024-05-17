@@ -349,9 +349,14 @@ Public Class frmShiftReqEditor
         Dim models() As String
         Dim prodPlan As String = Nothing
         Dim CapacityPerDay As Double = 0
-        Dim actualGroup As Decimal = 0
         Dim EndingStock As Double = 0
+        Dim TargetEnding As Double = 0
         Dim EQNoOfDays As Double = 0
+        Dim dailyTarget As Double = 0
+        Dim actualGroup As Decimal = 0
+        Dim reqDGroup As Decimal = 0
+        Dim adjustedGroup As Decimal = 0
+        Dim shortage As Decimal = 0
         Dim fldReqWorkingDays As Decimal
         Dim recDate As Date
 
@@ -372,10 +377,18 @@ Public Class frmShiftReqEditor
                                                                   T0.fldOA,
                                                                   T0.fldDate,
                                                                   T0.fldInvQty,
-                                                                  T0.fldBacklog,
-                                                                  T0.fldActualGroup,
+                                                                  T0.fldBacklog,                                                                  
                                                                   T0.fldReqWorkingDays,
                                                                   T0.fldDemand,
+                                                                  T0.fldProdPlan,
+                                                                  T0.fldEqNoOfDays,
+                                                                  T0.fldEndingStock,
+                                                                  T0.fldTargetEnding,
+                                                                  T0.fldDailyTarget,
+                                                                  T0.fldActualGroup,
+                                                                  T0.fldReqDGroup,
+                                                                  T0.fldAdjustedGroup,
+                                                                  T0.fldShortage,
                                                                   T0.fldSafety,
                                                                   (SELECT GROUP_CONCAT(tblModelList.fldModelName SEPARATOR '/') FROM tblShiftReqDataM LEFT JOIN tblModelList ON tblShiftReqDataM.fldModelCode = tblModelList.fldCode WHERE tblShiftReqDataM.fldMainId = T0.fldInitHID AND tblShiftReqDataM.fldDate = T0.fldDate) AS model,
                                                                   (SELECT GROUP_CONCAT(tblModelList.fldCode SEPARATOR '/') FROM tblShiftReqDataM LEFT JOIN tblModelList ON tblShiftReqDataM.fldModelCode = tblModelList.fldCode WHERE tblShiftReqDataM.fldMainId = T0.fldInitHID AND tblShiftReqDataM.fldDate = T0.fldDate) AS modelCode,
@@ -394,6 +407,15 @@ Public Class frmShiftReqEditor
                     fldRecId = Convert.ToString(dtAll.Rows(i).Item("fldRecId"))
                     fldInvQty = Convert.ToDecimal(dtAll.Rows(i).Item("fldInvQty"))
                     fldBacklog = Convert.ToDecimal(dtAll.Rows(i).Item("fldBacklog"))
+                    prodPlan = Convert.ToDecimal(dtAll.Rows(i).Item("fldProdPlan"))
+                    EQNoOfDays = Convert.ToDecimal(dtAll.Rows(i).Item("fldEqNoOfDays"))
+                    EndingStock = Convert.ToDecimal(dtAll.Rows(i).Item("fldEndingStock"))
+                    TargetEnding = Convert.ToDecimal(dtAll.Rows(i).Item("fldTargetEnding"))
+                    dailyTarget = Convert.ToDecimal(dtAll.Rows(i).Item("fldDailyTarget"))
+                    actualGroup = Convert.ToDecimal(dtAll.Rows(i).Item("fldActualGroup"))
+                    reqDGroup = Convert.ToDecimal(dtAll.Rows(i).Item("fldReqDGroup"))
+                    adjustedGroup = Convert.ToDecimal(dtAll.Rows(i).Item("fldAdjustedGroup"))
+                    shortage = Convert.ToDecimal(dtAll.Rows(i).Item("fldShortage"))
                     fldWorkingHrs = Convert.ToDecimal(dtAll.Rows(i).Item("fldWorkingHrs"))
                     fldCT = Convert.ToDecimal(dtAll.Rows(i).Item("fldCT"))
                     fldOA = Convert.ToDecimal(dtAll.Rows(i).Item("fldOA"))
@@ -501,7 +523,12 @@ Public Class frmShiftReqEditor
                             dataArray(12) = prodPlan
                             dataArray(13) = EQNoOfDays
                             dataArray(14) = EndingStock
+                            dataArray(15) = TargetEnding
+                            dataArray(16) = dailyTarget
                             dataArray(17) = actualGroup
+                            dataArray(18) = reqDGroup
+                            dataArray(19) = adjustedGroup
+                            dataArray(20) = shortage
                             dataArray(21) = fldReqWorkingDays
                             dataArray(22) = safetyPerWeek
                         End If
@@ -912,6 +939,15 @@ Public Class frmShiftReqEditor
             Dim fldInvQty As Decimal = 0
             Dim fldBacklog As Decimal = 0
             Dim fldDemand As Decimal = 0
+            Dim fldProdPlan As Decimal = 0
+            Dim fldEqNoOfDays As Decimal = 0
+            Dim fldEndingStock As Decimal = 0
+            Dim fldTargetEnding As Decimal = 0
+            Dim fldDailyTarget As Decimal = 0
+            Dim fldActualGroup As Decimal = 0
+            Dim fldReqDGroup As Decimal = 0
+            Dim fldAdjustedGroup As Decimal = 0
+            Dim fldShortage As Decimal = 0
             Dim fldReqWorkingDays As Decimal = 0
             Dim safety As Decimal = 0
 
@@ -923,10 +959,21 @@ Public Class frmShiftReqEditor
                     fldInvQty = Convert.ToDecimal(row.Cells("fldInventory" & groupNo).Value)
                     fldBacklog = Convert.ToDecimal(row.Cells("fldBackLog" & groupNo).Value)
                     fldDemand = Convert.ToDecimal(row.Cells("fldDemand" & groupNo).Value)
+                    fldProdPlan = Convert.ToDecimal(row.Cells("fldProdPlan" & groupNo).Value)
+                    fldEqNoOfDays = Convert.ToDecimal(row.Cells("fldEqNoOfDays" & groupNo).Value)
+                    fldEndingStock = Convert.ToDecimal(row.Cells("fldEndingStock" & groupNo).Value)
+                    fldTargetEnding = Convert.ToDecimal(row.Cells("fldTargetEndingInventory" & groupNo).Value)
+                    fldDailyTarget = Convert.ToDecimal(row.Cells("fldDailyTarget" & groupNo).Value)
+                    fldActualGroup = Convert.ToDecimal(row.Cells("fldActualGroup" & groupNo).Value)
+                    fldReqDGroup = Convert.ToDecimal(row.Cells("fldReqGroup" & groupNo).Value)
+                    fldAdjustedGroup = Convert.ToDecimal(row.Cells("fldAdjustedGroup" & groupNo).Value)
+                    fldShortage = Convert.ToDecimal(row.Cells("fldShortage" & groupNo).Value)
                     fldReqWorkingDays = Convert.ToDecimal(row.Cells("fldReqWorkingDays" & groupNo).Value)
                     safety = Convert.ToDecimal(row.Cells("safety" & groupNo).Value)
 
-                    KillSwitch.updateShiftReqDataD(fldRecId, fldInvQty, fldBacklog, fldDemand, fldReqWorkingDays, safety)
+                    KillSwitch.updateShiftReqDataD(fldRecId, fldInvQty, fldBacklog, fldDemand, fldProdPlan, fldEqNoOfDays, fldEndingStock, fldTargetEnding, fldDailyTarget, fldActualGroup, fldReqDGroup, fldAdjustedGroup, fldShortage, fldReqWorkingDays, safety)
+
+                    'KillSwitch.updateShiftReqDataD(fldRecId, fldInvQty, fldBacklog, fldDemand, fldReqWorkingDays, safety)
 
                 Next
 

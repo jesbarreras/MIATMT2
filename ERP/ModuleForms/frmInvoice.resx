@@ -159,7 +159,7 @@
   <data name="cbbAddItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAA
-        5QAAAOUBj+WbPAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAV1SURBVFhHtZZv
+        5AAAAOQBXaJ52AAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAV1SURBVFhHtZZv
         TFNnFMbrl33cl31SdMpWKETd4tSBYuYymZmim6IdGWQmClV0ZnPObHMuCIKY6Fw2HAKibIk4FQFRkX8i
         8k8QRBEqIy5O3WwvILb2tigU2vvsvLe3V2pr14I7yROaS9/395zznvP2KkYHFIoJXFLwSi4ttEy/S2Xk
         koJs3C6VSZ8a0kTPNV3J01+Svvri4/6O4AAuJbSd2zP9iaH4PcHUsAL8VTVMl6NhPLsYPfvfeExmdFyy
@@ -189,7 +189,7 @@
   <data name="cbbAddFromPL.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAA
-        5gAAAOYBIly6UQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAS/SURBVFhHvZfb
+        5QAAAOUBj+WbPAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAS/SURBVFhHvZfb
         UxtlGIfpOI7/gF5746UX3vXOO286bUFn1Bnr1LEzBWw7lB6QgtiGc5GDHUZRQOhoS6AUlXCSUwcSwqGQ
         cgjIMRxCaAibcwKBZhd+ft92sySbJUiDvjPPDOyy+T377r5fPmKOUprx+W4CgpjV6XSvC6f/mwJwomfC
         8G7fxPxJErgtEYB6bO5U/9j8e/X1eE245NUKmo/fgvrDL9AXFx/MzMgjpTRUDr2uvRPquHhne+yX1qaz
@@ -301,7 +301,7 @@
   <data name="cbbPriceSource.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wQAADsEBuJFr7QAAAuFJREFUWEfVl0tME0EYxzfGkyfjSeg+jEk5mMaDMd7x4EklJh5KuAkhjTEBE714
+        wAAADsABataJCQAAAuFJREFUWEfVl0tME0EYxzfGkyfjSeg+jEk5mMaDMd7x4EklJh5KuAkhjTEBE714
         cHYKJSAoUSM+CGDSGA1irCIiKpSHPGp3Z4tiPEgMxkcElJeCrcSOM2VKBBbbfUD0n/yy3dnO9/3nm9nZ
         XU5PmSXPBR6i17yMclnT+okHQ1scMPxKkNUbDoimBaDtY5fWXhlA2SQA1CfIqI6eCxDlZAA0JQB1d+IP
         ayoQ3EjK3swD9QH9zVo50YsKJC8aP9Y0lp/nHz0sQnRLhGqjFSSILkggtJWlWJAoqw1kxP20CqxpUdtL
@@ -319,7 +319,7 @@
   <data name="cbbViewPriceSource.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAA
-        6QAAAOkBVJIUSwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAUISURBVFhH5ZR7
+        6AAAAOgBhtX2rwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAUISURBVFhH5ZR7
         UFRlGIe3rJmmEvDKxUvmRBTgnnN28YLUuCpd3JGaAgQlzRSw8MJoWTOVxjRdHC+z2oqick1NRSxzQS67
         uErgJdKpSWcsHbOxPwRnaNll2QMu/Hq/swfbXUDZ1aY//M08A9+Zb9/vmfe7KO6PcAmzFerEyfLofwif
         0KiYmBgvj/77oDR5EMx8kDSYMGsaCVxVJCcPksb3Kqjkx3UZVeu7TeqqblNMY5dJfba1bMLFltJoC8xq
