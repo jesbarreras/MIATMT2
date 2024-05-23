@@ -267,12 +267,17 @@ Public Class frmShiftReqEditor
             view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldDemand" & groupNo)
             view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldProdPlan" & groupNo)
 
-            If groupNo = 1 Then
-                view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldEqNoOfDays" & groupNo)
-                view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldEndingStock" & groupNo)
-                view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldTargetEndingInventory" & groupNo)
-                view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldDailyTarget" & groupNo)
-            End If
+            'If groupNo = 1 Then
+            '    view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldEqNoOfDays" & groupNo)
+            '    view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldEndingStock" & groupNo)
+            '    view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldTargetEndingInventory" & groupNo)
+            '    view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldDailyTarget" & groupNo)
+            'End If
+
+            view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldEqNoOfDays" & groupNo)
+            view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldEndingStock" & groupNo)
+            view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldTargetEndingInventory" & groupNo)
+            view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldDailyTarget" & groupNo)
 
             view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldActualGroup" & groupNo)
             view.ColumnGroups(groupNo).Rows(0).ColumnNames.Add("fldReqGroup" & groupNo)
@@ -544,6 +549,10 @@ Public Class frmShiftReqEditor
                             dataArray(31) = fldBacklog
                             dataArray(32) = demandPerModel
                             dataArray(33) = prodPlan
+                            dataArray(34) = EQNoOfDays
+                            dataArray(35) = EndingStock
+                            dataArray(36) = TargetEnding
+                            dataArray(37) = dailyTarget
                             dataArray(38) = actualGroup
                             dataArray(39) = reqDGroup
                             dataArray(40) = adjustedGroup
@@ -563,6 +572,10 @@ Public Class frmShiftReqEditor
                             dataArray(52) = fldBacklog
                             dataArray(53) = demandPerModel
                             dataArray(54) = prodPlan
+                            dataArray(55) = EQNoOfDays
+                            dataArray(56) = EndingStock
+                            dataArray(57) = TargetEnding
+                            dataArray(58) = dailyTarget
                             dataArray(59) = actualGroup
                             dataArray(60) = reqDGroup
                             dataArray(61) = adjustedGroup
@@ -582,6 +595,10 @@ Public Class frmShiftReqEditor
                             dataArray(73) = fldBacklog
                             dataArray(74) = demandPerModel
                             dataArray(75) = prodPlan
+                            dataArray(76) = EQNoOfDays
+                            dataArray(77) = EndingStock
+                            dataArray(78) = TargetEnding
+                            dataArray(79) = dailyTarget
                             dataArray(80) = actualGroup
                             dataArray(81) = reqDGroup
                             dataArray(82) = adjustedGroup
@@ -620,6 +637,10 @@ Public Class frmShiftReqEditor
                             dataArray(115) = fldBacklog
                             dataArray(116) = demandPerModel
                             dataArray(117) = prodPlan
+                            dataArray(118) = EQNoOfDays
+                            dataArray(119) = EndingStock
+                            dataArray(120) = TargetEnding
+                            dataArray(121) = dailyTarget
                             dataArray(122) = actualGroup
                             dataArray(123) = reqDGroup
                             dataArray(124) = adjustedGroup
@@ -639,6 +660,10 @@ Public Class frmShiftReqEditor
                             dataArray(136) = fldBacklog
                             dataArray(137) = demandPerModel
                             dataArray(138) = prodPlan
+                            dataArray(139) = EQNoOfDays
+                            dataArray(140) = EndingStock
+                            dataArray(141) = TargetEnding
+                            dataArray(142) = dailyTarget
                             dataArray(143) = actualGroup
                             dataArray(144) = reqDGroup
                             dataArray(145) = adjustedGroup
@@ -658,6 +683,10 @@ Public Class frmShiftReqEditor
                             dataArray(157) = fldBacklog
                             dataArray(158) = demandPerModel
                             dataArray(159) = prodPlan
+                            dataArray(160) = EQNoOfDays
+                            dataArray(161) = EndingStock
+                            dataArray(162) = TargetEnding
+                            dataArray(163) = dailyTarget
                             dataArray(164) = actualGroup
                             dataArray(165) = reqDGroup
                             dataArray(166) = adjustedGroup
@@ -677,6 +706,10 @@ Public Class frmShiftReqEditor
                             dataArray(178) = fldBacklog
                             dataArray(179) = demandPerModel
                             dataArray(180) = prodPlan
+                            dataArray(181) = EQNoOfDays
+                            dataArray(182) = EndingStock
+                            dataArray(183) = TargetEnding
+                            dataArray(184) = dailyTarget
                             dataArray(185) = actualGroup
                             dataArray(186) = reqDGroup
                             dataArray(187) = adjustedGroup
@@ -694,52 +727,64 @@ Public Class frmShiftReqEditor
                             dataArray(197) = hour2
                             dataArray(198) = fldInvQty
                             dataArray(199) = fldBacklog
-                            dataArray(110) = demandPerModel
-                            dataArray(111) = prodPlan
-                            dataArray(116) = actualGroup
-                            dataArray(117) = reqDGroup
-                            dataArray(118) = adjustedGroup
-                            dataArray(119) = shortage
-                            dataArray(120) = fldReqWorkingDays
-                            dataArray(121) = safetyPerWeek
+                            dataArray(200) = demandPerModel
+                            dataArray(201) = prodPlan
+                            dataArray(202) = EQNoOfDays
+                            dataArray(203) = EndingStock
+                            dataArray(204) = TargetEnding
+                            dataArray(205) = dailyTarget
+                            dataArray(206) = actualGroup
+                            dataArray(207) = reqDGroup
+                            dataArray(208) = adjustedGroup
+                            dataArray(209) = shortage
+                            dataArray(210) = fldReqWorkingDays
+                            dataArray(211) = safetyPerWeek
                         End If
 
                         If sqlGroupNo = 10 Then
-                            dataArray(123) = fldRecId
-                            dataArray(124) = fldWorkingHrs
-                            dataArray(125) = fldCT
-                            dataArray(126) = fldOA
-                            dataArray(127) = hour1
-                            dataArray(128) = hour2
-                            dataArray(129) = fldInvQty
-                            dataArray(130) = fldBacklog
-                            dataArray(131) = demandPerModel
-                            dataArray(132) = prodPlan
-                            dataArray(137) = actualGroup
-                            dataArray(138) = reqDGroup
-                            dataArray(139) = adjustedGroup
-                            dataArray(140) = shortage
-                            dataArray(141) = fldReqWorkingDays
-                            dataArray(142) = safetyPerWeek
+                            dataArray(213) = fldRecId
+                            dataArray(214) = fldWorkingHrs
+                            dataArray(215) = fldCT
+                            dataArray(216) = fldOA
+                            dataArray(217) = hour1
+                            dataArray(218) = hour2
+                            dataArray(219) = fldInvQty
+                            dataArray(220) = fldBacklog
+                            dataArray(221) = demandPerModel
+                            dataArray(222) = prodPlan
+                            dataArray(223) = EQNoOfDays
+                            dataArray(224) = EndingStock
+                            dataArray(225) = TargetEnding
+                            dataArray(226) = dailyTarget
+                            dataArray(227) = actualGroup
+                            dataArray(228) = reqDGroup
+                            dataArray(229) = adjustedGroup
+                            dataArray(230) = shortage
+                            dataArray(231) = fldReqWorkingDays
+                            dataArray(232) = safetyPerWeek
                         End If
 
                         If sqlGroupNo = 11 Then
-                            dataArray(144) = fldRecId
-                            dataArray(145) = fldWorkingHrs
-                            dataArray(146) = fldCT
-                            dataArray(147) = fldOA
-                            dataArray(148) = hour1
-                            dataArray(149) = hour2
-                            dataArray(144) = fldInvQty
-                            dataArray(145) = fldBacklog
-                            dataArray(146) = demandPerModel
-                            dataArray(147) = prodPlan
-                            dataArray(152) = actualGroup
-                            dataArray(153) = reqDGroup
-                            dataArray(154) = adjustedGroup
-                            dataArray(155) = shortage
-                            dataArray(156) = fldReqWorkingDays
-                            dataArray(157) = safetyPerWeek
+                            dataArray(234) = fldRecId
+                            dataArray(235) = fldWorkingHrs
+                            dataArray(236) = fldCT
+                            dataArray(237) = fldOA
+                            dataArray(238) = hour1
+                            dataArray(239) = hour2
+                            dataArray(240) = fldInvQty
+                            dataArray(241) = fldBacklog
+                            dataArray(242) = demandPerModel
+                            dataArray(243) = prodPlan
+                            dataArray(244) = EQNoOfDays
+                            dataArray(245) = EndingStock
+                            dataArray(246) = TargetEnding
+                            dataArray(247) = dailyTarget
+                            dataArray(248) = actualGroup
+                            dataArray(249) = reqDGroup
+                            dataArray(250) = adjustedGroup
+                            dataArray(251) = shortage
+                            dataArray(252) = fldReqWorkingDays
+                            dataArray(253) = safetyPerWeek
                         End If
 
                     Catch ex As Exception
@@ -911,8 +956,10 @@ Public Class frmShiftReqEditor
                 ReqWorkingDays = ProdPlan / CapacityPerDay
             End If
 
-            If ReqWorkingDays <> 0 Then
-                EQNoOfDays = EndingStock / (demandQty / ReqWorkingDays)
+            If demandNextMonthQty <> 0 Then
+                'EQNoOfDays = EndingStock / (demandQty / ReqWorkingDays)
+
+                EQNoOfDays = EndingStock / (demandNextMonthQty / 20)
             End If
 
             TargetEndInv = (demandQty / 20) * 3
@@ -927,22 +974,24 @@ Public Class frmShiftReqEditor
             gvReq.CurrentRow.Cells("fldDailyTarget" & groupNo).Value = Math.Truncate(DailyTarget)
 
             Try
-                WorkingHrsPerGroup = Convert.ToDecimal(gvReq.CurrentRow.Cells("WorkingHrsPerGroup").Value)
+                WorkingHrsPerGroup = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldWorkingHrs" & groupNo).Value)
             Catch ex As Exception
 
             End Try
 
             Try
-                OA = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldOA").Value)
+                OA = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldOA" & groupNo).Value)
             Catch ex As Exception
 
             End Try
 
             Try
-                CT = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldCT").Value)
+                CT = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldCT" & groupNo).Value)
             Catch ex As Exception
 
             End Try
+
+            'MsgBox(ProdPlan & ", " & normalDaysQty & ", " & WorkingHrsPerGroup & ", " & CT & ", " & OA)
 
             If normalDaysQty <> 0 And WorkingHrsPerGroup <> 0 And CT <> 0 Then
                 ReqdGroup = ProdPlan / normalDaysQty / WorkingHrsPerGroup * 3600 * OA / CT
