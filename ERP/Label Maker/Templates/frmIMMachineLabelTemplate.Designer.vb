@@ -38,7 +38,8 @@ Partial Class frmIMMachineLabelTemplate
         Me.pGradeVal = New Telerik.WinControls.UI.RadPanel()
         Me.RadGroupBox1 = New Telerik.WinControls.UI.RadGroupBox()
         Me.rbtnBack = New Telerik.WinControls.UI.RadRadioButton()
-        Me.rbtnFont = New Telerik.WinControls.UI.RadRadioButton()
+        Me.rbtnFontColor = New Telerik.WinControls.UI.RadRadioButton()
+        Me.rbtnFontSize = New Telerik.WinControls.UI.RadRadioButton()
         CType(Me.pPartNoVal, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.pDryingTempLabel, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.pMatTypeVal, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -54,7 +55,8 @@ Partial Class frmIMMachineLabelTemplate
         CType(Me.RadGroupBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadGroupBox1.SuspendLayout()
         CType(Me.rbtnBack, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.rbtnFont, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.rbtnFontColor, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.rbtnFontSize, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -188,34 +190,43 @@ Partial Class frmIMMachineLabelTemplate
         'RadGroupBox1
         '
         Me.RadGroupBox1.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me.RadGroupBox1.Controls.Add(Me.rbtnFontSize)
         Me.RadGroupBox1.Controls.Add(Me.rbtnBack)
-        Me.RadGroupBox1.Controls.Add(Me.rbtnFont)
+        Me.RadGroupBox1.Controls.Add(Me.rbtnFontColor)
         Me.RadGroupBox1.HeaderMargin = New System.Windows.Forms.Padding(1)
         Me.RadGroupBox1.HeaderText = "Apply to:"
         Me.RadGroupBox1.Location = New System.Drawing.Point(104, 41)
         Me.RadGroupBox1.Name = "RadGroupBox1"
-        Me.RadGroupBox1.Size = New System.Drawing.Size(200, 69)
+        Me.RadGroupBox1.Size = New System.Drawing.Size(442, 69)
         Me.RadGroupBox1.TabIndex = 31
         Me.RadGroupBox1.Text = "Apply to:"
         '
         'rbtnBack
         '
         Me.rbtnBack.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.rbtnBack.Location = New System.Drawing.Point(19, 31)
+        Me.rbtnBack.Location = New System.Drawing.Point(69, 29)
         Me.rbtnBack.Name = "rbtnBack"
         Me.rbtnBack.Size = New System.Drawing.Size(81, 18)
         Me.rbtnBack.TabIndex = 28
         Me.rbtnBack.Text = "Background"
-        Me.rbtnBack.ToggleState = Telerik.WinControls.Enumerations.ToggleState.[On]
         '
-        'rbtnFont
+        'rbtnFontColor
         '
-        Me.rbtnFont.Location = New System.Drawing.Point(130, 31)
-        Me.rbtnFont.Name = "rbtnFont"
-        Me.rbtnFont.Size = New System.Drawing.Size(44, 18)
-        Me.rbtnFont.TabIndex = 29
-        Me.rbtnFont.TabStop = False
-        Me.rbtnFont.Text = "Font"
+        Me.rbtnFontColor.Location = New System.Drawing.Point(180, 29)
+        Me.rbtnFontColor.Name = "rbtnFontColor"
+        Me.rbtnFontColor.Size = New System.Drawing.Size(74, 18)
+        Me.rbtnFontColor.TabIndex = 29
+        Me.rbtnFontColor.TabStop = False
+        Me.rbtnFontColor.Text = "Font Color"
+        '
+        'rbtnFontSize
+        '
+        Me.rbtnFontSize.Location = New System.Drawing.Point(295, 29)
+        Me.rbtnFontSize.Name = "rbtnFontSize"
+        Me.rbtnFontSize.Size = New System.Drawing.Size(67, 18)
+        Me.rbtnFontSize.TabIndex = 30
+        Me.rbtnFontSize.TabStop = False
+        Me.rbtnFontSize.Text = "Font Size"
         '
         'frmIMMachineLabelTemplate
         '
@@ -256,7 +267,8 @@ Partial Class frmIMMachineLabelTemplate
         Me.RadGroupBox1.ResumeLayout(False)
         Me.RadGroupBox1.PerformLayout()
         CType(Me.rbtnBack, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.rbtnFont, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.rbtnFontColor, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.rbtnFontSize, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -278,6 +290,7 @@ Partial Class frmIMMachineLabelTemplate
     Friend WithEvents pGradeVal As Telerik.WinControls.UI.RadPanel
     Friend WithEvents RadGroupBox1 As Telerik.WinControls.UI.RadGroupBox
     Friend WithEvents rbtnBack As Telerik.WinControls.UI.RadRadioButton
-    Friend WithEvents rbtnFont As Telerik.WinControls.UI.RadRadioButton
+    Friend WithEvents rbtnFontColor As Telerik.WinControls.UI.RadRadioButton
+    Friend WithEvents rbtnFontSize As Telerik.WinControls.UI.RadRadioButton
 End Class
 

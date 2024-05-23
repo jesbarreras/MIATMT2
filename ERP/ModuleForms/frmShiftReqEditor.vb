@@ -991,10 +991,10 @@ Public Class frmShiftReqEditor
 
             End Try
 
-            'MsgBox(ProdPlan & ", " & normalDaysQty & ", " & WorkingHrsPerGroup & ", " & CT & ", " & OA)
+            'MsgBox(ProdPlan & " / " & normalDaysQty & " / (" & WorkingHrsPerGroup & " * 3600 * " & OA & " / " & CT & ")")
 
             If normalDaysQty <> 0 And WorkingHrsPerGroup <> 0 And CT <> 0 Then
-                ReqdGroup = ProdPlan / normalDaysQty / WorkingHrsPerGroup * 3600 * OA / CT
+                ReqdGroup = ProdPlan / normalDaysQty / (WorkingHrsPerGroup * 3600 * OA / CT)
             End If
 
             gvReq.CurrentRow.Cells("fldReqGroup" & groupNo).Value = Math.Truncate(ReqdGroup)

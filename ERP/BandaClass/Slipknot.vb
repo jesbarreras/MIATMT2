@@ -1,6 +1,7 @@
 ﻿Imports System.ComponentModel
 Imports System.IO
 Imports System.Threading
+Imports System.Web.Configuration
 Imports MySql.Data.MySqlClient
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
@@ -1370,6 +1371,7 @@ Public Class Slipknot
     Shared Sub colorPanel(ByVal pn As RadPanel, ByRef variableName As String)
 
         Dim RCD As New RadColorDialog
+        Dim FSP As New FontConverter
 
         If variableName <> String.Empty Then
             RCD.SelectedColor = ColorTranslator.FromHtml(variableName)
@@ -1404,6 +1406,28 @@ Public Class Slipknot
             pn.ForeColor = selectedColor
 
             variableName = hexColor
+
+        End If
+
+    End Sub
+
+    Shared Sub sizePanelFont(ByVal pn As RadPanel, ByRef variableName As String)
+
+        Dim FD As New FontDialog
+        Dim tc As TypeConverter = TypeDescriptor.GetConverter(GetType(Font))
+
+        If variableName <> String.Empty Then
+
+            Dim newFont As Font = CType(tc.ConvertFromString(variableName), Font)
+
+            FD.Font = newFont
+        End If
+
+        If FD.ShowDialog() = DialogResult.OK Then
+
+            pn.Font = FD.Font
+
+            variableName = tc.ConvertToString(FD.Font)
 
         End If
 
