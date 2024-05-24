@@ -1948,7 +1948,9 @@ Public Class KillSwitch
                                      ByVal label1 As String, ByVal label2 As String, ByVal label3 As String, ByVal label4 As String, ByVal label5 As String, ByVal label6 As String, ByVal label7 As String, ByVal label8 As String, ByVal label9 As String, ByVal label10 As String, ByVal label11 As String,
                                      ByVal val1 As String, ByVal val2 As String, ByVal val3 As String, ByVal val4 As String, ByVal val5 As String, ByVal val6 As String, ByVal val7 As String, ByVal val8 As String, ByVal val9 As String, ByVal val10 As String, ByVal val11 As String,
                                      ByVal fontLabel1 As String, ByVal fontLabel2 As String, ByVal fontLabel3 As String, ByVal fontLabel4 As String, ByVal fontLabel5 As String, ByVal fontLabel6 As String, ByVal fontLabel7 As String, ByVal fontLabel8 As String, ByVal fontLabel9 As String, ByVal fontLabel10 As String, ByVal fontLabel11 As String,
-                                     ByVal fontVal1 As String, ByVal fontVal2 As String, ByVal fontVal3 As String, ByVal fontVal4 As String, ByVal fontVal5 As String, ByVal fontVal6 As String, ByVal fontVal7 As String, ByVal fontVal8 As String, ByVal fontVal9 As String, ByVal fontVal10 As String, ByVal fontVal11 As String) As Boolean
+                                     ByVal fontVal1 As String, ByVal fontVal2 As String, ByVal fontVal3 As String, ByVal fontVal4 As String, ByVal fontVal5 As String, ByVal fontVal6 As String, ByVal fontVal7 As String, ByVal fontVal8 As String, ByVal fontVal9 As String, ByVal fontVal10 As String, ByVal fontVal11 As String,
+                                     Optional fontStyleLabel1 As String = Nothing, Optional fontStyleLabel2 As String = Nothing, Optional fontStyleLabel3 As String = Nothing, Optional fontStyleLabel4 As String = Nothing, Optional fontStyleLabel5 As String = Nothing, Optional fontStyleLabel6 As String = Nothing, Optional fontStyleLabel7 As String = Nothing, Optional fontStyleLabel8 As String = Nothing, Optional fontStyleLabel9 As String = Nothing, Optional fontStyleLabel10 As String = Nothing, Optional fontStyleLabel11 As String = Nothing,
+                                     Optional fontStyleVal1 As String = Nothing, Optional fontStyleVal2 As String = Nothing, Optional fontStyleVal3 As String = Nothing, Optional fontStyleVal4 As String = Nothing, Optional fontStyleVal5 As String = Nothing, Optional fontStyleVal6 As String = Nothing, Optional fontStyleVal7 As String = Nothing, Optional fontStyleVal8 As String = Nothing, Optional fontStyleVal9 As String = Nothing, Optional fontStyleVal10 As String = Nothing, Optional fontStyleVal11 As String = Nothing) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -1964,6 +1966,8 @@ Public Class KillSwitch
                                 fldColorVal1, fldColorVal2, fldColorVal3, fldColorVal4, fldColorVal5, fldColorVal6, fldColorVal7, fldColorVal8, fldColorVal9, fldColorVal10, fldColorVal11, 
                                 fldFontColorLabel1, fldFontColorLabel2, fldFontColorLabel3, fldFontColorLabel4, fldFontColorLabel5, fldFontColorLabel6, fldFontColorLabel7, fldFontColorLabel8, fldFontColorLabel9, fldFontColorLabel10, fldFontColorLabel11,
                                 fldFontColorVal1, fldFontColorVal2, fldFontColorVal3, fldFontColorVal4, fldFontColorVal5, fldFontColorVal6, fldFontColorVal7, fldFontColorVal8, fldFontColorVal9, fldFontColorVal10, fldFontColorVal11,
+                                fldFontSizeLabel1, fldFontSizeLabel2, fldFontSizeLabel3, fldFontSizeLabel4, fldFontSizeLabel5, fldFontSizeLabel6, fldFontSizeLabel7, fldFontSizeLabel8, fldFontSizeLabel9, fldFontSizeLabel10, fldFontSizeLabel11,
+                                fldFontSizeVal1, fldFontSizeVal2, fldFontSizeVal3, fldFontSizeVal4, fldFontSizeVal5, fldFontSizeVal6, fldFontSizeVal7, fldFontSizeVal8, fldFontSizeVal9, fldFontSizeVal10, fldFontSizeVal11,
                                 fldDateAdded, fldAddedBy
                                 ) 
                                 VALUES 
@@ -1972,7 +1976,8 @@ Public Class KillSwitch
                                 @fldColorVal1, @fldColorVal2, @fldColorVal3, @fldColorVal4, @fldColorVal5, @fldColorVal6, @fldColorVal7, @fldColorVal8, @fldColorVal9, @fldColorVal10, @fldColorVal11, 
                                 @fldFontColorLabel1, @fldFontColorLabel2, @fldFontColorLabel3, @fldFontColorLabel4, @fldFontColorLabel5, @fldFontColorLabel6, @fldFontColorLabel7, @fldFontColorLabel8, @fldFontColorLabel9, @fldFontColorLabel10, @fldFontColorLabel11,
                                 @fldFontColorVal1, @fldFontColorVal2, @fldFontColorVal3, @fldFontColorVal4, @fldFontColorVal5, @fldFontColorVal6, @fldFontColorVal7, @fldFontColorVal8, @fldFontColorVal9, @fldFontColorVal10, @fldFontColorVal11,
-
+                                @fldFontSizeLabel1, @fldFontSizeLabel2, @fldFontSizeLabel3, @fldFontSizeLabel4, @fldFontSizeLabel5, @fldFontSizeLabel6, @fldFontSizeLabel7, @fldFontSizeLabel8, @fldFontSizeLabel9, @fldFontSizeLabel10, @fldFontSizeLabel11,
+                                @fldFontSizeVal1, @fldFontSizeVal2, @fldFontSizeVal3, @fldFontSizeVal4, @fldFontSizeVal5, @fldFontSizeVal6, @fldFontSizeVal7, @fldFontSizeVal8, @fldFontSizeVal9, @fldFontSizeVal10, @fldFontSizeVal11,
                                 @fldDateAdded, @fldAddedBy)"
 
             myCmd.Parameters.AddWithValue("@fldName", name.TrimStart.TrimEnd)
@@ -2021,6 +2026,28 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldFontColorVal9", fontVal9)
             myCmd.Parameters.AddWithValue("@fldFontColorVal10", fontVal10)
             myCmd.Parameters.AddWithValue("@fldFontColorVal11", fontVal11)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel1", fontStyleLabel1)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel2", fontStyleLabel2)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel3", fontStyleLabel3)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel4", fontStyleLabel4)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel5", fontStyleLabel5)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel6", fontStyleLabel6)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel7", fontStyleLabel7)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel8", fontStyleLabel8)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel9", fontStyleLabel9)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel10", fontStyleLabel10)
+            myCmd.Parameters.AddWithValue("@fldFontSizeLabel11", fontStyleLabel11)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal1", fontStyleVal1)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal2", fontStyleVal2)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal3", fontStyleVal3)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal4", fontStyleVal4)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal5", fontStyleVal5)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal6", fontStyleVal6)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal7", fontStyleVal7)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal8", fontStyleVal8)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal9", fontStyleVal9)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal10", fontStyleVal10)
+            myCmd.Parameters.AddWithValue("@fldFontSizeVal11", fontStyleVal11)
 
             myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
             myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))

@@ -142,7 +142,9 @@ Public Class frmResinWithdrawalTemplate
                                            titleColor, machineNoLabelColor, partNoLabelColor, matTypeLabelColor, matGradeLabelColor, makerLabelColor, useForLabelColor, stdQtyLabelCOlor, matInfoLabelColor, Nothing, Nothing,
                                            machineNoValColor, partNoValColor, matTypeValColor, matGradeValColor, makerValColor, useForValColor, stdQtyValColor, qrCodeColor, Nothing, Nothing, Nothing,
                                            titleFontColor, machineNoLabelFontColor, partNoLabelFontColor, matTypeLabelFontColor, matGradeLabelFontColor, makerLabelFontColor, useForLabelFontColor, stdQtyLabelFontCOlor, matInfoLabelFontColor, Nothing, Nothing,
-                                           machineNoValFontColor, partNoValFontColor, matTypeValFontColor, matGradeValFontColor, makerValFontColor, useForValFontColor, stdQtyValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing) Then
+                                           machineNoValFontColor, partNoValFontColor, matTypeValFontColor, matGradeValFontColor, makerValFontColor, useForValFontColor, stdQtyValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing,
+                                           titleFontStyle, machineNoLabelFontStyle, partNoLabelFontStyle, matTypeLabelFontStyle, matGradeLabelFontStyle, makerLabelFontStyle, useForLabelFontStyle, stdQtyLabelFontStyle, matInfoLabelFontStyle, Nothing, Nothing,
+                                           machineNoValFontStyle, partNoValFontStyle, matTypeValFontStyle, matGradeValFontStyle, makerValFontStyle, useForValFontStyle, stdQtyValFontStyle, Nothing, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
@@ -329,27 +331,27 @@ Public Class frmResinWithdrawalTemplate
             Dim tc As TypeConverter = TypeDescriptor.GetConverter(GetType(Font))
 
             If IsDBNull(row.Item("fldFontSizeLabel1")) = False Then
-                titleFontStyle = Convert.ToString(row.Item("fldColorLabel1"))
+                titleFontStyle = Convert.ToString(row.Item("fldFontSizeLabel1"))
                 pTitle.Font = CType(tc.ConvertFromString(titleFontStyle), Font)
             End If
 
             If IsDBNull(row.Item("fldFontSizeLabel2")) = False Then
-                machineNoLabelFontStyle = Convert.ToString(row.Item("fldColorLabel2"))
+                machineNoLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel2"))
                 pMachineNoLabel.Font = CType(tc.ConvertFromString(machineNoLabelFontStyle), Font)
             End If
 
             If IsDBNull(row.Item("fldFontSizeLabel3")) = False Then
-                partNoLabelFontStyle = Convert.ToString(row.Item("fldColorLabel3"))
+                partNoLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel3"))
                 ppartNoLabel.Font = CType(tc.ConvertFromString(partNoLabelFontStyle), Font)
             End If
 
             If IsDBNull(row.Item("fldFontSizeLabel4")) = False Then
-                matTypeLabelFontStyle = Convert.ToString(row.Item("fldColorLabel4"))
+                matTypeLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel4"))
                 pMaterialTypeLabel.Font = CType(tc.ConvertFromString(matTypeLabelFontStyle), Font)
             End If
 
             If IsDBNull(row.Item("fldFontSizeLabel5")) = False Then
-                matGradeLabelFontStyle = Convert.ToString(row.Item("fldColorLabel5"))
+                matGradeLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel5"))
                 pMatGradeLabel.Font = CType(tc.ConvertFromString(matGradeLabelFontStyle), Font)
             End If
 
@@ -359,18 +361,55 @@ Public Class frmResinWithdrawalTemplate
             End If
 
             If IsDBNull(row.Item("fldFontSizeLabel7")) = False Then
-                useForLabelFontStyle = Convert.ToString(row.Item("fldColorLabel7"))
+                useForLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel7"))
                 pUserForLabel.Font = CType(tc.ConvertFromString(useForLabelFontStyle), Font)
             End If
 
             If IsDBNull(row.Item("fldFontSizeLabel8")) = False Then
-                stdQtyLabelFontStyle = Convert.ToString(row.Item("fldColorLabel8"))
+                stdQtyLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel8"))
                 pStdQtyLabel.Font = CType(tc.ConvertFromString(stdQtyLabelFontStyle), Font)
             End If
 
             If IsDBNull(row.Item("fldFontSizeLabel9")) = False Then
-                matInfoLabelFontStyle = Convert.ToString(row.Item("fldColorLabel9"))
+                matInfoLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel9"))
                 pMatInfoLabel.Font = CType(tc.ConvertFromString(matInfoLabelFontStyle), Font)
+            End If
+
+            '//
+
+            If IsDBNull(row.Item("fldFontSizeVal1")) = False Then
+                machineNoValFontStyle = Convert.ToString(row.Item("fldFontSizeVal1"))
+                pMachineNoVal.Font = CType(tc.ConvertFromString(machineNoValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal2")) = False Then
+                partNoValFontStyle = Convert.ToString(row.Item("fldFontSizeVal2"))
+                ppartNoVal.Font = CType(tc.ConvertFromString(partNoValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal3")) = False Then
+                matTypeValFontStyle = Convert.ToString(row.Item("fldFontSizeVal3"))
+                pMaterialTypeVal.Font = CType(tc.ConvertFromString(matTypeValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal4")) = False Then
+                matGradeValFontStyle = Convert.ToString(row.Item("fldFontSizeVal4"))
+                pMatGradeVal.Font = CType(tc.ConvertFromString(matGradeValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal5")) = False Then
+                makerValFontStyle = Convert.ToString(row.Item("fldFontSizeVal5"))
+                pMakerVal.Font = CType(tc.ConvertFromString(makerValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal6")) = False Then
+                useForValFontStyle = Convert.ToString(row.Item("fldFontSizeVal6"))
+                pUserForVal.Font = CType(tc.ConvertFromString(useForValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal7")) = False Then
+                stdQtyValFontStyle = Convert.ToString(row.Item("fldFontSizeVal7"))
+                pStdQtyVal.Font = CType(tc.ConvertFromString(stdQtyValFontStyle), Font)
             End If
 
         End If
