@@ -128,7 +128,13 @@ Public Class frmIMVerticalProcessingKanbanTemplate
 
         If txtId.Text = String.Empty Then
 
-            If KillSwitch.addLabelTemplate(txtTemplateName.Text, FrmTemplates.txtLabelType.Text, titleLabelColor, partNameLabelColor, locationLabelColor, matTypeLabelColor, stdQtyLabelColor, cycleTimeLabelColor, partNoLabelColor, issueNoLabelColor, preparedByColor, Nothing, Nothing, partNameValColor, locationValColor, matTypeValColor, stdQtyValColor, cycleTimeValColor, partNoValColor, issueNoValColor, qrCodeColor, Nothing, Nothing, Nothing, titleLabelFontColor, partNameLabelFontColor, locationLabelFontColor, matTypeLabelFontColor, stdQtyLabelFontColor, cycleTimeLabelFontColor, partNoLabelFontColor, issueNoLabelFontColor, preparedByFontColor, Nothing, Nothing, partNameValFontColor, locationValFontColor, matTypeValFontColor, stdQtyValFontColor, cycleTimeValFontColor, partNoValFontColor, issueNoValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing) Then
+            If KillSwitch.addLabelTemplate(txtTemplateName.Text, FrmTemplates.txtLabelType.Text,
+                                           titleLabelColor, partNameLabelColor, locationLabelColor, matTypeLabelColor, stdQtyLabelColor, cycleTimeLabelColor, partNoLabelColor, issueNoLabelColor, preparedByColor, Nothing, Nothing,
+                                           partNameValColor, locationValColor, matTypeValColor, stdQtyValColor, cycleTimeValColor, partNoValColor, issueNoValColor, qrCodeColor, Nothing, Nothing, Nothing,
+                                           titleLabelFontColor, partNameLabelFontColor, locationLabelFontColor, matTypeLabelFontColor, stdQtyLabelFontColor, cycleTimeLabelFontColor, partNoLabelFontColor, issueNoLabelFontColor, preparedByFontColor, Nothing, Nothing,
+                                           partNameValFontColor, locationValFontColor, matTypeValFontColor, stdQtyValFontColor, cycleTimeValFontColor, partNoValFontColor, issueNoValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing,
+                                           titleLabelFontStyle, partNameLabelFontStyle, locationLabelFontStyle, matTypeLabelFontStyle, stdQtyLabelFontStyle, cycleTimeLabelFontStyle, partNoLabelFontStyle, issueNoLabelFontStyle, preparedByFontStyle, Nothing, Nothing,
+                                           partNameValFontStyle, locationValFontStyle, matTypeValFontStyle, stdQtyValFontStyle, cycleTimeValFontStyle, partNoValFontStyle, issueNoValFontStyle, Nothing, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
