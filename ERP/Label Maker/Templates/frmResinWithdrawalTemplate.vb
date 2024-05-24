@@ -1,4 +1,5 @@
-﻿Imports System.Web.UI.WebControls.Expressions
+﻿Imports System.ComponentModel
+Imports System.Web.UI.WebControls.Expressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Public Class frmResinWithdrawalTemplate
@@ -47,13 +48,35 @@ Public Class frmResinWithdrawalTemplate
     Private qrCodeColor As String = Nothing
     Private qrCodeFontColor As String = Nothing
 
+    'VARIABLES FOR HEADER FONT STYLE
+    Private titleFontStyle As String = Nothing
+    Private machineNoLabelFontStyle As String = Nothing
+    Private partNoLabelFontStyle As String = Nothing
+    Private matTypeLabelFontStyle As String = Nothing
+    Private matGradeLabelFontStyle As String = Nothing
+    Private makerLabelFontStyle As String = Nothing
+    Private useForLabelFontStyle As String = Nothing
+    Private stdQtyLabelFontStyle As String = Nothing
+    Private matInfoLabelFontStyle As String = Nothing
+
+    'VARIALES FOR VALUES FONT STYLE
+    Private machineNoValFontStyle As String = Nothing
+    Private partNoValFontStyle As String = Nothing
+    Private matTypeValFontStyle As String = Nothing
+    Private matGradeValFontStyle As String = Nothing
+    Private makerValFontStyle As String = Nothing
+    Private useForValFontStyle As String = Nothing
+    Private stdQtyValFontStyle As String = Nothing
+
     Private applyTo As Integer = 0
     Private Sub pMachineNoLabel_Click(sender As Object, e As EventArgs) Handles pMachineNoLabel.Click
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMachineNoLabel, machineNoLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMachineNoLabel, machineNoLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pMachineNoLabel, machineNoLabelFontStyle)
         End If
 
     End Sub
@@ -62,8 +85,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pTitle, titleColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pTitle, titleFontColor)
+        Else
+            Slipknot.sizePanelFont(pTitle, titleFontStyle)
         End If
 
     End Sub
@@ -72,8 +97,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMachineNoVal, machineNoValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMachineNoVal, machineNoValFontColor)
+        Else
+            Slipknot.sizePanelFont(pMachineNoVal, machineNoLabelFontStyle)
         End If
 
     End Sub
@@ -82,8 +109,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(ppartNoLabel, partNoLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(ppartNoLabel, partNoLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(ppartNoLabel, partNoLabelFontStyle)
         End If
 
     End Sub
@@ -109,7 +138,11 @@ Public Class frmResinWithdrawalTemplate
 
         If txtId.Text = String.Empty Then
 
-            If KillSwitch.addLabelTemplate(txtTemplateName.Text, FrmTemplates.txtLabelType.Text, titleColor, machineNoLabelColor, partNoLabelColor, matTypeLabelColor, matGradeLabelColor, makerLabelColor, useForLabelColor, stdQtyLabelCOlor, matInfoLabelColor, Nothing, Nothing, machineNoValColor, partNoValColor, matTypeValColor, matGradeValColor, makerValColor, useForValColor, stdQtyValColor, qrCodeColor, Nothing, Nothing, Nothing, titleFontColor, machineNoLabelFontColor, partNoLabelFontColor, matTypeLabelFontColor, matGradeLabelFontColor, makerLabelFontColor, useForLabelFontColor, stdQtyLabelFontCOlor, matInfoLabelFontColor, Nothing, Nothing, machineNoValFontColor, partNoValFontColor, matTypeValFontColor, matGradeValFontColor, makerValFontColor, useForValFontColor, stdQtyValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing) Then
+            If KillSwitch.addLabelTemplate(txtTemplateName.Text, FrmTemplates.txtLabelType.Text,
+                                           titleColor, machineNoLabelColor, partNoLabelColor, matTypeLabelColor, matGradeLabelColor, makerLabelColor, useForLabelColor, stdQtyLabelCOlor, matInfoLabelColor, Nothing, Nothing,
+                                           machineNoValColor, partNoValColor, matTypeValColor, matGradeValColor, makerValColor, useForValColor, stdQtyValColor, qrCodeColor, Nothing, Nothing, Nothing,
+                                           titleFontColor, machineNoLabelFontColor, partNoLabelFontColor, matTypeLabelFontColor, matGradeLabelFontColor, makerLabelFontColor, useForLabelFontColor, stdQtyLabelFontCOlor, matInfoLabelFontColor, Nothing, Nothing,
+                                           machineNoValFontColor, partNoValFontColor, matTypeValFontColor, matGradeValFontColor, makerValFontColor, useForValFontColor, stdQtyValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
@@ -122,7 +155,13 @@ Public Class frmResinWithdrawalTemplate
 
         Else
 
-            If KillSwitch.updateLabelTemplate(txtId.Text, txtTemplateName.Text, FrmTemplates.txtLabelType.Text, titleColor, machineNoLabelColor, partNoLabelColor, matTypeLabelColor, matGradeLabelColor, makerLabelColor, useForLabelColor, stdQtyLabelCOlor, matInfoLabelColor, Nothing, Nothing, machineNoValColor, partNoValColor, matTypeValColor, matGradeValColor, makerValColor, useForValColor, stdQtyValColor, qrCodeColor, Nothing, Nothing, Nothing, titleFontColor, machineNoLabelFontColor, partNoLabelFontColor, matTypeLabelFontColor, matGradeLabelFontColor, makerLabelFontColor, useForLabelFontColor, stdQtyLabelFontCOlor, matInfoLabelFontColor, Nothing, Nothing, machineNoValFontColor, partNoValFontColor, matTypeValFontColor, matGradeValFontColor, makerValFontColor, useForValFontColor, stdQtyValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing) Then
+            If KillSwitch.updateLabelTemplate(txtId.Text, txtTemplateName.Text, FrmTemplates.txtLabelType.Text,
+                                              titleColor, machineNoLabelColor, partNoLabelColor, matTypeLabelColor, matGradeLabelColor, makerLabelColor, useForLabelColor, stdQtyLabelCOlor, matInfoLabelColor, Nothing, Nothing,
+                                              machineNoValColor, partNoValColor, matTypeValColor, matGradeValColor, makerValColor, useForValColor, stdQtyValColor, qrCodeColor, Nothing, Nothing, Nothing,
+                                              titleFontColor, machineNoLabelFontColor, partNoLabelFontColor, matTypeLabelFontColor, matGradeLabelFontColor, makerLabelFontColor, useForLabelFontColor, stdQtyLabelFontCOlor, matInfoLabelFontColor, Nothing, Nothing,
+                                              machineNoValFontColor, partNoValFontColor, matTypeValFontColor, matGradeValFontColor, makerValFontColor, useForValFontColor, stdQtyValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing,
+                                              titleFontStyle, machineNoLabelFontStyle, partNoLabelFontStyle, matTypeLabelFontStyle, matGradeLabelFontStyle, makerLabelFontStyle, useForLabelFontStyle, stdQtyLabelFontStyle, matInfoLabelFontStyle, Nothing, Nothing,
+                                              machineNoValFontStyle, partNoValFontStyle, matTypeValFontStyle, matGradeValFontStyle, makerValFontStyle, useForValFontStyle, stdQtyValFontStyle, Nothing, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
@@ -285,6 +324,55 @@ Public Class frmResinWithdrawalTemplate
                 pMatInfoLabel.ForeColor = ColorTranslator.FromHtml(row.Item("fldFontColorLabel9"))
             End If
 
+            '//
+
+            Dim tc As TypeConverter = TypeDescriptor.GetConverter(GetType(Font))
+
+            If IsDBNull(row.Item("fldFontSizeLabel1")) = False Then
+                titleFontStyle = Convert.ToString(row.Item("fldColorLabel1"))
+                pTitle.Font = CType(tc.ConvertFromString(titleFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel2")) = False Then
+                machineNoLabelFontStyle = Convert.ToString(row.Item("fldColorLabel2"))
+                pMachineNoLabel.Font = CType(tc.ConvertFromString(machineNoLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel3")) = False Then
+                partNoLabelFontStyle = Convert.ToString(row.Item("fldColorLabel3"))
+                ppartNoLabel.Font = CType(tc.ConvertFromString(partNoLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel4")) = False Then
+                matTypeLabelFontStyle = Convert.ToString(row.Item("fldColorLabel4"))
+                pMaterialTypeLabel.Font = CType(tc.ConvertFromString(matTypeLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel5")) = False Then
+                matGradeLabelFontStyle = Convert.ToString(row.Item("fldColorLabel5"))
+                pMatGradeLabel.Font = CType(tc.ConvertFromString(matGradeLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel6")) = False Then
+                makerLabelFontStyle = Convert.ToString(row.Item("fldColorLabel6"))
+                pMakerLabel.Font = CType(tc.ConvertFromString(makerLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel7")) = False Then
+                useForLabelFontStyle = Convert.ToString(row.Item("fldColorLabel7"))
+                pUserForLabel.Font = CType(tc.ConvertFromString(useForLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel8")) = False Then
+                stdQtyLabelFontStyle = Convert.ToString(row.Item("fldColorLabel8"))
+                pStdQtyLabel.Font = CType(tc.ConvertFromString(stdQtyLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel9")) = False Then
+                matInfoLabelFontStyle = Convert.ToString(row.Item("fldColorLabel9"))
+                pMatInfoLabel.Font = CType(tc.ConvertFromString(matInfoLabelFontStyle), Font)
+            End If
+
         End If
     End Sub
 
@@ -292,8 +380,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMaterialTypeLabel, matTypeLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMaterialTypeLabel, matTypeLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pMaterialTypeLabel, matTypeLabelFontStyle)
         End If
 
     End Sub
@@ -302,8 +392,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMatGradeLabel, matGradeLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMatGradeLabel, matGradeLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pMatGradeLabel, matGradeLabelFontStyle)
         End If
 
     End Sub
@@ -312,8 +404,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMakerLabel, makerLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMakerLabel, makerLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pMakerLabel, makerLabelFontStyle)
         End If
 
     End Sub
@@ -322,8 +416,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pUserForLabel, useForLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pUserForLabel, useForLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pUserForLabel, useForLabelFontStyle)
         End If
 
     End Sub
@@ -332,8 +428,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pStdQtyLabel, stdQtyLabelCOlor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pStdQtyLabel, stdQtyLabelFontCOlor)
+        Else
+            Slipknot.colorPanelFont(pStdQtyLabel, stdQtyLabelFontStyle)
         End If
 
     End Sub
@@ -342,8 +440,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMatInfoLabel, matInfoLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMatInfoLabel, matInfoLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pMatInfoLabel, matInfoLabelFontStyle)
         End If
 
     End Sub
@@ -352,8 +452,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(ppartNoVal, partNoValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(ppartNoVal, partNoValFontColor)
+        Else
+            Slipknot.sizePanelFont(ppartNoVal, partNoValFontStyle)
         End If
 
     End Sub
@@ -362,8 +464,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMaterialTypeVal, matTypeValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMaterialTypeVal, matTypeValFontColor)
+        Else
+            Slipknot.sizePanelFont(pMaterialTypeVal, matTypeValFontStyle)
         End If
 
     End Sub
@@ -372,8 +476,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMatGradeVal, matGradeValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMatGradeVal, matGradeValFontColor)
+        Else
+            Slipknot.sizePanelFont(pMatGradeVal, matGradeValFontStyle)
         End If
 
     End Sub
@@ -382,8 +488,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMakerVal, makerValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMakerVal, makerValFontColor)
+        Else
+            Slipknot.sizePanelFont(pMakerVal, makerValFontStyle)
         End If
 
     End Sub
@@ -392,8 +500,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pUserForVal, useForValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pUserForVal, useForValFontColor)
+        Else
+            Slipknot.sizePanelFont(pUserForVal, useForValFontStyle)
         End If
 
     End Sub
@@ -402,8 +512,10 @@ Public Class frmResinWithdrawalTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pStdQtyVal, stdQtyValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pStdQtyVal, stdQtyValFontColor)
+        Else
+            Slipknot.sizePanelFont(pStdQtyVal, stdQtyValFontStyle)
         End If
 
     End Sub
@@ -411,8 +523,18 @@ Public Class frmResinWithdrawalTemplate
     Private Sub rbtnBack_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnBack.ToggleStateChanged
         If args.ToggleState = Enumerations.ToggleState.On Then
             applyTo = 0
-        Else
+        End If
+    End Sub
+
+    Private Sub rbtnFontColor_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnFontColor.ToggleStateChanged
+        If args.ToggleState = Enumerations.ToggleState.On Then
             applyTo = 1
+        End If
+    End Sub
+
+    Private Sub rbtnFontSize_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnFontSize.ToggleStateChanged
+        If args.ToggleState = Enumerations.ToggleState.On Then
+            applyTo = 2
         End If
     End Sub
 End Class

@@ -1,4 +1,5 @@
-﻿Imports System.Web.UI.WebControls.Expressions
+﻿Imports System.ComponentModel
+Imports System.Web.UI.WebControls.Expressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Public Class FrmResinInfoLabelTemplate
@@ -30,13 +31,27 @@ Public Class FrmResinInfoLabelTemplate
     Private qrCodeColor As String = Nothing
     Private qrCodeFontColor As String = Nothing
 
+    'VARIABLES FOR HEADER FONT STYLE
+    Private gradeLabelFontStyle As String = Nothing
+    Private madeLabelFontStyle As String = Nothing
+    Private receivedDateLabelFontStyle As String = Nothing
+
+    'VARIABLES FOR VALUES FONT STYLE
+    Private partNoValFontStyle As String = Nothing
+    Private matNameValFontStyle As String = Nothing
+    Private gradeValFontStyle As String = Nothing
+    Private madeValFontStyle As String = Nothing
+    Private receivedDateValFontStyle As String = Nothing
+
     Private applyTo As Integer = 0
     Private Sub pPartNoVal_Click(sender As Object, e As EventArgs) Handles pPartNoVal.Click
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pPartNoVal, partNoValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pPartNoVal, partNoValFontColor)
+        Else
+            Slipknot.sizePanelFont(pPartNoVal, partNoValFontStyle)
         End If
 
     End Sub
@@ -45,8 +60,10 @@ Public Class FrmResinInfoLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMatNameVal, matNameValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMatNameVal, matNameValFontColor)
+        Else
+            Slipknot.sizePanelFont(pMatNameVal, matNameValFontStyle)
         End If
 
     End Sub
@@ -55,8 +72,10 @@ Public Class FrmResinInfoLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pGradeLabel, gradeLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pGradeLabel, gradeLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pGradeLabel, gradeLabelFontStyle)
         End If
 
     End Sub
@@ -65,8 +84,10 @@ Public Class FrmResinInfoLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMadeLabel, madeLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMadeLabel, madeLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pMadeLabel, madeLabelFontStyle)
         End If
 
     End Sub
@@ -75,8 +96,10 @@ Public Class FrmResinInfoLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pReceivedDateLabel, receivedDateLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pReceivedDateLabel, receivedDateLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pReceivedDateLabel, receivedDateLabelFontStyle)
         End If
 
     End Sub
@@ -85,8 +108,10 @@ Public Class FrmResinInfoLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pGradeVal, gradeValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pGradeVal, gradeValFontColor)
+        Else
+            Slipknot.sizePanelFont(pGradeVal, gradeValFontStyle)
         End If
 
     End Sub
@@ -95,8 +120,10 @@ Public Class FrmResinInfoLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMadeVal, madeValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMadeVal, madeValFontColor)
+        Else
+            Slipknot.sizePanelFont(pMadeVal, madeValFontStyle)
         End If
 
     End Sub
@@ -105,8 +132,10 @@ Public Class FrmResinInfoLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pReceivedDateVal, receivedDateValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pReceivedDateVal, receivedDateValFontColor)
+        Else
+            Slipknot.sizePanelFont(pReceivedDateVal, receivedDateValFontStyle)
         End If
 
     End Sub
@@ -146,7 +175,13 @@ Public Class FrmResinInfoLabelTemplate
 
         Else
 
-            If KillSwitch.updateLabelTemplate(txtId.Text, txtTemplateName.Text, FrmTemplates.txtLabelType.Text, gradeLabelColor, madeLabelColor, receivedDateLabelColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, partNoValColor, matNameValColor, gradeValColor, madeValColor, receivedDateValColor, qrCodeColor, Nothing, Nothing, Nothing, Nothing, Nothing, gradeLabelFontColor, madeLabelFontColor, receivedDateLabelFontColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, partNoValFontColor, matNameValFontColor, gradeValFontColor, madeValFontColor, receivedDateValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing, Nothing, Nothing) Then
+            If KillSwitch.updateLabelTemplate(txtId.Text, txtTemplateName.Text, FrmTemplates.txtLabelType.Text,
+                                              gradeLabelColor, madeLabelColor, receivedDateLabelColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                              partNoValColor, matNameValColor, gradeValColor, madeValColor, receivedDateValColor, qrCodeColor, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                              gradeLabelFontColor, madeLabelFontColor, receivedDateLabelFontColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                              partNoValFontColor, matNameValFontColor, gradeValFontColor, madeValFontColor, receivedDateValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                              gradeLabelFontStyle, madeLabelFontStyle, receivedDateLabelFontStyle, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                              partNoValFontStyle, matNameValFontStyle, gradeValFontStyle, madeValFontStyle, receivedDateValFontStyle, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
@@ -272,6 +307,52 @@ Public Class FrmResinInfoLabelTemplate
                 pQRCode.ForeColor = ColorTranslator.FromHtml(row.Item("fldFontColorVal6"))
             End If
 
+            '//
+
+            Dim tc As TypeConverter = TypeDescriptor.GetConverter(GetType(Font))
+
+            If IsDBNull(row.Item("fldFontSizeLabel1")) = False Then
+                gradeLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel1"))
+                pGradeLabel.Font = CType(tc.ConvertFromString(gradeLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel2")) = False Then
+                madeLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel2"))
+                pMadeLabel.Font = CType(tc.ConvertFromString(madeLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel3")) = False Then
+                receivedDateLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel3"))
+                pReceivedDateLabel.Font = CType(tc.ConvertFromString(receivedDateLabelFontStyle), Font)
+            End If
+
+            '//
+
+            If IsDBNull(row.Item("fldFontSizeVal1")) = False Then
+                partNoValFontStyle = Convert.ToString(row.Item("fldFontSizeVal1"))
+                pPartNoVal.Font = CType(tc.ConvertFromString(partNoValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal2")) = False Then
+                matNameValFontStyle = Convert.ToString(row.Item("fldFontSizeVal2"))
+                pMatNameVal.Font = CType(tc.ConvertFromString(matNameValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal3")) = False Then
+                gradeValFontStyle = Convert.ToString(row.Item("fldFontSizeVal3"))
+                pGradeVal.Font = CType(tc.ConvertFromString(gradeValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal4")) = False Then
+                madeValFontStyle = Convert.ToString(row.Item("fldFontSizeVal4"))
+                pMadeVal.Font = CType(tc.ConvertFromString(madeValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal5")) = False Then
+                receivedDateValFontStyle = Convert.ToString(row.Item("fldFontSizeVal5"))
+                pReceivedDateVal.Font = CType(tc.ConvertFromString(receivedDateValFontStyle), Font)
+            End If
+
         End If
 
     End Sub
@@ -279,8 +360,18 @@ Public Class FrmResinInfoLabelTemplate
     Private Sub rbtnBack_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnBack.ToggleStateChanged
         If args.ToggleState = Enumerations.ToggleState.On Then
             applyTo = 0
-        Else
+        End If
+    End Sub
+
+    Private Sub rbtnFontColor_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnFontColor.ToggleStateChanged
+        If args.ToggleState = Enumerations.ToggleState.On Then
             applyTo = 1
+        End If
+    End Sub
+
+    Private Sub rbtnFontSize_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnFontSize.ToggleStateChanged
+        If args.ToggleState = Enumerations.ToggleState.On Then
+            applyTo = 2
         End If
     End Sub
 End Class

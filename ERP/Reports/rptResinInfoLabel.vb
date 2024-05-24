@@ -3,6 +3,7 @@ Imports System.Drawing
 Imports System.Windows.Forms
 Imports Telerik.Reporting
 Imports Telerik.Reporting.Drawing
+Imports Font = System.Drawing.Font
 
 Partial Public Class rptResinInfoLabel
     Inherits Telerik.Reporting.Report
@@ -112,6 +113,85 @@ Partial Public Class rptResinInfoLabel
 
             If IsDBNull(row.Item("fldFontColorVal6")) = False Then
                 barcode1.Style.Color = ColorTranslator.FromHtml(row.Item("fldFontColorVal6"))
+            End If
+
+            '//
+
+            Dim tc As TypeConverter = TypeDescriptor.GetConverter(GetType(Font))
+
+            If IsDBNull(row.Item("fldFontSizeLabel1")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel1"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtGradeLabel.Style.Font.Name = f.Name
+                txtGradeLabel.Style.Font.Style = f.Style
+                txtGradeLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel2")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel2"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtMadeLabel.Style.Font.Name = f.Name
+                txtMadeLabel.Style.Font.Style = f.Style
+                txtMadeLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel3")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel3"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtReceivedDateLabel.Style.Font.Name = f.Name
+                txtReceivedDateLabel.Style.Font.Style = f.Style
+                txtReceivedDateLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            '//
+
+            If IsDBNull(row.Item("fldFontSizeVal1")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal1"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtPartNoVal.Style.Font.Name = f.Name
+                txtPartNoVal.Style.Font.Style = f.Style
+                txtPartNoVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal2")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal2"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtMatTypeVal.Style.Font.Name = f.Name
+                txtMatTypeVal.Style.Font.Style = f.Style
+                txtMatTypeVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal3")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal3"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtGradeVal.Style.Font.Name = f.Name
+                txtGradeVal.Style.Font.Style = f.Style
+                txtGradeVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal4")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal4"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtMadeVal.Style.Font.Name = f.Name
+                txtMadeVal.Style.Font.Style = f.Style
+                txtMadeVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal5")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal5"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtReceivedDateVal.Style.Font.Name = f.Name
+                txtReceivedDateVal.Style.Font.Style = f.Style
+                txtReceivedDateVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
             End If
 
         End If

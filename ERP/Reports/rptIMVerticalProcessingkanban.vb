@@ -3,6 +3,7 @@ Imports System.Drawing
 Imports System.Windows.Forms
 Imports Telerik.Reporting
 Imports Telerik.Reporting.Drawing
+Imports Font = System.Drawing.Font
 
 Partial Public Class rptIMVerticalProcessingkanban
     Inherits Telerik.Reporting.Report
@@ -186,6 +187,156 @@ Partial Public Class rptIMVerticalProcessingkanban
 
             If IsDBNull(row.Item("fldFontColorVal8")) = False Then
                 barcode1.Style.Color = ColorTranslator.FromHtml(row.Item("fldFontColorVal8"))
+            End If
+
+            '//
+
+            Dim tc As TypeConverter = TypeDescriptor.GetConverter(GetType(Font))
+
+            If IsDBNull(row.Item("fldFontSizeLabel1")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel1"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtTitleLabel.Style.Font.Name = f.Name
+                txtTitleLabel.Style.Font.Style = f.Style
+                txtTitleLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel2")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel2"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtPartNameLabel.Style.Font.Name = f.Name
+                txtPartNameLabel.Style.Font.Style = f.Style
+                txtPartNameLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel3")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel3"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtLocationLabel.Style.Font.Name = f.Name
+                txtLocationLabel.Style.Font.Style = f.Style
+                txtLocationLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel4")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel4"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtMatTypeLabel.Style.Font.Name = f.Name
+                txtMatTypeLabel.Style.Font.Style = f.Style
+                txtMatTypeLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel5")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel5"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtStdQtyLabel.Style.Font.Name = f.Name
+                txtStdQtyLabel.Style.Font.Style = f.Style
+                txtStdQtyLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel6")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel6"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtCycleTimeLabel.Style.Font.Name = f.Name
+                txtCycleTimeLabel.Style.Font.Style = f.Style
+                txtCycleTimeLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel7")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel7"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtPartNoLabel.Style.Font.Name = f.Name
+                txtPartNoLabel.Style.Font.Style = f.Style
+                txtPartNoLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel8")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel8"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtIssueNoLabel.Style.Font.Name = f.Name
+                txtIssueNoLabel.Style.Font.Style = f.Style
+                txtIssueNoLabel.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel9")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeLabel9"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtPreparedBy.Style.Font.Name = f.Name
+                txtPreparedBy.Style.Font.Style = f.Style
+                txtPreparedBy.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            '//
+
+            If IsDBNull(row.Item("fldFontSizeVal1")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal1"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtPartNameVal.Style.Font.Name = f.Name
+                txtPartNameVal.Style.Font.Style = f.Style
+                txtPartNameVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal2")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal2"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtLocationVal.Style.Font.Name = f.Name
+                txtLocationVal.Style.Font.Style = f.Style
+                txtLocationVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal3")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal3"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtMatTypeVal.Style.Font.Name = f.Name
+                txtMatTypeVal.Style.Font.Style = f.Style
+                txtMatTypeVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal4")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal4"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtStdQtyVal.Style.Font.Name = f.Name
+                txtStdQtyVal.Style.Font.Style = f.Style
+                txtStdQtyVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal5")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal5"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtCycleTimeVal.Style.Font.Name = f.Name
+                txtCycleTimeVal.Style.Font.Style = f.Style
+                txtCycleTimeVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal6")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal6"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtPartNoVal.Style.Font.Name = f.Name
+                txtPartNoVal.Style.Font.Style = f.Style
+                txtPartNoVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal7")) = False Then
+                Dim sFont As String = Convert.ToString(row.Item("fldFontSizeVal7"))
+                Dim f As Font = CType(tc.ConvertFromString(sFont), Font)
+
+                txtIssueNoVal.Style.Font.Name = f.Name
+                txtIssueNoVal.Style.Font.Style = f.Style
+                txtIssueNoVal.Style.Font.Size = Unit.Point(Convert.ToDouble(f.Size))
             End If
 
         End If
