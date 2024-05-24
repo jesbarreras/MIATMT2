@@ -161,7 +161,13 @@ Public Class FrmResinInfoLabelTemplate
 
         If txtId.Text = String.Empty Then
 
-            If KillSwitch.addLabelTemplate(txtTemplateName.Text, FrmTemplates.txtLabelType.Text, gradeLabelColor, madeLabelColor, receivedDateLabelColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, partNoValColor, matNameValColor, gradeValColor, madeValColor, receivedDateValColor, qrCodeColor, Nothing, Nothing, Nothing, Nothing, Nothing, gradeLabelFontColor, madeLabelFontColor, receivedDateLabelFontColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, partNoValFontColor, matNameValFontColor, gradeValFontColor, madeValFontColor, receivedDateValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing, Nothing, Nothing) Then
+            If KillSwitch.addLabelTemplate(txtTemplateName.Text, FrmTemplates.txtLabelType.Text,
+                                           gradeLabelColor, madeLabelColor, receivedDateLabelColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                           partNoValColor, matNameValColor, gradeValColor, madeValColor, receivedDateValColor, qrCodeColor, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                           gradeLabelFontColor, madeLabelFontColor, receivedDateLabelFontColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                           partNoValFontColor, matNameValFontColor, gradeValFontColor, madeValFontColor, receivedDateValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                           gradeLabelFontStyle, madeLabelFontStyle, receivedDateLabelFontStyle, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                           partNoValFontStyle, matNameValFontStyle, gradeValFontStyle, madeValFontStyle, receivedDateValFontStyle, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
