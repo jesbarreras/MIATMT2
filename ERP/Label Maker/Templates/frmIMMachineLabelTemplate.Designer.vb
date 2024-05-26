@@ -37,9 +37,9 @@ Partial Class frmIMMachineLabelTemplate
         Me.pDryingTempVal = New Telerik.WinControls.UI.RadPanel()
         Me.pGradeVal = New Telerik.WinControls.UI.RadPanel()
         Me.RadGroupBox1 = New Telerik.WinControls.UI.RadGroupBox()
+        Me.rbtnFontSize = New Telerik.WinControls.UI.RadRadioButton()
         Me.rbtnBack = New Telerik.WinControls.UI.RadRadioButton()
         Me.rbtnFontColor = New Telerik.WinControls.UI.RadRadioButton()
-        Me.rbtnFontSize = New Telerik.WinControls.UI.RadRadioButton()
         CType(Me.pPartNoVal, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.pDryingTempLabel, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.pMatTypeVal, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -54,9 +54,9 @@ Partial Class frmIMMachineLabelTemplate
         CType(Me.pGradeVal, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadGroupBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadGroupBox1.SuspendLayout()
+        CType(Me.rbtnFontSize, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.rbtnBack, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.rbtnFontColor, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.rbtnFontSize, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -201,6 +201,15 @@ Partial Class frmIMMachineLabelTemplate
         Me.RadGroupBox1.TabIndex = 31
         Me.RadGroupBox1.Text = "Apply to:"
         '
+        'rbtnFontSize
+        '
+        Me.rbtnFontSize.Location = New System.Drawing.Point(295, 29)
+        Me.rbtnFontSize.Name = "rbtnFontSize"
+        Me.rbtnFontSize.Size = New System.Drawing.Size(67, 18)
+        Me.rbtnFontSize.TabIndex = 30
+        Me.rbtnFontSize.TabStop = False
+        Me.rbtnFontSize.Text = "Font Size"
+        '
         'rbtnBack
         '
         Me.rbtnBack.CheckState = System.Windows.Forms.CheckState.Checked
@@ -218,15 +227,6 @@ Partial Class frmIMMachineLabelTemplate
         Me.rbtnFontColor.TabIndex = 29
         Me.rbtnFontColor.TabStop = False
         Me.rbtnFontColor.Text = "Font Color"
-        '
-        'rbtnFontSize
-        '
-        Me.rbtnFontSize.Location = New System.Drawing.Point(295, 29)
-        Me.rbtnFontSize.Name = "rbtnFontSize"
-        Me.rbtnFontSize.Size = New System.Drawing.Size(67, 18)
-        Me.rbtnFontSize.TabIndex = 30
-        Me.rbtnFontSize.TabStop = False
-        Me.rbtnFontSize.Text = "Font Size"
         '
         'frmIMMachineLabelTemplate
         '
@@ -266,9 +266,9 @@ Partial Class frmIMMachineLabelTemplate
         CType(Me.RadGroupBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadGroupBox1.ResumeLayout(False)
         Me.RadGroupBox1.PerformLayout()
+        CType(Me.rbtnFontSize, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.rbtnBack, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.rbtnFontColor, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.rbtnFontSize, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

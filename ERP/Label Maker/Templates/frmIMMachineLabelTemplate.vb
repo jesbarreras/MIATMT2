@@ -1,4 +1,5 @@
-﻿Imports System.Web.UI.WebControls.Expressions
+﻿Imports System.ComponentModel
+Imports System.Web.UI.WebControls.Expressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
@@ -29,13 +30,24 @@ Public Class frmIMMachineLabelTemplate
     Private qrCodeColor As String = Nothing
     Private qrCodeFontColor As String = Nothing
 
+    'VARIABLES FOR HEADER LABEL FONT STYLE
+    Private dryingTempLabelFontStyle As String = Nothing
+    Private dryingTimeLabelFontStyle As String = Nothing
+    Private partNoValFontStyle As String = Nothing
+    Private dryingTempValFontStyle As String = Nothing
+    Private dryingTimeValFontStyle As String = Nothing
+    Private matTypeValFontStyle As String = Nothing
+    Private gradeValFontStyle As String = Nothing
+
     Private applyTo As Integer = 0
     Private Sub pPartNoVal_Click(sender As Object, e As EventArgs) Handles pPartNoVal.Click
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pPartNoVal, partNoValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pPartNoVal, partNoValFontColor)
+        Else
+            Slipknot.sizePanelFont(pPartNoVal, partNoValFontStyle)
         End If
 
     End Sub
@@ -44,8 +56,10 @@ Public Class frmIMMachineLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pDryingTempLabel, dryingTempLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pDryingTempLabel, dryingTempLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pDryingTempLabel, dryingTempLabelFontStyle)
         End If
 
     End Sub
@@ -54,8 +68,10 @@ Public Class frmIMMachineLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMatTypeVal, matTypeValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMatTypeVal, matTypeValFontColor)
+        Else
+            Slipknot.sizePanelFont(pMatTypeVal, matTypeValFontStyle)
         End If
 
     End Sub
@@ -81,7 +97,13 @@ Public Class frmIMMachineLabelTemplate
 
         If txtId.Text = String.Empty Then
 
-            If KillSwitch.addLabelTemplate(txtTemplateName.Text, FrmTemplates.txtLabelType.Text, dryingTempLabelColor, dryingTimeLabelColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, partNoValColor, dryingTempValColor, dryingTimeValColor, matTypeValColor, gradeValColor, qrCodeColor, Nothing, Nothing, Nothing, Nothing, Nothing, dryingTempLabelFontColor, dryingTimeLabelFontColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, partNoValFontColor, dryingTempValFontColor, dryingTimeValFontColor, matTypeValFontColor, gradeValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing, Nothing, Nothing) Then
+            If KillSwitch.addLabelTemplate(txtTemplateName.Text, FrmTemplates.txtLabelType.Text,
+                                           dryingTempLabelColor, dryingTimeLabelColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                           partNoValColor, dryingTempValColor, dryingTimeValColor, matTypeValColor, gradeValColor, qrCodeColor, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                           dryingTempLabelFontColor, dryingTimeLabelFontColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                           partNoValFontColor, dryingTempValFontColor, dryingTimeValFontColor, matTypeValFontColor, gradeValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                           dryingTempLabelFontStyle, dryingTimeLabelFontStyle, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                           partNoValFontStyle, dryingTempValFontStyle, dryingTimeValFontStyle, matTypeValFontStyle, gradeValFontStyle, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
@@ -95,7 +117,13 @@ Public Class frmIMMachineLabelTemplate
 
         Else
 
-            If KillSwitch.updateLabelTemplate(txtId.Text, txtTemplateName.Text, FrmTemplates.txtLabelType.Text, dryingTempLabelColor, dryingTimeLabelColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, partNoValColor, dryingTempValColor, dryingTimeValColor, matTypeValColor, gradeValColor, qrCodeColor, Nothing, Nothing, Nothing, Nothing, Nothing, dryingTempLabelFontColor, dryingTimeLabelFontColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, partNoValFontColor, dryingTempValFontColor, dryingTimeValFontColor, matTypeValFontColor, gradeValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing, Nothing, Nothing) Then
+            If KillSwitch.updateLabelTemplate(txtId.Text, txtTemplateName.Text, FrmTemplates.txtLabelType.Text,
+                                              dryingTempLabelColor, dryingTimeLabelColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                              partNoValColor, dryingTempValColor, dryingTimeValColor, matTypeValColor, gradeValColor, qrCodeColor, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                              dryingTempLabelFontColor, dryingTimeLabelFontColor, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                              partNoValFontColor, dryingTempValFontColor, dryingTimeValFontColor, matTypeValFontColor, gradeValFontColor, qrCodeFontColor, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                              dryingTempLabelFontStyle, dryingTimeLabelFontStyle, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing,
+                                              partNoValFontStyle, dryingTempValFontStyle, dryingTimeValFontStyle, matTypeValFontStyle, gradeValFontStyle, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
@@ -208,6 +236,48 @@ Public Class frmIMMachineLabelTemplate
                 pQRCode.ForeColor = ColorTranslator.FromHtml(row.Item("fldFontColorVal6"))
             End If
 
+            '// 
+
+            Dim tc As TypeConverter = TypeDescriptor.GetConverter(GetType(Font))
+
+            If IsDBNull(row.Item("fldFontSizeLabel1")) = False Then
+                dryingTempLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel1"))
+                pDryingTempLabel.Font = CType(tc.ConvertFromString(dryingTempLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel2")) = False Then
+                dryingTimeLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel2"))
+                pDryingTimeLabel.Font = CType(tc.ConvertFromString(dryingTimeLabelFontStyle), Font)
+            End If
+
+            '//
+
+            If IsDBNull(row.Item("fldFontSizeVal1")) = False Then
+                partNoValFontStyle = Convert.ToString(row.Item("fldFontSizeVal1"))
+                pPartNoVal.Font = CType(tc.ConvertFromString(partNoValFontStyle), Font)
+
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal2")) = False Then
+                dryingTempValFontStyle = Convert.ToString(row.Item("fldFontSizeVal2"))
+                pDryingTempVal.Font = CType(tc.ConvertFromString(dryingTempValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal3")) = False Then
+                dryingTimeValFontStyle = Convert.ToString(row.Item("fldFontSizeVal3"))
+                pDryingTimeVal.Font = CType(tc.ConvertFromString(dryingTimeValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal4")) = False Then
+                matTypeValFontStyle = Convert.ToString(row.Item("fldFontSizeVal4"))
+                pMatTypeVal.Font = CType(tc.ConvertFromString(matTypeValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal5")) = False Then
+                gradeValFontStyle = Convert.ToString(row.Item("fldFontSizeVal5"))
+                pGradeVal.Font = CType(tc.ConvertFromString(gradeValFontStyle), Font)
+            End If
+
         End If
 
     End Sub
@@ -216,8 +286,10 @@ Public Class frmIMMachineLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pDryingTimeLabel, dryingTimeLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pDryingTimeLabel, dryingTimeLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pDryingTimeLabel, dryingTimeLabelFontStyle)
         End If
 
     End Sub
@@ -226,8 +298,10 @@ Public Class frmIMMachineLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pDryingTempVal, dryingTempValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pDryingTempVal, dryingTempValFontColor)
+        Else
+            Slipknot.sizePanelFont(pDryingTempVal, dryingTempValFontStyle)
         End If
 
     End Sub
@@ -236,8 +310,10 @@ Public Class frmIMMachineLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pDryingTimeVal, dryingTimeValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pDryingTimeVal, dryingTimeValFontColor)
+        Else
+            Slipknot.sizePanelFont(pDryingTimeVal, dryingTimeValFontStyle)
         End If
 
     End Sub
@@ -246,8 +322,10 @@ Public Class frmIMMachineLabelTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pGradeVal, gradeValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pGradeVal, gradeValFontColor)
+        Else
+            Slipknot.sizePanelFont(pGradeVal, gradeValFontStyle)
         End If
 
     End Sub
@@ -255,8 +333,18 @@ Public Class frmIMMachineLabelTemplate
     Private Sub rbtnBack_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnBack.ToggleStateChanged
         If args.ToggleState = Enumerations.ToggleState.On Then
             applyTo = 0
-        Else
+        End If
+    End Sub
+
+    Private Sub rbtnFontColor_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnFontColor.ToggleStateChanged
+        If args.ToggleState = Enumerations.ToggleState.On Then
             applyTo = 1
+        End If
+    End Sub
+
+    Private Sub rbtnFontSize_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnFontSize.ToggleStateChanged
+        If args.ToggleState = Enumerations.ToggleState.On Then
+            applyTo = 2
         End If
     End Sub
 End Class
