@@ -171,9 +171,9 @@ Public Class frmShiftReqEditor
             fldReqGroup.FieldName = "fldReqGroup" & groupNo
             fldReqGroup.Width = 100
             fldReqGroup.ShowUpDownButtons = False
-            fldReqGroup.DecimalPlaces = 10
+            fldReqGroup.DecimalPlaces = 2
             gvReq.Columns.Add(fldReqGroup)
-            gvReq.Columns("fldReqGroup" & groupNo).FormatString = "{0:N10}"
+            gvReq.Columns("fldReqGroup" & groupNo).FormatString = "{0:N2}"
 
             Dim fldAdjustedGroup As New GridViewDecimalColumn("Adjusted Group")
             fldAdjustedGroup.FieldName = "fldAdjustedGroup" & groupNo
@@ -381,6 +381,8 @@ Public Class frmShiftReqEditor
                                                                   T0.fldInitHID,
                                                                   T0.fldCT,
                                                                   T0.fldOA,
+                                                                  T0.fldHour1,
+                                                                  T0.fldHour2,
                                                                   T0.fldDate,
                                                                   T0.fldInvQty,
                                                                   T0.fldBacklog,                                                                  
@@ -425,6 +427,8 @@ Public Class frmShiftReqEditor
                     fldWorkingHrs = Convert.ToDecimal(dtAll.Rows(i).Item("fldWorkingHrs"))
                     fldCT = Convert.ToDecimal(dtAll.Rows(i).Item("fldCT"))
                     fldOA = Convert.ToDecimal(dtAll.Rows(i).Item("fldOA"))
+                    hour1 = Convert.ToDecimal(dtAll.Rows(i).Item("fldHour1"))
+                    hour2 = Convert.ToDecimal(dtAll.Rows(i).Item("fldHour2"))
                     models = Convert.ToString(dtAll.Rows(i).Item("modelCode")).Split("/"c)
                     fldReqWorkingDays = Convert.ToDecimal(dtAll.Rows(i).Item("fldReqWorkingDays"))
                     recDate = Convert.ToDateTime(dtAll.Rows(i).Item("fldDate"))
@@ -994,7 +998,7 @@ Public Class frmShiftReqEditor
 
             End Try
 
-            If normalDaysQty <> 0 And WorkingHrsPerGroup <> 0 And CT <> 0 Then
+            If normalDaysQty <> 0 And WorkingHrsPerGroup <> 0 And OA <> 0 And CT <> 0 Then
 
                 Dim totalProdPlan = getTotalProdPlan(srcLine, groupNo)
 
@@ -1002,12 +1006,9 @@ Public Class frmShiftReqEditor
 
                 ReqdGroup = totalProdPlan / normalDaysQty / (WorkingHrsPerGroup * 3600 * OA / CT)
 
-                'MsgBox(ReqdGroup.ToString)
-
-                'ReqdGroup = ProdPlan / normalDaysQty / (WorkingHrsPerGroup * 3600 * OA / CT)
             End If
 
-            'gvReq.CurrentRow.Cells("fldReqGroup" & groupNo).Value = Math.Truncate(ReqdGroup)
+            gvReq.CurrentRow.Cells("fldReqGroup" & groupNo).Value = Math.Round(ReqdGroup, 2, MidpointRounding.AwayFromZero)
 
             dateStart = dateStart.AddMonths(1)
             groupNo = groupNo + 1
@@ -1047,6 +1048,11 @@ Public Class frmShiftReqEditor
             Dim groupNo As Integer = 1
 
             Dim fldRecId As String = Nothing
+            Dim fldWorkingHrs As Decimal = 0
+            Dim fldCT As Decimal = 0
+            Dim fldOA As Decimal = 0
+            Dim fldHour1 As Decimal = 0
+            Dim fldHour2 As Decimal = 0
             Dim fldInvQty As Decimal = 0
             Dim fldBacklog As Decimal = 0
             Dim fldDemand As Decimal = 0
@@ -1067,6 +1073,11 @@ Public Class frmShiftReqEditor
                 For Each row As GridViewRowInfo In gvReq.Rows
 
                     fldRecId = Convert.ToString(row.Cells("fldRecId" & groupNo).Value)
+                    fldWorkingHrs = Convert.ToDecimal(row.Cells("fldWorkingHrs" & groupNo).Value)
+                    fldCT = Convert.ToDecimal(row.Cells("fldCT" & groupNo).Value)
+                    fldOA = Convert.ToDecimal(row.Cells("fldOA" & groupNo).Value)
+                    fldHour1 = Convert.ToDecimal(row.Cells("fldHour1" & groupNo).Value)
+                    fldHour2 = Convert.ToDecimal(row.Cells("fldHour2" & groupNo).Value)
                     fldInvQty = Convert.ToDecimal(row.Cells("fldInventory" & groupNo).Value)
                     fldBacklog = Convert.ToDecimal(row.Cells("fldBackLog" & groupNo).Value)
                     fldDemand = Convert.ToDecimal(row.Cells("fldDemand" & groupNo).Value)
@@ -1082,7 +1093,7 @@ Public Class frmShiftReqEditor
                     fldReqWorkingDays = Convert.ToDecimal(row.Cells("fldReqWorkingDays" & groupNo).Value)
                     safety = Convert.ToDecimal(row.Cells("safety" & groupNo).Value)
 
-                    KillSwitch.updateShiftReqDataD(fldRecId, fldInvQty, fldBacklog, fldDemand, fldProdPlan, fldEqNoOfDays, fldEndingStock, fldTargetEnding, fldDailyTarget, fldActualGroup, fldReqDGroup, fldAdjustedGroup, fldShortage, fldReqWorkingDays, safety)
+                    KillSwitch.updateShiftReqDataD(fldRecId, fldCT, fldOA, fldHour1, fldHour2, fldInvQty, fldBacklog, fldDemand, fldProdPlan, fldEqNoOfDays, fldEndingStock, fldTargetEnding, fldDailyTarget, fldActualGroup, fldReqDGroup, fldAdjustedGroup, fldShortage, fldReqWorkingDays, safety)
 
                     'KillSwitch.updateShiftReqDataD(fldRecId, fldInvQty, fldBacklog, fldDemand, fldReqWorkingDays, safety)
 

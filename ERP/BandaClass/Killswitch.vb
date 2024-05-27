@@ -2387,7 +2387,7 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function updateShiftReqDataD(ByVal id As String, ByVal invQty As Decimal, ByVal backlog As Decimal, ByVal demand As Decimal, ByVal prodPlan As Decimal, ByVal eqNoOfDays As Decimal, ByVal endingStock As Decimal, ByVal targetEnding As Decimal, ByVal dailyTarget As Decimal, ByVal actualGroup As Decimal, ByVal reqDGroup As Decimal, ByVal adjustedGroup As Decimal, ByVal shortage As Decimal, ByVal reqWorkingDays As Decimal, ByVal safety As Decimal) As Boolean
+    Shared Function updateShiftReqDataD(ByVal id As String, ByVal CT As Decimal, ByVal OA As Decimal, ByVal hour1 As Decimal, ByVal hour2 As Decimal, ByVal invQty As Decimal, ByVal backlog As Decimal, ByVal demand As Decimal, ByVal prodPlan As Decimal, ByVal eqNoOfDays As Decimal, ByVal endingStock As Decimal, ByVal targetEnding As Decimal, ByVal dailyTarget As Decimal, ByVal actualGroup As Decimal, ByVal reqDGroup As Decimal, ByVal adjustedGroup As Decimal, ByVal shortage As Decimal, ByVal reqWorkingDays As Decimal, ByVal safety As Decimal) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -2399,6 +2399,10 @@ Public Class KillSwitch
             myCmd.CommandText = "UPDATE 
                                  tblShiftReqDataD 
                                  SET 
+                                 fldCT = @fldCT,
+                                 fldOA = @fldOA,
+                                 fldHour1 = @fldHour1,
+                                 fldHour2 = @fldHour2,
                                  fldInvQty = @fldInvQty, 
                                  fldBacklog = @fldBacklog, 
                                  fldDemand = @fldDemand,
@@ -2417,6 +2421,10 @@ Public Class KillSwitch
                                  fldId = @fldId"
 
             myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldCT", CT)
+            myCmd.Parameters.AddWithValue("@fldOA", OA)
+            myCmd.Parameters.AddWithValue("@fldHour1", hour1)
+            myCmd.Parameters.AddWithValue("@fldHour2", hour2)
             myCmd.Parameters.AddWithValue("@fldInvQty", invQty)
             myCmd.Parameters.AddWithValue("@fldBacklog", backlog)
             myCmd.Parameters.AddWithValue("@fldDemand", demand)
