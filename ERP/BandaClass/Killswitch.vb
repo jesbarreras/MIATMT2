@@ -2077,7 +2077,7 @@ Public Class KillSwitch
         Try
             conn.Open()
             myCmd.Connection = conn
-            MsgBox(val1)
+
             myCmd.CommandText = "UPDATE 
                                  tblLabelTemplates 
                                  SET 

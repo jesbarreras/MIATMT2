@@ -1,4 +1,5 @@
-﻿Imports System.Web.UI.WebControls.Expressions
+﻿Imports System.ComponentModel
+Imports System.Web.UI.WebControls.Expressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
@@ -46,7 +47,7 @@ Public Class frmBSSAssyProcessingKanbanTemplate
     Private issueNoValFontColor As String = Nothing
 
     'VARIABLES FOR HEADER LABEL FONT STYLE
-    Private titleLabeFontStyle As String = Nothing
+    Private titleLabelFontStyle As String = Nothing
     Private partNameLabelFontStyle As String = Nothing
     Private locationLabelFontStyle As String = Nothing
     Private matTypeLabelFontStyle As String = Nothing
@@ -87,7 +88,7 @@ Public Class frmBSSAssyProcessingKanbanTemplate
         ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pTitleLabel, titleLabelFontColor)
         Else
-            Slipknot.sizePanelFont(pTitleLabel, titleLabeFontStyle)
+            Slipknot.sizePanelFont(pTitleLabel, titleLabelFontStyle)
         End If
 
     End Sub
@@ -129,7 +130,9 @@ Public Class frmBSSAssyProcessingKanbanTemplate
                                            titleLabelColor, partNameLabelColor, locationLabelColor, matTypeLabelColor, stdQtyLabelColor, cycleTimeLabelColor, partNoLabelColor, issueNoLabelColor, preparedByColor, Nothing, Nothing,
                                            partNameValColor, locationValColor, matTypeValColor, stdQtyValColor, cycleTimeValColor, partNoValColor, issueNoValColor, qrCodeColor, Nothing, Nothing, Nothing,
                                            titleLabelFontColor, partNameLabelFontColor, locationLabelFontColor, matTypeLabelFontColor, stdQtyLabelFontColor, cycleTimeLabelFontColor, partNoLabelFontColor, issueNoLabelFontColor, preparedByFontColor, Nothing, Nothing,
-                                           partNameValFontColor, locationValFontColor, matTypeValFontColor, stdQtyValFontColor, cycleTimeValFontColor, partNoValFontColor, issueNoValFontColor, qrCodefontColor, Nothing, Nothing, Nothing) Then
+                                           partNameValFontColor, locationValFontColor, matTypeValFontColor, stdQtyValFontColor, cycleTimeValFontColor, partNoValFontColor, issueNoValFontColor, qrCodefontColor, Nothing, Nothing, Nothing,
+                                           titleLabelFontStyle, partNameLabelFontStyle, locationLabelFontStyle, matTypeLabelFontStyle, stdQtyLabelFontStyle, cycleTimeLabelFontStyle, partNoLabelFontStyle, issueNoLabelFontStyle, preparedByFontStyle, Nothing, Nothing,
+                                           partNameValFontStyle, locationValFontStyle, matTypeValFontStyle, stdQtyValFontStyle, cycleTimeValFontStyle, partNoValFontStyle, issueNoValFontStyle, Nothing, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
@@ -147,7 +150,9 @@ Public Class frmBSSAssyProcessingKanbanTemplate
                                               titleLabelColor, partNameLabelColor, locationLabelColor, matTypeLabelColor, stdQtyLabelColor, cycleTimeLabelColor, partNoLabelColor, issueNoLabelColor, preparedByColor, Nothing, Nothing,
                                               partNameValColor, locationValColor, matTypeValColor, stdQtyValColor, cycleTimeValColor, partNoValColor, issueNoValColor, qrCodeColor, Nothing, Nothing, Nothing,
                                               titleLabelFontColor, partNameLabelFontColor, locationLabelFontColor, matTypeLabelFontColor, stdQtyLabelFontColor, cycleTimeLabelFontColor, partNoLabelFontColor, issueNoLabelFontColor, preparedByFontColor, Nothing, Nothing,
-                                              partNameValFontColor, locationValFontColor, matTypeValFontColor, stdQtyValFontColor, cycleTimeValFontColor, partNoValFontColor, issueNoValFontColor, qrCodefontColor, Nothing, Nothing, Nothing) Then
+                                              partNameValFontColor, locationValFontColor, matTypeValFontColor, stdQtyValFontColor, cycleTimeValFontColor, partNoValFontColor, issueNoValFontColor, qrCodefontColor, Nothing, Nothing, Nothing,
+                                              titleLabelFontStyle, partNameLabelFontStyle, locationLabelFontStyle, matTypeLabelFontStyle, stdQtyLabelFontStyle, cycleTimeLabelFontStyle, partNoLabelFontStyle, issueNoLabelFontStyle, preparedByFontStyle, Nothing, Nothing,
+                                              partNameValFontStyle, locationValFontStyle, matTypeValFontStyle, stdQtyValFontStyle, cycleTimeValFontStyle, partNoValFontStyle, issueNoValFontStyle, Nothing, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
@@ -348,6 +353,92 @@ Public Class frmBSSAssyProcessingKanbanTemplate
             If IsDBNull(row.Item("fldFontColorVal8")) = False Then
                 qrCodefontColor = Convert.ToString(row.Item("fldFontColorVal8"))
                 pQRCode.ForeColor = ColorTranslator.FromHtml(row.Item("fldFontColorVal8"))
+            End If
+
+            '//
+
+            Dim tc As TypeConverter = TypeDescriptor.GetConverter(GetType(Font))
+
+            If IsDBNull(row.Item("fldFontSizeLabel1")) = False Then
+                titleLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel1"))
+                pTitleLabel.Font = CType(tc.ConvertFromString(titleLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel2")) = False Then
+                partNameLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel2"))
+                pPartNameLabel.Font = CType(tc.ConvertFromString(partNameLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel3")) = False Then
+                locationLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel3"))
+                pLocationLabel.Font = CType(tc.ConvertFromString(locationLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel4")) = False Then
+                matTypeLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel4"))
+                pMatTypeLabel.Font = CType(tc.ConvertFromString(matTypeLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel5")) = False Then
+                stdQtyLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel5"))
+                pStdQtyLabel.Font = CType(tc.ConvertFromString(stdQtyLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel6")) = False Then
+                cycleTimeLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel6"))
+                pCycleTimeLabel.Font = CType(tc.ConvertFromString(cycleTimeLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel7")) = False Then
+                partNoLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel7"))
+                pPartNoLabel.Font = CType(tc.ConvertFromString(partNoLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel8")) = False Then
+                issueNoLabelFontStyle = Convert.ToString(row.Item("fldFontSizeLabel8"))
+                pIssueNoLabel.Font = CType(tc.ConvertFromString(issueNoLabelFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeLabel9")) = False Then
+                preparedByFontStyle = Convert.ToString(row.Item("fldFontSizeLabel9"))
+                pPreparedBy.Font = CType(tc.ConvertFromString(preparedByFontStyle), Font)
+            End If
+
+            '//
+
+            If IsDBNull(row.Item("fldFontSizeVal1")) = False Then
+                partNameValFontStyle = Convert.ToString(row.Item("fldFontSizeVal1"))
+                pPartNameVal.Font = CType(tc.ConvertFromString(partNameValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal2")) = False Then
+                locationValFontStyle = Convert.ToString(row.Item("fldFontSizeVal2"))
+                pLocationVal.Font = CType(tc.ConvertFromString(locationValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal3")) = False Then
+                matTypeValFontStyle = Convert.ToString(row.Item("fldFontSizeVal3"))
+                pMatTypeValue.Font = CType(tc.ConvertFromString(matTypeValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal4")) = False Then
+                stdQtyValFontStyle = Convert.ToString(row.Item("fldFontSizeVal4"))
+                pStdQtyVal.Font = CType(tc.ConvertFromString(stdQtyValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal5")) = False Then
+                cycleTimeValFontStyle = Convert.ToString(row.Item("fldFontSizeVal5"))
+                pCycleTimeVal.Font = CType(tc.ConvertFromString(cycleTimeValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal6")) = False Then
+                partNoValFontStyle = Convert.ToString(row.Item("fldFontSizeVal6"))
+                pPartNoVal.Font = CType(tc.ConvertFromString(partNoValFontStyle), Font)
+            End If
+
+            If IsDBNull(row.Item("fldFontSizeVal7")) = False Then
+                issueNoValFontStyle = Convert.ToString(row.Item("fldFontSizeVal7"))
+                pIssueNoVal.Font = CType(tc.ConvertFromString(issueNoValFontStyle), Font)
             End If
 
         End If

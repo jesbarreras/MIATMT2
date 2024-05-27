@@ -1002,7 +1002,7 @@ Public Class frmShiftReqEditor
 
                 ReqdGroup = totalProdPlan / normalDaysQty / (WorkingHrsPerGroup * 3600 * OA / CT)
 
-                MsgBox(ReqdGroup.ToString)
+                'MsgBox(ReqdGroup.ToString)
 
                 'ReqdGroup = ProdPlan / normalDaysQty / (WorkingHrsPerGroup * 3600 * OA / CT)
             End If
