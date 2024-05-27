@@ -34,6 +34,7 @@ Public Class frmShiftReqEditor
         fldLine.Width = 90
         fldLine.TextAlignment = ContentAlignment.MiddleCenter
         fldLine.ReadOnly = True
+        fldLine.ReadOnly = True
         gvReq.Columns.Add(fldLine)
 
         Dim model As New GridViewTextBoxColumn("Model")
@@ -164,15 +165,15 @@ Public Class frmShiftReqEditor
             fldActualGroup.ShowUpDownButtons = False
             fldActualGroup.DecimalPlaces = 0
             gvReq.Columns.Add(fldActualGroup)
-            gvReq.Columns("fldActualGroup" & groupNo).FormatString = "{0:N0}"
+            gvReq.Columns("fldActualGroup" & groupNo).FormatString = "{0:N10}"
 
             Dim fldReqGroup As New GridViewDecimalColumn("Req'd Group")
             fldReqGroup.FieldName = "fldReqGroup" & groupNo
             fldReqGroup.Width = 100
             fldReqGroup.ShowUpDownButtons = False
-            fldReqGroup.DecimalPlaces = 0
+            fldReqGroup.DecimalPlaces = 10
             gvReq.Columns.Add(fldReqGroup)
-            gvReq.Columns("fldReqGroup" & groupNo).FormatString = "{0:N0}"
+            gvReq.Columns("fldReqGroup" & groupNo).FormatString = "{0:N10}"
 
             Dim fldAdjustedGroup As New GridViewDecimalColumn("Adjusted Group")
             fldAdjustedGroup.FieldName = "fldAdjustedGroup" & groupNo
@@ -891,6 +892,7 @@ Public Class frmShiftReqEditor
 
         'Try
 
+        Dim srcLine As String = String.Empty
         Dim hour2 As Decimal = 0
         Dim actualGroup As Integer = 0
         Dim demandQty As Decimal = 0
@@ -910,10 +912,11 @@ Public Class frmShiftReqEditor
         Dim EQNoOfDays As Decimal = 0
         Dim TargetEndInv As Decimal = 0
         Dim DailyTarget As Decimal = 0
-        Dim ReqdGroup As Decimal = 0
+        Dim ReqdGroup As Double = 0
 
         Do While dateStart <= dtpTo.Value
 
+            srcLine = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldLine").Value)
             hour2 = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldHour2" & groupNo).Value)
             demandQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldDemand" & groupNo).Value)
             backlogQty = Convert.ToDecimal(gvReq.CurrentRow.Cells("fldBackLog" & groupNo).Value)
@@ -991,13 +994,20 @@ Public Class frmShiftReqEditor
 
             End Try
 
-            'MsgBox(ProdPlan & " / " & normalDaysQty & " / (" & WorkingHrsPerGroup & " * 3600 * " & OA & " / " & CT & ")")
-
             If normalDaysQty <> 0 And WorkingHrsPerGroup <> 0 And CT <> 0 Then
-                ReqdGroup = ProdPlan / normalDaysQty / (WorkingHrsPerGroup * 3600 * OA / CT)
+
+                Dim totalProdPlan = getTotalProdPlan(srcLine, groupNo)
+
+                'MsgBox(totalProdPlan & " / " & normalDaysQty & " / (" & WorkingHrsPerGroup & " * 3600 * " & OA & " / " & CT & ")")
+
+                ReqdGroup = totalProdPlan / normalDaysQty / (WorkingHrsPerGroup * 3600 * OA / CT)
+
+                MsgBox(ReqdGroup.ToString)
+
+                'ReqdGroup = ProdPlan / normalDaysQty / (WorkingHrsPerGroup * 3600 * OA / CT)
             End If
 
-            gvReq.CurrentRow.Cells("fldReqGroup" & groupNo).Value = Math.Truncate(ReqdGroup)
+            'gvReq.CurrentRow.Cells("fldReqGroup" & groupNo).Value = Math.Truncate(ReqdGroup)
 
             dateStart = dateStart.AddMonths(1)
             groupNo = groupNo + 1
@@ -1009,6 +1019,25 @@ Public Class frmShiftReqEditor
         'End Try
 
     End Sub
+
+    Private Function getTotalProdPlan(ByVal line As String, ByVal groupNo As Integer) As Decimal
+
+        getTotalProdPlan = 0
+
+        For Each row As GridViewRowInfo In gvReq.Rows
+
+            If Convert.ToString(row.Cells("fldLine").Value) = line Then
+                getTotalProdPlan = getTotalProdPlan + Convert.ToDecimal(row.Cells("fldProdPlan" & groupNo).Value)
+            End If
+
+        Next
+
+        Return getTotalProdPlan
+
+    End Function
+
+
+
 
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 

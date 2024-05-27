@@ -45,6 +45,26 @@ Public Class frmBSSAssyProcessingKanbanTemplate
     Private partNoValFontColor As String = Nothing
     Private issueNoValFontColor As String = Nothing
 
+    'VARIABLES FOR HEADER LABEL FONT STYLE
+    Private titleLabeFontStyle As String = Nothing
+    Private partNameLabelFontStyle As String = Nothing
+    Private locationLabelFontStyle As String = Nothing
+    Private matTypeLabelFontStyle As String = Nothing
+    Private stdQtyLabelFontStyle As String = Nothing
+    Private cycleTimeLabelFontStyle As String = Nothing
+    Private partNoLabelFontStyle As String = Nothing
+    Private issueNoLabelFontStyle As String = Nothing
+    Private preparedByFontStyle As String = Nothing
+
+    'VARIABLES FOR VALUE FONT STYLE
+    Private partNameValFontStyle As String = Nothing
+    Private locationValFontStyle As String = Nothing
+    Private matTypeValFontStyle As String = Nothing
+    Private stdQtyValFontStyle As String = Nothing
+    Private cycleTimeValFontStyle As String = Nothing
+    Private partNoValFontStyle As String = Nothing
+    Private issueNoValFontStyle As String = Nothing
+
     Private qrCodeColor As String = Nothing
     Private qrCodefontColor As String = Nothing
 
@@ -53,8 +73,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
     Private Sub pMatTypeValue_Click(sender As Object, e As EventArgs) Handles pMatTypeValue.Click
         If applyTo = 0 Then
             Slipknot.colorPanel(pMatTypeValue, matTypeValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMatTypeValue, matTypeValFontColor)
+        Else
+            Slipknot.sizePanelFont(pMatTypeValue, matTypeValFontStyle)
         End If
 
     End Sub
@@ -62,8 +84,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
     Private Sub pTitleLabel_Click(sender As Object, e As EventArgs) Handles pTitleLabel.Click
         If applyTo = 0 Then
             Slipknot.colorPanel(pTitleLabel, titleLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pTitleLabel, titleLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pTitleLabel, titleLabeFontStyle)
         End If
 
     End Sub
@@ -72,8 +96,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pPartNameVal, partNameValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pPartNameVal, partNameValFontColor)
+        Else
+            Slipknot.sizePanelFont(pPartNameVal, partNameValFontStyle)
         End If
 
     End Sub
@@ -99,7 +125,11 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If txtId.Text = String.Empty Then
 
-            If KillSwitch.addLabelTemplate(txtTemplateName.Text, FrmTemplates.txtLabelType.Text, titleLabelColor, partNameLabelColor, locationLabelColor, matTypeLabelColor, stdQtyLabelColor, cycleTimeLabelColor, partNoLabelColor, issueNoLabelColor, preparedByColor, Nothing, Nothing, partNameValColor, locationValColor, matTypeValColor, stdQtyValColor, cycleTimeValColor, partNoValColor, issueNoValColor, qrCodeColor, Nothing, Nothing, Nothing, titleLabelFontColor, partNameLabelFontColor, locationLabelFontColor, matTypeLabelFontColor, stdQtyLabelFontColor, cycleTimeLabelFontColor, partNoLabelFontColor, issueNoLabelFontColor, preparedByFontColor, Nothing, Nothing, partNameValFontColor, locationValFontColor, matTypeValFontColor, stdQtyValFontColor, cycleTimeValFontColor, partNoValFontColor, issueNoValFontColor, qrCodefontColor, Nothing, Nothing, Nothing) Then
+            If KillSwitch.addLabelTemplate(txtTemplateName.Text, FrmTemplates.txtLabelType.Text,
+                                           titleLabelColor, partNameLabelColor, locationLabelColor, matTypeLabelColor, stdQtyLabelColor, cycleTimeLabelColor, partNoLabelColor, issueNoLabelColor, preparedByColor, Nothing, Nothing,
+                                           partNameValColor, locationValColor, matTypeValColor, stdQtyValColor, cycleTimeValColor, partNoValColor, issueNoValColor, qrCodeColor, Nothing, Nothing, Nothing,
+                                           titleLabelFontColor, partNameLabelFontColor, locationLabelFontColor, matTypeLabelFontColor, stdQtyLabelFontColor, cycleTimeLabelFontColor, partNoLabelFontColor, issueNoLabelFontColor, preparedByFontColor, Nothing, Nothing,
+                                           partNameValFontColor, locationValFontColor, matTypeValFontColor, stdQtyValFontColor, cycleTimeValFontColor, partNoValFontColor, issueNoValFontColor, qrCodefontColor, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
@@ -113,7 +143,11 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         Else
 
-            If KillSwitch.updateLabelTemplate(txtId.Text, txtTemplateName.Text, FrmTemplates.txtLabelType.Text, titleLabelColor, partNameLabelColor, locationLabelColor, matTypeLabelColor, stdQtyLabelColor, cycleTimeLabelColor, partNoLabelColor, issueNoLabelColor, preparedByColor, Nothing, Nothing, partNameValColor, locationValColor, matTypeValColor, stdQtyValColor, cycleTimeValColor, partNoValColor, issueNoValColor, qrCodeColor, Nothing, Nothing, Nothing, titleLabelFontColor, partNameLabelFontColor, locationLabelFontColor, matTypeLabelFontColor, stdQtyLabelFontColor, cycleTimeLabelFontColor, partNoLabelFontColor, issueNoLabelFontColor, preparedByFontColor, Nothing, Nothing, partNameValFontColor, locationValFontColor, matTypeValFontColor, stdQtyValFontColor, cycleTimeValFontColor, partNoValFontColor, issueNoValFontColor, qrCodefontColor, Nothing, Nothing, Nothing) Then
+            If KillSwitch.updateLabelTemplate(txtId.Text, txtTemplateName.Text, FrmTemplates.txtLabelType.Text,
+                                              titleLabelColor, partNameLabelColor, locationLabelColor, matTypeLabelColor, stdQtyLabelColor, cycleTimeLabelColor, partNoLabelColor, issueNoLabelColor, preparedByColor, Nothing, Nothing,
+                                              partNameValColor, locationValColor, matTypeValColor, stdQtyValColor, cycleTimeValColor, partNoValColor, issueNoValColor, qrCodeColor, Nothing, Nothing, Nothing,
+                                              titleLabelFontColor, partNameLabelFontColor, locationLabelFontColor, matTypeLabelFontColor, stdQtyLabelFontColor, cycleTimeLabelFontColor, partNoLabelFontColor, issueNoLabelFontColor, preparedByFontColor, Nothing, Nothing,
+                                              partNameValFontColor, locationValFontColor, matTypeValFontColor, stdQtyValFontColor, cycleTimeValFontColor, partNoValFontColor, issueNoValFontColor, qrCodefontColor, Nothing, Nothing, Nothing) Then
 
                 If FrmTemplates.bwLoadData.IsBusy = False Then
                     FrmTemplates.bwLoadData.RunWorkerAsync()
@@ -323,8 +357,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
     Private Sub ppPartNoVal_Click(sender As Object, e As EventArgs) Handles pPartNoVal.Click
         If applyTo = 0 Then
             Slipknot.colorPanel(pPartNoVal, partNoValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pPartNoVal, partNoValFontColor)
+        Else
+            Slipknot.sizePanelFont(pPartNoVal, partNoValFontStyle)
         End If
 
     End Sub
@@ -333,8 +369,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pCycleTimeVal, cycleTimeValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pCycleTimeVal, cycleTimeValFontColor)
+        Else
+            Slipknot.sizePanelFont(pCycleTimeVal, cycleTimeValFontStyle)
         End If
 
     End Sub
@@ -343,8 +381,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pLocationLabel, locationLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pLocationLabel, locationLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pLocationLabel, locationLabelFontStyle)
         End If
 
     End Sub
@@ -353,8 +393,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pMatTypeLabel, matTypeLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pMatTypeLabel, matTypeLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pMatTypeLabel, matTypeLabelFontStyle)
         End If
 
     End Sub
@@ -363,8 +405,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pPartNameLabel, partNameLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pPartNameLabel, partNameLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pPartNameLabel, partNameLabelFontStyle)
         End If
 
     End Sub
@@ -373,8 +417,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pStdQtyLabel, stdQtyLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pStdQtyLabel, stdQtyLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pStdQtyLabel, stdQtyLabelFontStyle)
         End If
 
     End Sub
@@ -383,8 +429,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pStdQtyVal, stdQtyValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pStdQtyVal, stdQtyValFontColor)
+        Else
+            Slipknot.sizePanelFont(pStdQtyVal, stdQtyValFontStyle)
         End If
 
     End Sub
@@ -393,8 +441,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pCycleTimeLabel, cycleTimeLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pCycleTimeLabel, cycleTimeLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pCycleTimeLabel, cycleTimeLabelFontStyle)
         End If
 
     End Sub
@@ -403,8 +453,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pLocationVal, locationValColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pLocationVal, locationValFontColor)
+        Else
+            Slipknot.sizePanelFont(pLocationVal, locationValFontStyle)
         End If
 
     End Sub
@@ -413,8 +465,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pPartNoLabel, partNoLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pPartNoLabel, partNoLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pPartNoLabel, partNoLabelFontStyle)
         End If
 
     End Sub
@@ -423,8 +477,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pPreparedBy, preparedByColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pPreparedBy, preparedByFontColor)
+        Else
+            Slipknot.sizePanelFont(pPreparedBy, preparedByFontStyle)
         End If
 
     End Sub
@@ -433,8 +489,10 @@ Public Class frmBSSAssyProcessingKanbanTemplate
 
         If applyTo = 0 Then
             Slipknot.colorPanel(pIssueNoLabel, issueNoLabelColor)
-        Else
+        ElseIf applyTo = 1 Then
             Slipknot.colorPanelFont(pIssueNoLabel, issueNoLabelFontColor)
+        Else
+            Slipknot.sizePanelFont(pIssueNoLabel, issueNoLabelFontStyle)
         End If
 
     End Sub
@@ -450,12 +508,20 @@ Public Class frmBSSAssyProcessingKanbanTemplate
     End Sub
 
     Private Sub rbtnBack_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnBack.ToggleStateChanged
-
         If args.ToggleState = Enumerations.ToggleState.On Then
             applyTo = 0
-        Else
+        End If
+    End Sub
+
+    Private Sub rbtnFontColor_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnFontColor.ToggleStateChanged
+        If args.ToggleState = Enumerations.ToggleState.On Then
             applyTo = 1
         End If
+    End Sub
 
+    Private Sub rbtnFontSize_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles rbtnFontSize.ToggleStateChanged
+        If args.ToggleState = Enumerations.ToggleState.On Then
+            applyTo = 2
+        End If
     End Sub
 End Class
