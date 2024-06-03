@@ -68,13 +68,14 @@ Partial Class frmShiftReqEditor
         '
         Me.gvReq.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvReq.Name = "gvReq"
+        Me.gvReq.Padding = New System.Windows.Forms.Padding(1)
         Me.gvReq.Size = New System.Drawing.Size(1077, 481)
         Me.gvReq.TabIndex = 1
         Me.gvReq.ThemeName = "VisualStudio2012Light"
         '
         'txtSourceId
         '
-        Me.txtSourceId.Location = New System.Drawing.Point(368, 293)
+        Me.txtSourceId.Location = New System.Drawing.Point(369, 294)
         Me.txtSourceId.Name = "txtSourceId"
         Me.txtSourceId.Size = New System.Drawing.Size(53, 24)
         Me.txtSourceId.TabIndex = 3
@@ -83,7 +84,7 @@ Partial Class frmShiftReqEditor
         'dtpTo
         '
         Me.dtpTo.CalendarSize = New System.Drawing.Size(290, 320)
-        Me.dtpTo.Location = New System.Drawing.Point(597, 235)
+        Me.dtpTo.Location = New System.Drawing.Point(598, 236)
         Me.dtpTo.Name = "dtpTo"
         Me.dtpTo.Size = New System.Drawing.Size(164, 24)
         Me.dtpTo.TabIndex = 2
@@ -95,7 +96,7 @@ Partial Class frmShiftReqEditor
         'dtpFrom
         '
         Me.dtpFrom.CalendarSize = New System.Drawing.Size(290, 320)
-        Me.dtpFrom.Location = New System.Drawing.Point(427, 235)
+        Me.dtpFrom.Location = New System.Drawing.Point(428, 236)
         Me.dtpFrom.Name = "dtpFrom"
         Me.dtpFrom.Size = New System.Drawing.Size(164, 24)
         Me.dtpFrom.TabIndex = 1
@@ -106,7 +107,7 @@ Partial Class frmShiftReqEditor
         '
         'txtId
         '
-        Me.txtId.Location = New System.Drawing.Point(368, 235)
+        Me.txtId.Location = New System.Drawing.Point(369, 236)
         Me.txtId.Name = "txtId"
         Me.txtId.Size = New System.Drawing.Size(53, 24)
         Me.txtId.TabIndex = 0

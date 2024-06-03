@@ -6,6 +6,7 @@ Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.Export
 Imports Telerik.WinControls.UI
 Imports Telerik.WinControls.UI.Export
+Imports CellFormattingEventArgs = Telerik.WinControls.UI.CellFormattingEventArgs
 
 Public Class frmShiftReqEditor
 
@@ -495,20 +496,20 @@ Public Class frmShiftReqEditor
 
                     End If
 
-                    Try
+                    'Try
 
-                        'hour1 = 3600 / Convert.ToDecimal(dtAll.Rows(i).Item("fldCT")) * ((1 * (Convert.ToDecimal(dtAll.Rows(i).Item("fldOA")) / 100)))
-                        'hour2 = hour1 * fldWorkingHrs
+                    '    'hour1 = 3600 / Convert.ToDecimal(dtAll.Rows(i).Item("fldCT")) * ((1 * (Convert.ToDecimal(dtAll.Rows(i).Item("fldOA")) / 100)))
+                    '    'hour2 = hour1 * fldWorkingHrs
 
-                        'prodPlan = safetyPerWeek + demandPerModel + fldBacklog - fldInvQty
+                    '    'prodPlan = safetyPerWeek + demandPerModel + fldBacklog - fldInvQty
 
-                        'EndingStock = fldInvQty + fldBacklog - demandPerModel + prodPlan
+                    '    'EndingStock = fldInvQty + fldBacklog - demandPerModel + prodPlan
 
-                        'EQNoOfDays = EndingStock / (demandPerModel / fldReqWorkingDays)
+                    '    'EQNoOfDays = EndingStock / (demandPerModel / fldReqWorkingDays)
 
-                    Catch ex As Exception
+                    'Catch ex As Exception
 
-                    End Try
+                    'End Try
 
                     Try
 
@@ -1037,9 +1038,6 @@ Public Class frmShiftReqEditor
 
     End Function
 
-
-
-
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 
         If KillSwitch.updateShiftDatesSaved(txtId.Text) Then
@@ -1107,6 +1105,48 @@ Public Class frmShiftReqEditor
         End If
 
     End Sub
+
+    'Private Sub RadGridView1_CellFormatting(ByVal sender As Object, ByVal e As Telerik.WinControls.UI.CellFormattingEventArgs)
+    '    e.CellElement.ResetValue(LightVisualElement.DrawBorderProperty, Telerik.WinControls.ValueResetFlags.Local)
+    '    e.CellElement.ResetValue(LightVisualElement.DrawTextProperty, Telerik.WinControls.ValueResetFlags.Local)
+
+    '    If e.Column.Name = "fldLine" Then
+    '        HideBorders(e, gvReq)
+    '    End If
+    'End Sub
+
+    'Private Sub HideBorders(ByVal e As CellFormattingEventArgs, ByVal grid As RadGridView)
+    '    Dim themeName As String = grid.ElementTree.ThemeName
+
+    '    If themeName = "Desert" Then
+    '        Return
+    '    End If
+
+    '    Dim isSpecialTheme As Boolean = (themeName = "VisualStudio2012Dark") OrElse (themeName = "VisualStudio2012Light") OrElse (themeName = "Windows8")
+    '    Dim index As Integer = e.Row.ViewInfo.ChildRows.IndexOf(e.Row)
+
+    '    If index < 0 Then
+    '        Return
+    '    End If
+
+    '    Dim shouldDrawText As Boolean = True
+
+    '    If index - 1 >= 0 Then
+    '        shouldDrawText = (grid.ChildRows(index).Cells(e.ColumnIndex).Value & "") <> (grid.ChildRows(index - 1).Cells(e.ColumnIndex).Value & "")
+    '        e.CellElement.DrawText = shouldDrawText
+    '        e.CellElement.DrawBorder = shouldDrawText
+    '    End If
+
+    '    If index + 1 < grid.ChildRows.Count Then
+    '        Dim shouldRemoveBorder As Boolean = (grid.ChildRows(index).Cells(e.ColumnIndex).Value & "") = (grid.ChildRows(index + 1).Cells(e.ColumnIndex).Value & "")
+
+    '        If Not isSpecialTheme Then
+    '            e.CellElement.DrawBorder = Not shouldRemoveBorder AndAlso shouldDrawText
+    '        End If
+
+    '        e.CellElement.RowElement.DrawBorder = Not shouldRemoveBorder
+    '    End If
+    'End Sub
 
     'Private Sub gvReq_PrintCellPaint(sender As Object, e As PrintCellPaintEventArgs) Handles gvReq.PrintCellPaint
     '    If e.Row.Index >= 0 Then

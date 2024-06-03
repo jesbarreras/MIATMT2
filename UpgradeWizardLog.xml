@@ -1,0 +1,333 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/xsl" href="_UpgradeWizard_Files\UpgradeWizardLog.xslt"?>
+<log>
+  <event>Get project references.</event>
+  <event action="Analyze" type="Success" name="Assembly References" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MIA.vbproj" />
+  <event action="Analyze" type="Success" name="frmAddBOMContents.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddBOMContents.resx" />
+  <event action="Analyze" type="Success" name="frmAddCV.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddCV.resx" />
+  <event action="Analyze" type="Success" name="frmAddDemandSource.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddDemandSource.resx" />
+  <event action="Analyze" type="Success" name="frmAddItemSpecs.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddItemSpecs.resx" />
+  <event action="Analyze" type="Success" name="frmAddLCS.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddLCS.resx" />
+  <event action="Analyze" type="Success" name="frmDRAddDefects.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmDRAddDefects.resx" />
+  <event action="Analyze" type="Success" name="frmDRAddLotHeader.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmDRAddLotHeader.resx" />
+  <event action="Analyze" type="Success" name="frmDRAddManpower.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmDRAddManpower.resx" />
+  <event action="Analyze" type="Success" name="frmDRAddMonitoring.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmDRAddMonitoring.resx" />
+  <event action="Analyze" type="Success" name="frmDRAddOthDetails.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmDRAddOthDetails.resx" />
+  <event action="Analyze" type="Success" name="frmDRAddRmLot.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmDRAddRmLot.resx" />
+  <event action="Analyze" type="Success" name="Assembly References" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\App.config" />
+  <event action="Analyze" type="Success" name="Http Handlers" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\App.config" />
+  <event action="Analyze" type="Success" name="Handlers (IIS7+)" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\App.config" />
+  <event action="Analyze" type="Success" name="Config Sections" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\App.config" />
+  <event action="Analyze" type="Success" name="Render Extensions" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\App.config" />
+  <event action="Analyze" type="Success" name="Session State Providers" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\App.config" />
+  <event action="Analyze" type="Success" name="App.config" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\App.config" />
+  <event action="Analyze" type="Success" name="frmAddBSSLotNoAfterOven.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmAddBSSLotNoAfterOven.resx" />
+  <event action="Analyze" type="Success" name="frmAddProdMainProcess.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmAddProdMainProcess.resx" />
+  <event action="Analyze" type="Success" name="frmAddProdOutputGroupProc.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmAddProdOutputGroupProc.resx" />
+  <event action="Analyze" type="Success" name="frmAddRMWorkProcess.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmAddRMWorkProcess.resx" />
+  <event action="Analyze" type="Success" name="frmBSSCopyLotNo.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSCopyLotNo.resx" />
+  <event action="Analyze" type="Success" name="frmBSSDefect.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSDefect.resx" />
+  <event action="Analyze" type="Success" name="frmBSSEditRMWorkProcess.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSEditRMWorkProcess.resx" />
+  <event action="Analyze" type="Success" name="frmBSSOtherDetails.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSOtherDetails.resx" />
+  <event action="Analyze" type="Success" name="frmBSSProcessDefects.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSProcessDefects.resx" />
+  <event action="Analyze" type="Success" name="frmBSSSample.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSSample.resx" />
+  <event action="Analyze" type="Success" name="frmBSSTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmBSSTemplateAddDefect.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSTemplateAddDefect.resx" />
+  <event action="Analyze" type="Success" name="frmBSSTemplateUpdate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSTemplateUpdate.resx" />
+  <event action="Analyze" type="Success" name="frmBSSTemplateUpdateBack.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSTemplateUpdateBack.resx" />
+  <event action="Analyze" type="Success" name="frmBSSTL.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSTL.resx" />
+  <event action="Analyze" type="Success" name="frmBSSUpdateDefect.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmBSSUpdateDefect.resx" />
+  <event action="Analyze" type="Success" name="frmHourlyProdMnt.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmHourlyProdMnt.resx" />
+  <event action="Analyze" type="Success" name="frmProdOutputGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmProdOutputGroup.resx" />
+  <event action="Analyze" type="Success" name="frmProdOutputGroupProc.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmProdOutputGroupProc.resx" />
+  <event action="Analyze" type="Success" name="frmProdOutputPass.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmProdOutputPass.resx" />
+  <event action="Analyze" type="Success" name="frmRMWorkProcess.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\BSS\frmRMWorkProcess.resx" />
+  <event action="Analyze" type="Success" name="frmCopyToCTOA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\CopyToForms\frmCopyToCTOA.resx" />
+  <event action="Analyze" type="Success" name="frmCopyToLineGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\CopyToForms\frmCopyToLineGroup.resx" />
+  <event action="Analyze" type="Success" name="frmCopyToModelGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\CopyToForms\frmCopyToModelGroup.resx" />
+  <event action="Analyze" type="Success" name="frmCACostTable.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmCACostTable.resx" />
+  <event action="Analyze" type="Success" name="frmCostTableEditor.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmCostTableEditor.resx" />
+  <event action="Analyze" type="Success" name="frmDRIM.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmDRIM.resx" />
+  <event action="Analyze" type="Success" name="frmEditActual.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditActual.resx" />
+  <event action="Analyze" type="Success" name="frmEditAdditionalInfo.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditAdditionalInfo.resx" />
+  <event action="Analyze" type="Success" name="frmEditBacklog.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditBacklog.resx" />
+  <event action="Analyze" type="Success" name="frmEditBIRReference.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditBIRReference.resx" />
+  <event action="Analyze" type="Success" name="frmEditBOMItem.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditBOMItem.resx" />
+  <event action="Analyze" type="Success" name="frmEditBOMMaster.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditBOMMaster.resx" />
+  <event action="Analyze" type="Success" name="frmEditBOMSubContents.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditBOMSubContents.resx" />
+  <event action="Analyze" type="Success" name="frmEditBudget.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditBudget.resx" />
+  <event action="Analyze" type="Success" name="frmEditBusinessPartner.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditBusinessPartner.resx" />
+  <event action="Analyze" type="Success" name="frmEditCTOA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditCTOA.resx" />
+  <event action="Analyze" type="Success" name="frmEditCustomerReference.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditCustomerReference.resx" />
+  <event action="Analyze" type="Success" name="frmEditCustomerStdLeadTime.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditCustomerStdLeadTime.resx" />
+  <event action="Analyze" type="Success" name="frmEditDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditDemand.resx" />
+  <event action="Analyze" type="Success" name="frmEditHourlyProdMnt.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditHourlyProdMnt.resx" />
+  <event action="Analyze" type="Success" name="frmEditInventoryTransfer.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditInventoryTransfer.resx" />
+  <event action="Analyze" type="Success" name="frmEditInvoice.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditInvoice.resx" />
+  <event action="Analyze" type="Success" name="frmEditItemMasterData.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditItemMasterData.resx" />
+  <event action="Analyze" type="Success" name="frmEditItemPerCustomer.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditItemPerCustomer.resx" />
+  <event action="Analyze" type="Success" name="frmEditLatestDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditLatestDemand.resx" />
+  <event action="Analyze" type="Success" name="frmEditLineGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditLineGroup.resx" />
+  <event action="Analyze" type="Success" name="frmEditLineIssuance.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditLineIssuance.resx" />
+  <event action="Analyze" type="Success" name="frmEditModelGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditModelGroup.resx" />
+  <event action="Analyze" type="Success" name="frmEditProcess.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditProcess.resx" />
+  <event action="Analyze" type="Success" name="frmEditProductionOutput.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditProductionOutput.resx" />
+  <event action="Analyze" type="Success" name="frmEditPurchaseOrder.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditPurchaseOrder.resx" />
+  <event action="Analyze" type="Success" name="frmEditReqdWorkingDays.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditReqdWorkingDays.resx" />
+  <event action="Analyze" type="Success" name="frmEditWorkingDays.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmEditWorkingDays.resx" />
+  <event action="Analyze" type="Success" name="frmUpdateCustomerDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmUpdateCustomerDemand.resx" />
+  <event action="Analyze" type="Success" name="frmUpdateProdOutputGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\frmUpdateProdOutputGroup.resx" />
+  <event action="Analyze" type="Success" name="ucCTEditor.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\ucCTEditor.resx" />
+  <event action="Analyze" type="Success" name="ucCTEditorBak.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\ucCTEditorBak.resx" />
+  <event action="Analyze" type="Success" name="ucEditIMDailyReport.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\ucEditIMDailyReport.resx" />
+  <event action="Analyze" type="Success" name="ucIMEditor.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\EditForms\ucIMEditor.resx" />
+  <event action="Analyze" type="Success" name="frmAssignPalletNo.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmAssignPalletNo.resx" />
+  <event action="Analyze" type="Success" name="frmBase.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmBase.resx" />
+  <event action="Analyze" type="Success" name="frmBOMRemarks.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmBOMRemarks.resx" />
+  <event action="Analyze" type="Success" name="frmChangePassword.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmChangePassword.resx" />
+  <event action="Analyze" type="Success" name="frmClearDialog.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmClearDialog.resx" />
+  <event action="Analyze" type="Success" name="frmConfirmCode.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmConfirmCode.resx" />
+  <event action="Analyze" type="Success" name="frmConversionRate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmConversionRate.resx" />
+  <event action="Analyze" type="Success" name="frmCopyChild.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmCopyChild.resx" />
+  <event action="Analyze" type="Success" name="frmCTFormulaSettings.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmCTFormulaSettings.resx" />
+  <event action="Analyze" type="Success" name="frmGenCVBTReport.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmGenCVBTReport.resx" />
+  <event action="Analyze" type="Success" name="frmLogin.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmLogin.resx" />
+  <event action="Analyze" type="Success" name="frmManageUser.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmManageUser.resx" />
+  <event action="Analyze" type="Success" name="frmMaster.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmMaster.resx" />
+  <event action="Analyze" type="Success" name="frmMasterList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmMasterList.resx" />
+  <event action="Analyze" type="Success" name="frmProcessingFeePreset.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmProcessingFeePreset.resx" />
+  <event action="Analyze" type="Success" name="frmReport.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmReport.resx" />
+  <event action="Analyze" type="Success" name="frmReportGen.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmReportGen.resx" />
+  <event action="Analyze" type="Success" name="frmSettings.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmSettings.resx" />
+  <event action="Analyze" type="Success" name="frmSystemInfo.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmSystemInfo.resx" />
+  <event action="Analyze" type="Success" name="frmTest.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmTest.resx" />
+  <event action="Analyze" type="Success" name="frmUnitPriceForMTMH.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmUnitPriceForMTMH.resx" />
+  <event action="Analyze" type="Success" name="frmUsers.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\frmUsers.resx" />
+  <event action="Analyze" type="Success" name="frmHistoryActual.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\HistoryForms\frmHistoryActual.resx" />
+  <event action="Analyze" type="Success" name="frmHistoryAllBacklogs.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\HistoryForms\frmHistoryAllBacklogs.resx" />
+  <event action="Analyze" type="Success" name="frmHistoryAllServedPO.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\HistoryForms\frmHistoryAllServedPO.resx" />
+  <event action="Analyze" type="Success" name="frmHistoryBacklog.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\HistoryForms\frmHistoryBacklog.resx" />
+  <event action="Analyze" type="Success" name="frmHistoryBudget.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\HistoryForms\frmHistoryBudget.resx" />
+  <event action="Analyze" type="Success" name="frmHistoryCustomerStdLeadTime.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\HistoryForms\frmHistoryCustomerStdLeadTime.resx" />
+  <event action="Analyze" type="Success" name="frmHistoryDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\HistoryForms\frmHistoryDemand.resx" />
+  <event action="Analyze" type="Success" name="frmHistoryLatestDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\HistoryForms\frmHistoryLatestDemand.resx" />
+  <event action="Analyze" type="Success" name="frmHistoryPurchaseOrder.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\HistoryForms\frmHistoryPurchaseOrder.resx" />
+  <event action="Analyze" type="Success" name="frmHistoryServedPO.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\HistoryForms\frmHistoryServedPO.resx" />
+  <event action="Analyze" type="Success" name="frmImportActual.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportActual.resx" />
+  <event action="Analyze" type="Success" name="frmImportAdditionalInfo.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportAdditionalInfo.resx" />
+  <event action="Analyze" type="Success" name="frmImportBacklog.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportBacklog.resx" />
+  <event action="Analyze" type="Success" name="frmImportBOMMaster.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportBOMMaster.resx" />
+  <event action="Analyze" type="Success" name="frmImportBudget.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportBudget.resx" />
+  <event action="Analyze" type="Success" name="frmImportCostTable.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportCostTable.resx" />
+  <event action="Analyze" type="Success" name="frmImportCountingReference.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportCountingReference.resx" />
+  <event action="Analyze" type="Success" name="frmImportCTOA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportCTOA.resx" />
+  <event action="Analyze" type="Success" name="frmImportCustomerDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportCustomerDemand.resx" />
+  <event action="Analyze" type="Success" name="frmImportDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportDemand.resx" />
+  <event action="Analyze" type="Success" name="frmImportInventoryPerLine.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportInventoryPerLine.resx" />
+  <event action="Analyze" type="Success" name="frmImportInventoryPerWarehouse.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportInventoryPerWarehouse.resx" />
+  <event action="Analyze" type="Success" name="frmImportItemCodeHistory.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportItemCodeHistory.resx" />
+  <event action="Analyze" type="Success" name="frmImportItemCost.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportItemCost.resx" />
+  <event action="Analyze" type="Success" name="frmImportItemMaster.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportItemMaster.resx" />
+  <event action="Analyze" type="Success" name="frmImportItemPerCustomer.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportItemPerCustomer.resx" />
+  <event action="Analyze" type="Success" name="frmImportItemPerModel.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportItemPerModel.resx" />
+  <event action="Analyze" type="Success" name="frmImportItemPerProcess.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportItemPerProcess.resx" />
+  <event action="Analyze" type="Success" name="frmImportItemSpecs.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportItemSpecs.resx" />
+  <event action="Analyze" type="Success" name="frmImportJournalEntry.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportJournalEntry.resx" />
+  <event action="Analyze" type="Success" name="frmImportLatestDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportLatestDemand.resx" />
+  <event action="Analyze" type="Success" name="frmImportLineGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportLineGroup.resx" />
+  <event action="Analyze" type="Success" name="frmImportLinePerWarehouse.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportLinePerWarehouse.resx" />
+  <event action="Analyze" type="Success" name="frmImportMaterialPrice.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportMaterialPrice.resx" />
+  <event action="Analyze" type="Success" name="frmImportModelGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportModelGroup.resx" />
+  <event action="Analyze" type="Success" name="frmImportPriceSource.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportPriceSource.resx" />
+  <event action="Analyze" type="Success" name="frmImportPurchaseOrder.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportPurchaseOrder.resx" />
+  <event action="Analyze" type="Success" name="frmImportRMPerProcess.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportRMPerProcess.resx" />
+  <event action="Analyze" type="Success" name="frmImportRMPriceList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportRMPriceList.resx" />
+  <event action="Analyze" type="Success" name="frmImportServedPO.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportServedPO.resx" />
+  <event action="Analyze" type="Success" name="frmImportWarehousing.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ImportForms\frmImportWarehousing.resx" />
+  <event action="Analyze" type="Success" name="frmAddFGKanbanRecord.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\frmAddFGKanbanRecord.resx" />
+  <event action="Analyze" type="Success" name="frmBSSAssyProcessingKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\frmBSSAssyProcessingKanban.resx" />
+  <event action="Analyze" type="Success" name="frmFFCKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\frmFFCKanban.resx" />
+  <event action="Analyze" type="Success" name="frmFGKanbanCreator.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\frmFGKanbanCreator.resx" />
+  <event action="Analyze" type="Success" name="frmFGKanbanReportViewer.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\frmFGKanbanReportViewer.resx" />
+  <event action="Analyze" type="Success" name="frmIMHorizontalProcessingKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\frmIMHorizontalProcessingKanban.resx" />
+  <event action="Analyze" type="Success" name="frmIMMachineLabel.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\frmIMMachineLabel.resx" />
+  <event action="Analyze" type="Success" name="frmIMVerticalProcessingKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\frmIMVerticalProcessingKanban.resx" />
+  <event action="Analyze" type="Success" name="frmResinInfo.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\frmResinInfo.resx" />
+  <event action="Analyze" type="Success" name="frmResinWithdrawalKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\frmResinWithdrawalKanban.resx" />
+  <event action="Analyze" type="Success" name="frmBSSAssyProcessingKanbanTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\Templates\frmBSSAssyProcessingKanbanTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmIMHorizontalProcessingKanbanTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\Templates\frmIMHorizontalProcessingKanbanTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmIMMachineLabelTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\Templates\frmIMMachineLabelTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmIMVerticalProcessingKanbanTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\Templates\frmIMVerticalProcessingKanbanTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmResinInfoLabelTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\Templates\frmResinInfoLabelTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmResinWithdrawalTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\Templates\frmResinWithdrawalTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmTemplates.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Label Maker\Templates\frmTemplates.resx" />
+  <event action="Analyze" type="Success" name="frmAdditionalInfo.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmAdditionalInfo.resx" />
+  <event action="Analyze" type="Success" name="frmBIRReference.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmBIRReference.resx" />
+  <event action="Analyze" type="Success" name="frmBOMMaster.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmBOMMaster.resx" />
+  <event action="Analyze" type="Success" name="frmBusinessPartners.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmBusinessPartners.resx" />
+  <event action="Analyze" type="Success" name="frmCalendarDaysCount.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmCalendarDaysCount.resx" />
+  <event action="Analyze" type="Success" name="frmCostTableUpdating.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmCostTableUpdating.resx" />
+  <event action="Analyze" type="Success" name="frmCustomerItemMaster.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmCustomerItemMaster.resx" />
+  <event action="Analyze" type="Success" name="frmCustomerReference.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmCustomerReference.resx" />
+  <event action="Analyze" type="Success" name="frmCustomerStdLeadTime.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmCustomerStdLeadTime.resx" />
+  <event action="Analyze" type="Success" name="frmGLAccounts.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmGLAccounts.resx" />
+  <event action="Analyze" type="Success" name="frmItemCodeHistory.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmItemCodeHistory.resx" />
+  <event action="Analyze" type="Success" name="frmItemCost.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmItemCost.resx" />
+  <event action="Analyze" type="Success" name="frmItemMasterData.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmItemMasterData.resx" />
+  <event action="Analyze" type="Success" name="frmItemPerModel.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmItemPerModel.resx" />
+  <event action="Analyze" type="Success" name="frmJournalEntry.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmJournalEntry.resx" />
+  <event action="Analyze" type="Success" name="frmLineGroupSharing.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmLineGroupSharing.resx" />
+  <event action="Analyze" type="Success" name="frmLinePerWarehouse.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmLinePerWarehouse.resx" />
+  <event action="Analyze" type="Success" name="frmMaterialPriceList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmMaterialPriceList.resx" />
+  <event action="Analyze" type="Success" name="frmProcessAllocation.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmProcessAllocation.resx" />
+  <event action="Analyze" type="Success" name="frmProcessComPerProcess.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmProcessComPerProcess.resx" />
+  <event action="Analyze" type="Success" name="frmProcessPerItem.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmProcessPerItem.resx" />
+  <event action="Analyze" type="Success" name="frmProcessPerRM.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmProcessPerRM.resx" />
+  <event action="Analyze" type="Success" name="frmQRReg.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmQRReg.resx" />
+  <event action="Analyze" type="Success" name="frmRMPriceList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmRMPriceList.resx" />
+  <event action="Analyze" type="Success" name="frmWarehousing.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\frmWarehousing.resx" />
+  <event action="Analyze" type="Success" name="frmActivity.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmActivity.resx" />
+  <event action="Analyze" type="Success" name="frmCategoryList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmCategoryList.resx" />
+  <event action="Analyze" type="Success" name="frmCustomerList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmCustomerList.resx" />
+  <event action="Analyze" type="Success" name="frmLineList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmLineList.resx" />
+  <event action="Analyze" type="Success" name="frmMachineList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmMachineList.resx" />
+  <event action="Analyze" type="Success" name="frmMakerList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmMakerList.resx" />
+  <event action="Analyze" type="Success" name="frmModelList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmModelList.resx" />
+  <event action="Analyze" type="Success" name="frmOutputType.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmOutputType.resx" />
+  <event action="Analyze" type="Success" name="frmProcessComponentList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmProcessComponentList.resx" />
+  <event action="Analyze" type="Success" name="frmProcessList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmProcessList.resx" />
+  <event action="Analyze" type="Success" name="frmShiftList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmShiftList.resx" />
+  <event action="Analyze" type="Success" name="frmTypeOfAmount.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmTypeOfAmount.resx" />
+  <event action="Analyze" type="Success" name="frmTypeOfEntry.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmTypeOfEntry.resx" />
+  <event action="Analyze" type="Success" name="frmUOMList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmUOMList.resx" />
+  <event action="Analyze" type="Success" name="frmWarehouseCodeList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MasterDataForms\MasterReferenceForms\frmWarehouseCodeList.resx" />
+  <event action="Analyze" type="Success" name="frmCapacityPlanning.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\CapacityForecast\CapacityPlan\frmCapacityPlanning.resx" />
+  <event action="Analyze" type="Success" name="ucCTOA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\CapacityForecast\ucCTOA.resx" />
+  <event action="Analyze" type="Success" name="ucLineGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\CapacityForecast\ucLineGroup.resx" />
+  <event action="Analyze" type="Success" name="ucModelCapacity.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\CapacityForecast\ucModelCapacity.resx" />
+  <event action="Analyze" type="Success" name="ucModelGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\CapacityForecast\ucModelGroup.resx" />
+  <event action="Analyze" type="Success" name="ucWorkingDays.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\CapacityForecast\ucWorkingDays.resx" />
+  <event action="Analyze" type="Success" name="frmAddDemandGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmAddDemandGroup.resx" />
+  <event action="Analyze" type="Success" name="frmAndonEdit.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmAndonEdit.resx" />
+  <event action="Analyze" type="Success" name="frmAndonReport.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmAndonReport.resx" />
+  <event action="Analyze" type="Success" name="frmAndonViewReport.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmAndonViewReport.resx" />
+  <event action="Analyze" type="Success" name="frmBOMContents.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmBOMContents.resx" />
+  <event action="Analyze" type="Success" name="frmBOMDetails.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmBOMDetails.resx" />
+  <event action="Analyze" type="Success" name="frmBOMProvider.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmBOMProvider.resx" />
+  <event action="Analyze" type="Success" name="frmBudgetAmount.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmBudgetAmount.resx" />
+  <event action="Analyze" type="Success" name="frmBudgetDemandSource.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmBudgetDemandSource.resx" />
+  <event action="Analyze" type="Success" name="frmCapacityForecast.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmCapacityForecast.resx" />
+  <event action="Analyze" type="Success" name="frmCheckVoucher.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmCheckVoucher.resx" />
+  <event action="Analyze" type="Success" name="frmCosting.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmCosting.resx" />
+  <event action="Analyze" type="Success" name="frmCostTable.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmCostTable.resx" />
+  <event action="Analyze" type="Success" name="frmCountingReference.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmCountingReference.resx" />
+  <event action="Analyze" type="Success" name="frmCustomerDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmCustomerDemand.resx" />
+  <event action="Analyze" type="Success" name="frmDemandGroup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmDemandGroup.resx" />
+  <event action="Analyze" type="Success" name="frmDRH.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmDRH.resx" />
+  <event action="Analyze" type="Success" name="frmEKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmEKanban.resx" />
+  <event action="Analyze" type="Success" name="frmInventoryMonitoring.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmInventoryMonitoring.resx" />
+  <event action="Analyze" type="Success" name="frmInventoryTransfer.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmInventoryTransfer.resx" />
+  <event action="Analyze" type="Success" name="frmInvoice.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmInvoice.resx" />
+  <event action="Analyze" type="Success" name="frmKanbanCreator.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmKanbanCreator.resx" />
+  <event action="Analyze" type="Success" name="frmLCSCreator.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmLCSCreator.resx" />
+  <event action="Analyze" type="Success" name="frmLineInitialSetup.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmLineInitialSetup.resx" />
+  <event action="Analyze" type="Success" name="frmLineIssuance.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmLineIssuance.resx" />
+  <event action="Analyze" type="Success" name="frmLongTermForecast2.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmLongTermForecast2.resx" />
+  <event action="Analyze" type="Success" name="frmLotControlTemplates.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmLotControlTemplates.resx" />
+  <event action="Analyze" type="Success" name="frmModelGroupAssignment.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmModelGroupAssignment.resx" />
+  <event action="Analyze" type="Success" name="frmPackingListD.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmPackingListD.resx" />
+  <event action="Analyze" type="Success" name="frmPackingListH.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmPackingListH.resx" />
+  <event action="Analyze" type="Success" name="frmPriceSource.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmPriceSource.resx" />
+  <event action="Analyze" type="Success" name="frmProductionOutput.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmProductionOutput.resx" />
+  <event action="Analyze" type="Success" name="frmShiftReqEditor.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmShiftReqEditor.resx" />
+  <event action="Analyze" type="Success" name="frmShipmentCalendar.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmShipmentCalendar.resx" />
+  <event action="Analyze" type="Success" name="frmShipReq.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmShipReq.resx" />
+  <event action="Analyze" type="Success" name="frmSubContents.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\frmSubContents.resx" />
+  <event action="Analyze" type="Success" name="frmAddPL.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Invoice\frmAddPL.resx" />
+  <event action="Analyze" type="Success" name="frmCreateInvoice.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Invoice\frmCreateInvoice.resx" />
+  <event action="Analyze" type="Success" name="frmUploadInvoiceItem.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Invoice\frmUploadInvoiceItem.resx" />
+  <event action="Analyze" type="Success" name="frmViewInvoiceItem.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Invoice\frmViewInvoiceItem.resx" />
+  <event action="Analyze" type="Success" name="frmRptSalesInvoice.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Invoice\Report\frmRptSalesInvoice.resx" />
+  <event action="Analyze" type="Success" name="frmRptSalesInvoiceSummary.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Invoice\Report\frmRptSalesInvoiceSummary.resx" />
+  <event action="Analyze" type="Success" name="frmRptSalesReport.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Invoice\Report\frmRptSalesReport.resx" />
+  <event action="Analyze" type="Success" name="frmSalesInvoiceReportSelector.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Invoice\Report\frmSalesInvoiceReportSelector.resx" />
+  <event action="Analyze" type="Success" name="frmBudgetReportSelector.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmBudgetReportSelector.resx" />
+  <event action="Analyze" type="Success" name="frmDemandPOMonitoringSelector.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmDemandPOMonitoringSelector.resx" />
+  <event action="Analyze" type="Success" name="frmDemandReportSelector.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmDemandReportSelector.resx" />
+  <event action="Analyze" type="Success" name="frmLatestDemandReportSelector.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmLatestDemandReportSelector.resx" />
+  <event action="Analyze" type="Success" name="frmRptBookDemandComparison.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptBookDemandComparison.resx" />
+  <event action="Analyze" type="Success" name="frmRptBookLatestDemandPerCustomer.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptBookLatestDemandPerCustomer.resx" />
+  <event action="Analyze" type="Success" name="frmRptBudgetAllCustomer.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetAllCustomer.resx" />
+  <event action="Analyze" type="Success" name="frmRptBudgetETDFEAP.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetETDFEAP.resx" />
+  <event action="Analyze" type="Success" name="frmRptBudgetPerCustomer.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetPerCustomer.resx" />
+  <event action="Analyze" type="Success" name="frmRptBudgetPerModel.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetPerModel.resx" />
+  <event action="Analyze" type="Success" name="frmRptDemandComparison.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptDemandComparison.resx" />
+  <event action="Analyze" type="Success" name="frmRptDemandComparisonPageView.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptDemandComparisonPageView.resx" />
+  <event action="Analyze" type="Success" name="frmRptDemandETDFEAP.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptDemandETDFEAP.resx" />
+  <event action="Analyze" type="Success" name="frmRptForecastVsLatestDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptForecastVsLatestDemand.resx" />
+  <event action="Analyze" type="Success" name="frmRptLatestDemandCustPageView.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandCustPageView.resx" />
+  <event action="Analyze" type="Success" name="frmRptLatestDemandForecast.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandForecast.resx" />
+  <event action="Analyze" type="Success" name="frmRptLatestDemandPerCustomer.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandPerCustomer.resx" />
+  <event action="Analyze" type="Success" name="frmRptPurchaseOrder.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ReportSelector\frmRptPurchaseOrder.resx" />
+  <event action="Analyze" type="Success" name="frmActualUploaderTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\Template\frmActualUploaderTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmLatestDemandUploaderTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\Template\frmLatestDemandUploaderTemplate.resx" />
+  <event action="Analyze" type="Success" name="ucActual.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ucActual.resx" />
+  <event action="Analyze" type="Success" name="ucBudget.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ucBudget.resx" />
+  <event action="Analyze" type="Success" name="ucDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ucDemand.resx" />
+  <event action="Analyze" type="Success" name="ucLatestDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ucLatestDemand.resx" />
+  <event action="Analyze" type="Success" name="ucPurchaseOrder.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\LongTermForecast\ucPurchaseOrder.resx" />
+  <event action="Analyze" type="Success" name="fldAssemblyDowntimeMain.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\fldAssemblyDowntimeMain.resx" />
+  <event action="Analyze" type="Success" name="frmAssemblyDownTime.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\frmAssemblyDownTime.resx" />
+  <event action="Analyze" type="Success" name="frmDailyReportData.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\frmDailyReportData.resx" />
+  <event action="Analyze" type="Success" name="frmEditLineTimePart.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\frmEditLineTimePart.resx" />
+  <event action="Analyze" type="Success" name="frmManpowerTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\frmManpowerTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmProdDailyReportSRC.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\frmProdDailyReportSRC.resx" />
+  <event action="Analyze" type="Success" name="frmRawMatsWPTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\frmRawMatsWPTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmSRCAssyTemplate.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\frmSRCAssyTemplate.resx" />
+  <event action="Analyze" type="Success" name="frmSRCDailyReportViewer.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\frmSRCDailyReportViewer.resx" />
+  <event action="Analyze" type="Success" name="ucAssyLineEff.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\ucDailyRep\ucAssyLineEff.resx" />
+  <event action="Analyze" type="Success" name="ucDailyHourlyQuality.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\ucDailyRep\ucDailyHourlyQuality.resx" />
+  <event action="Analyze" type="Success" name="ucDailyManpower.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\ucDailyRep\ucDailyManpower.resx" />
+  <event action="Analyze" type="Success" name="ucDailyOtherDetails.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\ucDailyRep\ucDailyOtherDetails.resx" />
+  <event action="Analyze" type="Success" name="ucDailyRawMats.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\ucDailyRep\ucDailyRawMats.resx" />
+  <event action="Analyze" type="Success" name="ucDailySRCAssy.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\ucDailyRep\ucDailySRCAssy.resx" />
+  <event action="Analyze" type="Success" name="ucSRCInProcDefects.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\ucDailyRep\ucSRCInProcDefects.resx" />
+  <event action="Analyze" type="Success" name="ucFWManpower.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ModuleForms\Production Daily Report\ucFWManpower.resx" />
+  <event action="Analyze" type="Success" name="Resources.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\My Project\Resources.resx" />
+  <event action="Analyze" type="Success" name="Assembly References" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\packages.config" />
+  <event action="Analyze" type="Success" name="Http Handlers" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\packages.config" />
+  <event action="Analyze" type="Success" name="Handlers (IIS7+)" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\packages.config" />
+  <event action="Analyze" type="Success" name="Config Sections" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\packages.config" />
+  <event action="Analyze" type="Success" name="Render Extensions" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\packages.config" />
+  <event action="Analyze" type="Success" name="Session State Providers" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\packages.config" />
+  <event action="Analyze" type="Success" name="packages.config" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\packages.config" />
+  <event action="Analyze" type="Success" name="frmRptModelCapacityTest.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\PreviewForms\frmRptModelCapacityTest.resx" />
+  <event action="Analyze" type="Success" name="frmCapacityPlanningPreview.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ReportGenerators\frmCapacityPlanningPreview.resx" />
+  <event action="Analyze" type="Success" name="frmGenProdInvOnHandSummaryRep.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ReportGenerators\frmGenProdInvOnHandSummaryRep.resx" />
+  <event action="Analyze" type="Success" name="frmMonthYearSelection.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ReportGenerators\frmMonthYearSelection.resx" />
+  <event action="Analyze" type="Success" name="frmReportCustDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ReportGenerators\frmReportCustDemand.resx" />
+  <event action="Analyze" type="Success" name="rptBSSAssyProcessingkanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptBSSAssyProcessingkanban.resx" />
+  <event action="Analyze" type="Success" name="rptBSSKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptBSSKanban.resx" />
+  <event action="Analyze" type="Success" name="rptFFCKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptFFCKanban.resx" />
+  <event action="Analyze" type="Success" name="rptFGKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptFGKanban.resx" />
+  <event action="Analyze" type="Success" name="rptIMHorizontalProcessingkanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptIMHorizontalProcessingkanban.resx" />
+  <event action="Analyze" type="Success" name="rptIMMachineLabel.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptIMMachineLabel.resx" />
+  <event action="Analyze" type="Success" name="rptIMVerticalProcessingkanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptIMVerticalProcessingkanban.resx" />
+  <event action="Analyze" type="Success" name="rptLot2.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptLot2.resx" />
+  <event action="Analyze" type="Success" name="rptLot3.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptLot3.resx" />
+  <event action="Analyze" type="Success" name="rptLotExport.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptLotExport.resx" />
+  <event action="Analyze" type="Success" name="rptResinInfoLabel.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptResinInfoLabel.resx" />
+  <event action="Analyze" type="Success" name="rptResinMatWithdrawKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptResinMatWithdrawKanban.resx" />
+  <event action="Analyze" type="Success" name="rptTPOKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptTPOKanban.resx" />
+  <event action="Analyze" type="Success" name="ucEditIMDailyReport1.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ucEditIMDailyReport1.resx" />
+  <event action="Analyze" type="Success" name="ucEditIMDailyReport2.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ucEditIMDailyReport2.resx" />
+  <event action="Analyze" type="Success" name="ucIMDailyReport1.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ucIMDailyReport1.resx" />
+  <event action="Analyze" type="Success" name="ucTest.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ucTest.resx" />
+  <event action="Analyze" type="Success" name="frmUpdateActual.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\UpdateForms\frmUpdateActual.resx" />
+  <event action="Analyze" type="Success" name="MIA" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MIA.vbproj" />
+  <event action="Analyze" type="Success" name="MIA" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\MIA.sln" />
+  <event action="Backup" type="Success" name="MIA" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MIA.vbproj" />
+  <event action="Upgrade" type="Success" name="Assembly References" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MIA.vbproj" />
+  <event action="Upgrade" type="Success" name="MIA" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MIA.vbproj" />
+  <event action="Upgrade" type="Success" name="MIA" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\MIA.sln" />
+</log>
