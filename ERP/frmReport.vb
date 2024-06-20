@@ -137,7 +137,19 @@ Public Class FrmReport
 
         Else
 
-            ReportViewer1.ReportEngineConnection = New Telerik.ReportViewer.Common.ReportServerConnectionInfo("https://repsrv.furukawa.com.ph", "reportViewer", "WebSlinger15", 10000).ConnectionString
+            Dim reportServerURI As String = Nothing
+            Dim reportServerUser As String = Nothing
+            Dim reportServerPwd As String = Nothing
+
+            Dim settings As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblSettings")
+
+            If settings IsNot Nothing Then
+                reportServerURI = Convert.ToString(settings.Item("fldReportServerHost"))
+                reportServerUser = Convert.ToString(settings.Item("fldReportServerUser"))
+                reportServerPwd = Convert.ToString(settings.Item("fldReportServerPwd"))
+            End If
+
+            ReportViewer1.ReportEngineConnection = New Telerik.ReportViewer.Common.ReportServerConnectionInfo(reportServerURI, reportServerUser, reportServerPwd, 10000).ConnectionString
 
             Select Case reportType
                 Case 0

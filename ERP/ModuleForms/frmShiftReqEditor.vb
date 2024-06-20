@@ -953,6 +953,16 @@ Public Class frmShiftReqEditor
             gvReq.CurrentRow.Cells("fldEndingStock" & groupNo).Value = Math.Truncate(EndingStock)
 
             Try
+
+                If gvReq.CurrentColumn.FieldName <> "fldInventory1" Then
+                    gvReq.CurrentRow.Cells("fldInventory" & groupNo).Value = gvReq.CurrentRow.Cells("fldEndingStock" & groupNo - 1).Value
+                End If
+
+            Catch ex As Exception
+
+            End Try
+
+            Try
                 actualGroup = Convert.ToInt32(gvReq.CurrentRow.Cells("fldActualGroup" & groupNo).Value)
             Catch ex As Exception
 
