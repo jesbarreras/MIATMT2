@@ -116,6 +116,9 @@
     <Reference Include="BouncyCastle.Crypto, Version=1.8.5.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
       <HintPath>..\packages\BouncyCastle.1.8.5\lib\BouncyCastle.Crypto.dll</HintPath>
     </Reference>
+    <Reference Include="ClosedXML">
+      <HintPath>..\..\..\Jax System\MIA LATEST\ERP\bin\Debug\ClosedXML.dll</HintPath>
+    </Reference>
     <Reference Include="FEAPNS, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\MIA References\ERP\bin\Release\FEAPNS.dll</HintPath>
@@ -337,6 +340,7 @@
       <HintPath>..\lib\RCWF\2024.2.514.462\Telerik.WinControls.Themes.Office2013Light.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="Telerik.WinControls.Themes.TelerikMetroBlue, Version=2024.2.514.462, Culture=neutral, PublicKeyToken=5bb2a467cbec794e, processorArchitecture=MSIL" />
     <Reference Include="Telerik.WinControls.Themes.VisualStudio2012Dark, Version=2024.2.514.462, Culture=neutral, PublicKeyToken=5bb2a467cbec794e, processorArchitecture=MSIL">
       <HintPath>..\lib\RCWF\2024.2.514.462\Telerik.WinControls.Themes.VisualStudio2012Dark.dll</HintPath>
       <Private>True</Private>
@@ -1677,6 +1681,12 @@
     <Compile Include="ModuleForms\Production Daily Report\frmDailyReportData.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmDocsInfo.designer.vb">
+      <DependentUpon>frmDocsInfo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmDocsInfo.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmEditLineTimePart.designer.vb">
       <DependentUpon>frmEditLineTimePart.vb</DependentUpon>
     </Compile>
@@ -1701,6 +1711,24 @@
     <Compile Include="ModuleForms\Production Daily Report\frmRawMatsWPTemplate.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmReworkingAssy.designer.vb">
+      <DependentUpon>frmReworkingAssy.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmReworkingAssy.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmReworkingData.designer.vb">
+      <DependentUpon>frmReworkingData.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmReworkingData.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmSRCAssyReportSelector.designer.vb">
+      <DependentUpon>frmSRCAssyReportSelector.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmSRCAssyReportSelector.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmSRCAssyTemplate.designer.vb">
       <DependentUpon>frmSRCAssyTemplate.vb</DependentUpon>
     </Compile>
@@ -1713,6 +1741,33 @@
     <Compile Include="ModuleForms\Production Daily Report\frmSRCDailyReportViewer.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmSRCReportSelectorSeparate.designer.vb">
+      <DependentUpon>frmSRCReportSelectorSeparate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmSRCReportSelectorSeparate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmSyncSRC.designer.vb">
+      <DependentUpon>frmSyncSRC.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmSyncSRC.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\Kurumi.vb" />
+    <Compile Include="ModuleForms\Production Daily Report\Mio.vb" />
+    <Compile Include="ModuleForms\Production Daily Report\New Assy\frmSRCDailyReportNew.designer.vb">
+      <DependentUpon>frmSRCDailyReportNew.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\New Assy\frmSRCDailyReportNew.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\New Assy\frmSRCDailyReportNewV2.designer.vb">
+      <DependentUpon>frmSRCDailyReportNewV2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\New Assy\frmSRCDailyReportNewV2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\Tohka.vb" />
     <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucAssyLineEff.designer.vb">
       <DependentUpon>ucAssyLineEff.vb</DependentUpon>
     </Compile>
@@ -1761,6 +1816,7 @@
     <Compile Include="ModuleForms\Production Daily Report\ucFWManpower.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\Zeta.vb" />
     <Compile Include="ReportGenerators\frmCapacityPlanningPreview.designer.vb">
       <DependentUpon>frmCapacityPlanningPreview.vb</DependentUpon>
     </Compile>
@@ -2919,6 +2975,9 @@
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmDailyReportData.resx">
       <DependentUpon>frmDailyReportData.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmDocsInfo.resx">
+      <DependentUpon>frmDocsInfo.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmEditLineTimePart.resx">
       <DependentUpon>frmEditLineTimePart.vb</DependentUpon>
     </EmbeddedResource>
@@ -2931,11 +2990,32 @@
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmRawMatsWPTemplate.resx">
       <DependentUpon>frmRawMatsWPTemplate.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmReworkingAssy.resx">
+      <DependentUpon>frmReworkingAssy.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmReworkingData.resx">
+      <DependentUpon>frmReworkingData.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSRCAssyReportSelector.resx">
+      <DependentUpon>frmSRCAssyReportSelector.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSRCAssyTemplate.resx">
       <DependentUpon>frmSRCAssyTemplate.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSRCDailyReportViewer.resx">
       <DependentUpon>frmSRCDailyReportViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSRCReportSelectorSeparate.resx">
+      <DependentUpon>frmSRCReportSelectorSeparate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSyncSRC.resx">
+      <DependentUpon>frmSyncSRC.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\New Assy\frmSRCDailyReportNew.resx">
+      <DependentUpon>frmSRCDailyReportNew.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\New Assy\frmSRCDailyReportNewV2.resx">
+      <DependentUpon>frmSRCDailyReportNewV2.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\ucAssyLineEff.resx">
       <DependentUpon>ucAssyLineEff.vb</DependentUpon>

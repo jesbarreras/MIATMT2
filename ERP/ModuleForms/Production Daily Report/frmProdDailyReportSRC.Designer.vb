@@ -41,6 +41,7 @@ Partial Class FrmProdDailyReportSRC
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmProdDailyReportSRC))
         Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.panelMore = New Telerik.WinControls.UI.RadPanel()
+        Me.btnHelp = New Telerik.WinControls.UI.RadButton()
         Me.spnLine = New Telerik.WinControls.UI.RadSpinEditor()
         Me.spnGroup = New Telerik.WinControls.UI.RadSpinEditor()
         Me.ddModel = New Telerik.WinControls.UI.RadDropDownList()
@@ -53,24 +54,34 @@ Partial Class FrmProdDailyReportSRC
         Me.lblTo = New Telerik.WinControls.UI.RadLabel()
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
-        Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.Nyani = New Telerik.WinControls.UI.CommandBarStripElement()
         Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbAdd = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbDailyReport = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbUploadDaily = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDownTime = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbRework = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.cbbReport = New Telerik.WinControls.UI.CommandBarButton()
+        Me.ccbOffTemp = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbInfo = New Telerik.WinControls.UI.CommandBarButton()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
+        Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
+        Me.Office2007BlackTheme1 = New Telerik.WinControls.Themes.Office2007BlackTheme()
+        Me.RadProgressBar1 = New Telerik.WinControls.UI.RadProgressBar()
+        Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
+        Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         Me.cbTeamLeader = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbDefectTemplate = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbProcessDefect = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbTemplate = New Telerik.WinControls.UI.CommandBarButton()
         CType(Me.panelMore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.panelMore.SuspendLayout()
+        CType(Me.btnHelp, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.spnLine, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.spnGroup, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ddModel, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -84,6 +95,9 @@ Partial Class FrmProdDailyReportSRC
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadProgressBar1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.RadPanel1.SuspendLayout()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -91,6 +105,7 @@ Partial Class FrmProdDailyReportSRC
         '
         Me.panelMore.AutoScroll = True
         Me.panelMore.BackColor = System.Drawing.Color.LightGray
+        Me.panelMore.Controls.Add(Me.btnHelp)
         Me.panelMore.Controls.Add(Me.spnLine)
         Me.panelMore.Controls.Add(Me.spnGroup)
         Me.panelMore.Controls.Add(Me.ddModel)
@@ -104,9 +119,20 @@ Partial Class FrmProdDailyReportSRC
         Me.panelMore.Dock = System.Windows.Forms.DockStyle.Top
         Me.panelMore.Location = New System.Drawing.Point(0, 0)
         Me.panelMore.Name = "panelMore"
-        Me.panelMore.Size = New System.Drawing.Size(720, 90)
+        Me.panelMore.Size = New System.Drawing.Size(1355, 90)
         Me.panelMore.TabIndex = 9
         Me.panelMore.ThemeName = "Office2007Black"
+        '
+        'btnHelp
+        '
+        Me.btnHelp.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnHelp.Location = New System.Drawing.Point(1318, 6)
+        Me.btnHelp.Name = "btnHelp"
+        Me.btnHelp.Size = New System.Drawing.Size(33, 24)
+        Me.btnHelp.TabIndex = 122
+        Me.btnHelp.Text = "?"
+        Me.btnHelp.ThemeName = "Office2007Black"
+        Me.btnHelp.Visible = False
         '
         'spnLine
         '
@@ -114,6 +140,7 @@ Partial Class FrmProdDailyReportSRC
         Me.spnLine.Name = "spnLine"
         Me.spnLine.Size = New System.Drawing.Size(254, 20)
         Me.spnLine.TabIndex = 2
+        Me.spnLine.ThemeName = "Office2007Black"
         '
         'spnGroup
         '
@@ -121,6 +148,7 @@ Partial Class FrmProdDailyReportSRC
         Me.spnGroup.Name = "spnGroup"
         Me.spnGroup.Size = New System.Drawing.Size(254, 20)
         Me.spnGroup.TabIndex = 5
+        Me.spnGroup.ThemeName = "Office2007Black"
         '
         'ddModel
         '
@@ -151,14 +179,16 @@ Partial Class FrmProdDailyReportSRC
         Me.ddModel.Name = "ddModel"
         Me.ddModel.Size = New System.Drawing.Size(254, 20)
         Me.ddModel.TabIndex = 1
+        Me.ddModel.ThemeName = "Office2007Black"
         '
         'ddShift
         '
         Me.ddShift.DropDownAnimationEnabled = True
+        Me.ddShift.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem12.Text = "6AM-2PM(1st Shift)"
         RadListDataItem13.Text = "6AM-6PM"
         RadListDataItem14.Text = "2PM-10PM(2nd Shift)"
-        RadListDataItem15.Text = "6PM - 6AM"
+        RadListDataItem15.Text = "6PM-6AM"
         RadListDataItem16.Text = "10PM-6AM(3rd Shift)"
         Me.ddShift.Items.Add(RadListDataItem12)
         Me.ddShift.Items.Add(RadListDataItem13)
@@ -169,9 +199,11 @@ Partial Class FrmProdDailyReportSRC
         Me.ddShift.Name = "ddShift"
         Me.ddShift.Size = New System.Drawing.Size(254, 20)
         Me.ddShift.TabIndex = 4
+        Me.ddShift.ThemeName = "Office2007Black"
         '
         'RadLabel1
         '
+        Me.RadLabel1.ForeColor = System.Drawing.Color.Black
         Me.RadLabel1.Location = New System.Drawing.Point(398, 32)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(40, 18)
@@ -180,6 +212,7 @@ Partial Class FrmProdDailyReportSRC
         '
         'RadLabel20
         '
+        Me.RadLabel20.ForeColor = System.Drawing.Color.Black
         Me.RadLabel20.Location = New System.Drawing.Point(55, 6)
         Me.RadLabel20.Name = "RadLabel20"
         Me.RadLabel20.Size = New System.Drawing.Size(41, 18)
@@ -188,6 +221,7 @@ Partial Class FrmProdDailyReportSRC
         '
         'RadLabel19
         '
+        Me.RadLabel19.ForeColor = System.Drawing.Color.Black
         Me.RadLabel19.Location = New System.Drawing.Point(64, 60)
         Me.RadLabel19.Name = "RadLabel19"
         Me.RadLabel19.Size = New System.Drawing.Size(32, 18)
@@ -196,16 +230,19 @@ Partial Class FrmProdDailyReportSRC
         '
         'dpDate
         '
+        Me.dpDate.CalendarSize = New System.Drawing.Size(290, 320)
         Me.dpDate.Location = New System.Drawing.Point(102, 58)
         Me.dpDate.Name = "dpDate"
         Me.dpDate.Size = New System.Drawing.Size(254, 20)
         Me.dpDate.TabIndex = 3
         Me.dpDate.TabStop = False
         Me.dpDate.Text = "Monday, January 25, 2021"
+        Me.dpDate.ThemeName = "Office2007Black"
         Me.dpDate.Value = New Date(2021, 1, 25, 9, 53, 50, 80)
         '
         'RadLabel16
         '
+        Me.RadLabel16.ForeColor = System.Drawing.Color.Black
         Me.RadLabel16.Location = New System.Drawing.Point(407, 7)
         Me.RadLabel16.Name = "RadLabel16"
         Me.RadLabel16.Size = New System.Drawing.Size(31, 18)
@@ -214,6 +251,7 @@ Partial Class FrmProdDailyReportSRC
         '
         'lblTo
         '
+        Me.lblTo.ForeColor = System.Drawing.Color.Black
         Me.lblTo.Location = New System.Drawing.Point(67, 34)
         Me.lblTo.Name = "lblTo"
         Me.lblTo.Size = New System.Drawing.Size(29, 18)
@@ -226,28 +264,29 @@ Partial Class FrmProdDailyReportSRC
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 90)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(720, 56)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1355, 82)
         Me.RadCommandBar1.TabIndex = 11
+        Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
         'CommandBarRowElement1
         '
         Me.CommandBarRowElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarRowElement1.MinSize = New System.Drawing.Size(25, 25)
         Me.CommandBarRowElement1.Name = "CommandBarRowElement1"
-        Me.CommandBarRowElement1.Strips.AddRange(New Telerik.WinControls.UI.CommandBarStripElement() {Me.CommandBarStripElement1})
+        Me.CommandBarRowElement1.Strips.AddRange(New Telerik.WinControls.UI.CommandBarStripElement() {Me.Nyani})
         Me.CommandBarRowElement1.Text = ""
         Me.CommandBarRowElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarRowElement1.UseCompatibleTextRendering = False
         '
-        'CommandBarStripElement1
+        'Nyani
         '
-        Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.CommandBarStripElement1.DisplayName = "Control Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAdd, Me.cbbDelete, Me.CommandBarSeparator2, Me.cbbDailyReport, Me.cbbDownTime, Me.CommandBarSeparator3, Me.cbbOptions, Me.cbbReport})
-        Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
-        Me.CommandBarStripElement1.StretchHorizontally = True
-        Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.CommandBarStripElement1.UseCompatibleTextRendering = False
+        Me.Nyani.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.Nyani.DisplayName = "Control Bar"
+        Me.Nyani.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAdd, Me.cbbDelete, Me.CommandBarSeparator2, Me.cbbDailyReport, Me.cbbUploadDaily, Me.cbbDownTime, Me.cbbRework, Me.CommandBarSeparator3, Me.cbbOptions, Me.cbbReport, Me.ccbOffTemp, Me.cbbInfo})
+        Me.Nyani.Name = "Nyani"
+        Me.Nyani.StretchHorizontally = True
+        Me.Nyani.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.Nyani.UseCompatibleTextRendering = False
         '
         'cbbRefresh
         '
@@ -275,7 +314,7 @@ Partial Class FrmProdDailyReportSRC
         'cbbAdd
         '
         Me.cbbAdd.AutoSize = False
-        Me.cbbAdd.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbAdd.Bounds = New System.Drawing.Rectangle(0, 0, 90, 52)
         Me.cbbAdd.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbAdd.DisplayName = "Add Record"
         Me.cbbAdd.DrawText = True
@@ -289,7 +328,7 @@ Partial Class FrmProdDailyReportSRC
         'cbbDelete
         '
         Me.cbbDelete.AutoSize = False
-        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 95, 52)
         Me.cbbDelete.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbDelete.DisplayName = "Delete Record"
         Me.cbbDelete.DrawText = True
@@ -312,7 +351,7 @@ Partial Class FrmProdDailyReportSRC
         'cbbDailyReport
         '
         Me.cbbDailyReport.AutoSize = False
-        Me.cbbDailyReport.Bounds = New System.Drawing.Rectangle(0, 0, 67, 52)
+        Me.cbbDailyReport.Bounds = New System.Drawing.Rectangle(0, 0, 100, 52)
         Me.cbbDailyReport.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbDailyReport.DisplayName = "Add Process"
         Me.cbbDailyReport.DrawText = True
@@ -322,6 +361,15 @@ Partial Class FrmProdDailyReportSRC
         Me.cbbDailyReport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         Me.cbbDailyReport.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbDailyReport.UseCompatibleTextRendering = False
+        '
+        'cbbUploadDaily
+        '
+        Me.cbbUploadDaily.DisplayName = "CommandBarButton1"
+        Me.cbbUploadDaily.DrawText = True
+        Me.cbbUploadDaily.Image = CType(resources.GetObject("cbbUploadDaily.Image"), System.Drawing.Image)
+        Me.cbbUploadDaily.Name = "cbbUploadDaily"
+        Me.cbbUploadDaily.Text = "Upload Daily Report"
+        Me.cbbUploadDaily.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'cbbDownTime
         '
@@ -334,6 +382,15 @@ Partial Class FrmProdDailyReportSRC
         Me.cbbDownTime.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         Me.cbbDownTime.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbDownTime.UseCompatibleTextRendering = False
+        '
+        'cbbRework
+        '
+        Me.cbbRework.DisplayName = "CommandBarButton1"
+        Me.cbbRework.DrawText = True
+        Me.cbbRework.Image = CType(resources.GetObject("cbbRework.Image"), System.Drawing.Image)
+        Me.cbbRework.Name = "cbbRework"
+        Me.cbbRework.Text = "Reworking"
+        Me.cbbRework.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'CommandBarSeparator3
         '
@@ -368,10 +425,28 @@ Partial Class FrmProdDailyReportSRC
         Me.cbbReport.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbReport.UseCompatibleTextRendering = False
         '
+        'ccbOffTemp
+        '
+        Me.ccbOffTemp.DisplayName = "Offline Template"
+        Me.ccbOffTemp.DrawText = True
+        Me.ccbOffTemp.Image = CType(resources.GetObject("ccbOffTemp.Image"), System.Drawing.Image)
+        Me.ccbOffTemp.Name = "ccbOffTemp"
+        Me.ccbOffTemp.Text = "Offline Template"
+        Me.ccbOffTemp.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbInfo
+        '
+        Me.cbbInfo.DisplayName = "CommandBarButton1"
+        Me.cbbInfo.DrawText = True
+        Me.cbbInfo.Image = CType(resources.GetObject("cbbInfo.Image"), System.Drawing.Image)
+        Me.cbbInfo.Name = "cbbInfo"
+        Me.cbbInfo.Text = "Docs Info"
+        Me.cbbInfo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 146)
+        Me.gvData.Location = New System.Drawing.Point(0, 172)
         '
         '
         '
@@ -380,10 +455,35 @@ Partial Class FrmProdDailyReportSRC
         Me.gvData.MasterTemplate.AllowDragToGroup = False
         Me.gvData.MasterTemplate.AllowEditRow = False
         Me.gvData.MasterTemplate.AutoSizeColumnsMode = Telerik.WinControls.UI.GridViewAutoSizeColumnsMode.Fill
+        Me.gvData.MasterTemplate.MultiSelect = True
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(720, 369)
+        Me.gvData.Size = New System.Drawing.Size(1355, 456)
         Me.gvData.TabIndex = 12
+        Me.gvData.ThemeName = "CrystalDark"
+        '
+        'RadProgressBar1
+        '
+        Me.RadProgressBar1.Dock = System.Windows.Forms.DockStyle.Right
+        Me.RadProgressBar1.Location = New System.Drawing.Point(1154, 0)
+        Me.RadProgressBar1.Name = "RadProgressBar1"
+        Me.RadProgressBar1.Size = New System.Drawing.Size(201, 20)
+        Me.RadProgressBar1.TabIndex = 13
+        Me.RadProgressBar1.ThemeName = "CrystalDark"
+        '
+        'RadPanel1
+        '
+        Me.RadPanel1.Controls.Add(Me.RadProgressBar1)
+        Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 628)
+        Me.RadPanel1.Name = "RadPanel1"
+        Me.RadPanel1.Size = New System.Drawing.Size(1355, 20)
+        Me.RadPanel1.TabIndex = 14
+        '
+        'BackgroundWorker1
+        '
+        Me.BackgroundWorker1.WorkerReportsProgress = True
+        Me.BackgroundWorker1.WorkerSupportsCancellation = True
         '
         'cbTeamLeader
         '
@@ -438,20 +538,19 @@ Partial Class FrmProdDailyReportSRC
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(720, 515)
+        Me.ClientSize = New System.Drawing.Size(1355, 648)
         Me.Controls.Add(Me.gvData)
+        Me.Controls.Add(Me.RadPanel1)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.panelMore)
         Me.Name = "FrmProdDailyReportSRC"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.Text = "PRODUCTION DAILY REPORT (SRC)"
+        Me.ThemeName = "CrystalDark"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         CType(Me.panelMore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.panelMore.ResumeLayout(False)
         Me.panelMore.PerformLayout()
+        CType(Me.btnHelp, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.spnLine, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.spnGroup, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ddModel, System.ComponentModel.ISupportInitialize).EndInit()
@@ -465,6 +564,9 @@ Partial Class FrmProdDailyReportSRC
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadProgressBar1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.RadPanel1.ResumeLayout(False)
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -484,7 +586,7 @@ Partial Class FrmProdDailyReportSRC
     Friend WithEvents cbTemplate As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents RadCommandBar1 As Telerik.WinControls.UI.RadCommandBar
     Friend WithEvents CommandBarRowElement1 As Telerik.WinControls.UI.CommandBarRowElement
-    Friend WithEvents CommandBarStripElement1 As Telerik.WinControls.UI.CommandBarStripElement
+    Friend WithEvents Nyani As Telerik.WinControls.UI.CommandBarStripElement
     Friend WithEvents cbbRefresh As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator1 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbbAdd As Telerik.WinControls.UI.CommandBarButton
@@ -500,5 +602,15 @@ Partial Class FrmProdDailyReportSRC
     Friend WithEvents ddModel As Telerik.WinControls.UI.RadDropDownList
     Friend WithEvents spnGroup As Telerik.WinControls.UI.RadSpinEditor
     Friend WithEvents spnLine As Telerik.WinControls.UI.RadSpinEditor
+    Friend WithEvents CrystalDarkTheme1 As Telerik.WinControls.Themes.CrystalDarkTheme
+    Friend WithEvents Office2007BlackTheme1 As Telerik.WinControls.Themes.Office2007BlackTheme
+    Friend WithEvents ccbOffTemp As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents RadProgressBar1 As Telerik.WinControls.UI.RadProgressBar
+    Friend WithEvents RadPanel1 As Telerik.WinControls.UI.RadPanel
+    Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
+    Friend WithEvents cbbUploadDaily As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents cbbRework As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents btnHelp As Telerik.WinControls.UI.RadButton
+    Friend WithEvents cbbInfo As Telerik.WinControls.UI.CommandBarButton
 End Class
 

@@ -823,6 +823,7 @@ Public Class frmShiftReqEditor
         Next
 
         Return False
+
     End Function
 
     Private Sub cbbExportData_Click(sender As Object, e As EventArgs) Handles cbbExportData.Click
@@ -975,8 +976,6 @@ Public Class frmShiftReqEditor
             End If
 
             If demandNextMonthQty <> 0 Then
-                'EQNoOfDays = EndingStock / (demandQty / ReqWorkingDays)
-
                 EQNoOfDays = EndingStock / (demandNextMonthQty / 20)
             End If
 

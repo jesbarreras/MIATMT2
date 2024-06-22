@@ -365,6 +365,30 @@ Namespace My
                 Me("processFont") = value
             End Set
         End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("TMR-051")>  _
+        Public Property setSRCModel() As String
+            Get
+                Return CType(Me("setSRCModel"),String)
+            End Get
+            Set
+                Me("setSRCModel") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("1")>  _
+        Public Property setSRCLine() As String
+            Get
+                Return CType(Me("setSRCLine"),String)
+            End Get
+            Set
+                Me("setSRCLine") = value
+            End Set
+        End Property
     End Class
 End Namespace
 

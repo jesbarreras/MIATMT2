@@ -80,5 +80,11 @@
     <Setting Name="processFont" Type="System.String" Scope="User">
       <Value Profile="(Default)">10</Value>
     </Setting>
+    <Setting Name="setSRCModel" Type="System.String" Scope="User">
+      <Value Profile="(Default)">TMR-051</Value>
+    </Setting>
+    <Setting Name="setSRCLine" Type="System.String" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

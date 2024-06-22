@@ -75,6 +75,7 @@ Module globalVariables
 
     '---------SRC Daily Report
     Public DailyRepID As Integer
+    Public ModelLine As Integer
     Public ModelCode As String
     Public DailyRepShift As String
     Public DailyRepEditTimePart As String
@@ -85,6 +86,16 @@ Module globalVariables
     Public AssyDownTimeDate As Date
     Public AssyDownTimeShift As String
     Public SRCReportType As String
+    Public DailyReportModelZwei As String
+    Public DailyReportDateZwei As String
+    Public DailyReportModel As String
+    Public SRCSyncModel As String
+    Public SRCSyncDate As Date
+    Public SRCSyncShift As String
+    Public SRCSyncLine As Integer
+    Public SRCSyncID As Integer
+    Public ReworkID As Integer
+    Public SRCReportSeparate As String
 
     'Sales Report
 
@@ -105,5 +116,8 @@ Module globalVariables
     Public EnterPassEmployeeNo As String
 
     Public Test2 As String
+
+    '---------Down Time Report
+    Public DowntimeType As String
 
 End Module
