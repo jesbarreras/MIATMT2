@@ -55,12 +55,15 @@ Public Class FrmRawMatsWPTemplate
     End Sub
 
     Private Sub ReloadGrid()
+
+        gvData.Columns.Clear()
         Dim fldID As New GridViewTextBoxColumn
         fldID.HeaderText = "ID"
         fldID.FieldName = "fldID"
         fldID.TextAlignment = ContentAlignment.MiddleCenter
         fldID.Width = 20
         fldID.IsVisible = False
+        fldID.ReadOnly = True
         gvData.Columns.Add(fldID)
 
         Dim fldModel As New GridViewTextBoxColumn
@@ -68,6 +71,7 @@ Public Class FrmRawMatsWPTemplate
         fldModel.FieldName = "fldModel"
         fldModel.TextAlignment = ContentAlignment.MiddleCenter
         fldModel.Width = 80
+        fldModel.ReadOnly = True
         gvData.Columns.Add(fldModel)
 
         Dim fldPartName As New GridViewTextBoxColumn
@@ -82,6 +86,7 @@ Public Class FrmRawMatsWPTemplate
         fldAddedDate.FieldName = "fldAddedDate"
         fldAddedDate.TextAlignment = ContentAlignment.MiddleCenter
         fldAddedDate.Width = 80
+        fldAddedDate.ReadOnly = True
         gvData.Columns.Add(fldAddedDate)
 
         Dim fldAddedBy As New GridViewTextBoxColumn
@@ -89,6 +94,32 @@ Public Class FrmRawMatsWPTemplate
         fldAddedBy.FieldName = "fldAddedBy"
         fldAddedBy.TextAlignment = ContentAlignment.MiddleCenter
         fldAddedBy.Width = 80
+        fldAddedBy.ReadOnly = True
         gvData.Columns.Add(fldAddedBy)
+
+    End Sub
+
+    Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+        Try
+            Maria.MyQuery("Delete From tblDailyReportSRCRawMatsTemplate where fldID=" & gvData.CurrentRow.Cells("fldID").Value & "")
+            MessageBox.Show(gvData.CurrentRow.Cells("fldPartName").Value.ToString & " deleted!")
+            ReloadData()
+        Catch ex As Exception
+            MessageBox.Show(ex.Message)
+        End Try
+
+    End Sub
+
+    Private Sub gvData_CellEndEdit(sender As Object, e As GridViewCellEventArgs) Handles gvData.CellEndEdit
+        'If Maria.MyQuery("") Then
+        '    gvData.CurrentRow.Cells("fldID").Value
+        'End If
+
+        Try
+            Maria.MyQuery("Update tblDailyReportSRCRawMatsTemplate set fldPartName='" & gvData.CurrentRow.Cells("fldPartName").Value.ToString & "' where fldID=" & gvData.CurrentRow.Cells("fldID").Value & "")
+            MessageBox.Show("Updated to " & gvData.CurrentRow.Cells("fldPartName").Value.ToString)
+        Catch ex As Exception
+            MessageBox.Show(ex.Message)
+        End Try
     End Sub
 End Class

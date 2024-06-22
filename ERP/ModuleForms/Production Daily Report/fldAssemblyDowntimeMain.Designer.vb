@@ -35,19 +35,15 @@ Partial Class FldAssemblyDowntimeMain
         Dim RadListDataItem11 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem12 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem13 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem14 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem15 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem16 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem17 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem18 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem19 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem20 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem21 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FldAssemblyDowntimeMain))
         Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
         Me.Office2007BlackTheme1 = New Telerik.WinControls.Themes.Office2007BlackTheme()
         Me.panelMore = New Telerik.WinControls.UI.RadPanel()
+        Me.tbMachNo = New Telerik.WinControls.UI.RadTextBox()
+        Me.ddWeldingNo = New Telerik.WinControls.UI.RadDropDownList()
+        Me.ddType = New Telerik.WinControls.UI.RadDropDownList()
+        Me.RadLabel1 = New Telerik.WinControls.UI.RadLabel()
         Me.ddLine = New Telerik.WinControls.UI.RadDropDownList()
         Me.ddModel = New Telerik.WinControls.UI.RadDropDownList()
         Me.RadLabel20 = New Telerik.WinControls.UI.RadLabel()
@@ -67,8 +63,13 @@ Partial Class FldAssemblyDowntimeMain
         Me.cbbDownTime = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbReport = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbUpload = New Telerik.WinControls.UI.CommandBarButton()
         CType(Me.panelMore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.panelMore.SuspendLayout()
+        CType(Me.tbMachNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.ddWeldingNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.ddType, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ddLine, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ddModel, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel20, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -84,6 +85,10 @@ Partial Class FldAssemblyDowntimeMain
         '
         Me.panelMore.AutoScroll = True
         Me.panelMore.BackColor = System.Drawing.Color.LightGray
+        Me.panelMore.Controls.Add(Me.tbMachNo)
+        Me.panelMore.Controls.Add(Me.ddWeldingNo)
+        Me.panelMore.Controls.Add(Me.ddType)
+        Me.panelMore.Controls.Add(Me.RadLabel1)
         Me.panelMore.Controls.Add(Me.ddLine)
         Me.panelMore.Controls.Add(Me.ddModel)
         Me.panelMore.Controls.Add(Me.RadLabel20)
@@ -92,26 +97,67 @@ Partial Class FldAssemblyDowntimeMain
         Me.panelMore.Dock = System.Windows.Forms.DockStyle.Top
         Me.panelMore.Location = New System.Drawing.Point(0, 0)
         Me.panelMore.Name = "panelMore"
-        Me.panelMore.Size = New System.Drawing.Size(560, 45)
+        Me.panelMore.Size = New System.Drawing.Size(799, 45)
         Me.panelMore.TabIndex = 11
         Me.panelMore.ThemeName = "Office2007Black"
+        '
+        'tbMachNo
+        '
+        Me.tbMachNo.Location = New System.Drawing.Point(488, 12)
+        Me.tbMachNo.Name = "tbMachNo"
+        Me.tbMachNo.Size = New System.Drawing.Size(63, 20)
+        Me.tbMachNo.TabIndex = 126
+        Me.tbMachNo.ThemeName = "Office2007Black"
+        '
+        'ddWeldingNo
+        '
+        Me.ddWeldingNo.DropDownAnimationEnabled = True
+        Me.ddWeldingNo.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        Me.ddWeldingNo.Location = New System.Drawing.Point(681, 10)
+        Me.ddWeldingNo.Name = "ddWeldingNo"
+        Me.ddWeldingNo.Size = New System.Drawing.Size(96, 20)
+        Me.ddWeldingNo.TabIndex = 125
+        Me.ddWeldingNo.ThemeName = "Office2007Black"
+        '
+        'ddType
+        '
+        Me.ddType.DropDownAnimationEnabled = True
+        RadListDataItem1.Text = "PW"
+        RadListDataItem2.Text = "FW"
+        RadListDataItem3.Text = "TM"
+        Me.ddType.Items.Add(RadListDataItem1)
+        Me.ddType.Items.Add(RadListDataItem2)
+        Me.ddType.Items.Add(RadListDataItem3)
+        Me.ddType.Location = New System.Drawing.Point(620, 10)
+        Me.ddType.Name = "ddType"
+        Me.ddType.Size = New System.Drawing.Size(55, 20)
+        Me.ddType.TabIndex = 124
+        Me.ddType.Text = "PW"
+        Me.ddType.ThemeName = "Office2007Black"
+        '
+        'RadLabel1
+        '
+        Me.RadLabel1.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel1.Location = New System.Drawing.Point(585, 12)
+        Me.RadLabel1.Name = "RadLabel1"
+        Me.RadLabel1.Size = New System.Drawing.Size(35, 18)
+        Me.RadLabel1.TabIndex = 123
+        Me.RadLabel1.Text = "Type:"
         '
         'ddLine
         '
         Me.ddLine.DropDownAnimationEnabled = True
-        RadListDataItem1.Text = "L1"
-        RadListDataItem2.Text = "L2"
-        RadListDataItem3.Text = "L3"
-        RadListDataItem4.Text = "L4"
-        RadListDataItem5.Text = "L5"
-        RadListDataItem6.Text = "L6"
-        RadListDataItem7.Text = "L7"
-        RadListDataItem8.Text = "L8"
-        RadListDataItem9.Text = "L9"
-        RadListDataItem10.Text = "L10"
-        Me.ddLine.Items.Add(RadListDataItem1)
-        Me.ddLine.Items.Add(RadListDataItem2)
-        Me.ddLine.Items.Add(RadListDataItem3)
+        Me.ddLine.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        RadListDataItem4.Text = "L1"
+        RadListDataItem5.Text = "L2"
+        RadListDataItem6.Text = "L3"
+        RadListDataItem7.Text = "L4"
+        RadListDataItem8.Text = "L5"
+        RadListDataItem9.Text = "L6"
+        RadListDataItem10.Text = "L7"
+        RadListDataItem11.Text = "L8"
+        RadListDataItem12.Text = "L9"
+        RadListDataItem13.Text = "L10"
         Me.ddLine.Items.Add(RadListDataItem4)
         Me.ddLine.Items.Add(RadListDataItem5)
         Me.ddLine.Items.Add(RadListDataItem6)
@@ -119,6 +165,9 @@ Partial Class FldAssemblyDowntimeMain
         Me.ddLine.Items.Add(RadListDataItem8)
         Me.ddLine.Items.Add(RadListDataItem9)
         Me.ddLine.Items.Add(RadListDataItem10)
+        Me.ddLine.Items.Add(RadListDataItem11)
+        Me.ddLine.Items.Add(RadListDataItem12)
+        Me.ddLine.Items.Add(RadListDataItem13)
         Me.ddLine.Location = New System.Drawing.Point(427, 12)
         Me.ddLine.Name = "ddLine"
         Me.ddLine.Size = New System.Drawing.Size(55, 20)
@@ -129,28 +178,6 @@ Partial Class FldAssemblyDowntimeMain
         'ddModel
         '
         Me.ddModel.DropDownAnimationEnabled = True
-        RadListDataItem11.Text = "1"
-        RadListDataItem12.Text = "2"
-        RadListDataItem13.Text = "3"
-        RadListDataItem14.Text = "4"
-        RadListDataItem15.Text = "5"
-        RadListDataItem16.Text = "6"
-        RadListDataItem17.Text = "7"
-        RadListDataItem18.Text = "8"
-        RadListDataItem19.Text = "9"
-        RadListDataItem20.Text = "11"
-        RadListDataItem21.Text = "11"
-        Me.ddModel.Items.Add(RadListDataItem11)
-        Me.ddModel.Items.Add(RadListDataItem12)
-        Me.ddModel.Items.Add(RadListDataItem13)
-        Me.ddModel.Items.Add(RadListDataItem14)
-        Me.ddModel.Items.Add(RadListDataItem15)
-        Me.ddModel.Items.Add(RadListDataItem16)
-        Me.ddModel.Items.Add(RadListDataItem17)
-        Me.ddModel.Items.Add(RadListDataItem18)
-        Me.ddModel.Items.Add(RadListDataItem19)
-        Me.ddModel.Items.Add(RadListDataItem20)
-        Me.ddModel.Items.Add(RadListDataItem21)
         Me.ddModel.Location = New System.Drawing.Point(325, 12)
         Me.ddModel.Name = "ddModel"
         Me.ddModel.Size = New System.Drawing.Size(96, 20)
@@ -189,7 +216,7 @@ Partial Class FldAssemblyDowntimeMain
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 127)
+        Me.gvData.Location = New System.Drawing.Point(0, 102)
         '
         '
         '
@@ -201,7 +228,7 @@ Partial Class FldAssemblyDowntimeMain
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
         Me.gvData.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
-        Me.gvData.Size = New System.Drawing.Size(560, 375)
+        Me.gvData.Size = New System.Drawing.Size(799, 400)
         Me.gvData.TabIndex = 18
         Me.gvData.ThemeName = "Office2007Black"
         '
@@ -239,7 +266,7 @@ Partial Class FldAssemblyDowntimeMain
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 45)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(560, 82)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(799, 57)
         Me.RadCommandBar1.TabIndex = 19
         Me.RadCommandBar1.ThemeName = "Office2007Black"
         '
@@ -257,7 +284,7 @@ Partial Class FldAssemblyDowntimeMain
         '
         Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.DisplayName = "Control Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAdd, Me.cbbDelete, Me.CommandBarSeparator2, Me.cbbDownTime, Me.CommandBarSeparator3, Me.cbbReport})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAdd, Me.cbbDelete, Me.CommandBarSeparator2, Me.cbbDownTime, Me.CommandBarSeparator3, Me.cbbReport, Me.cbbUpload})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
@@ -356,25 +383,32 @@ Partial Class FldAssemblyDowntimeMain
         Me.cbbReport.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbReport.UseCompatibleTextRendering = False
         '
+        'cbbUpload
+        '
+        Me.cbbUpload.DisplayName = "CommandBarButton2"
+        Me.cbbUpload.Image = CType(resources.GetObject("cbbUpload.Image"), System.Drawing.Image)
+        Me.cbbUpload.Name = "cbbUpload"
+        Me.cbbUpload.Text = "CommandBarButton2"
+        '
         'FldAssemblyDowntimeMain
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(560, 502)
+        Me.ClientSize = New System.Drawing.Size(799, 502)
         Me.Controls.Add(Me.gvData)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.panelMore)
         Me.Name = "FldAssemblyDowntimeMain"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "FldAssemblyDowntimeMain"
+        Me.Text = "Assembly Downtime"
         Me.ThemeName = "CrystalDark"
         CType(Me.panelMore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.panelMore.ResumeLayout(False)
         Me.panelMore.PerformLayout()
+        CType(Me.tbMachNo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.ddWeldingNo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.ddType, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ddLine, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ddModel, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel20, System.ComponentModel.ISupportInitialize).EndInit()
@@ -411,5 +445,10 @@ Partial Class FldAssemblyDowntimeMain
     Friend WithEvents cbbDownTime As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator3 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbbReport As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents ddType As Telerik.WinControls.UI.RadDropDownList
+    Friend WithEvents RadLabel1 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents ddWeldingNo As Telerik.WinControls.UI.RadDropDownList
+    Friend WithEvents cbbUpload As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents tbMachNo As Telerik.WinControls.UI.RadTextBox
 End Class
 

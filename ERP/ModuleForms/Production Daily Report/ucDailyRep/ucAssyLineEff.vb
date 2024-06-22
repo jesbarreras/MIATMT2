@@ -8,6 +8,7 @@ Public Class ucAssyLineEff
     Private Sub ucAssyLineEff_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GridCol()
         ReloadGrid()
+        ComputeCycleTime()
     End Sub
 
     Private Sub ReloadGrid()
@@ -18,9 +19,9 @@ Public Class ucAssyLineEff
             tbTimePartition.Text = DTCheckExist.Rows(0).Item("fldTimePartition").ToString
             tbOpTime.Text = DTCheckExist.Rows(0).Item("fldOpTime").ToString
             spnHotto.Value = DTCheckExist.Rows(0).Item("fldHotto")
-            spnPlanDT.Value = DTCheckExist.Rows(0).Item("fldPlanDownTime")
-            spnUnplanDT.Value = DTCheckExist.Rows(0).Item("fldUnPlanDownTime")
-            tbCycleTime.Text = DTCheckExist.Rows(0).Item("fldCycleTime").ToString
+            'spnPlanDT.Value = DTCheckExist.Rows(0).Item("fldPlanDownTime")
+            'spnUnplanDT.Value = DTCheckExist.Rows(0).Item("fldUnPlanDownTime")
+            'tbCycleTime.Text = DTCheckExist.Rows(0).Item("fldCycleTime").ToString
 
             gvData.DataSource = DTCheckExist
 
@@ -92,6 +93,7 @@ Public Class ucAssyLineEff
         Maria.AddMySqlParameters("parShift", ShiftConv)
         Maria.AddMySqlParameters("parDate", globalVariables.AssyDownTimeDate)
         Maria.AddMySqlParameters("parPlan", 1)
+        Maria.AddMySqlParameters("parType", "ASSY")
         Dim DTDownTimeCheckPlan As DataTable = Maria.SPSelect("SP_SRCDownTime_SelectByDailyReport")
         If DTDownTimeCheckPlan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckPlan.Rows(0).Item("TotalDT")) Then
@@ -108,6 +110,7 @@ Public Class ucAssyLineEff
         Maria.AddMySqlParameters("parShift", ShiftConv)
         Maria.AddMySqlParameters("parDate", globalVariables.AssyDownTimeDate)
         Maria.AddMySqlParameters("parPlan", 0)
+        Maria.AddMySqlParameters("parType", "ASSY")
         Dim DTDownTimeCheckUnplan As DataTable = Maria.SPSelect("SP_SRCDownTime_SelectByDailyReport2")
         If DTDownTimeCheckUnplan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckUnplan.Rows(0).Item("TotalDT")) Then
@@ -244,36 +247,36 @@ Public Class ucAssyLineEff
     End Sub
 
     Private Sub gvData_CellEndEdit(sender As Object, e As GridViewCellEventArgs) Handles gvData.CellEndEdit
+        ComputeCycleTime()
+        'Try
 
-        Try
+        '    Dim HottoVal As Integer = spnHotto.Value
+        '    Dim PlanedDTVal As Integer = spnPlanDT.Value
+        '    Dim UnplanedDTVal As Integer = spnUnplanDT.Value
+        '    Dim OPTimeVal As Integer = Convert.ToInt32(tbOpTime.Text)
 
-            Dim HottoVal As Integer = spnHotto.Value
-            Dim PlanedDTVal As Integer = spnPlanDT.Value
-            Dim UnplanedDTVal As Integer = spnUnplanDT.Value
-            Dim OPTimeVal As Integer = Convert.ToInt32(tbOpTime.Text)
+        '    Dim sum As Decimal = 0
 
-            Dim sum As Decimal = 0
+        '    For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
 
-            For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
+        '        Dim fldGoodQty As Integer = gvData.Rows(rowcounter).Cells("fldGoodQty").Value
 
-                Dim fldGoodQty As Integer = gvData.Rows(rowcounter).Cells("fldGoodQty").Value
+        '        sum = sum + fldGoodQty
 
-                sum = sum + fldGoodQty
+        '    Next
 
-            Next
+        '    Dim CycleTime As Decimal = ((OPTimeVal - (HottoVal + PlanedDTVal + UnplanedDTVal)) * 60) / sum
 
-            Dim CycleTime As Decimal = ((OPTimeVal - (HottoVal + PlanedDTVal + UnplanedDTVal)) * 60) / sum
+        '    tbCycleTime.Text = Math.Round(CycleTime, 2)
 
-            tbCycleTime.Text = Math.Round(CycleTime, 2)
+        '    'gvData.Rows(0).Cells("fldCycleTime").Value = Math.Round(CycleTime, 2)
 
-            'gvData.Rows(0).Cells("fldCycleTime").Value = Math.Round(CycleTime, 2)
+        'Catch ex As Exception
 
-        Catch ex As Exception
+        '    tbCycleTime.Text = 0
+        '    'gvData.Rows(0).Cells("fldCycleTime").Value = 0
 
-            tbCycleTime.Text = 0
-            'gvData.Rows(0).Cells("fldCycleTime").Value = 0
-
-        End Try
+        'End Try
 
     End Sub
 
@@ -443,6 +446,8 @@ Public Class ucAssyLineEff
         Dim result As Integer = RadMessageBox.Show("Are you sure you want to save?", "Yes or No?", MessageBoxButtons.YesNo)
 
         If result = DialogResult.Yes Then
+            cbbSave.Enabled = False
+            cbbClear.Enabled = False
             BackgroundWorker1.RunWorkerAsync()
         End If
 
@@ -451,52 +456,62 @@ Public Class ucAssyLineEff
 
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
 
-        For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
+        Try
+            Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
+            Maria.SPADE("SP_SRCDailyReport_DeleteAssyLineEff")
+            For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
 
-            Dim parDRID As Integer = globalVariables.DailyRepID
-            Dim parTimePartition As String = tbTimePartition.Text
-            Dim parOpTime As Integer = Convert.ToInt32(tbOpTime.Text)
-            Dim parHotto As Integer = spnHotto.Value
-            Dim parPlanDownTime As Integer = spnPlanDT.Value
-            Dim parUnPlanDownTime As Integer = spnUnplanDT.Value
-            Dim parCycleTime As Decimal = Convert.ToDecimal(tbCycleTime.Text)
-            Dim parCustomer As String = DirectCast(gvData.Rows(rowcounter).Cells("fldCustomer").Value, String)
-            Dim parFGNo As String = DirectCast(gvData.Rows(rowcounter).Cells("fldFGNo").Value, String)
-            Dim parModel As String = DirectCast(gvData.Rows(rowcounter).Cells("fldModel").Value, String)
-            Dim parModelCode As String = DirectCast(gvData.Rows(rowcounter).Cells("fldModelCode").Value, String)
-            Dim parLotNo As String = DirectCast(gvData.Rows(rowcounter).Cells("fldLotNo").Value, String)
-            Dim parGoodQty As Integer = gvData.Rows(rowcounter).Cells("fldGoodQty").Value
-            Dim parReplacement As Integer = gvData.Rows(rowcounter).Cells("fldReplacement").Value
-            Dim parAssyScrap As Integer = gvData.Rows(rowcounter).Cells("fldAssyScrap").Value
-            Dim parSample As Integer = gvData.Rows(rowcounter).Cells("fldSample").Value
-            Dim parUser As String = globalVariables.currentUser(1)
+                Dim parDRID As Integer = globalVariables.DailyRepID
+                Dim parTimePartition As String = tbTimePartition.Text
+                Dim parOpTime As Integer = Convert.ToInt32(tbOpTime.Text)
+                Dim parHotto As Integer = spnHotto.Value
+                Dim parPlanDownTime As Integer = spnPlanDT.Value
+                Dim parUnPlanDownTime As Integer = spnUnplanDT.Value
+                Dim parCycleTime As Decimal = Convert.ToDecimal(tbCycleTime.Text)
+                Dim parCustomer As String = DirectCast(gvData.Rows(rowcounter).Cells("fldCustomer").Value, String)
+                Dim parFGNo As String = gvData.Rows(rowcounter).Cells("fldFGNo").Value.ToString
+                Dim parModel As String = DirectCast(gvData.Rows(rowcounter).Cells("fldModel").Value, String)
+                Dim parModelCode As String = DirectCast(gvData.Rows(rowcounter).Cells("fldModelCode").Value, String)
+                Dim parLotNo As String = DirectCast(gvData.Rows(rowcounter).Cells("fldLotNo").Value, String)
+                Dim parGoodQty As Integer = gvData.Rows(rowcounter).Cells("fldGoodQty").Value
+                Dim parReplacement As Integer = gvData.Rows(rowcounter).Cells("fldReplacement").Value
+                Dim parAssyScrap As Integer = gvData.Rows(rowcounter).Cells("fldAssyScrap").Value
+                Dim parSample As Integer = gvData.Rows(rowcounter).Cells("fldSample").Value
+                Dim parUser As String = globalVariables.currentUser(1)
 
-            Maria.AddMySqlParameters("parDRID", parDRID)
-            Maria.AddMySqlParameters("parTimePartition", parTimePartition)
-            Maria.AddMySqlParameters("parOpTime", parOpTime)
-            Maria.AddMySqlParameters("parHotto", parHotto)
-            Maria.AddMySqlParameters("parPlanDownTime", parPlanDownTime)
-            Maria.AddMySqlParameters("parUnPlanDownTime", parUnPlanDownTime)
-            Maria.AddMySqlParameters("parCycleTime", parCycleTime)
-            Maria.AddMySqlParameters("parCustomer", parCustomer)
-            Maria.AddMySqlParameters("parFGNo", parFGNo)
-            Maria.AddMySqlParameters("parModel", parModel)
-            Maria.AddMySqlParameters("parModelCode", parModelCode)
-            Maria.AddMySqlParameters("parLotNo", parLotNo)
-            Maria.AddMySqlParameters("parGoodQty", parGoodQty)
-            Maria.AddMySqlParameters("parReplacement", parReplacement)
-            Maria.AddMySqlParameters("parAssyScrap", parAssyScrap)
-            Maria.AddMySqlParameters("parSample", parSample)
-            Maria.AddMySqlParameters("parUser", parUser)
-            Maria.SPADE("SP_SRC_InsertAssyLineEff")
+                Maria.AddMySqlParameters("parDRID", parDRID)
+                Maria.AddMySqlParameters("parTimePartition", parTimePartition)
+                Maria.AddMySqlParameters("parOpTime", parOpTime)
+                Maria.AddMySqlParameters("parHotto", parHotto)
+                Maria.AddMySqlParameters("parPlanDownTime", parPlanDownTime)
+                Maria.AddMySqlParameters("parUnPlanDownTime", parUnPlanDownTime)
+                Maria.AddMySqlParameters("parCycleTime", parCycleTime)
+                Maria.AddMySqlParameters("parCustomer", parCustomer)
+                Maria.AddMySqlParameters("parFGNo", parFGNo)
+                Maria.AddMySqlParameters("parModel", parModel)
+                Maria.AddMySqlParameters("parModelCode", parModelCode)
+                Maria.AddMySqlParameters("parLotNo", parLotNo)
+                Maria.AddMySqlParameters("parGoodQty", parGoodQty)
+                Maria.AddMySqlParameters("parReplacement", parReplacement)
+                Maria.AddMySqlParameters("parAssyScrap", parAssyScrap)
+                Maria.AddMySqlParameters("parSample", parSample)
+                Maria.AddMySqlParameters("parUser", parUser)
+                Maria.SPADE("SP_SRC_InsertAssyLineEff")
 
-            Threading.Thread.Sleep(60)
-            Dim RowCount As Integer = gvData.Rows.Count
-            rowIndex = rowcounter
-            Dim percent As Double = (rowcounter / RowCount * 100)
-            BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+                Threading.Thread.Sleep(60)
+                Dim RowCount As Integer = gvData.Rows.Count
+                rowIndex = rowcounter
+                Dim percent As Double = (rowcounter / RowCount * 100)
+                BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
 
-        Next
+            Next
+        Catch ex As Exception
+            RadMessageBox.Show(ex.Message)
+            Maria.Connection.Close()
+            cbbSave.Enabled = True
+            cbbClear.Enabled = True
+        End Try
+
     End Sub
 
     Private Sub BackgroundWorker1_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles BackgroundWorker1.ProgressChanged
@@ -505,6 +520,9 @@ Public Class ucAssyLineEff
 
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
         RadMessageBox.Show("Done!")
+
+        cbbSave.Enabled = True
+        cbbClear.Enabled = True
     End Sub
 
     Private Sub cbbClear_Click(sender As Object, e As EventArgs) Handles cbbClear.Click
@@ -533,6 +551,9 @@ Public Class ucAssyLineEff
     End Sub
 
     Private Sub spnHotto_ValueChanged(sender As Object, e As EventArgs) Handles spnHotto.ValueChanged
+        ComputeCycleTime()
+    End Sub
+    Private Sub ComputeCycleTime()
         Try
 
             Dim HottoVal As Integer = spnHotto.Value
@@ -563,7 +584,6 @@ Public Class ucAssyLineEff
 
         End Try
     End Sub
-
     Private Sub spnPlanDT_ValueChanged(sender As Object, e As EventArgs) Handles spnPlanDT.ValueChanged
         Try
 

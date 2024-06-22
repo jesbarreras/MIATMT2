@@ -39,11 +39,12 @@ Partial Class FrmDailyReportData
         Me.spRMWIPLotNo = New System.Windows.Forms.Panel()
         Me.Office2007BlackTheme1 = New Telerik.WinControls.Themes.Office2007BlackTheme()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Label3 = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.Label3 = New System.Windows.Forms.Label()
+        Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
         CType(Me.wowo, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.wowo.SuspendLayout()
         Me.manpower.SuspendLayout()
@@ -72,17 +73,15 @@ Partial Class FrmDailyReportData
         Me.wowo.SelectedPage = Me.manpower
         Me.wowo.Size = New System.Drawing.Size(1134, 556)
         Me.wowo.TabIndex = 0
-        Me.wowo.ThemeName = "Office2007Black"
-        CType(Me.wowo.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).ShowItemPinButton = False
-        CType(Me.wowo.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).ShowItemCloseButton = False
+        Me.wowo.ThemeName = "CrystalDark"
         '
         'manpower
         '
         Me.manpower.Controls.Add(Me.spManpower)
-        Me.manpower.ItemSize = New System.Drawing.SizeF(70.0!, 28.0!)
-        Me.manpower.Location = New System.Drawing.Point(10, 37)
+        Me.manpower.ItemSize = New System.Drawing.SizeF(80.0!, 28.0!)
+        Me.manpower.Location = New System.Drawing.Point(6, 33)
         Me.manpower.Name = "manpower"
-        Me.manpower.Size = New System.Drawing.Size(1113, 508)
+        Me.manpower.Size = New System.Drawing.Size(1122, 516)
         Me.manpower.Text = "Manpower"
         '
         'spManpower
@@ -91,16 +90,16 @@ Partial Class FrmDailyReportData
         Me.spManpower.Dock = System.Windows.Forms.DockStyle.Fill
         Me.spManpower.Location = New System.Drawing.Point(0, 0)
         Me.spManpower.Name = "spManpower"
-        Me.spManpower.Size = New System.Drawing.Size(1113, 508)
+        Me.spManpower.Size = New System.Drawing.Size(1122, 516)
         Me.spManpower.TabIndex = 0
         '
         'hourlyquality
         '
         Me.hourlyquality.Controls.Add(Me.spHourlyQuality)
-        Me.hourlyquality.ItemSize = New System.Drawing.SizeF(88.0!, 28.0!)
-        Me.hourlyquality.Location = New System.Drawing.Point(10, 37)
+        Me.hourlyquality.ItemSize = New System.Drawing.SizeF(100.0!, 28.0!)
+        Me.hourlyquality.Location = New System.Drawing.Point(6, 33)
         Me.hourlyquality.Name = "hourlyquality"
-        Me.hourlyquality.Size = New System.Drawing.Size(895, 571)
+        Me.hourlyquality.Size = New System.Drawing.Size(1122, 516)
         Me.hourlyquality.Text = "Hourly Quality"
         '
         'spHourlyQuality
@@ -109,16 +108,16 @@ Partial Class FrmDailyReportData
         Me.spHourlyQuality.Dock = System.Windows.Forms.DockStyle.Fill
         Me.spHourlyQuality.Location = New System.Drawing.Point(0, 0)
         Me.spHourlyQuality.Name = "spHourlyQuality"
-        Me.spHourlyQuality.Size = New System.Drawing.Size(895, 571)
+        Me.spHourlyQuality.Size = New System.Drawing.Size(1122, 516)
         Me.spHourlyQuality.TabIndex = 1
         '
         'assylineeff
         '
         Me.assylineeff.Controls.Add(Me.spLineEff)
-        Me.assylineeff.ItemSize = New System.Drawing.SizeF(137.0!, 28.0!)
-        Me.assylineeff.Location = New System.Drawing.Point(10, 37)
+        Me.assylineeff.ItemSize = New System.Drawing.SizeF(167.0!, 28.0!)
+        Me.assylineeff.Location = New System.Drawing.Point(6, 33)
         Me.assylineeff.Name = "assylineeff"
-        Me.assylineeff.Size = New System.Drawing.Size(895, 571)
+        Me.assylineeff.Size = New System.Drawing.Size(1122, 516)
         Me.assylineeff.Text = "Assembly Line Efficiency"
         '
         'spLineEff
@@ -127,16 +126,16 @@ Partial Class FrmDailyReportData
         Me.spLineEff.Dock = System.Windows.Forms.DockStyle.Fill
         Me.spLineEff.Location = New System.Drawing.Point(0, 0)
         Me.spLineEff.Name = "spLineEff"
-        Me.spLineEff.Size = New System.Drawing.Size(895, 571)
+        Me.spLineEff.Size = New System.Drawing.Size(1122, 516)
         Me.spLineEff.TabIndex = 2
         '
         'srcassy
         '
         Me.srcassy.Controls.Add(Me.spSRCAssy)
-        Me.srcassy.ItemSize = New System.Drawing.SizeF(87.0!, 28.0!)
-        Me.srcassy.Location = New System.Drawing.Point(10, 37)
+        Me.srcassy.ItemSize = New System.Drawing.SizeF(104.0!, 28.0!)
+        Me.srcassy.Location = New System.Drawing.Point(6, 33)
         Me.srcassy.Name = "srcassy"
-        Me.srcassy.Size = New System.Drawing.Size(895, 571)
+        Me.srcassy.Size = New System.Drawing.Size(1122, 516)
         Me.srcassy.Text = "SRC Assembly"
         '
         'spSRCAssy
@@ -145,16 +144,16 @@ Partial Class FrmDailyReportData
         Me.spSRCAssy.Dock = System.Windows.Forms.DockStyle.Fill
         Me.spSRCAssy.Location = New System.Drawing.Point(0, 0)
         Me.spSRCAssy.Name = "spSRCAssy"
-        Me.spSRCAssy.Size = New System.Drawing.Size(895, 571)
+        Me.spSRCAssy.Size = New System.Drawing.Size(1122, 516)
         Me.spSRCAssy.TabIndex = 3
         '
         'srcinprocessdefects
         '
         Me.srcinprocessdefects.Controls.Add(Me.spSRCinProcDefect)
-        Me.srcinprocessdefects.ItemSize = New System.Drawing.SizeF(130.0!, 28.0!)
-        Me.srcinprocessdefects.Location = New System.Drawing.Point(10, 37)
+        Me.srcinprocessdefects.ItemSize = New System.Drawing.SizeF(159.0!, 28.0!)
+        Me.srcinprocessdefects.Location = New System.Drawing.Point(6, 33)
         Me.srcinprocessdefects.Name = "srcinprocessdefects"
-        Me.srcinprocessdefects.Size = New System.Drawing.Size(895, 571)
+        Me.srcinprocessdefects.Size = New System.Drawing.Size(1122, 516)
         Me.srcinprocessdefects.Text = "SRC In Process Defects"
         '
         'spSRCinProcDefect
@@ -163,16 +162,16 @@ Partial Class FrmDailyReportData
         Me.spSRCinProcDefect.Dock = System.Windows.Forms.DockStyle.Fill
         Me.spSRCinProcDefect.Location = New System.Drawing.Point(0, 0)
         Me.spSRCinProcDefect.Name = "spSRCinProcDefect"
-        Me.spSRCinProcDefect.Size = New System.Drawing.Size(895, 571)
+        Me.spSRCinProcDefect.Size = New System.Drawing.Size(1122, 516)
         Me.spSRCinProcDefect.TabIndex = 4
         '
         'otherdetails
         '
         Me.otherdetails.Controls.Add(Me.spOtherDetails)
-        Me.otherdetails.ItemSize = New System.Drawing.SizeF(82.0!, 28.0!)
-        Me.otherdetails.Location = New System.Drawing.Point(10, 37)
+        Me.otherdetails.ItemSize = New System.Drawing.SizeF(94.0!, 28.0!)
+        Me.otherdetails.Location = New System.Drawing.Point(6, 33)
         Me.otherdetails.Name = "otherdetails"
-        Me.otherdetails.Size = New System.Drawing.Size(895, 571)
+        Me.otherdetails.Size = New System.Drawing.Size(1122, 516)
         Me.otherdetails.Text = "Other Details"
         '
         'spOtherDetails
@@ -181,16 +180,16 @@ Partial Class FrmDailyReportData
         Me.spOtherDetails.Dock = System.Windows.Forms.DockStyle.Fill
         Me.spOtherDetails.Location = New System.Drawing.Point(0, 0)
         Me.spOtherDetails.Name = "spOtherDetails"
-        Me.spOtherDetails.Size = New System.Drawing.Size(895, 571)
+        Me.spOtherDetails.Size = New System.Drawing.Size(1122, 516)
         Me.spOtherDetails.TabIndex = 5
         '
         'rmwiplot
         '
         Me.rmwiplot.Controls.Add(Me.spRMWIPLotNo)
-        Me.rmwiplot.ItemSize = New System.Drawing.SizeF(108.0!, 28.0!)
-        Me.rmwiplot.Location = New System.Drawing.Point(10, 37)
+        Me.rmwiplot.ItemSize = New System.Drawing.SizeF(123.0!, 28.0!)
+        Me.rmwiplot.Location = New System.Drawing.Point(6, 33)
         Me.rmwiplot.Name = "rmwiplot"
-        Me.rmwiplot.Size = New System.Drawing.Size(1113, 571)
+        Me.rmwiplot.Size = New System.Drawing.Size(1122, 516)
         Me.rmwiplot.Text = "RM & WIP Lot No."
         '
         'spRMWIPLotNo
@@ -199,11 +198,12 @@ Partial Class FrmDailyReportData
         Me.spRMWIPLotNo.Dock = System.Windows.Forms.DockStyle.Fill
         Me.spRMWIPLotNo.Location = New System.Drawing.Point(0, 0)
         Me.spRMWIPLotNo.Name = "spRMWIPLotNo"
-        Me.spRMWIPLotNo.Size = New System.Drawing.Size(1113, 571)
+        Me.spRMWIPLotNo.Size = New System.Drawing.Size(1122, 516)
         Me.spRMWIPLotNo.TabIndex = 6
         '
         'Panel1
         '
+        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.Panel1.Controls.Add(Me.Panel3)
         Me.Panel1.Controls.Add(Me.Label3)
         Me.Panel1.Controls.Add(Me.Panel2)
@@ -214,34 +214,6 @@ Partial Class FrmDailyReportData
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(1134, 63)
         Me.Panel1.TabIndex = 1
-        '
-        'Panel2
-        '
-        Me.Panel2.BackColor = System.Drawing.Color.Silver
-        Me.Panel2.Location = New System.Drawing.Point(114, 25)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(70, 20)
-        Me.Panel2.TabIndex = 2
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(29, 25)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(88, 17)
-        Me.Label2.TabIndex = 1
-        Me.Label2.Text = "Not Editable: "
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(7, 3)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(60, 17)
-        Me.Label1.TabIndex = 0
-        Me.Label1.Text = "Legends:"
         '
         'Panel3
         '
@@ -255,11 +227,42 @@ Partial Class FrmDailyReportData
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.ForeColor = System.Drawing.Color.White
         Me.Label3.Location = New System.Drawing.Point(224, 25)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(45, 17)
         Me.Label3.TabIndex = 3
         Me.Label3.Text = "Blank: "
+        '
+        'Panel2
+        '
+        Me.Panel2.BackColor = System.Drawing.Color.Silver
+        Me.Panel2.Location = New System.Drawing.Point(114, 25)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(70, 20)
+        Me.Panel2.TabIndex = 2
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.White
+        Me.Label2.Location = New System.Drawing.Point(29, 25)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(88, 17)
+        Me.Label2.TabIndex = 1
+        Me.Label2.Text = "Not Editable: "
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.White
+        Me.Label1.Location = New System.Drawing.Point(7, 3)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(60, 17)
+        Me.Label1.TabIndex = 0
+        Me.Label1.Text = "Legends:"
         '
         'FrmDailyReportData
         '
@@ -270,11 +273,8 @@ Partial Class FrmDailyReportData
         Me.Controls.Add(Me.wowo)
         Me.Controls.Add(Me.Panel1)
         Me.Name = "FrmDailyReportData"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
-        Me.Text = "FrmDailyReportData"
+        Me.Text = "Daily Report"
+        Me.ThemeName = "CrystalDark"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         CType(Me.wowo, System.ComponentModel.ISupportInitialize).EndInit()
         Me.wowo.ResumeLayout(False)
@@ -314,5 +314,6 @@ Partial Class FrmDailyReportData
     Friend WithEvents Label1 As Label
     Friend WithEvents Panel3 As Panel
     Friend WithEvents Label3 As Label
+    Friend WithEvents CrystalDarkTheme1 As Telerik.WinControls.Themes.CrystalDarkTheme
 End Class
 

@@ -69,6 +69,7 @@ Partial Class ucDailyRawMats
         Me.ddItemCode = New Telerik.WinControls.UI.RadDropDownList()
         Me.RadLabel2 = New Telerik.WinControls.UI.RadLabel()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
+        Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -91,9 +92,9 @@ Partial Class ucDailyRawMats
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(568, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(618, 82)
         Me.RadCommandBar1.TabIndex = 13
-        Me.RadCommandBar1.ThemeName = "Office2007Black"
+        Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
         'CommandBarRowElement1
         '
@@ -165,6 +166,7 @@ Partial Class ucDailyRawMats
         Me.cbbDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         Me.cbbDelete.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbDelete.UseCompatibleTextRendering = False
+        Me.cbbDelete.Visibility = Telerik.WinControls.ElementVisibility.Collapsed
         '
         'CommandBarSeparator2
         '
@@ -192,21 +194,22 @@ Partial Class ucDailyRawMats
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 163)
+        Me.gvData.Location = New System.Drawing.Point(0, 164)
         '
         '
         '
         Me.gvData.MasterTemplate.AllowDragToGroup = False
-        Me.gvData.MasterTemplate.AutoSizeColumnsMode = Telerik.WinControls.UI.GridViewAutoSizeColumnsMode.Fill
+        Me.gvData.MasterTemplate.EnableSorting = False
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
         Me.gvData.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
-        Me.gvData.Size = New System.Drawing.Size(568, 288)
+        Me.gvData.Size = New System.Drawing.Size(618, 398)
         Me.gvData.TabIndex = 19
-        Me.gvData.ThemeName = "Office2007Black"
+        Me.gvData.ThemeName = "CrystalDark"
         '
         'Panel1
         '
+        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.Panel1.Controls.Add(Me.tbCavNo)
         Me.Panel1.Controls.Add(Me.RadLabel5)
         Me.Panel1.Controls.Add(Me.tbLotNo)
@@ -218,10 +221,11 @@ Partial Class ucDailyRawMats
         Me.Panel1.Controls.Add(Me.ddItemCode)
         Me.Panel1.Controls.Add(Me.RadLabel2)
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.Panel1.Location = New System.Drawing.Point(0, 81)
+        Me.Panel1.Location = New System.Drawing.Point(0, 82)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(568, 82)
+        Me.Panel1.Size = New System.Drawing.Size(618, 82)
         Me.Panel1.TabIndex = 20
+        Me.Panel1.Visible = False
         '
         'tbCavNo
         '
@@ -233,6 +237,7 @@ Partial Class ucDailyRawMats
         '
         'RadLabel5
         '
+        Me.RadLabel5.ForeColor = System.Drawing.Color.White
         Me.RadLabel5.Location = New System.Drawing.Point(439, 53)
         Me.RadLabel5.Name = "RadLabel5"
         Me.RadLabel5.Size = New System.Drawing.Size(58, 16)
@@ -250,6 +255,7 @@ Partial Class ucDailyRawMats
         '
         'RadLabel4
         '
+        Me.RadLabel4.ForeColor = System.Drawing.Color.White
         Me.RadLabel4.Location = New System.Drawing.Point(137, 53)
         Me.RadLabel4.Name = "RadLabel4"
         Me.RadLabel4.Size = New System.Drawing.Size(46, 16)
@@ -267,6 +273,7 @@ Partial Class ucDailyRawMats
         '
         'RadLabel3
         '
+        Me.RadLabel3.ForeColor = System.Drawing.Color.White
         Me.RadLabel3.Location = New System.Drawing.Point(6, 53)
         Me.RadLabel3.Name = "RadLabel3"
         Me.RadLabel3.Size = New System.Drawing.Size(49, 16)
@@ -307,6 +314,7 @@ Partial Class ucDailyRawMats
         '
         'RadLabel1
         '
+        Me.RadLabel1.ForeColor = System.Drawing.Color.White
         Me.RadLabel1.Location = New System.Drawing.Point(6, 17)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(35, 16)
@@ -347,6 +355,7 @@ Partial Class ucDailyRawMats
         '
         'RadLabel2
         '
+        Me.RadLabel2.ForeColor = System.Drawing.Color.White
         Me.RadLabel2.Location = New System.Drawing.Point(225, 15)
         Me.RadLabel2.Name = "RadLabel2"
         Me.RadLabel2.Size = New System.Drawing.Size(66, 16)
@@ -367,7 +376,7 @@ Partial Class ucDailyRawMats
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Name = "ucDailyRawMats"
-        Me.Size = New System.Drawing.Size(568, 451)
+        Me.Size = New System.Drawing.Size(618, 562)
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
@@ -411,4 +420,5 @@ Partial Class ucDailyRawMats
     Friend WithEvents RadLabel4 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents tbBoxNo As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel3 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents CrystalDarkTheme1 As Telerik.WinControls.Themes.CrystalDarkTheme
 End Class

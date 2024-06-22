@@ -59,6 +59,7 @@ Partial Class ucSRCInProcDefects
         Me.RadLabel4 = New Telerik.WinControls.UI.RadLabel()
         Me.Office2007BlackTheme1 = New Telerik.WinControls.Themes.Office2007BlackTheme()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
+        Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadScrollablePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadScrollablePanel1.PanelContainer.SuspendLayout()
@@ -109,9 +110,9 @@ Partial Class ucSRCInProcDefects
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(863, 56)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(863, 57)
         Me.RadCommandBar1.TabIndex = 14
-        Me.RadCommandBar1.ThemeName = "Office2007Black"
+        Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
         'CommandBarRowElement1
         '
@@ -164,7 +165,7 @@ Partial Class ucSRCInProcDefects
         'RadScrollablePanel1
         '
         Me.RadScrollablePanel1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.RadScrollablePanel1.Location = New System.Drawing.Point(0, 56)
+        Me.RadScrollablePanel1.Location = New System.Drawing.Point(0, 57)
         Me.RadScrollablePanel1.Name = "RadScrollablePanel1"
         '
         'RadScrollablePanel1.PanelContainer
@@ -180,8 +181,8 @@ Partial Class ucSRCInProcDefects
         Me.RadScrollablePanel1.PanelContainer.Controls.Add(Me.RadPanel2)
         Me.RadScrollablePanel1.PanelContainer.Controls.Add(Me.gvDataA)
         Me.RadScrollablePanel1.PanelContainer.Controls.Add(Me.RadPanel1)
-        Me.RadScrollablePanel1.PanelContainer.Size = New System.Drawing.Size(861, 885)
-        Me.RadScrollablePanel1.Size = New System.Drawing.Size(863, 887)
+        Me.RadScrollablePanel1.PanelContainer.Size = New System.Drawing.Size(861, 884)
+        Me.RadScrollablePanel1.Size = New System.Drawing.Size(863, 886)
         Me.RadScrollablePanel1.TabIndex = 15
         Me.RadScrollablePanel1.ThemeName = "Office2007Black"
         '
@@ -198,14 +199,17 @@ Partial Class ucSRCInProcDefects
         '
         'spnDefectPPM
         '
+        Me.spnDefectPPM.DecimalPlaces = 2
         Me.spnDefectPPM.Dock = System.Windows.Forms.DockStyle.Fill
         Me.spnDefectPPM.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.spnDefectPPM.Location = New System.Drawing.Point(210, 0)
         Me.spnDefectPPM.Maximum = New Decimal(New Integer() {999999999, 0, 0, 0})
         Me.spnDefectPPM.Name = "spnDefectPPM"
-        Me.spnDefectPPM.Size = New System.Drawing.Size(651, 25)
+        Me.spnDefectPPM.ReadOnly = True
+        Me.spnDefectPPM.Size = New System.Drawing.Size(651, 26)
         Me.spnDefectPPM.TabIndex = 35
-        Me.spnDefectPPM.ThemeName = "Office2007Black"
+        Me.spnDefectPPM.ThemeName = "CrystalDark"
+        CType(Me.spnDefectPPM.GetChildAt(0).GetChildAt(2).GetChildAt(1), Telerik.WinControls.UI.StackLayoutElement).Visibility = Telerik.WinControls.ElementVisibility.Collapsed
         '
         'RadPanel10
         '
@@ -220,6 +224,7 @@ Partial Class ucSRCInProcDefects
         'RadLabel7
         '
         Me.RadLabel7.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel7.ForeColor = System.Drawing.Color.White
         Me.RadLabel7.Location = New System.Drawing.Point(3, 3)
         Me.RadLabel7.Name = "RadLabel7"
         Me.RadLabel7.Size = New System.Drawing.Size(193, 21)
@@ -246,7 +251,8 @@ Partial Class ucSRCInProcDefects
         Me.spnTotalProd.Name = "spnTotalProd"
         Me.spnTotalProd.Size = New System.Drawing.Size(651, 25)
         Me.spnTotalProd.TabIndex = 35
-        Me.spnTotalProd.ThemeName = "Office2007Black"
+        Me.spnTotalProd.ThemeName = "CrystalDark"
+        CType(Me.spnTotalProd.GetChildAt(0).GetChildAt(2).GetChildAt(1), Telerik.WinControls.UI.StackLayoutElement).Visibility = Telerik.WinControls.ElementVisibility.Collapsed
         '
         'RadPanel9
         '
@@ -261,6 +267,7 @@ Partial Class ucSRCInProcDefects
         'RadLabel6
         '
         Me.RadLabel6.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel6.ForeColor = System.Drawing.Color.White
         Me.RadLabel6.Location = New System.Drawing.Point(3, 3)
         Me.RadLabel6.Name = "RadLabel6"
         Me.RadLabel6.Size = New System.Drawing.Size(169, 21)
@@ -287,7 +294,8 @@ Partial Class ucSRCInProcDefects
         Me.spnDefectQty.Name = "spnDefectQty"
         Me.spnDefectQty.Size = New System.Drawing.Size(651, 25)
         Me.spnDefectQty.TabIndex = 34
-        Me.spnDefectQty.ThemeName = "Office2007Black"
+        Me.spnDefectQty.ThemeName = "CrystalDark"
+        CType(Me.spnDefectQty.GetChildAt(0).GetChildAt(2).GetChildAt(1), Telerik.WinControls.UI.StackLayoutElement).Visibility = Telerik.WinControls.ElementVisibility.Collapsed
         '
         'RadPanel8
         '
@@ -302,6 +310,7 @@ Partial Class ucSRCInProcDefects
         'RadLabel5
         '
         Me.RadLabel5.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel5.ForeColor = System.Drawing.Color.White
         Me.RadLabel5.Location = New System.Drawing.Point(3, 3)
         Me.RadLabel5.Name = "RadLabel5"
         Me.RadLabel5.Size = New System.Drawing.Size(172, 21)
@@ -318,12 +327,13 @@ Partial Class ucSRCInProcDefects
         Me.gvDataD.MasterTemplate.AddNewRowPosition = Telerik.WinControls.UI.SystemRowPosition.Bottom
         Me.gvDataD.MasterTemplate.AllowDeleteRow = False
         Me.gvDataD.MasterTemplate.AllowDragToGroup = False
+        Me.gvDataD.MasterTemplate.EnableSorting = False
         Me.gvDataD.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvDataD.Name = "gvDataD"
         Me.gvDataD.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
         Me.gvDataD.Size = New System.Drawing.Size(861, 140)
         Me.gvDataD.TabIndex = 30
-        Me.gvDataD.ThemeName = "Office2007Black"
+        Me.gvDataD.ThemeName = "CrystalDark"
         '
         'RadPanel4
         '
@@ -338,6 +348,7 @@ Partial Class ucSRCInProcDefects
         'RadLabel3
         '
         Me.RadLabel3.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel3.ForeColor = System.Drawing.Color.White
         Me.RadLabel3.Location = New System.Drawing.Point(3, 9)
         Me.RadLabel3.Name = "RadLabel3"
         Me.RadLabel3.Size = New System.Drawing.Size(63, 21)
@@ -354,12 +365,13 @@ Partial Class ucSRCInProcDefects
         Me.gvDataC.MasterTemplate.AddNewRowPosition = Telerik.WinControls.UI.SystemRowPosition.Bottom
         Me.gvDataC.MasterTemplate.AllowDeleteRow = False
         Me.gvDataC.MasterTemplate.AllowDragToGroup = False
+        Me.gvDataC.MasterTemplate.EnableSorting = False
         Me.gvDataC.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvDataC.Name = "gvDataC"
         Me.gvDataC.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
         Me.gvDataC.Size = New System.Drawing.Size(861, 154)
         Me.gvDataC.TabIndex = 28
-        Me.gvDataC.ThemeName = "Office2007Black"
+        Me.gvDataC.ThemeName = "CrystalDark"
         '
         'RadPanel3
         '
@@ -374,6 +386,7 @@ Partial Class ucSRCInProcDefects
         'RadLabel2
         '
         Me.RadLabel2.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel2.ForeColor = System.Drawing.Color.White
         Me.RadLabel2.Location = New System.Drawing.Point(3, 9)
         Me.RadLabel2.Name = "RadLabel2"
         Me.RadLabel2.Size = New System.Drawing.Size(92, 21)
@@ -390,12 +403,13 @@ Partial Class ucSRCInProcDefects
         Me.gvDataB.MasterTemplate.AddNewRowPosition = Telerik.WinControls.UI.SystemRowPosition.Bottom
         Me.gvDataB.MasterTemplate.AllowDeleteRow = False
         Me.gvDataB.MasterTemplate.AllowDragToGroup = False
+        Me.gvDataB.MasterTemplate.EnableSorting = False
         Me.gvDataB.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.gvDataB.Name = "gvDataB"
         Me.gvDataB.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
         Me.gvDataB.Size = New System.Drawing.Size(861, 207)
         Me.gvDataB.TabIndex = 26
-        Me.gvDataB.ThemeName = "Office2007Black"
+        Me.gvDataB.ThemeName = "CrystalDark"
         '
         'RadPanel2
         '
@@ -410,6 +424,7 @@ Partial Class ucSRCInProcDefects
         'RadLabel1
         '
         Me.RadLabel1.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel1.ForeColor = System.Drawing.Color.White
         Me.RadLabel1.Location = New System.Drawing.Point(3, 9)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(105, 21)
@@ -426,12 +441,13 @@ Partial Class ucSRCInProcDefects
         Me.gvDataA.MasterTemplate.AddNewRowPosition = Telerik.WinControls.UI.SystemRowPosition.Bottom
         Me.gvDataA.MasterTemplate.AllowDragToGroup = False
         Me.gvDataA.MasterTemplate.AllowRowResize = False
+        Me.gvDataA.MasterTemplate.EnableSorting = False
         Me.gvDataA.MasterTemplate.ViewDefinition = TableViewDefinition4
         Me.gvDataA.Name = "gvDataA"
         Me.gvDataA.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
         Me.gvDataA.Size = New System.Drawing.Size(861, 174)
         Me.gvDataA.TabIndex = 24
-        Me.gvDataA.ThemeName = "Office2007Black"
+        Me.gvDataA.ThemeName = "CrystalDark"
         '
         'RadPanel1
         '
@@ -446,6 +462,7 @@ Partial Class ucSRCInProcDefects
         'RadLabel4
         '
         Me.RadLabel4.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel4.ForeColor = System.Drawing.Color.White
         Me.RadLabel4.Location = New System.Drawing.Point(3, 9)
         Me.RadLabel4.Name = "RadLabel4"
         Me.RadLabel4.Size = New System.Drawing.Size(115, 21)
@@ -461,6 +478,7 @@ Partial Class ucSRCInProcDefects
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.Controls.Add(Me.RadScrollablePanel1)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Name = "ucSRCInProcDefects"
@@ -554,4 +572,5 @@ Partial Class ucSRCInProcDefects
     Friend WithEvents spnDefectQty As Telerik.WinControls.UI.RadSpinEditor
     Friend WithEvents RadPanel8 As Telerik.WinControls.UI.RadPanel
     Friend WithEvents RadLabel5 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents CrystalDarkTheme1 As Telerik.WinControls.Themes.CrystalDarkTheme
 End Class

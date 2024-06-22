@@ -48,7 +48,7 @@ Partial Class FrmSRCDailyReportViewer
         '
         '
         Me.RootElement.ApplyShapeToControl = True
-        Me.Text = "FrmSRCDailyReportViewer"
+        Me.Text = "REPORT VIEWER"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)

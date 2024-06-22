@@ -609,6 +609,7 @@ Partial Class FrmAssemblyDownTime
         'ddShift
         '
         Me.ddShift.DropDownAnimationEnabled = True
+        Me.ddShift.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem32.Text = "1st Shift"
         RadListDataItem33.Text = "2nd Shift"
         RadListDataItem34.Text = "3rd Shift"
@@ -709,10 +710,6 @@ Partial Class FrmAssemblyDownTime
         Me.Controls.Add(Me.gvData)
         Me.Controls.Add(Me.panelMore)
         Me.Name = "FrmAssemblyDownTime"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.Text = "Assembly Downtime"
         Me.ThemeName = "CrystalDark"
         CType(Me.panelMore, System.ComponentModel.ISupportInitialize).EndInit()

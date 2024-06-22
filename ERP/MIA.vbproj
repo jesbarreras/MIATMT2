@@ -1663,96 +1663,169 @@
     <Compile Include="ModuleForms\LongTermForecast\ucPurchaseOrder.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\fldAssemblyDowntimeMain.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\Auto Taping\frmATDailyReport.designer.vb">
+      <DependentUpon>frmATDailyReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\Auto Taping\frmATDailyReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\Auto Taping\frmATMaster.designer.vb">
+      <DependentUpon>frmATMaster.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\Auto Taping\frmATMaster.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\fldAssemblyDowntimeMain.Designer.vb">
       <DependentUpon>fldAssemblyDowntimeMain.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\fldAssemblyDowntimeMain.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmAssemblyDownTime.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmAssemblyDownTime.Designer.vb">
       <DependentUpon>frmAssemblyDownTime.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmAssemblyDownTime.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmDailyReportData.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmAutoTapingDailyReport.Designer.vb">
+      <DependentUpon>frmAutoTapingDailyReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmAutoTapingDailyReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmDailyReportData.Designer.vb">
       <DependentUpon>frmDailyReportData.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmDailyReportData.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmDocsInfo.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmDocsInfo.Designer.vb">
       <DependentUpon>frmDocsInfo.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmDocsInfo.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmEditLineTimePart.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmDowntimeExcel.Designer.vb">
+      <DependentUpon>frmDowntimeExcel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmDowntimeExcel.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmEditLineTimePart.Designer.vb">
       <DependentUpon>frmEditLineTimePart.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmEditLineTimePart.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmManpowerTemplate.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmEditSRCHeader.Designer.vb">
+      <DependentUpon>frmEditSRCHeader.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmEditSRCHeader.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmFWPWDailyReport.Designer.vb">
+      <DependentUpon>frmFWPWDailyReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmFWPWDailyReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmManpowerTemplate.Designer.vb">
       <DependentUpon>frmManpowerTemplate.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmManpowerTemplate.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmProdDailyReportSRC.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmNewAssyDailyReport.Designer.vb">
+      <DependentUpon>frmNewAssyDailyReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmNewAssyDailyReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmProdDailyReportSRC.Designer.vb">
       <DependentUpon>frmProdDailyReportSRC.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmProdDailyReportSRC.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmRawMatsWPTemplate.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmRawMatsWPTemplate.Designer.vb">
       <DependentUpon>frmRawMatsWPTemplate.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmRawMatsWPTemplate.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmReworkingAssy.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmReworkingAssy.Designer.vb">
       <DependentUpon>frmReworkingAssy.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmReworkingAssy.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmReworkingData.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmReworkingData.Designer.vb">
       <DependentUpon>frmReworkingData.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmReworkingData.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmSRCAssyReportSelector.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmSRCAssyReportSelector.Designer.vb">
       <DependentUpon>frmSRCAssyReportSelector.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmSRCAssyReportSelector.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmSRCAssyTemplate.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmSRCAssyTemplate.Designer.vb">
       <DependentUpon>frmSRCAssyTemplate.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmSRCAssyTemplate.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmSRCDailyReportViewer.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmSRCDailyReportViewer.Designer.vb">
       <DependentUpon>frmSRCDailyReportViewer.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmSRCDailyReportViewer.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmSRCReportSelectorSeparate.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmSRCReportSelectorSeparate.Designer.vb">
       <DependentUpon>frmSRCReportSelectorSeparate.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmSRCReportSelectorSeparate.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmSyncSRC.designer.vb">
+    <Compile Include="ModuleForms\Production Daily Report\frmSRCTime.Designer.vb">
+      <DependentUpon>frmSRCTime.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmSRCTime.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmSyncSRC.Designer.vb">
       <DependentUpon>frmSyncSRC.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmSyncSRC.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmWeldingDailyReportData.Designer.vb">
+      <DependentUpon>frmWeldingDailyReportData.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmWeldingDailyReportData.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmWeldingPlan.Designer.vb">
+      <DependentUpon>frmWeldingPlan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmWeldingPlan.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmWeldingTemplateLotNo.Designer.vb">
+      <DependentUpon>frmWeldingTemplateLotNo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmWeldingTemplateLotNo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmWeldingTemplates.Designer.vb">
+      <DependentUpon>frmWeldingTemplates.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\frmWeldingTemplates.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\Kaela.vb" />
     <Compile Include="ModuleForms\Production Daily Report\Kurumi.vb" />
     <Compile Include="ModuleForms\Production Daily Report\Mio.vb" />
     <Compile Include="ModuleForms\Production Daily Report\New Assy\frmSRCDailyReportNew.designer.vb">
@@ -1767,7 +1840,37 @@
     <Compile Include="ModuleForms\Production Daily Report\New Assy\frmSRCDailyReportNewV2.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\New PW\frmPWDailyReportNew.designer.vb">
+      <DependentUpon>frmPWDailyReportNew.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\New PW\frmPWDailyReportNew.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ModuleForms\Production Daily Report\Tohka.vb" />
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\frmDownTimeUpload.designer.vb">
+      <DependentUpon>frmDownTimeUpload.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\frmDownTimeUpload.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\frmSRCAssyUpload.designer.vb">
+      <DependentUpon>frmSRCAssyUpload.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\frmSRCAssyUpload.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\frmTestDataTable.designer.vb">
+      <DependentUpon>frmTestDataTable.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\frmTestDataTable.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\frmWeldingUpload.designer.vb">
+      <DependentUpon>frmWeldingUpload.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\frmWeldingUpload.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucAssyLineEff.designer.vb">
       <DependentUpon>ucAssyLineEff.vb</DependentUpon>
     </Compile>
@@ -1804,16 +1907,46 @@
     <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucDailySRCAssy.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucFWManpower.designer.vb">
+      <DependentUpon>ucFWManpower.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucFWManpower.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucSRCInProcDefects.designer.vb">
       <DependentUpon>ucSRCInProcDefects.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucSRCInProcDefects.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\ucFWManpower.designer.vb">
-      <DependentUpon>ucFWManpower.vb</DependentUpon>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingDefectsFW.designer.vb">
+      <DependentUpon>ucWeldingDefectsFW.vb</DependentUpon>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\ucFWManpower.vb">
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingDefectsFW.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingDefectsPW.designer.vb">
+      <DependentUpon>ucWeldingDefectsPW.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingDefectsPW.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingHourly.designer.vb">
+      <DependentUpon>ucWeldingHourly.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingHourly.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingManpower.designer.vb">
+      <DependentUpon>ucWeldingManpower.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingManpower.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingRMWIP.designer.vb">
+      <DependentUpon>ucWeldingRMWIP.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingRMWIP.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\Zeta.vb" />
@@ -2966,11 +3099,20 @@
     <EmbeddedResource Include="ModuleForms\LongTermForecast\ucPurchaseOrder.resx">
       <DependentUpon>ucPurchaseOrder.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\Auto Taping\frmATDailyReport.resx">
+      <DependentUpon>frmATDailyReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\Auto Taping\frmATMaster.resx">
+      <DependentUpon>frmATMaster.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\fldAssemblyDowntimeMain.resx">
       <DependentUpon>fldAssemblyDowntimeMain.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmAssemblyDownTime.resx">
       <DependentUpon>frmAssemblyDownTime.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmAutoTapingDailyReport.resx">
+      <DependentUpon>frmAutoTapingDailyReport.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmDailyReportData.resx">
       <DependentUpon>frmDailyReportData.vb</DependentUpon>
@@ -2978,11 +3120,23 @@
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmDocsInfo.resx">
       <DependentUpon>frmDocsInfo.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmDowntimeExcel.resx">
+      <DependentUpon>frmDowntimeExcel.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmEditLineTimePart.resx">
       <DependentUpon>frmEditLineTimePart.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmEditSRCHeader.resx">
+      <DependentUpon>frmEditSRCHeader.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmFWPWDailyReport.resx">
+      <DependentUpon>frmFWPWDailyReport.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmManpowerTemplate.resx">
       <DependentUpon>frmManpowerTemplate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmNewAssyDailyReport.resx">
+      <DependentUpon>frmNewAssyDailyReport.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmProdDailyReportSRC.resx">
       <DependentUpon>frmProdDailyReportSRC.vb</DependentUpon>
@@ -3008,14 +3162,44 @@
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSRCReportSelectorSeparate.resx">
       <DependentUpon>frmSRCReportSelectorSeparate.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSRCTime.resx">
+      <DependentUpon>frmSRCTime.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSyncSRC.resx">
       <DependentUpon>frmSyncSRC.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmWeldingDailyReportData.resx">
+      <DependentUpon>frmWeldingDailyReportData.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmWeldingPlan.resx">
+      <DependentUpon>frmWeldingPlan.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmWeldingTemplateLotNo.resx">
+      <DependentUpon>frmWeldingTemplateLotNo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmWeldingTemplates.resx">
+      <DependentUpon>frmWeldingTemplates.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\New Assy\frmSRCDailyReportNew.resx">
       <DependentUpon>frmSRCDailyReportNew.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\New Assy\frmSRCDailyReportNewV2.resx">
       <DependentUpon>frmSRCDailyReportNewV2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\New PW\frmPWDailyReportNew.resx">
+      <DependentUpon>frmPWDailyReportNew.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\frmDownTimeUpload.resx">
+      <DependentUpon>frmDownTimeUpload.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\frmSRCAssyUpload.resx">
+      <DependentUpon>frmSRCAssyUpload.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\frmTestDataTable.resx">
+      <DependentUpon>frmTestDataTable.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\frmWeldingUpload.resx">
+      <DependentUpon>frmWeldingUpload.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\ucAssyLineEff.resx">
       <DependentUpon>ucAssyLineEff.vb</DependentUpon>
@@ -3035,11 +3219,26 @@
     <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\ucDailySRCAssy.resx">
       <DependentUpon>ucDailySRCAssy.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\ucFWManpower.resx">
+      <DependentUpon>ucFWManpower.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\ucSRCInProcDefects.resx">
       <DependentUpon>ucSRCInProcDefects.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucFWManpower.resx">
-      <DependentUpon>ucFWManpower.vb</DependentUpon>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingDefectsFW.resx">
+      <DependentUpon>ucWeldingDefectsFW.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingDefectsPW.resx">
+      <DependentUpon>ucWeldingDefectsPW.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingHourly.resx">
+      <DependentUpon>ucWeldingHourly.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingManpower.resx">
+      <DependentUpon>ucWeldingManpower.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\Production Daily Report\ucDailyRep\ucWeldingRMWIP.resx">
+      <DependentUpon>ucWeldingRMWIP.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportGenerators\frmCapacityPlanningPreview.resx">
       <DependentUpon>frmCapacityPlanningPreview.vb</DependentUpon>
@@ -3371,6 +3570,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="icon.ico" />
+    <None Include="Resources\other.png" />
     <None Include="Resources\group.png" />
     <None Include="Resources\list2.png" />
     <None Include="Resources\qr-code %282%29.png" />

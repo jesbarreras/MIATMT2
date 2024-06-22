@@ -19,7 +19,7 @@ Public Class FrmAssemblyDownTime
     End Sub
 
     Private Sub GridCol()
-
+        gvData.Columns.Clear()
         Dim fldID As New GridViewTextBoxColumn
         fldID.HeaderText = "ID"
         fldID.FieldName = "fldID"
@@ -204,8 +204,8 @@ Public Class FrmAssemblyDownTime
             Maria.AddMySqlParameters("parID", EditID)
             Maria.AddMySqlParameters("parShift", ddShift.Text)
             Maria.AddMySqlParameters("parProdName", tbProdName.Text)
-            Maria.AddMySqlParameters("parStopTime", ddStopTime.Text & ":" & ddStopMin.Text & ":00")
-            Maria.AddMySqlParameters("parStartTime", ddStartTime.Text & ":" & ddStartMin.Text & ":00")
+            Maria.AddMySqlParameters("parStopTime", If(ddStopTime.Text = "24", "00", ddStopTime.Text) & ":" & ddStopMin.Text & ":00")
+            Maria.AddMySqlParameters("parStartTime", If(ddStartTime.Text = "24", "00", ddStartTime.Text) & ":" & ddStartMin.Text & ":00")
             Maria.AddMySqlParameters("parPlan", swPlan.Value)
             Maria.AddMySqlParameters("parMachName", tbMachName.Text)
             Maria.AddMySqlParameters("parMan", cbDCMan.CheckState)
@@ -253,8 +253,8 @@ Public Class FrmAssemblyDownTime
             Maria.AddMySqlParameters("parDTID", globalVariables.AssyDownTimeID)
             Maria.AddMySqlParameters("parShift", ddShift.Text)
             Maria.AddMySqlParameters("parProdName", tbProdName.Text)
-            Maria.AddMySqlParameters("parStopTime", ddStopTime.Text & ":" & ddStopMin.Text & ":00")
-            Maria.AddMySqlParameters("parStartTime", ddStartTime.Text & ":" & ddStartMin.Text & ":00")
+            Maria.AddMySqlParameters("parStopTime", If(ddStopTime.Text = "24", "00", ddStopTime.Text) & ":" & ddStopMin.Text & ":00")
+            Maria.AddMySqlParameters("parStartTime", If(ddStartTime.Text = "24", "00", ddStartTime.Text) & ":" & ddStartMin.Text & ":00")
             Maria.AddMySqlParameters("parPlan", swPlan.Value)
             Maria.AddMySqlParameters("parMachName", tbMachName.Text)
             Maria.AddMySqlParameters("parMan", cbDCMan.CheckState)
@@ -290,7 +290,7 @@ Public Class FrmAssemblyDownTime
 
     End Sub
     Private Sub ReloadGrid()
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportDownTime where fldDTID=" & globalVariables.AssyDownTimeID & "")
+        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportDownTime where fldDTID=" & globalVariables.AssyDownTimeID & " order by fldStopTime")
     End Sub
 
     Private Sub gvData_CommandCellClick(sender As Object, e As GridViewCellEventArgs) Handles gvData.CommandCellClick
@@ -332,14 +332,7 @@ Public Class FrmAssemblyDownTime
     End Sub
     Private Sub Clear()
         EditID = 0
-        ddShift.Text = ""
-        tbProdName.Text = ""
-        ddStopTime.Text = ""
-        ddStopMin.Text = ""
-        ddStartTime.Text = ""
-        ddStartMin.Text = ""
-        swPlan.Value = True
-        tbMachName.Text = ""
+
         cbDCMan.Checked = False
         cbDCMachine.Checked = False
         cbDCMachine.Checked = False

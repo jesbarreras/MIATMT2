@@ -96,6 +96,10 @@ Module globalVariables
     Public SRCSyncID As Integer
     Public ReworkID As Integer
     Public SRCReportSeparate As String
+    Public DailyReportDate As Date
+    Public TestDT As DataTable
+    Public FWGroup As Integer = 0
+    Public ModelLineWelding As Integer
 
     'Sales Report
 
@@ -119,5 +123,30 @@ Module globalVariables
 
     '---------Down Time Report
     Public DowntimeType As String
+
+    '--------- DailyReport Params<Start>
+    '--------- Welding<Start>
+    Public parDRID As Integer
+    Public parType As String
+    Public parModel As String
+    Public parLine As Integer
+    Public parDate As Date
+    Public parLotNo As String
+    Public parShift As String
+    Public parGroup As String
+    Public parTeamLeader As String
+    Public parPartName1 As String
+    Public parPartName2 As String
+    Public parWeldingNo1 As String
+    Public parWeldingNo2 As String
+    Public parLot1 As String
+    Public parLot2 As String
+    Public parLot3 As String
+    Public parLot4 As String
+    Public parLot5 As String
+    Public parGoodQty1 As Integer
+    Public parGoodQty2 As Integer
+    '--------- Welding<End>
+    '--------- DailyReport Params<End>
 
 End Module

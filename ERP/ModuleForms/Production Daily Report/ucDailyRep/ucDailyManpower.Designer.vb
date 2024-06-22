@@ -37,6 +37,7 @@ Partial Class ucDailyManpower
         Me.cbbTemplate = New Telerik.WinControls.UI.CommandBarButton()
         Me.Office2007BlackTheme1 = New Telerik.WinControls.Themes.Office2007BlackTheme()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
+        Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
         Me.Panel1.SuspendLayout()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -57,7 +58,7 @@ Partial Class ucDailyManpower
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 81)
+        Me.gvData.Location = New System.Drawing.Point(0, 57)
         '
         '
         '
@@ -65,12 +66,13 @@ Partial Class ucDailyManpower
         Me.gvData.MasterTemplate.AllowDeleteRow = False
         Me.gvData.MasterTemplate.AllowDragToGroup = False
         Me.gvData.MasterTemplate.AutoSizeColumnsMode = Telerik.WinControls.UI.GridViewAutoSizeColumnsMode.Fill
+        Me.gvData.MasterTemplate.EnableSorting = False
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
         Me.gvData.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
-        Me.gvData.Size = New System.Drawing.Size(1152, 614)
+        Me.gvData.Size = New System.Drawing.Size(1152, 638)
         Me.gvData.TabIndex = 13
-        Me.gvData.ThemeName = "Office2007Black"
+        Me.gvData.ThemeName = "CrystalDark"
         '
         'RadCommandBar1
         '
@@ -78,9 +80,9 @@ Partial Class ucDailyManpower
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1152, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1152, 57)
         Me.RadCommandBar1.TabIndex = 12
-        Me.RadCommandBar1.ThemeName = "Office2007Black"
+        Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
         'CommandBarRowElement1
         '
@@ -210,4 +212,5 @@ Partial Class ucDailyManpower
     Friend WithEvents gvData As Telerik.WinControls.UI.RadGridView
     Friend WithEvents Office2007BlackTheme1 As Telerik.WinControls.Themes.Office2007BlackTheme
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
+    Friend WithEvents CrystalDarkTheme1 As Telerik.WinControls.Themes.CrystalDarkTheme
 End Class

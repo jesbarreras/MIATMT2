@@ -252,7 +252,6 @@ Partial Class FrmRawMatsWPTemplate
         Me.gvData.MasterTemplate.AllowAddNewRow = False
         Me.gvData.MasterTemplate.AllowDeleteRow = False
         Me.gvData.MasterTemplate.AllowDragToGroup = False
-        Me.gvData.MasterTemplate.AllowEditRow = False
         Me.gvData.MasterTemplate.AutoSizeColumnsMode = Telerik.WinControls.UI.GridViewAutoSizeColumnsMode.Fill
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
@@ -268,11 +267,7 @@ Partial Class FrmRawMatsWPTemplate
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.panelMore)
         Me.Name = "FrmRawMatsWPTemplate"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
-        Me.Text = "FrmRawMatsWPTemplate"
+        Me.Text = "Raw Mats Template"
         CType(Me.panelMore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.panelMore.ResumeLayout(False)
         Me.panelMore.PerformLayout()

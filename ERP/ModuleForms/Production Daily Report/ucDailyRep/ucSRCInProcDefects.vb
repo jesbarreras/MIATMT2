@@ -6,12 +6,26 @@ Public Class ucSRCInProcDefects
     Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim rowIndex As Integer
     Dim CurrTable As String
+    Dim TotalProd As Integer
     Private Sub ucSRCInProcDefects_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ReloadGridA()
         ReloadGridB()
         ReloadGridC()
         ReloadGridD()
         ReloadData()
+        Dim ProdDt As DataTable = Maria.MyQuery("SELECT ifnull(max(fldActual),0) as fldActual FROM dbMIA.tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
+        If ProdDt.Rows.Count >= 1 Then
+            TotalProd = Convert.ToInt32(ProdDt.Rows(0).Item("fldActual"))
+        Else
+            TotalProd = 0
+        End If
+        spnTotalProd.Value = TotalProd
+
+        If spnTotalProd.Value = 0 Then
+            spnDefectPPM.Value = 0.00
+        Else
+            spnDefectPPM.Value = spnDefectQty.Value / spnTotalProd.Value
+        End If
     End Sub
 
     Private Sub ReloadData()
@@ -32,8 +46,18 @@ Public Class ucSRCInProcDefects
             Dim GridValDefQty As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='None' and fldDefCode='D. Defective Quantity. (pcs)'")
             Dim GridValTotalProd As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='None' and fldDefCode='C: Total Production Output'")
 
-            spnDefectQty.Value = GridValDefQty.Rows(0).Item("fldVal")
-            spnTotalProd.Value = GridValTotalProd.Rows(0).Item("fldVal")
+            If GridValDefQty.Rows.Count >= 1 Then
+                spnDefectQty.Value = GridValDefQty.Rows(0).Item("fldVal")
+            Else
+                spnDefectQty.Value = 0
+            End If
+
+            'If GridValDefQty.Rows.Count >= 1 Then
+            '    spnTotalProd.Value = GridValTotalProd.Rows(0).Item("fldVal")
+            'Else
+            '    spnTotalProd.Value = 0
+            'End If
+
 
         Else
             gvDataA.Rows.Add("Torque Error")
@@ -46,10 +70,6 @@ Public Class ucSRCInProcDefects
             gvDataB.Rows.Add("Pattern Short")
             gvDataB.Rows.Add("Shortbar")
         End If
-
-
-
-
 
     End Sub
 
@@ -301,6 +321,8 @@ Public Class ucSRCInProcDefects
         Dim result As Integer = RadMessageBox.Show("Are you sure you want to save?", "Yes or No?", MessageBoxButtons.YesNo)
 
         If result = DialogResult.Yes Then
+            cbbClear.Enabled = False
+            cbbSave.Enabled = False
             BackgroundWorker1.RunWorkerAsync()
         End If
 
@@ -315,155 +337,193 @@ Public Class ucSRCInProcDefects
 
             If Chr(ascii) = "A" Then
                 For rowcounter As Integer = 0 To Me.gvDataA.Rows.Count - 1
+                    Try
+                        Dim parDRID As Integer = globalVariables.DailyRepID
+                        Dim parDefCode As String = If(IsDBNull(gvDataA.Rows(rowcounter).Cells("fldDefCode").Value), "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldDefCode").Value, String))
+                        Dim parPartName As String = If(IsDBNull(gvDataA.Rows(rowcounter).Cells("fldPartName").Value), "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldPartName").Value, String))
+                        Dim parMan As String = If(IsDBNull(gvDataA.Rows(rowcounter).Cells("fldMan").Value), "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldMan").Value, String))
+                        Dim parMachine As String = If(IsDBNull(gvDataA.Rows(rowcounter).Cells("fldMachine").Value), "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldMachine").Value, String))
+                        Dim parIM As String = If(IsDBNull(gvDataA.Rows(rowcounter).Cells("fldIM").Value), "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldIM").Value, String))
+                        Dim parFFC As String = If(IsDBNull(gvDataA.Rows(rowcounter).Cells("fldFFC").Value), "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldFFC").Value, String))
+                        Dim parSubAssy As String = If(IsDBNull(gvDataA.Rows(rowcounter).Cells("fldSubAssy").Value), "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldSubAssy").Value, String))
+                        Dim parRM As String = If(IsDBNull(gvDataA.Rows(rowcounter).Cells("fldRM").Value), "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldRM").Value, String))
+                        Dim parCateg As String = Chr(ascii)
+                        Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                    Dim parDRID As Integer = globalVariables.DailyRepID
-                    Dim parDefCode As String = If(gvDataA.Rows(rowcounter).Cells("fldDefCode").Value = Nothing, "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldDefCode").Value, String))
-                    Dim parPartName As String = If(gvDataA.Rows(rowcounter).Cells("fldPartName").Value = Nothing, "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldPartName").Value, String))
-                    Dim parMan As String = If(gvDataA.Rows(rowcounter).Cells("fldMan").Value = Nothing, "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldMan").Value, String))
-                    Dim parMachine As String = If(gvDataA.Rows(rowcounter).Cells("fldMachine").Value = Nothing, "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldMachine").Value, String))
-                    Dim parIM As String = If(gvDataA.Rows(rowcounter).Cells("fldIM").Value = Nothing, "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldIM").Value, String))
-                    Dim parFFC As String = If(gvDataA.Rows(rowcounter).Cells("fldFFC").Value = Nothing, "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldFFC").Value, String))
-                    Dim parSubAssy As String = If(gvDataA.Rows(rowcounter).Cells("fldSubAssy").Value = Nothing, "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldSubAssy").Value, String))
-                    Dim parRM As String = If(gvDataA.Rows(rowcounter).Cells("fldRM").Value = Nothing, "", DirectCast(gvDataA.Rows(rowcounter).Cells("fldRM").Value, String))
-                    Dim parCateg As String = Chr(ascii)
-                    Dim parAddedBy As String = globalVariables.currentUser(1)
+                        Maria.AddMySqlParameters("parDRID", parDRID)
+                        Maria.AddMySqlParameters("parDefCode", parDefCode)
+                        Maria.AddMySqlParameters("parPartName", parPartName)
+                        Maria.AddMySqlParameters("parMan", parMan)
+                        Maria.AddMySqlParameters("parMachine", parMachine)
+                        Maria.AddMySqlParameters("parIM", parIM)
+                        Maria.AddMySqlParameters("parFFC", parFFC)
+                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
+                        Maria.AddMySqlParameters("parRM", parRM)
+                        Maria.AddMySqlParameters("parCateg", parCateg)
+                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
+                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
 
-                    Maria.AddMySqlParameters("parDRID", parDRID)
-                    Maria.AddMySqlParameters("parDefCode", parDefCode)
-                    Maria.AddMySqlParameters("parPartName", parPartName)
-                    Maria.AddMySqlParameters("parMan", parMan)
-                    Maria.AddMySqlParameters("parMachine", parMachine)
-                    Maria.AddMySqlParameters("parIM", parIM)
-                    Maria.AddMySqlParameters("parFFC", parFFC)
-                    Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                    Maria.AddMySqlParameters("parRM", parRM)
-                    Maria.AddMySqlParameters("parCateg", parCateg)
-                    Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                    Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Threading.Thread.Sleep(60)
+                        Dim RowCount As Integer = gvDataA.Rows.Count
+                        rowIndex = rowcounter
+                        CurrTable = Chr(ascii)
+                        Dim percent As Double = (rowcounter / RowCount * 100)
+                        BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+                    Catch ex As Exception
+                        RadMessageBox.Show(ex.Message)
+                        Maria.Connection.Close()
 
-                    Threading.Thread.Sleep(60)
-                    Dim RowCount As Integer = gvDataA.Rows.Count
-                    rowIndex = rowcounter
-                    CurrTable = Chr(ascii)
-                    Dim percent As Double = (rowcounter / RowCount * 100)
-                    BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+                        cbbClear.Enabled = True
+                        cbbSave.Enabled = True
+                    End Try
 
                 Next
             ElseIf Chr(ascii) = "B" Then
                 For rowcounter As Integer = 0 To Me.gvDataB.Rows.Count - 1
+                    Try
+                        Dim parDRID As Integer = globalVariables.DailyRepID
+                        Dim parDefCode As String = If(IsDBNull(gvDataB.Rows(rowcounter).Cells("fldDefCode").Value), "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldDefCode").Value, String))
+                        Dim parPartName As String = If(IsDBNull(gvDataB.Rows(rowcounter).Cells("fldPartName").Value), "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldPartName").Value, String))
+                        Dim parMan As String = If(IsDBNull(gvDataB.Rows(rowcounter).Cells("fldMan").Value), "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldMan").Value, String))
+                        Dim parMachine As String = If(IsDBNull(gvDataB.Rows(rowcounter).Cells("fldMachine").Value), "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldMachine").Value, String))
+                        Dim parIM As String = If(IsDBNull(gvDataB.Rows(rowcounter).Cells("fldIM").Value), "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldIM").Value, String))
+                        Dim parFFC As String = If(IsDBNull(gvDataB.Rows(rowcounter).Cells("fldFFC").Value), "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldFFC").Value, String))
+                        Dim parSubAssy As String = If(IsDBNull(gvDataB.Rows(rowcounter).Cells("fldSubAssy").Value), "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldSubAssy").Value, String))
+                        Dim parRM As String = If(IsDBNull(gvDataB.Rows(rowcounter).Cells("fldRM").Value), "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldRM").Value, String))
+                        Dim parCateg As String = Chr(ascii)
+                        Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                    Dim parDRID As Integer = globalVariables.DailyRepID
-                    Dim parDefCode As String = If(gvDataB.Rows(rowcounter).Cells("fldDefCode").Value = Nothing, "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldDefCode").Value, String))
-                    Dim parPartName As String = If(gvDataB.Rows(rowcounter).Cells("fldPartName").Value = Nothing, "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldPartName").Value, String))
-                    Dim parMan As String = If(gvDataB.Rows(rowcounter).Cells("fldMan").Value = Nothing, "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldMan").Value, String))
-                    Dim parMachine As String = If(gvDataB.Rows(rowcounter).Cells("fldMachine").Value = Nothing, "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldMachine").Value, String))
-                    Dim parIM As String = If(gvDataB.Rows(rowcounter).Cells("fldIM").Value = Nothing, "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldIM").Value, String))
-                    Dim parFFC As String = If(gvDataB.Rows(rowcounter).Cells("fldFFC").Value = Nothing, "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldFFC").Value, String))
-                    Dim parSubAssy As String = If(gvDataB.Rows(rowcounter).Cells("fldSubAssy").Value = Nothing, "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldSubAssy").Value, String))
-                    Dim parRM As String = If(gvDataB.Rows(rowcounter).Cells("fldRM").Value = Nothing, "", DirectCast(gvDataB.Rows(rowcounter).Cells("fldRM").Value, String))
-                    Dim parCateg As String = Chr(ascii)
-                    Dim parAddedBy As String = globalVariables.currentUser(1)
+                        Maria.AddMySqlParameters("parDRID", parDRID)
+                        Maria.AddMySqlParameters("parDefCode", parDefCode)
+                        Maria.AddMySqlParameters("parPartName", parPartName)
+                        Maria.AddMySqlParameters("parMan", parMan)
+                        Maria.AddMySqlParameters("parMachine", parMachine)
+                        Maria.AddMySqlParameters("parIM", parIM)
+                        Maria.AddMySqlParameters("parFFC", parFFC)
+                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
+                        Maria.AddMySqlParameters("parRM", parRM)
+                        Maria.AddMySqlParameters("parCateg", parCateg)
+                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
+                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
 
-                    Maria.AddMySqlParameters("parDRID", parDRID)
-                    Maria.AddMySqlParameters("parDefCode", parDefCode)
-                    Maria.AddMySqlParameters("parPartName", parPartName)
-                    Maria.AddMySqlParameters("parMan", parMan)
-                    Maria.AddMySqlParameters("parMachine", parMachine)
-                    Maria.AddMySqlParameters("parIM", parIM)
-                    Maria.AddMySqlParameters("parFFC", parFFC)
-                    Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                    Maria.AddMySqlParameters("parRM", parRM)
-                    Maria.AddMySqlParameters("parCateg", parCateg)
-                    Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                    Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Threading.Thread.Sleep(60)
+                        Dim RowCount As Integer = gvDataB.Rows.Count
+                        rowIndex = rowcounter
+                        CurrTable = Chr(ascii)
+                        Dim percent As Double = (rowcounter / RowCount * 100)
+                        BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+                    Catch ex As Exception
+                        RadMessageBox.Show(ex.Message)
+                        Maria.Connection.Close()
 
-                    Threading.Thread.Sleep(60)
-                    Dim RowCount As Integer = gvDataB.Rows.Count
-                    rowIndex = rowcounter
-                    CurrTable = Chr(ascii)
-                    Dim percent As Double = (rowcounter / RowCount * 100)
-                    BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+                        cbbClear.Enabled = True
+                        cbbSave.Enabled = True
+                    End Try
+
 
                 Next
             ElseIf Chr(ascii) = "C" Then
                 For rowcounter As Integer = 0 To Me.gvDataC.Rows.Count - 1
+                    Try
+                        Dim parDRID As Integer = globalVariables.DailyRepID
+                        Dim parDefCode As String = If(IsDBNull(gvDataC.Rows(rowcounter).Cells("fldDefCode").Value), "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldDefCode").Value, String))
+                        Dim parPartName As String = If(IsDBNull(gvDataC.Rows(rowcounter).Cells("fldPartName").Value), "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldPartName").Value, String))
+                        Dim parMan As String = If(IsDBNull(gvDataC.Rows(rowcounter).Cells("fldMan").Value), "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldMan").Value, String))
+                        Dim parMachine As String = If(IsDBNull(gvDataC.Rows(rowcounter).Cells("fldMachine").Value), "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldMachine").Value, String))
+                        Dim parIM As String = If(IsDBNull(gvDataC.Rows(rowcounter).Cells("fldIM").Value), "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldIM").Value, String))
+                        Dim parFFC As String = If(IsDBNull(gvDataC.Rows(rowcounter).Cells("fldFFC").Value), "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldFFC").Value, String))
+                        Dim parSubAssy As String = If(IsDBNull(gvDataC.Rows(rowcounter).Cells("fldSubAssy").Value), "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldSubAssy").Value, String))
+                        Dim parRM As String = If(IsDBNull(gvDataC.Rows(rowcounter).Cells("fldRM").Value), "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldRM").Value, String))
+                        Dim parCateg As String = Chr(ascii)
+                        Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                    Dim parDRID As Integer = globalVariables.DailyRepID
-                    Dim parDefCode As String = If(gvDataC.Rows(rowcounter).Cells("fldDefCode").Value = Nothing, "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldDefCode").Value, String))
-                    Dim parPartName As String = If(gvDataC.Rows(rowcounter).Cells("fldPartName").Value = Nothing, "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldPartName").Value, String))
-                    Dim parMan As String = If(gvDataC.Rows(rowcounter).Cells("fldMan").Value = Nothing, "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldMan").Value, String))
-                    Dim parMachine As String = If(gvDataC.Rows(rowcounter).Cells("fldMachine").Value = Nothing, "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldMachine").Value, String))
-                    Dim parIM As String = If(gvDataC.Rows(rowcounter).Cells("fldIM").Value = Nothing, "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldIM").Value, String))
-                    Dim parFFC As String = If(gvDataC.Rows(rowcounter).Cells("fldFFC").Value = Nothing, "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldFFC").Value, String))
-                    Dim parSubAssy As String = If(gvDataC.Rows(rowcounter).Cells("fldSubAssy").Value = Nothing, "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldSubAssy").Value, String))
-                    Dim parRM As String = If(gvDataC.Rows(rowcounter).Cells("fldRM").Value = Nothing, "", DirectCast(gvDataC.Rows(rowcounter).Cells("fldRM").Value, String))
-                    Dim parCateg As String = Chr(ascii)
-                    Dim parAddedBy As String = globalVariables.currentUser(1)
+                        Maria.AddMySqlParameters("parDRID", parDRID)
+                        Maria.AddMySqlParameters("parDefCode", parDefCode)
+                        Maria.AddMySqlParameters("parPartName", parPartName)
+                        Maria.AddMySqlParameters("parMan", parMan)
+                        Maria.AddMySqlParameters("parMachine", parMachine)
+                        Maria.AddMySqlParameters("parIM", parIM)
+                        Maria.AddMySqlParameters("parFFC", parFFC)
+                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
+                        Maria.AddMySqlParameters("parRM", parRM)
+                        Maria.AddMySqlParameters("parCateg", parCateg)
+                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
+                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
 
-                    Maria.AddMySqlParameters("parDRID", parDRID)
-                    Maria.AddMySqlParameters("parDefCode", parDefCode)
-                    Maria.AddMySqlParameters("parPartName", parPartName)
-                    Maria.AddMySqlParameters("parMan", parMan)
-                    Maria.AddMySqlParameters("parMachine", parMachine)
-                    Maria.AddMySqlParameters("parIM", parIM)
-                    Maria.AddMySqlParameters("parFFC", parFFC)
-                    Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                    Maria.AddMySqlParameters("parRM", parRM)
-                    Maria.AddMySqlParameters("parCateg", parCateg)
-                    Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                    Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Threading.Thread.Sleep(60)
+                        Dim RowCount As Integer = gvDataC.Rows.Count
+                        rowIndex = rowcounter
+                        CurrTable = Chr(ascii)
+                        Dim percent As Double = (rowcounter / RowCount * 100)
+                        BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+                    Catch ex As Exception
+                        RadMessageBox.Show(ex.Message)
+                        Maria.Connection.Close()
 
-                    Threading.Thread.Sleep(60)
-                    Dim RowCount As Integer = gvDataC.Rows.Count
-                    rowIndex = rowcounter
-                    CurrTable = Chr(ascii)
-                    Dim percent As Double = (rowcounter / RowCount * 100)
-                    BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+                        cbbClear.Enabled = True
+                        cbbSave.Enabled = True
+                    End Try
+
 
                 Next
             ElseIf Chr(ascii) = "D" Then
                 For rowcounter As Integer = 0 To Me.gvDataD.Rows.Count - 1
+                    Try
+                        Dim parDRID As Integer = globalVariables.DailyRepID
+                        Dim parDefCode As String = If(IsDBNull(gvDataD.Rows(rowcounter).Cells("fldDefCode").Value), "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldDefCode").Value, String))
+                        Dim parPartName As String = If(IsDBNull(gvDataD.Rows(rowcounter).Cells("fldPartName").Value), "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldPartName").Value, String))
+                        Dim parMan As String = If(IsDBNull(gvDataD.Rows(rowcounter).Cells("fldMan").Value), "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldMan").Value, String))
+                        Dim parMachine As String = If(IsDBNull(gvDataD.Rows(rowcounter).Cells("fldMachine").Value), "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldMachine").Value, String))
+                        Dim parIM As String = If(IsDBNull(gvDataD.Rows(rowcounter).Cells("fldIM").Value), "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldIM").Value, String))
+                        Dim parFFC As String = If(IsDBNull(gvDataD.Rows(rowcounter).Cells("fldFFC").Value), "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldFFC").Value, String))
+                        Dim parSubAssy As String = If(IsDBNull(gvDataD.Rows(rowcounter).Cells("fldSubAssy").Value), "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldSubAssy").Value, String))
+                        Dim parRM As String = If(IsDBNull(gvDataD.Rows(rowcounter).Cells("fldRM").Value), "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldRM").Value, String))
+                        Dim parCateg As String = Chr(ascii)
+                        Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                    Dim parDRID As Integer = globalVariables.DailyRepID
-                    Dim parDefCode As String = If(gvDataD.Rows(rowcounter).Cells("fldDefCode").Value = Nothing, "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldDefCode").Value, String))
-                    Dim parPartName As String = If(gvDataD.Rows(rowcounter).Cells("fldPartName").Value = Nothing, "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldPartName").Value, String))
-                    Dim parMan As String = If(gvDataD.Rows(rowcounter).Cells("fldMan").Value = Nothing, "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldMan").Value, String))
-                    Dim parMachine As String = If(gvDataD.Rows(rowcounter).Cells("fldMachine").Value = Nothing, "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldMachine").Value, String))
-                    Dim parIM As String = If(gvDataD.Rows(rowcounter).Cells("fldIM").Value = Nothing, "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldIM").Value, String))
-                    Dim parFFC As String = If(gvDataD.Rows(rowcounter).Cells("fldFFC").Value = Nothing, "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldFFC").Value, String))
-                    Dim parSubAssy As String = If(gvDataD.Rows(rowcounter).Cells("fldSubAssy").Value = Nothing, "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldSubAssy").Value, String))
-                    Dim parRM As String = If(gvDataD.Rows(rowcounter).Cells("fldRM").Value = Nothing, "", DirectCast(gvDataD.Rows(rowcounter).Cells("fldRM").Value, String))
-                    Dim parCateg As String = Chr(ascii)
-                    Dim parAddedBy As String = globalVariables.currentUser(1)
+                        Maria.AddMySqlParameters("parDRID", parDRID)
+                        Maria.AddMySqlParameters("parDefCode", parDefCode)
+                        Maria.AddMySqlParameters("parPartName", parPartName)
+                        Maria.AddMySqlParameters("parMan", parMan)
+                        Maria.AddMySqlParameters("parMachine", parMachine)
+                        Maria.AddMySqlParameters("parIM", parIM)
+                        Maria.AddMySqlParameters("parFFC", parFFC)
+                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
+                        Maria.AddMySqlParameters("parRM", parRM)
+                        Maria.AddMySqlParameters("parCateg", parCateg)
+                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
+                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
 
-                    Maria.AddMySqlParameters("parDRID", parDRID)
-                    Maria.AddMySqlParameters("parDefCode", parDefCode)
-                    Maria.AddMySqlParameters("parPartName", parPartName)
-                    Maria.AddMySqlParameters("parMan", parMan)
-                    Maria.AddMySqlParameters("parMachine", parMachine)
-                    Maria.AddMySqlParameters("parIM", parIM)
-                    Maria.AddMySqlParameters("parFFC", parFFC)
-                    Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                    Maria.AddMySqlParameters("parRM", parRM)
-                    Maria.AddMySqlParameters("parCateg", parCateg)
-                    Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                    Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Threading.Thread.Sleep(60)
+                        Dim RowCount As Integer = gvDataD.Rows.Count
+                        rowIndex = rowcounter
+                        CurrTable = Chr(ascii)
+                        Dim percent As Double = (rowcounter / RowCount * 100)
+                        BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
 
-                    Threading.Thread.Sleep(60)
-                    Dim RowCount As Integer = gvDataD.Rows.Count
-                    rowIndex = rowcounter
-                    CurrTable = Chr(ascii)
-                    Dim percent As Double = (rowcounter / RowCount * 100)
-                    BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+                    Catch ex As Exception
+                        RadMessageBox.Show(ex.Message)
+                        Maria.Connection.Close()
+
+                        cbbClear.Enabled = True
+                        cbbSave.Enabled = True
+                    End Try
 
                 Next
 
             End If
 
         Next
+        Try
+            Maria.MyQuery("Insert Into tblDailyReportSRCInProcDefect(fldDRID,fldDefCode,fldCateg,fldVal)values(" & globalVariables.DailyRepID & ",'D. Defective Quantity. (pcs)','None'," & spnDefectQty.Value & ")")
+            Maria.MyQuery("Insert Into tblDailyReportSRCInProcDefect(fldDRID,fldDefCode,fldCateg,fldVal)values(" & globalVariables.DailyRepID & ",'C: Total Production Output','None'," & spnTotalProd.Value & ")")
+        Catch ex As Exception
+            RadMessageBox.Show(ex.Message)
+            Maria.Connection.Close()
 
-        Maria.MyQuery("Insert Into tblDailyReportSRCInProcDefect(fldDRID,fldDefCode,fldCateg,fldVal)values(" & globalVariables.DailyRepID & ",'D. Defective Quantity. (pcs)','None'," & spnDefectQty.Value & ")")
-        Maria.MyQuery("Insert Into tblDailyReportSRCInProcDefect(fldDRID,fldDefCode,fldCateg,fldVal)values(" & globalVariables.DailyRepID & ",'C: Total Production Output','None'," & spnTotalProd.Value & ")")
+            cbbClear.Enabled = True
+            cbbSave.Enabled = True
+        End Try
 
     End Sub
 
@@ -481,6 +541,9 @@ Public Class ucSRCInProcDefects
 
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
         RadMessageBox.Show("Done!")
+
+        cbbClear.Enabled = True
+        cbbSave.Enabled = True
     End Sub
 
     Private Sub cbbClear_Click(sender As Object, e As EventArgs) Handles cbbClear.Click
@@ -507,5 +570,21 @@ Public Class ucSRCInProcDefects
         End If
 
 
+    End Sub
+
+    Private Sub spnDefectQty_ValueChanging(sender As Object, e As ValueChangingEventArgs) Handles spnDefectQty.ValueChanging
+        If spnTotalProd.Value = 0 Then
+            spnDefectPPM.Value = 0.00
+        Else
+            spnDefectPPM.Value = spnDefectQty.Value / spnTotalProd.Value
+        End If
+    End Sub
+
+    Private Sub spnTotalProd_ValueChanging(sender As Object, e As ValueChangingEventArgs) Handles spnTotalProd.ValueChanging
+        If spnTotalProd.Value = 0 Then
+            spnDefectPPM.Value = 0.00
+        Else
+            spnDefectPPM.Value = spnDefectQty.Value / spnTotalProd.Value
+        End If
     End Sub
 End Class

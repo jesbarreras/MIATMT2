@@ -7,7 +7,9 @@ Public Class ucDailyHourlyQuality
     Dim rowIndex As Integer
     Private Sub ucDailyHourlyQuality_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GridCol()
+        RemoveHandler gvData.SelectionChanged, AddressOf gvData_SelectionChanged
         GetShiftTime()
+        AddHandler gvData.SelectionChanged, AddressOf gvData_SelectionChanged
     End Sub
     Private Sub GridCol()
 
@@ -130,6 +132,23 @@ Public Class ucDailyHourlyQuality
 
         If CheckExist.Rows.Count >= 1 Then
             gvData.DataSource = CheckExist
+            If globalVariables.DailyRepShift = "6AM-2PM(1st Shift)" Or globalVariables.DailyRepShift = "2PM-10PM(2nd Shift)" Or globalVariables.DailyRepShift = "10PM-6AM(3rd Shift)" Then
+
+                If gvData.Rows.Count >= 8 Then
+
+                Else
+                    GetShiftTimeExist()
+                End If
+
+            ElseIf globalVariables.DailyRepShift = "6AM-6PM" Or globalVariables.DailyRepShift = "6PM-6AM" Then
+
+                If gvData.Rows.Count >= 12 Then
+
+                Else
+                    GetShiftTimeExist()
+                End If
+
+            End If
         Else
             If globalVariables.DailyRepShift = "6AM-2PM(1st Shift)" Then
                 Dim InitialTime As Integer = 6
@@ -139,8 +158,10 @@ Public Class ucDailyHourlyQuality
                     InitialHour = InitialHour + 1
                     InitialTime = InitialTime + 1
 
-                    gvData.Rows.Add(InitialTime)
-                    gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                    'gvData.Rows.Add(InitialTime)
+
+                    gvData.Rows.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
+                    DefaulVal()
                 End While
             ElseIf globalVariables.DailyRepShift = "6AM-6PM" Then
                 Dim InitialTime As Integer = 6
@@ -150,8 +171,9 @@ Public Class ucDailyHourlyQuality
                     InitialHour = InitialHour + 1
                     InitialTime = InitialTime + 1
 
-                    gvData.Rows.Add(InitialTime)
-                    gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                    'gvData.Rows.Add(InitialTime)
+                    gvData.Rows.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
+                    DefaulVal()
                 End While
             ElseIf globalVariables.DailyRepShift = "2PM-10PM(2nd Shift)" Then
                 Dim InitialTime As Integer = 14
@@ -161,8 +183,9 @@ Public Class ucDailyHourlyQuality
                     InitialHour = InitialHour + 1
                     InitialTime = InitialTime + 1
 
-                    gvData.Rows.Add(InitialTime)
-                    gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                    'gvData.Rows.Add(InitialTime)
+                    gvData.Rows.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
+                    DefaulVal()
                 End While
             ElseIf globalVariables.DailyRepShift = "6PM-6AM" Then
                 Dim InitialTime As Integer = 18
@@ -174,13 +197,15 @@ Public Class ucDailyHourlyQuality
                     InitialTime = InitialTime + 1
                     If InitialTime > 24 Then
                         After24Hrs = After24Hrs + 1
-                        gvData.Rows.Add(After24Hrs)
-                        gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                        'gvData.Rows.Add(After24Hrs)
+                        gvData.Rows.Add(After24Hrs - 1 & ":00-" & After24Hrs & ":00")
+                        'gvData.CurrentRow.Cells("fldDeviation").Value = 0
                     Else
-                        gvData.Rows.Add(InitialTime)
-                        gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                        'gvData.Rows.Add(InitialTime)
+                        gvData.Rows.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
+                        'gvData.CurrentRow.Cells("fldDeviation").Value = 0
                     End If
-
+                    DefaulVal()
                 End While
             ElseIf globalVariables.DailyRepShift = "10PM-6AM(3rd Shift)" Then
                 Dim InitialTime As Integer = 22
@@ -192,14 +217,103 @@ Public Class ucDailyHourlyQuality
                     InitialTime = InitialTime + 1
                     If InitialTime > 24 Then
                         After24Hrs = After24Hrs + 1
-                        gvData.Rows.Add(After24Hrs)
-                        gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                        'gvData.Rows.Add(After24Hrs)
+                        gvData.Rows.Add(After24Hrs - 1 & ":00-" & After24Hrs & ":00")
+                        'gvData.CurrentRow.Cells("fldDeviation").Value = 0
                     Else
-                        gvData.Rows.Add(InitialTime)
-                        gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                        'gvData.Rows.Add(InitialTime)
+                        gvData.Rows.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
+                        'gvData.CurrentRow.Cells("fldDeviation").Value = 0
                     End If
+                    DefaulVal()
                 End While
             End If
+        End If
+
+    End Sub
+
+    Private Sub GetShiftTimeExist()
+
+        If globalVariables.DailyRepShift = "6AM-2PM(1st Shift)" Then
+            Dim InitialTime As Integer = 6 + gvData.Rows.Count
+            Dim InitialHour As Integer = gvData.Rows.Count
+            While InitialHour < 8
+
+                InitialHour = InitialHour + 1
+                InitialTime = InitialTime + 1
+
+                'gvData.Rows.Add(InitialTime)
+
+                gvData.Rows.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
+                'gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                DefaulVal()
+            End While
+        ElseIf globalVariables.DailyRepShift = "6AM-6PM" Then
+            Dim InitialTime As Integer = 6 + gvData.Rows.Count
+            Dim InitialHour As Integer = gvData.Rows.Count
+            While InitialHour < 12
+
+                InitialHour = InitialHour + 1
+                InitialTime = InitialTime + 1
+
+                'gvData.Rows.Add(InitialTime)
+                gvData.Rows.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
+                'gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                DefaulVal()
+            End While
+        ElseIf globalVariables.DailyRepShift = "2PM-10PM(2nd Shift)" Then
+            Dim InitialTime As Integer = 14 + gvData.Rows.Count
+            Dim InitialHour As Integer = gvData.Rows.Count
+            While InitialHour < 8
+
+                InitialHour = InitialHour + 1
+                InitialTime = InitialTime + 1
+
+                'gvData.Rows.Add(InitialTime)
+                gvData.Rows.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
+                'gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                DefaulVal()
+            End While
+        ElseIf globalVariables.DailyRepShift = "6PM-6AM" Then
+            Dim InitialTime As Integer = 18 + gvData.Rows.Count
+            Dim InitialHour As Integer = gvData.Rows.Count
+            Dim After24Hrs As Integer = 0
+            While InitialHour < 12
+
+                InitialHour = InitialHour + 1
+                InitialTime = InitialTime + 1
+                If InitialTime > 24 Then
+                    After24Hrs = After24Hrs + 1
+                    'gvData.Rows.Add(After24Hrs)
+                    gvData.Rows.Add(After24Hrs - 1 & ":00-" & After24Hrs & ":00")
+                    'gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                Else
+                    'gvData.Rows.Add(InitialTime)
+                    gvData.Rows.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
+                    'gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                End If
+                DefaulVal()
+            End While
+        ElseIf globalVariables.DailyRepShift = "10PM-6AM(3rd Shift)" Then
+            Dim InitialTime As Integer = 22 + gvData.Rows.Count
+            Dim InitialHour As Integer = gvData.Rows.Count
+            Dim After24Hrs As Integer = 0
+            While InitialHour < 8
+
+                InitialHour = InitialHour + 1
+                InitialTime = InitialTime + 1
+                If InitialTime > 24 Then
+                    After24Hrs = After24Hrs + 1
+                    'gvData.Rows.Add(After24Hrs)
+                    gvData.Rows.Add(After24Hrs - 1 & ":00-" & After24Hrs & ":00")
+                    'gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                Else
+                    'gvData.Rows.Add(InitialTime)
+                    gvData.Rows.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
+                    'gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                End If
+                DefaulVal()
+            End While
         End If
 
     End Sub
@@ -463,67 +577,116 @@ Public Class ucDailyHourlyQuality
     End Sub
 
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
+        ClickSave()
 
-        Maria.MyQuery("Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
-        BackgroundWorker1.RunWorkerAsync()
+    End Sub
+
+    Private Sub ClickSave()
+
+        If BackgroundWorker1.IsBusy Then
+            MessageBox.Show("Busy")
+        Else
+            Maria.MyQuery("Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
+            cbbSave.Enabled = False
+            cbbClear.Enabled = False
+            BackgroundWorker1.RunWorkerAsync()
+        End If
 
     End Sub
 
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
+        Try
+            Maria.MyQuery("Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
+        Catch ex As Exception
 
+            RadMessageBox.Show(ex.Message)
+            Maria.Connection.Close()
+            cbbSave.Enabled = True
+            cbbClear.Enabled = True
+            Exit Sub
+        End Try
         For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
+            Try
+                Dim parDRID As Integer = globalVariables.DailyRepID
+                Dim parTime As String = gvData.Rows(rowcounter).Cells("fldTime").Value
+                Dim parCableG As Boolean = gvData.Rows(rowcounter).Cells("fldCableG").Value
+                Dim parStatorG As Boolean = gvData.Rows(rowcounter).Cells("fldStatorG").Value
+                Dim parFinalProdCheck As Boolean = gvData.Rows(rowcounter).Cells("fldFinalProdCheck").Value
+                Dim parRotator As Integer = gvData.Rows(rowcounter).Cells("fldRotator").Value
+                Dim parStator As Integer = gvData.Rows(rowcounter).Cells("fldStator").Value
+                Dim parSubStator As Integer = gvData.Rows(rowcounter).Cells("fldSubStator").Value
+                Dim parSleeve As Integer = gvData.Rows(rowcounter).Cells("fldSleeve").Value
+                Dim parBarcode As String = gvData.Rows(rowcounter).Cells("fldBarcode").Value
+                Dim parPlan As Integer = gvData.Rows(rowcounter).Cells("fldPlan").Value
+                Dim parActual As Integer = gvData.Rows(rowcounter).Cells("fldActual").Value
+                Dim parDeviation As Integer = gvData.Rows(rowcounter).Cells("fldDeviation").Value
+                Dim parElectrical As Integer = gvData.Rows(rowcounter).Cells("fldElectrical").Value
+                Dim parFunction As Integer = gvData.Rows(rowcounter).Cells("fldFunction").Value
+                Dim parFinal As Integer = gvData.Rows(rowcounter).Cells("fldFinal").Value
+                Dim parUser As String = globalVariables.currentUser(1)
 
-            Dim parDRID As Integer = globalVariables.DailyRepID
-            Dim parTime As Integer = gvData.Rows(rowcounter).Cells("fldTime").Value
-            Dim parCableG As Boolean = gvData.Rows(rowcounter).Cells("fldCableG").Value
-            Dim parStatorG As Boolean = gvData.Rows(rowcounter).Cells("fldStatorG").Value
-            Dim parFinalProdCheck As Boolean = gvData.Rows(rowcounter).Cells("fldFinalProdCheck").Value
-            Dim parRotator As Integer = gvData.Rows(rowcounter).Cells("fldRotator").Value
-            Dim parStator As Integer = gvData.Rows(rowcounter).Cells("fldStator").Value
-            Dim parSubStator As Integer = gvData.Rows(rowcounter).Cells("fldSubStator").Value
-            Dim parSleeve As Integer = gvData.Rows(rowcounter).Cells("fldSleeve").Value
-            Dim parBarcode As String = gvData.Rows(rowcounter).Cells("fldBarcode").Value
-            Dim parPlan As Integer = gvData.Rows(rowcounter).Cells("fldPlan").Value
-            Dim parActual As Integer = gvData.Rows(rowcounter).Cells("fldActual").Value
-            Dim parDeviation As Integer = gvData.Rows(rowcounter).Cells("fldDeviation").Value
-            Dim parElectrical As Integer = gvData.Rows(rowcounter).Cells("fldElectrical").Value
-            Dim parFunction As Integer = gvData.Rows(rowcounter).Cells("fldFunction").Value
-            Dim parFinal As Integer = gvData.Rows(rowcounter).Cells("fldFinal").Value
-            Dim parUser As String = globalVariables.currentUser(1)
+                Maria.AddMySqlParameters("parDRID", parDRID)
+                Maria.AddMySqlParameters("parTime", parTime)
+                Maria.AddMySqlParameters("parCableG", parCableG)
+                Maria.AddMySqlParameters("parStatorG", parStatorG)
+                Maria.AddMySqlParameters("parFinalProdCheck", parFinalProdCheck)
+                Maria.AddMySqlParameters("parRotator", parRotator)
+                Maria.AddMySqlParameters("parStator", parStator)
+                Maria.AddMySqlParameters("parSubStator", parSubStator)
+                Maria.AddMySqlParameters("parSleeve", parSleeve)
+                Maria.AddMySqlParameters("parBarcode", parBarcode)
+                Maria.AddMySqlParameters("parPlan", parPlan)
+                Maria.AddMySqlParameters("parActual", parActual)
+                Maria.AddMySqlParameters("parDeviation", parDeviation)
+                Maria.AddMySqlParameters("parElectrical", parElectrical)
+                Maria.AddMySqlParameters("parFunction", parFunction)
+                Maria.AddMySqlParameters("parFinal", parFinal)
+                Maria.AddMySqlParameters("parUser", parUser)
+                Maria.SPADE("SP_SRC_InsertHourlyQuality")
 
-            Maria.AddMySqlParameters("parDRID", parDRID)
-            Maria.AddMySqlParameters("parTime", parTime)
-            Maria.AddMySqlParameters("parCableG", parCableG)
-            Maria.AddMySqlParameters("parStatorG", parStatorG)
-            Maria.AddMySqlParameters("parFinalProdCheck", parFinalProdCheck)
-            Maria.AddMySqlParameters("parRotator", parRotator)
-            Maria.AddMySqlParameters("parStator", parStator)
-            Maria.AddMySqlParameters("parSubStator", parSubStator)
-            Maria.AddMySqlParameters("parSleeve", parSleeve)
-            Maria.AddMySqlParameters("parBarcode", parBarcode)
-            Maria.AddMySqlParameters("parPlan", parPlan)
-            Maria.AddMySqlParameters("parActual", parActual)
-            Maria.AddMySqlParameters("parDeviation", parDeviation)
-            Maria.AddMySqlParameters("parElectrical", parElectrical)
-            Maria.AddMySqlParameters("parFunction", parFunction)
-            Maria.AddMySqlParameters("parFinal", parFinal)
-            Maria.AddMySqlParameters("parUser", parUser)
-            Maria.SPADE("SP_SRC_InsertHourlyQuality")
-
-            Threading.Thread.Sleep(60)
-            Dim RowCount As Integer = gvData.Rows.Count
-            rowIndex = rowcounter
-            Dim percent As Double = (rowcounter / RowCount * 100)
-            BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+                Threading.Thread.Sleep(60)
+                Dim RowCount As Integer = gvData.Rows.Count
+                rowIndex = rowcounter
+                Dim percent As Double = (rowcounter / RowCount * 100)
+                BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+            Catch ex As Exception
+                RadMessageBox.Show(ex.Message)
+                Maria.Connection.Close()
+                cbbSave.Enabled = True
+                cbbClear.Enabled = True
+                Exit Sub
+            End Try
         Next
+
+
     End Sub
 
     Private Sub BackgroundWorker1_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles BackgroundWorker1.ProgressChanged
+        progressbar.Value1 = e.ProgressPercentage
+        progressbar.Text = e.ProgressPercentage.ToString
         gvData.CurrentRow = gvData.Rows(rowIndex)
     End Sub
 
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
+        progressbar.Value1 = 100
+        progressbar.Text = "Done"
         RadMessageBox.Show("Done!")
+        cbbSave.Enabled = True
+        cbbClear.Enabled = True
+    End Sub
+
+    Private Sub DefaulVal()
+        gvData.CurrentRow.Cells("fldRotator").Value = 0
+        gvData.CurrentRow.Cells("fldStator").Value = 0
+        gvData.CurrentRow.Cells("fldSubStator").Value = 0
+        gvData.CurrentRow.Cells("fldSleeve").Value = 0
+        gvData.CurrentRow.Cells("fldBarcode").Value = " "
+        gvData.CurrentRow.Cells("fldPlan").Value = 0
+        gvData.CurrentRow.Cells("fldActual").Value = 0
+        gvData.CurrentRow.Cells("fldDeviation").Value = 0
+        gvData.CurrentRow.Cells("fldElectrical").Value = 0
+        gvData.CurrentRow.Cells("fldFunction").Value = 0
+        gvData.CurrentRow.Cells("fldFinal").Value = 0
     End Sub
 
     Private Sub cbbClear_Click(sender As Object, e As EventArgs) Handles cbbClear.Click
@@ -541,6 +704,7 @@ Public Class ucDailyHourlyQuality
 
                     gvData.Rows.Add(InitialTime)
                     gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                    DefaulVal()
                 End While
             ElseIf globalVariables.DailyRepShift = "6AM-6PM" Then
                 Dim InitialTime As Integer = 6
@@ -552,6 +716,7 @@ Public Class ucDailyHourlyQuality
 
                     gvData.Rows.Add(InitialTime)
                     gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                    DefaulVal()
                 End While
             ElseIf globalVariables.DailyRepShift = "2PM-10PM(2nd Shift)" Then
                 Dim InitialTime As Integer = 14
@@ -563,6 +728,7 @@ Public Class ucDailyHourlyQuality
 
                     gvData.Rows.Add(InitialTime)
                     gvData.CurrentRow.Cells("fldDeviation").Value = 0
+                    DefaulVal()
                 End While
             ElseIf globalVariables.DailyRepShift = "6PM-6AM" Then
                 Dim InitialTime As Integer = 18
@@ -580,7 +746,7 @@ Public Class ucDailyHourlyQuality
                         gvData.Rows.Add(InitialTime)
                         gvData.CurrentRow.Cells("fldDeviation").Value = 0
                     End If
-
+                    DefaulVal()
                 End While
             ElseIf globalVariables.DailyRepShift = "10PM-6AM(3rd Shift)" Then
                 Dim InitialTime As Integer = 22
@@ -598,9 +764,16 @@ Public Class ucDailyHourlyQuality
                         gvData.Rows.Add(InitialTime)
                         gvData.CurrentRow.Cells("fldDeviation").Value = 0
                     End If
+                    DefaulVal()
                 End While
             End If
 
         End If
+    End Sub
+
+
+
+    Private Sub gvData_SelectionChanged(sender As Object, e As EventArgs) Handles gvData.SelectionChanged
+        'ClickSave()
     End Sub
 End Class

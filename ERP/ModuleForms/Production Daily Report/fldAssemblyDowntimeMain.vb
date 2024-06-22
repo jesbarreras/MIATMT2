@@ -4,15 +4,28 @@ Imports Telerik.WinControls.UI
 
 Public Class FldAssemblyDowntimeMain
     Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
     Private Sub FldAssemblyDowntimeMain_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         dpDate.Value = Now
+        RemoveHandler ddModel.SelectedIndexChanged, AddressOf ddModel_SelectedIndexChanged
         GetModels()
+        AddHandler ddModel.SelectedIndexChanged, AddressOf ddModel_SelectedIndexChanged
         GridCol()
+        If globalVariables.DowntimeType = "ASSY" Then
+            ddType.Visible = False
+            RadLabel1.Visible = False
+            ddWeldingNo.Visible = False
+        Else
+            If globalVariables.DowntimeType = "Taping" Then
+                ddType.Text = "TM"
+            End If
+            ddType.Visible = True
+            RadLabel1.Visible = True
+            ddWeldingNo.Visible = True
+        End If
         ReloadGrid()
     End Sub
     Private Sub GetModels()
-
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
 
         ddModel.DataSource = DTModel
         ddModel.DisplayMember = "fldModelName"
@@ -26,7 +39,11 @@ Public Class FldAssemblyDowntimeMain
     End Sub
     Private Sub ReloadGrid()
 
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportDownMain")
+        If globalVariables.DowntimeType = "ASSY" Then
+            gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportDownMain where fldType='" & globalVariables.DowntimeType & "' and fldStatus='Active' order by fldDate desc")
+        Else
+            gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportDownMain where fldType='" & ddType.Text & "' and fldStatus='Active' order by fldDate desc")
+        End If
 
     End Sub
     Private Sub GridCol()
@@ -57,6 +74,29 @@ Public Class FldAssemblyDowntimeMain
         fldModel.ReadOnly = True
         gvData.Columns.Add(fldModel)
 
+        If globalVariables.DowntimeType = "ASSY" Then
+
+        Else
+            If globalVariables.DowntimeType = "Taping" Then
+                Dim fldWeldNo As New GridViewTextBoxColumn
+                fldWeldNo.HeaderText = "Machine No."
+                fldWeldNo.FieldName = "fldWeldNo"
+                fldWeldNo.TextAlignment = ContentAlignment.MiddleCenter
+                fldWeldNo.Width = 100
+                fldWeldNo.ReadOnly = True
+                gvData.Columns.Add(fldWeldNo)
+            Else
+                Dim fldWeldNo As New GridViewTextBoxColumn
+                fldWeldNo.HeaderText = "Welding No."
+                fldWeldNo.FieldName = "fldWeldNo"
+                fldWeldNo.TextAlignment = ContentAlignment.MiddleCenter
+                fldWeldNo.Width = 100
+                fldWeldNo.ReadOnly = True
+                gvData.Columns.Add(fldWeldNo)
+            End If
+
+        End If
+
         Dim fldLine As New GridViewTextBoxColumn
         fldLine.HeaderText = "LINE"
         fldLine.FieldName = "fldLine"
@@ -68,18 +108,59 @@ Public Class FldAssemblyDowntimeMain
     End Sub
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
-        Try
 
-            Maria.AddMySqlParameters("parDate", dpDate.Value)
-            Maria.AddMySqlParameters("parModel", ddModel.Text)
-            Maria.AddMySqlParameters("parLine", ddLine.Text)
-            Maria.SPADE("SP_SRCDownTime_InsertDownTimeMain")
-            RadMessageBox.Show("Done")
-            ReloadGrid()
-        Catch ex As Exception
-            RadMessageBox.Show(ex.Message)
-        End Try
+        Dim CheckModel = (From t1 In DTModel.AsEnumerable
+                          Where t1("fldModelName").Equals(ddModel.Text.ToString)
+                          Select New With {
+                                .fldModelName = t1("fldModelName")
+                            }).ToList
 
+        If CheckModel.Count >= 1 Then
+            If ddWeldingNo.Text = "" And globalVariables.DowntimeType <> "ASSY" Then
+                RadMessageBox.Show("Please Select Welding No.")
+            Else
+                Try
+
+                    Maria.AddMySqlParameters("parDate", dpDate.Value)
+                    Maria.AddMySqlParameters("parModel", ddModel.Text)
+                    If globalVariables.DowntimeType = "ASSY" Then
+                        Maria.AddMySqlParameters("parType", globalVariables.DowntimeType)
+                        Maria.AddMySqlParameters("parNo", Nothing)
+                    Else
+                        Maria.AddMySqlParameters("parType", ddType.Text)
+                        Maria.AddMySqlParameters("parNo", ddWeldingNo.Text)
+                    End If
+
+                    Dim checkexist As DataTable = Maria.SPSelect("SP_SRCDownTime_SelectDownTimeMainByDate")
+
+                    If checkexist.Rows.Count >= 1 Then
+                        RadMessageBox.Show("Already Added!")
+                    Else
+                        Maria.AddMySqlParameters("parDate", dpDate.Value)
+                        Maria.AddMySqlParameters("parModel", ddModel.Text)
+                        Maria.AddMySqlParameters("parLine", ddLine.Text)
+                        If globalVariables.DowntimeType = "ASSY" Then
+                            Maria.AddMySqlParameters("parType", globalVariables.DowntimeType)
+                            Maria.AddMySqlParameters("parNo", Nothing)
+                        Else
+                            Maria.AddMySqlParameters("parType", ddType.Text)
+                            Maria.AddMySqlParameters("parNo", ddWeldingNo.Text)
+                        End If
+                        Maria.AddMySqlParameters("parMachNo", tbMachNo.Text)
+                        Maria.SPADE("SP_SRCDownTime_InsertDownTimeMain2")
+                        RadMessageBox.Show("Done")
+                        ReloadGrid()
+                    End If
+
+                Catch ex As Exception
+                    RadMessageBox.Show(ex.Message)
+                    Maria.Connection.Close()
+                End Try
+            End If
+
+        Else
+            RadMessageBox.Show("Model Name Incorrect")
+        End If
 
     End Sub
 
@@ -98,11 +179,58 @@ Public Class FldAssemblyDowntimeMain
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
 
+        Dim result As Integer = MessageBox.Show("Are you sure you want to delete?", "Yes or No?", MessageBoxButtons.YesNo)
+        If result = DialogResult.No Then
+        Else
+            Dim DeleteID As Int32 = gvData.CurrentRow.Cells("fldID").Value
+            Maria.MyQuery("Delete From tblDailyReportDownMain where fldID=" & DeleteID & "")
+            ReloadGrid()
+        End If
+
     End Sub
 
     Private Sub cbbReport_Click(sender As Object, e As EventArgs) Handles cbbReport.Click
         globalVariables.AssyDownTimeID = gvData.CurrentRow.Cells("fldID").Value
         globalVariables.SRCReportType = "Down Time"
         FrmSRCDailyReportViewer.Show()
+    End Sub
+
+    Private Sub ddType_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddType.SelectedIndexChanged
+        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportDownMain where fldType='" & ddType.Text & "' order by fldDate desc")
+    End Sub
+
+    Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
+
+    End Sub
+
+    Private Sub ddModel_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddModel.SelectedIndexChanged
+        If ddType.Text = "TM" Then
+            Dim getWeldNo As DataTable = Maria.MyQuery("Select distinct fldMachNo FROM tblDailyReportATManpowerTemp where fldModel='" & ddModel.Text & "' and fldLine='" & ddLine.Text.Chars(1) & "'")
+            ddWeldingNo.DataSource = getWeldNo
+            ddWeldingNo.DisplayMember = "fldMachNo"
+            ddWeldingNo.ValueMember = "fldMachNo"
+            ddWeldingNo.AutoCompleteDataSource = getWeldNo
+            ddWeldingNo.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+            ddWeldingNo.AutoCompleteDisplayMember = "fldMachNo"
+            ddWeldingNo.AutoCompleteValueMember = "fldMachNo"
+        Else
+            Dim getWeldNo As DataTable = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & ddModel.Text & "' and fldType='" & ddType.Text & "'")
+            ddWeldingNo.DataSource = getWeldNo
+            ddWeldingNo.DisplayMember = "fldPWFWNo"
+            ddWeldingNo.ValueMember = "fldPWFWNo"
+            ddWeldingNo.AutoCompleteDataSource = getWeldNo
+            ddWeldingNo.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+            ddWeldingNo.AutoCompleteDisplayMember = "fldPWFWNo"
+            ddWeldingNo.AutoCompleteValueMember = "fldPWFWNo"
+        End If
+
+
+
+
+    End Sub
+
+    Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbUpload.Click
+        Dim OwO As New FrmDownTimeUpload()
+        OwO.Show()
     End Sub
 End Class

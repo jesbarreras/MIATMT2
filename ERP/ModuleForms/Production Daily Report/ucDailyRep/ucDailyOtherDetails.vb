@@ -11,21 +11,25 @@ Public Class ucDailyOtherDetails
         Dim result As Integer = RadMessageBox.Show("Are you sure you want to save?", "Yes or No?", MessageBoxButtons.YesNo)
 
         If result = DialogResult.Yes Then
+            Try
+                Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.DailyRepID & "")
 
-            Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.DailyRepID & "")
+                If CheckExist.Rows.Count >= 1 Then
+                    Maria.MyQuery("Delete From tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.DailyRepID & "")
+                End If
 
-            If CheckExist.Rows.Count >= 1 Then
-                Maria.MyQuery("Delete From tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.DailyRepID & "")
-            End If
+                Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
+                Maria.AddMySqlParameters("parMoldParts", tbMoldParts.Text)
+                Maria.AddMySqlParameters("parInitProd", tbInitialProb.Text)
+                Maria.AddMySqlParameters("parOthers", tbOthers.Text)
+                Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
+                Maria.SPADE("SP_SRCDailyReport_InsertOtherDetails")
 
-            Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parMoldParts", tbMoldParts.Text)
-            Maria.AddMySqlParameters("parInitProd", tbInitialProb.Text)
-            Maria.AddMySqlParameters("parOthers", tbOthers.Text)
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRCDailyReport_InsertOtherDetails")
+                RadMessageBox.Show("Done!")
+            Catch ex As Exception
+                RadMessageBox.Show(ex.Message)
+            End Try
 
-            RadMessageBox.Show("Done!")
         End If
     End Sub
 
@@ -50,6 +54,27 @@ Public Class ucDailyOtherDetails
             tbInitialProb.Text = ""
             tbOthers.Text = ""
 
+        End If
+    End Sub
+
+    Private Sub tbMoldParts_KeyDown(sender As Object, e As KeyEventArgs) Handles tbMoldParts.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            tbMoldParts.Text = tbMoldParts.Text & Environment.NewLine
+            tbMoldParts.Select(tbMoldParts.Text.Length, 0)
+        End If
+    End Sub
+
+    Private Sub tbInitialProb_KeyDown(sender As Object, e As KeyEventArgs) Handles tbInitialProb.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            tbInitialProb.Text = tbInitialProb.Text & Environment.NewLine
+            tbInitialProb.Select(tbInitialProb.Text.Length, 0)
+        End If
+    End Sub
+
+    Private Sub tbOthers_KeyDown(sender As Object, e As KeyEventArgs) Handles tbOthers.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            tbOthers.Text = tbOthers.Text & Environment.NewLine
+            tbOthers.Select(tbOthers.Text.Length, 0)
         End If
     End Sub
 End Class

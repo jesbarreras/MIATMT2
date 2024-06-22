@@ -27,14 +27,15 @@ Partial Class ucDailySRCAssy
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
-        Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbReload = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbSave = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbClear = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbTemplate = New Telerik.WinControls.UI.CommandBarButton()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
+        Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -46,9 +47,9 @@ Partial Class ucDailySRCAssy
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(942, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(942, 57)
         Me.RadCommandBar1.TabIndex = 13
-        Me.RadCommandBar1.ThemeName = "Office2007Black"
+        Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
         'CommandBarRowElement1
         '
@@ -70,24 +71,6 @@ Partial Class ucDailySRCAssy
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.UseCompatibleTextRendering = False
         '
-        'CommandBarSeparator1
-        '
-        Me.CommandBarSeparator1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.CommandBarSeparator1.DisplayName = "Separator 1"
-        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
-        Me.CommandBarSeparator1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.CommandBarSeparator1.UseCompatibleTextRendering = False
-        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
-        '
-        'CommandBarSeparator2
-        '
-        Me.CommandBarSeparator2.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.CommandBarSeparator2.DisplayName = "Separator 2"
-        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
-        Me.CommandBarSeparator2.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.CommandBarSeparator2.UseCompatibleTextRendering = False
-        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
-        '
         'cbbReload
         '
         Me.cbbReload.AutoSize = False
@@ -101,6 +84,15 @@ Partial Class ucDailySRCAssy
         Me.cbbReload.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         Me.cbbReload.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbReload.UseCompatibleTextRendering = False
+        '
+        'CommandBarSeparator1
+        '
+        Me.CommandBarSeparator1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarSeparator1.DisplayName = "Separator 1"
+        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
+        Me.CommandBarSeparator1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarSeparator1.UseCompatibleTextRendering = False
+        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
         'cbbSave
         '
@@ -130,6 +122,15 @@ Partial Class ucDailySRCAssy
         Me.cbbClear.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbClear.UseCompatibleTextRendering = False
         '
+        'CommandBarSeparator2
+        '
+        Me.CommandBarSeparator2.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarSeparator2.DisplayName = "Separator 2"
+        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
+        Me.CommandBarSeparator2.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.CommandBarSeparator2.UseCompatibleTextRendering = False
+        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
         'cbbTemplate
         '
         Me.cbbTemplate.AutoSize = False
@@ -147,19 +148,20 @@ Partial Class ucDailySRCAssy
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 81)
+        Me.gvData.Location = New System.Drawing.Point(0, 57)
         '
         '
         '
         Me.gvData.MasterTemplate.AllowAddNewRow = False
         Me.gvData.MasterTemplate.AllowDeleteRow = False
         Me.gvData.MasterTemplate.AllowDragToGroup = False
+        Me.gvData.MasterTemplate.EnableSorting = False
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
         Me.gvData.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
-        Me.gvData.Size = New System.Drawing.Size(942, 585)
+        Me.gvData.Size = New System.Drawing.Size(942, 609)
         Me.gvData.TabIndex = 14
-        Me.gvData.ThemeName = "Office2007Black"
+        Me.gvData.ThemeName = "CrystalDark"
         '
         'BackgroundWorker1
         '
@@ -193,4 +195,5 @@ Partial Class ucDailySRCAssy
     Friend WithEvents cbbTemplate As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents gvData As Telerik.WinControls.UI.RadGridView
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
+    Friend WithEvents CrystalDarkTheme1 As Telerik.WinControls.Themes.CrystalDarkTheme
 End Class

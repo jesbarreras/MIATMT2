@@ -38,6 +38,7 @@ Partial Class ucDailyOtherDetails
         Me.tbOthers = New Telerik.WinControls.UI.RadTextBox()
         Me.RadPanel3 = New Telerik.WinControls.UI.RadPanel()
         Me.RadLabel2 = New Telerik.WinControls.UI.RadLabel()
+        Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
@@ -59,9 +60,9 @@ Partial Class ucDailyOtherDetails
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(530, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(530, 82)
         Me.RadCommandBar1.TabIndex = 15
-        Me.RadCommandBar1.ThemeName = "Office2007Black"
+        Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
         'CommandBarRowElement1
         '
@@ -113,9 +114,10 @@ Partial Class ucDailyOtherDetails
         '
         'RadPanel1
         '
+        Me.RadPanel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.RadPanel1.Controls.Add(Me.RadLabel4)
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadPanel1.Location = New System.Drawing.Point(0, 81)
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 82)
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(530, 32)
         Me.RadPanel1.TabIndex = 24
@@ -124,6 +126,7 @@ Partial Class ucDailyOtherDetails
         'RadLabel4
         '
         Me.RadLabel4.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel4.ForeColor = System.Drawing.Color.White
         Me.RadLabel4.Location = New System.Drawing.Point(3, 9)
         Me.RadLabel4.Name = "RadLabel4"
         Me.RadLabel4.Size = New System.Drawing.Size(259, 21)
@@ -133,7 +136,7 @@ Partial Class ucDailyOtherDetails
         'tbMoldParts
         '
         Me.tbMoldParts.Dock = System.Windows.Forms.DockStyle.Top
-        Me.tbMoldParts.Location = New System.Drawing.Point(0, 113)
+        Me.tbMoldParts.Location = New System.Drawing.Point(0, 114)
         Me.tbMoldParts.Multiline = True
         Me.tbMoldParts.Name = "tbMoldParts"
         '
@@ -142,12 +145,12 @@ Partial Class ucDailyOtherDetails
         Me.tbMoldParts.RootElement.StretchVertically = True
         Me.tbMoldParts.Size = New System.Drawing.Size(530, 104)
         Me.tbMoldParts.TabIndex = 25
-        Me.tbMoldParts.ThemeName = "Office2007Black"
+        Me.tbMoldParts.ThemeName = "CrystalDark"
         '
         'tbInitialProb
         '
         Me.tbInitialProb.Dock = System.Windows.Forms.DockStyle.Top
-        Me.tbInitialProb.Location = New System.Drawing.Point(0, 249)
+        Me.tbInitialProb.Location = New System.Drawing.Point(0, 250)
         Me.tbInitialProb.Multiline = True
         Me.tbInitialProb.Name = "tbInitialProb"
         '
@@ -156,13 +159,14 @@ Partial Class ucDailyOtherDetails
         Me.tbInitialProb.RootElement.StretchVertically = True
         Me.tbInitialProb.Size = New System.Drawing.Size(530, 104)
         Me.tbInitialProb.TabIndex = 27
-        Me.tbInitialProb.ThemeName = "Office2007Black"
+        Me.tbInitialProb.ThemeName = "CrystalDark"
         '
         'RadPanel2
         '
+        Me.RadPanel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.RadPanel2.Controls.Add(Me.RadLabel1)
         Me.RadPanel2.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadPanel2.Location = New System.Drawing.Point(0, 217)
+        Me.RadPanel2.Location = New System.Drawing.Point(0, 218)
         Me.RadPanel2.Name = "RadPanel2"
         Me.RadPanel2.Size = New System.Drawing.Size(530, 32)
         Me.RadPanel2.TabIndex = 26
@@ -171,6 +175,7 @@ Partial Class ucDailyOtherDetails
         'RadLabel1
         '
         Me.RadLabel1.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel1.ForeColor = System.Drawing.Color.White
         Me.RadLabel1.Location = New System.Drawing.Point(3, 9)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(127, 21)
@@ -180,7 +185,7 @@ Partial Class ucDailyOtherDetails
         'tbOthers
         '
         Me.tbOthers.Dock = System.Windows.Forms.DockStyle.Top
-        Me.tbOthers.Location = New System.Drawing.Point(0, 385)
+        Me.tbOthers.Location = New System.Drawing.Point(0, 386)
         Me.tbOthers.Multiline = True
         Me.tbOthers.Name = "tbOthers"
         '
@@ -189,13 +194,14 @@ Partial Class ucDailyOtherDetails
         Me.tbOthers.RootElement.StretchVertically = True
         Me.tbOthers.Size = New System.Drawing.Size(530, 115)
         Me.tbOthers.TabIndex = 29
-        Me.tbOthers.ThemeName = "Office2007Black"
+        Me.tbOthers.ThemeName = "CrystalDark"
         '
         'RadPanel3
         '
+        Me.RadPanel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.RadPanel3.Controls.Add(Me.RadLabel2)
         Me.RadPanel3.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadPanel3.Location = New System.Drawing.Point(0, 353)
+        Me.RadPanel3.Location = New System.Drawing.Point(0, 354)
         Me.RadPanel3.Name = "RadPanel3"
         Me.RadPanel3.Size = New System.Drawing.Size(530, 32)
         Me.RadPanel3.TabIndex = 28
@@ -204,6 +210,7 @@ Partial Class ucDailyOtherDetails
         'RadLabel2
         '
         Me.RadLabel2.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel2.ForeColor = System.Drawing.Color.White
         Me.RadLabel2.Location = New System.Drawing.Point(3, 9)
         Me.RadLabel2.Name = "RadLabel2"
         Me.RadLabel2.Size = New System.Drawing.Size(62, 21)
@@ -214,6 +221,7 @@ Partial Class ucDailyOtherDetails
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.Controls.Add(Me.tbOthers)
         Me.Controls.Add(Me.RadPanel3)
         Me.Controls.Add(Me.tbInitialProb)
@@ -259,4 +267,5 @@ Partial Class ucDailyOtherDetails
     Friend WithEvents tbOthers As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadPanel3 As Telerik.WinControls.UI.RadPanel
     Friend WithEvents RadLabel2 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents CrystalDarkTheme1 As Telerik.WinControls.Themes.CrystalDarkTheme
 End Class

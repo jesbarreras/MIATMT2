@@ -47,6 +47,7 @@ Partial Class ucAssyLineEff
         Me.RadLabel2 = New Telerik.WinControls.UI.RadLabel()
         Me.tbTimePartition = New Telerik.WinControls.UI.RadTextBox()
         Me.Office2007BlackTheme1 = New Telerik.WinControls.Themes.Office2007BlackTheme()
+        Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -74,9 +75,9 @@ Partial Class ucAssyLineEff
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(858, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(858, 57)
         Me.RadCommandBar1.TabIndex = 14
-        Me.RadCommandBar1.ThemeName = "Office2007Black"
+        Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
         'CommandBarRowElement1
         '
@@ -129,19 +130,20 @@ Partial Class ucAssyLineEff
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 226)
+        Me.gvData.Location = New System.Drawing.Point(0, 202)
         '
         '
         '
         Me.gvData.MasterTemplate.AddNewRowPosition = Telerik.WinControls.UI.SystemRowPosition.Bottom
         Me.gvData.MasterTemplate.AllowDeleteRow = False
         Me.gvData.MasterTemplate.AllowDragToGroup = False
+        Me.gvData.MasterTemplate.EnableSorting = False
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
         Me.gvData.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
-        Me.gvData.Size = New System.Drawing.Size(858, 290)
+        Me.gvData.Size = New System.Drawing.Size(858, 314)
         Me.gvData.TabIndex = 15
-        Me.gvData.ThemeName = "Office2007Black"
+        Me.gvData.ThemeName = "CrystalDark"
         '
         'BackgroundWorker1
         '
@@ -165,11 +167,11 @@ Partial Class ucAssyLineEff
         Me.RadPanel1.Controls.Add(Me.RadLabel2)
         Me.RadPanel1.Controls.Add(Me.tbTimePartition)
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadPanel1.Location = New System.Drawing.Point(0, 81)
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 57)
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(858, 145)
         Me.RadPanel1.TabIndex = 16
-        Me.RadPanel1.ThemeName = "Office2007Black"
+        Me.RadPanel1.ThemeName = "CrystalDark"
         '
         'btnEdit
         '
@@ -186,6 +188,7 @@ Partial Class ucAssyLineEff
         Me.spnUnplanDT.BackColor = System.Drawing.Color.Silver
         Me.spnUnplanDT.Location = New System.Drawing.Point(456, 108)
         Me.spnUnplanDT.Maximum = New Decimal(New Integer() {1410065407, 2, 0, 0})
+        Me.spnUnplanDT.Minimum = New Decimal(New Integer() {999999999, 0, 0, -2147483648})
         Me.spnUnplanDT.Name = "spnUnplanDT"
         Me.spnUnplanDT.ReadOnly = True
         Me.spnUnplanDT.Size = New System.Drawing.Size(137, 20)
@@ -194,6 +197,7 @@ Partial Class ucAssyLineEff
         '
         'RadLabel7
         '
+        Me.RadLabel7.ForeColor = System.Drawing.Color.White
         Me.RadLabel7.Location = New System.Drawing.Point(331, 110)
         Me.RadLabel7.Name = "RadLabel7"
         Me.RadLabel7.Size = New System.Drawing.Size(118, 18)
@@ -213,6 +217,7 @@ Partial Class ucAssyLineEff
         '
         'RadLabel6
         '
+        Me.RadLabel6.ForeColor = System.Drawing.Color.White
         Me.RadLabel6.Location = New System.Drawing.Point(346, 75)
         Me.RadLabel6.Name = "RadLabel6"
         Me.RadLabel6.Size = New System.Drawing.Size(103, 18)
@@ -230,6 +235,7 @@ Partial Class ucAssyLineEff
         '
         'RadLabel5
         '
+        Me.RadLabel5.ForeColor = System.Drawing.Color.White
         Me.RadLabel5.Location = New System.Drawing.Point(360, 40)
         Me.RadLabel5.Name = "RadLabel5"
         Me.RadLabel5.Size = New System.Drawing.Size(90, 18)
@@ -239,6 +245,7 @@ Partial Class ucAssyLineEff
         'RadLabel4
         '
         Me.RadLabel4.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel4.ForeColor = System.Drawing.Color.White
         Me.RadLabel4.Location = New System.Drawing.Point(319, 16)
         Me.RadLabel4.Name = "RadLabel4"
         Me.RadLabel4.Size = New System.Drawing.Size(111, 21)
@@ -247,6 +254,7 @@ Partial Class ucAssyLineEff
         '
         'RadLabel3
         '
+        Me.RadLabel3.ForeColor = System.Drawing.Color.White
         Me.RadLabel3.Location = New System.Drawing.Point(50, 110)
         Me.RadLabel3.Name = "RadLabel3"
         Me.RadLabel3.Size = New System.Drawing.Size(62, 18)
@@ -265,6 +273,7 @@ Partial Class ucAssyLineEff
         '
         'RadLabel1
         '
+        Me.RadLabel1.ForeColor = System.Drawing.Color.White
         Me.RadLabel1.Location = New System.Drawing.Point(27, 75)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(87, 18)
@@ -283,6 +292,7 @@ Partial Class ucAssyLineEff
         '
         'RadLabel2
         '
+        Me.RadLabel2.ForeColor = System.Drawing.Color.White
         Me.RadLabel2.Location = New System.Drawing.Point(12, 40)
         Me.RadLabel2.Name = "RadLabel2"
         Me.RadLabel2.Size = New System.Drawing.Size(102, 18)
@@ -356,4 +366,5 @@ Partial Class ucAssyLineEff
     Friend WithEvents RadLabel4 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents Office2007BlackTheme1 As Telerik.WinControls.Themes.Office2007BlackTheme
     Friend WithEvents btnEdit As PictureBox
+    Friend WithEvents CrystalDarkTheme1 As Telerik.WinControls.Themes.CrystalDarkTheme
 End Class
