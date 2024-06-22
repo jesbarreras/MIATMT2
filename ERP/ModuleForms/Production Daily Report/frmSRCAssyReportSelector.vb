@@ -4,12 +4,12 @@
     End Sub
 
     Private Sub RadButton1_Click(sender As Object, e As EventArgs) Handles RadButton1.Click
-        globalVariables.SRCReportType = "Daily Report Shift"
+        globalVariables.reportType = "Daily Report Shift"
         FrmSRCReportSelectorSeparate.Show()
     End Sub
 
     Private Sub RadButton2_Click(sender As Object, e As EventArgs) Handles RadButton2.Click
-        globalVariables.SRCReportType = "Daily Report Date"
+        globalVariables.reportType = "Daily Report Date"
         FrmSRCReportSelectorSeparate.Show()
     End Sub
 End Class

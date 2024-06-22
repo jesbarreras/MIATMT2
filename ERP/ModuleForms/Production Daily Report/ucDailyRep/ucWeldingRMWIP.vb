@@ -11,7 +11,7 @@ Public Class ucWeldingRMWIP
     End Sub
     Private Sub ReloadAssy()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT distinct fldAssyNo FROM tblDailyReportWeldingTemplateLotNo where fldType='" & globalVariables.SRCReportType & "' and fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & "")
+        Dim DTModel As DataTable = Maria.MyQuery("SELECT distinct fldAssyNo FROM tblDailyReportWeldingTemplateLotNo where fldType='" & globalVariables.reportType & "' and fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & "")
 
         ddAssy.DataSource = DTModel
         ddAssy.DisplayMember = "fldAssyNo"
@@ -145,7 +145,7 @@ Public Class ucWeldingRMWIP
         fldBoxNo2.Width = 150
         gvData.Columns.Add(fldBoxNo2)
 
-        Dim DTAssy As DataTable = Maria.MyQuery("SELECT fldPartName FROM tblDailyReportWeldingTemplateLotNo where fldType='" & globalVariables.SRCReportType & "' and fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldAssyNo='" & ddAssy.Text & "'")
+        Dim DTAssy As DataTable = Maria.MyQuery("SELECT fldPartName FROM tblDailyReportWeldingTemplateLotNo where fldType='" & globalVariables.reportType & "' and fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldAssyNo='" & ddAssy.Text & "'")
         Dim CavCav As String = "Cav #"
         For Each row As DataRow In DTAssy.Rows
             Dim fldAssyNo As New GridViewTextBoxColumn
@@ -344,7 +344,7 @@ Public Class ucWeldingRMWIP
                 For colcounter As Integer = 2 To Me.gvData.Columns.Count - 1
 
                     Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                    Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+                    Maria.AddMySqlParameters("parType", globalVariables.reportType)
                     Maria.AddMySqlParameters("parAssyNo", ddAssy.Text)
                     Maria.AddMySqlParameters("parTime", parTime)
                     Maria.AddMySqlParameters("parBoxNo", parBoxNo)

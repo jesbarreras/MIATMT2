@@ -175,7 +175,7 @@ Public Class ucWeldingDefectsFW
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 
         Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-        Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+        Maria.AddMySqlParameters("parType", globalVariables.reportType)
         Maria.AddMySqlParameters("parWip", ddType.Text)
         Maria.SPADE("SP_SRCDailyReport_DeleteWeldingDefectsFW")
 
@@ -184,7 +184,7 @@ Public Class ucWeldingDefectsFW
             For colcounter As Integer = 1 To Me.gvData.Columns.Count - 1
 
                 Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+                Maria.AddMySqlParameters("parType", globalVariables.reportType)
                 Maria.AddMySqlParameters("parDefects", gvData.Rows(rowcounter).Cells(0).Value.ToString)
                 Maria.AddMySqlParameters("parWIP", ddType.Text)
                 Maria.AddMySqlParameters("parWIPType", gvData.Columns(colcounter).FieldName)
@@ -198,7 +198,7 @@ Public Class ucWeldingDefectsFW
         Next
 
         Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-        Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+        Maria.AddMySqlParameters("parType", globalVariables.reportType)
         Maria.AddMySqlParameters("parDefects", "Material Defects")
         Maria.AddMySqlParameters("parWIP", ddType.Text)
         Maria.AddMySqlParameters("parWIPType", "")

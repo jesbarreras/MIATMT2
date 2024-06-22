@@ -216,7 +216,7 @@ Public Class FrmFWPWDailyReport
     Private Sub cbbDailyReport_Click(sender As Object, e As EventArgs) Handles cbbDailyReport.Click
         globalVariables.DailyRepID = gvData.CurrentRow.Cells("fldID").Value
         globalVariables.ModelCode = gvData.CurrentRow.Cells("fldModel").Value
-        globalVariables.SRCReportType = gvData.CurrentRow.Cells("fldType").Value
+        globalVariables.reportType = gvData.CurrentRow.Cells("fldType").Value
         globalVariables.DailyRepShift = gvData.CurrentRow.Cells("fldShift").Value
         globalVariables.DailyReportModel = gvData.CurrentRow.Cells("fldModel").Value
         globalVariables.DailyReportDate = gvData.CurrentRow.Cells("fldDate").Value
@@ -236,7 +236,7 @@ Public Class FrmFWPWDailyReport
 
     Private Sub cbbReport_Click(sender As Object, e As EventArgs) Handles cbbReport.Click
 
-        globalVariables.SRCReportType = "Welding Daily Report"
+        globalVariables.reportType = "Welding Daily Report"
         globalVariables.parDRID = gvData.CurrentRow.Cells("fldID").Value
         globalVariables.parType = gvData.CurrentRow.Cells("fldType").Value.ToString
         globalVariables.parGroup = gvData.CurrentRow.Cells("fldGroup").Value.ToString
@@ -330,31 +330,31 @@ Public Class FrmFWPWDailyReport
             globalVariables.AssyDownTimeModel = gvData.CurrentRow.Cells("fldModel").Value.ToString
             globalVariables.AssyDownTimeShift = gvData.CurrentRow.Cells("fldShift").Value.ToString
             globalVariables.AssyDownTimeDate = gvData.CurrentRow.Cells("fldDate").Value
-            globalVariables.SRCReportType = gvData.CurrentRow.Cells("fldType").Value
+            globalVariables.reportType = gvData.CurrentRow.Cells("fldType").Value
             globalVariables.ModelLineWelding = gvData.CurrentRow.Cells("fldLine").Value
 
             If gvData.CurrentRow.Cells("fldType").Value.ToString = "FW" Then
 
                 If gvData.CurrentRow.Cells("fldFWGroup").Value.ToString = "1" Or gvData.CurrentRow.Cells("fldFWGroup").Value.ToString = "2" Then
 
-                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value & "")
-                    LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value & "")
+                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value & "")
+                    LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value & "")
 
                 ElseIf gvData.CurrentRow.Cells("fldFWGroup").Value.ToString = "3" Then
 
-                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
-                    LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
+                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                    LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
 
                 Else
 
-                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
-                    LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
+                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                    LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
 
                 End If
 
             Else
-                GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
-                LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
+                GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
             End If
 
 
@@ -402,7 +402,7 @@ Public Class FrmFWPWDailyReport
         ManPowerDT.Columns.Add("Transferred")
         ManPowerDT.Columns.Add("TRAINEE")
 
-        Dim Adrestia As DataTable = Maria.MyQuery("Select fldProcessName,fldEmployee,fldEmployee2,fldEmployee3,fldEmployeeDay,fldEmployeeNight FROM tblDailyReportWeldingManpowerTemp where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "' and fldWeldNo='" & parNO & "'")
+        Dim Adrestia As DataTable = Maria.MyQuery("Select fldProcessName,fldEmployee,fldEmployee2,fldEmployee3,fldEmployeeDay,fldEmployeeNight FROM tblDailyReportWeldingManpowerTemp where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldWeldNo='" & parNO & "'")
         'MessageBox.Show(Adrestia.Rows.Count)
 
         For Each row As DataRow In Adrestia.Rows
@@ -425,7 +425,7 @@ Public Class FrmFWPWDailyReport
     End Function
 
     Private Function ExcelGoodQty(parNO As String) As DataTable
-        Dim Minerva As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "' and fldPWFWNo='" & parNO & "'")
+        Dim Minerva As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldPWFWNo='" & parNO & "'")
 
         Dim GoodQtyDT As New DataTable
         GoodQtyDT.Columns.Add("Welding No.")
@@ -469,10 +469,10 @@ Public Class FrmFWPWDailyReport
         Dim DefectsDT As New DataTable
         DefectsDT.Columns.Add("In Process Defects")
 
-        If globalVariables.SRCReportType = "FW" Then
+        If globalVariables.reportType = "FW" Then
 
             If gvData.CurrentRow.Cells("fldFWGroup").Value.ToString = "1" Or gvData.CurrentRow.Cells("fldFWGroup").Value.ToString = "2" Then
-                DTWip = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value.ToString & "")
+                DTWip = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value.ToString & "")
                 For Each row As DataRow In DTWip.Rows
                     DefectsDT.Columns.Add(row.Item("fldPartName").ToString)
                     DefectsDT.Columns.Add(row.Item("fldPartName").ToString & " ")
@@ -495,7 +495,7 @@ Public Class FrmFWPWDailyReport
 
                 DefectsDT.Rows.Add(SCArray)
             Else
-                DTWip = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
+                DTWip = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
                 For Each row As DataRow In DTWip.Rows
                     DefectsDT.Columns.Add(row.Item("fldPartName").ToString)
                     DefectsDT.Columns.Add(row.Item("fldPartName").ToString & " ")
@@ -520,7 +520,7 @@ Public Class FrmFWPWDailyReport
             End If
 
         Else
-            DTWip = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
+            DTWip = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
             For Each row As DataRow In DTWip.Rows
                 DefectsDT.Columns.Add(row.Item("fldPartName").ToString)
             Next
@@ -549,7 +549,7 @@ Public Class FrmFWPWDailyReport
     End Function
 
     Private Function ExcelLotNo(parNO As String) As DataTable
-        Dim DTWip As DataTable = Maria.MyQuery("SELECT fldPartName FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "' and fldAssyNo='" & parNO & "'")
+        Dim DTWip As DataTable = Maria.MyQuery("SELECT fldPartName FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldAssyNo='" & parNO & "'")
         Dim LotNoDT As New DataTable
         LotNoDT.Columns.Add("Lot No")
         LotNoDT.Columns.Add("Time")
@@ -678,7 +678,7 @@ Public Class FrmFWPWDailyReport
         Else
             globalVariables.DailyRepID = gvData.CurrentRow.Cells("fldID").Value
             globalVariables.ModelCode = gvData.CurrentRow.Cells("fldModel").Value
-            globalVariables.SRCReportType = gvData.CurrentRow.Cells("fldType").Value
+            globalVariables.reportType = gvData.CurrentRow.Cells("fldType").Value
             globalVariables.DailyRepShift = gvData.CurrentRow.Cells("fldShift").Value
             globalVariables.DailyReportModel = gvData.CurrentRow.Cells("fldModel").Value
             globalVariables.FWGroup = gvData.CurrentRow.Cells("fldFWGroup").Value

@@ -13,13 +13,13 @@ Public Class ucWeldingDefectsPW
 
     Private Sub ReloadGrid()
 
-        Dim DTPW As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.SRCReportType & "'")
+        Dim DTPW As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "'")
 
         If DTPW.Rows.Count >= 1 Then
 
             Dim DTOwO As New DataTable
-            Dim DTPW1 As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.SRCReportType & "' and fldTableNo=1")
-            Dim DTPW2 As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.SRCReportType & "' and fldTableNo=2")
+            Dim DTPW1 As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldTableNo=1")
+            Dim DTPW2 As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldTableNo=2")
 
             Dim i As Integer = 0
 
@@ -197,7 +197,7 @@ Public Class ucWeldingDefectsPW
             For colcounter As Integer = 1 To Me.gvData.Columns.Count - 1
 
                 Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+                Maria.AddMySqlParameters("parType", globalVariables.reportType)
                 Maria.AddMySqlParameters("parDefects", gvData.Rows(rowcounter).Cells(0).Value.ToString)
                 Maria.AddMySqlParameters("parWIP", gvData.Columns(colcounter).FieldName)
                 Maria.AddMySqlParameters("parQty", gvData.Rows(rowcounter).Cells(colcounter).Value)
@@ -214,7 +214,7 @@ Public Class ucWeldingDefectsPW
             For colcounter As Integer = 1 To Me.gvMaterialDefects.Columns.Count - 1
 
                 Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+                Maria.AddMySqlParameters("parType", globalVariables.reportType)
                 Maria.AddMySqlParameters("parDefects", gvMaterialDefects.Rows(rowcounter).Cells(0).Value.ToString)
                 Maria.AddMySqlParameters("parWIP", gvMaterialDefects.Columns(colcounter).FieldName)
                 Maria.AddMySqlParameters("parQty", gvMaterialDefects.Rows(rowcounter).Cells(colcounter).Value)

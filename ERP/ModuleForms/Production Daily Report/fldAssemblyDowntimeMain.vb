@@ -191,7 +191,7 @@ Public Class FldAssemblyDowntimeMain
 
     Private Sub cbbReport_Click(sender As Object, e As EventArgs) Handles cbbReport.Click
         globalVariables.AssyDownTimeID = gvData.CurrentRow.Cells("fldID").Value
-        globalVariables.SRCReportType = "Down Time"
+        globalVariables.reportType = "Down Time"
         FrmReport.Show()
     End Sub
 

@@ -11,7 +11,7 @@
         spHourly.Dock = DockStyle.Fill
         Hourly.Dock = DockStyle.Fill
 
-        If globalVariables.SRCReportType = "PW" Then
+        If globalVariables.reportType = "PW" Then
 
             Dim Defects = New ucWeldingDefectsPW()
             spDefect.Controls.Add(Defects)

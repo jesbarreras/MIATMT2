@@ -88,22 +88,22 @@ Public Class FrmWeldingUpload
 
                 con.ConnectionString = String.Format("Provider={0};Data Source={1};Extended Properties=""Excel 12.0 XML;HDR=Yes;""", "Microsoft.ACE.OLEDB.12.0", path)
 
-                If globalVariables.SRCReportType = "FW" Then
+                If globalVariables.reportType = "FW" Then
                     If globalVariables.FWGroup = 1 Or globalVariables.FWGroup = 2 Then
 
-                        GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "' and fldGroup=" & globalVariables.FWGroup & "")
-                        GetLotNo = Maria.MyQuery("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "' and fldGroup=" & globalVariables.FWGroup & "")
+                        GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & globalVariables.FWGroup & "")
+                        GetLotNo = Maria.MyQuery("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & globalVariables.FWGroup & "")
 
                     Else
 
-                        GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
-                        GetLotNo = Maria.MyQuery("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
+                        GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                        GetLotNo = Maria.MyQuery("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
 
                     End If
                 Else
 
-                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
-                    GetLotNo = Maria.MyQuery("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "'")
+                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                    GetLotNo = Maria.MyQuery("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
 
                 End If
 
@@ -311,7 +311,7 @@ Public Class FrmWeldingUpload
 
         '--------------- Col Defects
 
-        If globalVariables.SRCReportType = "FW" Then
+        If globalVariables.reportType = "FW" Then
 
             Dim fldProcDef As New GridViewTextBoxColumn
             fldProcDef.HeaderText = "In Process Defects"
@@ -381,7 +381,7 @@ Public Class FrmWeldingUpload
             End While
             ExcelDefect = DefectTemp
         Else
-            Dim DTWip As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldType='" & globalVariables.SRCReportType & "'")
+            Dim DTWip As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldType='" & globalVariables.reportType & "'")
             Dim Pilgrim As New GridViewTextBoxColumn
             Pilgrim.HeaderText = "In Process Defects"
             Pilgrim.FieldName = "In Process Defects"
@@ -498,7 +498,7 @@ Public Class FrmWeldingUpload
         Dim Manpowerint As Integer = 0
         While Manpowerint <= gvDataManpower.Rows.Count - 1
             Dim parDRID As Integer = globalVariables.DailyRepID
-            Dim parType As String = globalVariables.SRCReportType
+            Dim parType As String = globalVariables.reportType
             Dim parFWPWNo As String = gvDataManpower.Rows(Manpowerint).Cells(0).Value.ToString
             Dim parProcName As String = gvDataManpower.Rows(Manpowerint).Cells(1).Value.ToString
 
@@ -541,7 +541,7 @@ Public Class FrmWeldingUpload
         Dim GoodQtyint As Integer = 0
         While GoodQtyint <= gvGQ.Rows.Count - 1
             Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+            Maria.AddMySqlParameters("parType", globalVariables.reportType)
             Maria.AddMySqlParameters("parPWFWNo", gvGQ.Rows(GoodQtyint).Cells(0).Value.ToString)
             Maria.AddMySqlParameters("parPartName", gvGQ.Rows(GoodQtyint).Cells(1).Value.ToString)
             If gvGQ.Rows(GoodQtyint).Cells(2).Value Is Nothing Or IsDBNull(gvGQ.Rows(GoodQtyint).Cells(2).Value) Then
@@ -570,7 +570,7 @@ Public Class FrmWeldingUpload
         For rowcounter As Integer = 0 To Me.gvHourly.Rows.Count - 1
 
             Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+            Maria.AddMySqlParameters("parType", globalVariables.reportType)
             Maria.AddMySqlParameters("parFWPWNo", gvHourly.Rows(rowcounter).Cells(0).Value.ToString)
             Maria.AddMySqlParameters("parHour", gvHourly.Rows(rowcounter).Cells(1).Value.ToString)
             Maria.AddMySqlParameters("parPlan", gvHourly.Rows(rowcounter).Cells(2).Value)
@@ -590,14 +590,14 @@ Public Class FrmWeldingUpload
         Next
 
         '--------------- Defects
-        If globalVariables.SRCReportType = "FW" Then
+        If globalVariables.reportType = "FW" Then
             Maria.MyQuery("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingDefectsFW where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
 
             For rowcounter As Integer = 0 To Me.gvDefect.Rows.Count - 1
 
                 Try
                     Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                    Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+                    Maria.AddMySqlParameters("parType", globalVariables.reportType)
                     Maria.AddMySqlParameters("parDefects", gvDefect.Rows(rowcounter).Cells(0).Value.ToString)
                     Maria.AddMySqlParameters("parWIP", gvDefect.Rows(rowcounter).Cells(1).Value.ToString)
                     Maria.AddMySqlParameters("parWIPType", gvDefect.Rows(rowcounter).Cells(2).Value.ToString)
@@ -624,7 +624,7 @@ Public Class FrmWeldingUpload
                 For colcounter As Integer = 1 To Me.gvDefect.Columns.Count - 1
                     Try
                         Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                        Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+                        Maria.AddMySqlParameters("parType", globalVariables.reportType)
                         Maria.AddMySqlParameters("parDefects", gvDefect.Rows(rowcounter).Cells(0).Value.ToString)
                         Maria.AddMySqlParameters("parWIP", gvDefect.Columns(colcounter).FieldName)
                         Maria.AddMySqlParameters("parQty", gvDefect.Rows(rowcounter).Cells(colcounter).Value)
@@ -651,7 +651,7 @@ Public Class FrmWeldingUpload
         For rowcounter As Integer = 0 To Me.gvLot.Rows.Count - 1
 
             Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+            Maria.AddMySqlParameters("parType", globalVariables.reportType)
             Maria.AddMySqlParameters("parAssyNo", gvLot.Rows(rowcounter).Cells(0).Value.ToString)
             Maria.AddMySqlParameters("parTime", gvLot.Rows(rowcounter).Cells(1).Value.ToString)
             Maria.AddMySqlParameters("parBoxNo", gvLot.Rows(rowcounter).Cells(2).Value.ToString)

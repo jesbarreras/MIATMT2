@@ -9,7 +9,7 @@ Public Class FrmReport
 
     Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim Catherine As New DB("192.168.191.12", "dbReportServer", "feap", "45|iF$")
-    Dim DTReportCred As DataTable = Catherine.MyQuery("SELECT * FROM tblConfig")
+    'Dim DTReportCred As DataTable = Catherine.MyQuery("SELECT * FROM tblConfig")
     Private Sub FrmReport_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
@@ -26,9 +26,9 @@ Public Class FrmReport
             reportServerPwd = Convert.ToString(settings.Item("fldReportServerPwd"))
         End If
 
-        Dim dailyReport As New FEAPNS.DataAccess.Report(reportServerURI, reportServerUser, reportServerPwd, 10000)
+        'Dim dailyReport As New FEAPNS.DataAccess.Report(reportServerURI, reportServerUser, reportServerPwd, 10000)
 
-        If reportType = 100 Then
+        If reportType = "100" Then
 
             Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
 
@@ -42,7 +42,7 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
-        ElseIf reportType = 101 Then
+        ElseIf reportType = "101" Then
 
             Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
 
@@ -56,7 +56,7 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
-        ElseIf reportType = 102 Then
+        ElseIf reportType = "102" Then
 
             Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
 
@@ -70,7 +70,7 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
-        ElseIf reportType = 103 Then
+        ElseIf reportType = "103" Then
 
             Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
 
@@ -84,7 +84,7 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
-        ElseIf reportType = 104 Then
+        ElseIf reportType = "104" Then
 
             Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
 
@@ -98,7 +98,7 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
-        ElseIf reportType = 105 Then
+        ElseIf reportType = "105" Then
 
             Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
 
@@ -112,7 +112,7 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
-        ElseIf reportType = 106 Then
+        ElseIf reportType = "106" Then
 
             Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
 
@@ -126,7 +126,7 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
-        ElseIf reportType = 107 Then
+        ElseIf reportType = "107" Then
 
             Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
 
@@ -140,7 +140,7 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
-        ElseIf reportType = 108 Then
+        ElseIf reportType = "108" Then
 
             Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
 
@@ -163,381 +163,368 @@ Public Class FrmReport
                 Case 0
                     Me.Text = "BOM REPORT"
                     uriReportSource.Uri = "MIA/rptBOM"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 1
                     Me.Text = "KANBAN LABEL"
                     uriReportSource.Uri = "MIA/rptWithdrawalKanban"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 2
                     Me.Text = "KANBAN LABEL"
                     uriReportSource.Uri = "MIA/rptIMMachineIssuanceKanban"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 3
                     Me.Text = "CUSTOMER DEMAND REPORT"
                     uriReportSource.Uri = "MIA/rptCustomerDemandPerPartName"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 4
                     Me.Text = "CUSTOMER DEMAND REPORT"
                     uriReportSource.Uri = "MIA/rptCustomerDemandPerModel"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 5
                     Me.Text = "CUSTOMER DEMAND REPORT"
                     uriReportSource.Uri = "MIA/rptCustomerDemandPerExportMoldParts"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 6
                     Me.Text = "MODEL CAPACITY PREVIEW"
                     uriReportSource.Uri = "MIA/rptModelCapacityPreview3"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 7
                     Me.Text = "LINE GROUP PREVIEW"
                     uriReportSource.Uri = "MIA/rptLineGroupPreview"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 8
                     Me.Text = "CTOA PREVIEW"
                     uriReportSource.Uri = "MIA/rptCTOAPreview"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 9
                     Me.Text = "ON-HAND STOCK DAILY REPORT MONITORING"
                     uriReportSource.Uri = "MIA/rptProdInvSummary"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 10
                     Me.Text = "KANBAN LABEL"
                     uriReportSource.Uri = "MIA/rptFGKanban"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 11
                     Me.Text = "COST TABLE"
                     uriReportSource.Uri = "MIA/rptCostTable"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 12
                     Me.Text = "Check Voucher / Bank Transfer"
                     uriReportSource.Uri = "MIA/rptCVBT3"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 13
                     Me.Text = "Check"
                     uriReportSource.Uri = "MIA/rptCVCheque"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 14
                     Me.Text = "Check Voucher Summary"
                     uriReportSource.Uri = "MIA/rptCVSummary"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 15
                     Me.Text = "Bank Transfer Summary"
                     uriReportSource.Uri = "MIA/rptBTSummary"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 16
                     Me.Text = "Daily Report"
                     uriReportSource.Uri = "MIA/rptIMDailyReport1"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 17
                     Me.Text = "Daily Report"
                     uriReportSource.Uri = "MIA/rptIMDailyReport2"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 18
                     Me.Text = "Price Report"
                     uriReportSource.Uri = "MIA/rbSalesRepComputation"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
                 Case 19
                     Me.Text = "Price Report"
                     uriReportSource.Uri = "MIA/rptPriceRep4"
-                    'Case 100
-                    '    Me.Text = "Resin Info Label"
-                    '    uriReportSource.Uri = "MIA/rptResinInfoLabel"
-                    'Case 101
-                    '    Me.Text = "Resin Material Withdrawal Kanban"
-                    '    uriReportSource.Uri = "MIA/rptResinMatWithdrawKanban"
-                    'Case 102
-                    '    Me.Text = "IM Machine Label"
-                    '    uriReportSource.Uri = "MIA/rptIMMachineLabel"
-                    'Case 103
-                    '    Me.Text = "IM Vertical Processing Kanban"
-                    '    uriReportSource.Uri = "MIA/rptIMVerticalProcessingKanban"
 
-                Case Else
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
-                    If globalVariables.SRCReportType = "Daily Report Shift" Then
+                Case "Daily Report Shift"
 
-                        If globalVariables.SRCReportSeparate = "STANDARD" Then
+                    If globalVariables.SRCReportSeparate = "STANDARD" Then
 
-                            Dim ModelName As DataTable = Maria.MyQuery("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
+                        Dim ModelName As DataTable = Maria.MyQuery("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
 
-                            If ModelName.Rows.Count >= 1 Then
+                        If ModelName.Rows.Count >= 1 Then
 
-                                Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                                dailyReport.AddReportParameters("parID", globalVariables.DailyRepID)
-                                dailyReport.AddReportParameters("parModel", ModelName.Rows(0).Item("fldModelName").ToString)
-                                Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailyReport")
-                                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
-                                ReportViewer1.RefreshReport()
+                            Slipknot.addReportParameter("parID", globalVariables.DailyRepID)
+                            Slipknot.addReportParameter("parModel", ModelName.Rows(0).Item("fldModelName").ToString)
+                            uriReportSource.Uri = "MIA/rptSRCDailyReport"
 
-                            Else
-                                RadMessageBox.Show("Model does not exist.")
-                            End If
-
-                        ElseIf globalVariables.SRCReportSeparate = "MANPOWER" Then
-
-                            Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                            dailyReport.AddReportParameters("parID", "," & globalVariables.DailyRepID)
-                            dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                            dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                            Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailyManpower")
-                            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                            ReportViewer1.RefreshReport()
-
-                        ElseIf globalVariables.SRCReportSeparate = "HOURLY" Then
-
-                            Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                            dailyReport.AddReportParameters("parID", "," & globalVariables.DailyRepID)
-                            dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                            dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                            Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailyHourlyZwei")
-                            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                            ReportViewer1.RefreshReport()
-
-                        ElseIf globalVariables.SRCReportSeparate = "ASSY LINE EFF." Then
-
-                            Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                            dailyReport.AddReportParameters("parID", "," & globalVariables.DailyRepID)
-                            dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                            dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                            Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailyAssyEffZwei")
-                            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                            ReportViewer1.RefreshReport()
-
-                        ElseIf globalVariables.SRCReportSeparate = "SRC ASSY" Then
-
-                            Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                            dailyReport.AddReportParameters("parID", "," & globalVariables.DailyRepID)
-                            dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                            dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                            Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailySRCAssyZwei")
-                            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                            ReportViewer1.RefreshReport()
-
-                        ElseIf globalVariables.SRCReportSeparate = "DEFECTS" Then
-
-                            Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                            dailyReport.AddReportParameters("parID", "," & globalVariables.DailyRepID)
-                            dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                            dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                            Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailySRCDefectZwei")
-                            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                            ReportViewer1.RefreshReport()
-
-                        ElseIf globalVariables.SRCReportSeparate = "OTHERS" Then
-
-                            Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                            dailyReport.AddReportParameters("parID", "," & globalVariables.DailyRepID)
-                            dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                            dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                            Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailySRCOthersZwei")
-                            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                            ReportViewer1.RefreshReport()
-
-                        ElseIf globalVariables.SRCReportSeparate = "LOTNO" Then
-
-                            Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                            dailyReport.AddReportParameters("parID", "," & globalVariables.DailyRepID)
-                            dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                            dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                            Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailySRCLotNoZwei")
-                            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                            ReportViewer1.RefreshReport()
-
-                        ElseIf globalVariables.SRCReportSeparate = "ALL (WORK BOOK)" Then
-
-                            Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                            dailyReport.AddReportParameters("parID", "," & globalVariables.DailyRepID)
-                            dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                            dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                            Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptBookSRCDaily")
-                            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                            ReportViewer1.RefreshReport()
-
-                        End If
-
-                    ElseIf globalVariables.SRCReportType = "Daily Report Date" Then
-
-                        If globalVariables.SRCReportSeparate = "STANDARD" Then
-
-                            Dim ModelName As DataTable = Maria.MyQuery("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
-
-                            If ModelName.Rows.Count >= 1 Then
-
-                                Dim parID1 As String = ""
-                                Dim parID2 As String = ""
-                                Dim parID3 As String = ""
-                                Dim parIDD As String = ""
-                                Dim parIDN As String = ""
-
-                                Maria.AddMySqlParameters("parID", globalVariables.DailyRepID)
-                                Dim DTAllID As DataTable = Maria.SPSelect("SP_SRCDailyReport_SelectIDByID")
-
-                                parID1 = DTAllID.Rows(0).Item("fld1st").ToString
-                                parID2 = DTAllID.Rows(0).Item("fld2nd").ToString
-                                parID3 = DTAllID.Rows(0).Item("fld3rd").ToString
-                                parIDD = DTAllID.Rows(0).Item("fldDay").ToString
-                                parIDN = DTAllID.Rows(0).Item("fldNight").ToString
-
-                                Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                                dailyReport.AddReportParameters("parID1", parID1)
-                                dailyReport.AddReportParameters("parID2", parID2)
-                                dailyReport.AddReportParameters("parID3", parID3)
-                                dailyReport.AddReportParameters("parIDD", parIDD)
-                                dailyReport.AddReportParameters("parIDN", parIDN)
-                                dailyReport.AddReportParameters("parModel", ModelName.Rows(0).Item("fldModelName").ToString)
-                                Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptBookSRCAssyDailyReport")
-                                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
-                                ReportViewer1.RefreshReport()
-                            Else
-                                RadMessageBox.Show("Model does not exist.")
-                            End If
+                            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
                         Else
-                            Dim ModelName As DataTable = Maria.MyQuery("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
-
-                            If ModelName.Rows.Count >= 1 Then
-
-                                If globalVariables.SRCReportSeparate = "MANPOWER" Then
-
-                                    Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                                    dailyReport.AddReportParameters("parID", GetIDArray)
-                                    dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                                    dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                                    Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailyManpower")
-                                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                                    ReportViewer1.RefreshReport()
-
-                                ElseIf globalVariables.SRCReportSeparate = "HOURLY" Then
-
-                                    Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                                    dailyReport.AddReportParameters("parID", GetIDArray)
-                                    dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                                    dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                                    Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailyHourlyZwei")
-                                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                                    ReportViewer1.RefreshReport()
-
-                                ElseIf globalVariables.SRCReportSeparate = "ASSY LINE EFF." Then
-
-                                    Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                                    dailyReport.AddReportParameters("parID", GetIDArray)
-                                    dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                                    dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                                    Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailyAssyEffZwei")
-                                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                                    ReportViewer1.RefreshReport()
-
-                                ElseIf globalVariables.SRCReportSeparate = "SRC ASSY" Then
-
-                                    Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                                    dailyReport.AddReportParameters("parID", GetIDArray)
-                                    dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                                    dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                                    Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailySRCAssyZwei")
-                                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                                    ReportViewer1.RefreshReport()
-
-                                ElseIf globalVariables.SRCReportSeparate = "DEFECTS" Then
-
-                                    Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                                    dailyReport.AddReportParameters("parID", GetIDArray)
-                                    dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                                    dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                                    Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailySRCDefectZwei")
-                                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                                    ReportViewer1.RefreshReport()
-
-                                ElseIf globalVariables.SRCReportSeparate = "OTHERS" Then
-
-                                    Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                                    dailyReport.AddReportParameters("parID", GetIDArray)
-                                    dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                                    dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                                    Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailySRCOthersZwei")
-                                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                                    ReportViewer1.RefreshReport()
-
-                                ElseIf globalVariables.SRCReportSeparate = "LOTNO" Then
-
-                                    Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                                    dailyReport.AddReportParameters("parID", GetIDArray)
-                                    dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                                    dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                                    Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDailySRCLotNoZwei")
-                                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                                    ReportViewer1.RefreshReport()
-
-                                ElseIf globalVariables.SRCReportSeparate = "ALL (WORK BOOK)" Then
-
-                                    Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                                    dailyReport.AddReportParameters("parID", GetIDArray)
-                                    dailyReport.AddReportParameters("parModel", globalVariables.DailyReportModelZwei)
-                                    dailyReport.AddReportParameters("parDate", globalVariables.DailyReportDateZwei)
-                                    Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptBookSRCDaily")
-                                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
-                                    ReportViewer1.RefreshReport()
-
-                                End If
-
-                            End If
-
+                            RadMessageBox.Show("Model does not exist.")
                         End If
 
-                    ElseIf globalVariables.SRCReportType = "Down Time" Then
+                    ElseIf globalVariables.SRCReportSeparate = "MANPOWER" Then
 
-                        Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                        dailyReport.AddReportParameters("parID", globalVariables.AssyDownTimeID)
-                        Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptSRCDowntimeReport")
+                        Slipknot.addReportParameter("parID", "," & globalVariables.DailyRepID)
+                        Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                        Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                        uriReportSource.Uri = "MIA/rptSRCDailyManpower"
 
-                        ReportViewer1.RefreshReport()
+                        ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
 
-                    ElseIf globalVariables.SRCReportType = "Welding Daily Report" Then
+                    ElseIf globalVariables.SRCReportSeparate = "HOURLY" Then
 
-                        Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                        dailyReport.AddReportParameters("parID", globalVariables.parDRID)
-                        dailyReport.AddReportParameters("parType", globalVariables.parType)
-                        dailyReport.AddReportParameters("parGroup", globalVariables.parGroup)
-                        dailyReport.AddReportParameters("parModel", globalVariables.parModel)
-                        dailyReport.AddReportParameters("parLine", globalVariables.parLine)
-                        dailyReport.AddReportParameters("parDate", globalVariables.parDate)
-                        dailyReport.AddReportParameters("parLotNo", globalVariables.parLotNo)
-                        dailyReport.AddReportParameters("parShift", globalVariables.parShift)
-                        dailyReport.AddReportParameters("parTeamLeader", globalVariables.parTeamLeader)
-                        dailyReport.AddReportParameters("parPartName1", globalVariables.parPartName1)
-                        dailyReport.AddReportParameters("parPartName2", globalVariables.parPartName2)
-                        dailyReport.AddReportParameters("parWeldingNo1", globalVariables.parWeldingNo1)
-                        dailyReport.AddReportParameters("parWeldingNo2", globalVariables.parWeldingNo2)
-                        dailyReport.AddReportParameters("parLot1", globalVariables.parLot1)
-                        dailyReport.AddReportParameters("parLot2", globalVariables.parLot2)
-                        dailyReport.AddReportParameters("parLot3", globalVariables.parLot3)
-                        dailyReport.AddReportParameters("parLot4", globalVariables.parLot4)
-                        dailyReport.AddReportParameters("parLot5", globalVariables.parLot5)
-                        dailyReport.AddReportParameters("parGoodQty1", globalVariables.parGoodQty1)
-                        dailyReport.AddReportParameters("parGoodQty2", globalVariables.parGoodQty2)
-
-                        If globalVariables.parType = "PW" Then
-                            Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptPWDailyReport")
-                        ElseIf globalVariables.parType = "FW" Then
-                            Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptFWDailyReport")
-                        End If
-
-                        ReportViewer1.RefreshReport()
-
-                    ElseIf globalVariables.SRCReportType = "Auto Taping" Then
+                        Slipknot.addReportParameter("parID", "," & globalVariables.DailyRepID)
+                        Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                        Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                        uriReportSource.Uri = "MIA/rptSRCDailyHourlyZwei"
+                        ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
 
 
-                        Me.ReportViewer1.ReportEngineConnection = dailyReport.Connection
-                        dailyReport.AddReportParameters("parDRID", Mio.ReportATDrid)
-                        dailyReport.AddReportParameters("parNo1", Mio.ReportATNo1)
-                        dailyReport.AddReportParameters("parNo2", Mio.ReportATNo2)
-                        dailyReport.AddReportParameters("parModel", Mio.ReportATModel)
-                        dailyReport.AddReportParameters("parShift", Mio.ReportATShift)
-                        dailyReport.AddReportParameters("parDate", Mio.ReportATDate)
-                        dailyReport.AddReportParameters("Lot1", Mio.ReportATLot1)
-                        dailyReport.AddReportParameters("Lot2", Mio.ReportATLot2)
-                        dailyReport.AddReportParameters("Lot3", Mio.ReportATLot3)
-                        dailyReport.AddReportParameters("Lot4", Mio.ReportATLot4)
-                        dailyReport.AddReportParameters("Lot5", Mio.ReportATLot5)
+                    ElseIf globalVariables.SRCReportSeparate = "ASSY LINE EFF." Then
 
-                        Me.ReportViewer1.ReportSource = dailyReport.GenerateReport("MIA/rptAutoTapingDailyReport")
+                        Slipknot.addReportParameter("parID", "," & globalVariables.DailyRepID)
+                        Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                        Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                        uriReportSource.Uri = "MIA/rptSRCDailyAssyEffZwei"
 
-                        ReportViewer1.RefreshReport()
+                        ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                    ElseIf globalVariables.SRCReportSeparate = "SRC ASSY" Then
+
+                        Slipknot.addReportParameter("parID", "," & globalVariables.DailyRepID)
+                        Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                        Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                        uriReportSource.Uri = "MIA/rptSRCDailySRCAssyZwei"
+
+                        ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                    ElseIf globalVariables.SRCReportSeparate = "DEFECTS" Then
+
+                        Slipknot.addReportParameter("parID", "," & globalVariables.DailyRepID)
+                        Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                        Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                        uriReportSource.Uri = "MIA/rptSRCDailySRCDefectZwei"
+
+                        ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                    ElseIf globalVariables.SRCReportSeparate = "OTHERS" Then
+
+                        Slipknot.addReportParameter("parID", "," & globalVariables.DailyRepID)
+                        Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                        Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                        uriReportSource.Uri = "MIA/rptSRCDailySRCOthersZwei"
+
+                        ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                    ElseIf globalVariables.SRCReportSeparate = "LOTNO" Then
+
+                        Slipknot.addReportParameter("parID", "," & globalVariables.DailyRepID)
+                        Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                        Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                        uriReportSource.Uri = "MIA/rptSRCDailySRCLotNoZwei"
+
+                        ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                    ElseIf globalVariables.SRCReportSeparate = "ALL (WORK BOOK)" Then
+
+                        Slipknot.addReportParameter("parID", "," & globalVariables.DailyRepID)
+                        Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                        Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                        uriReportSource.Uri = "MIA/rptBookSRCDaily"
+
+                        ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
 
                     End If
 
+                Case "Daily Report Date"
+
+                    If globalVariables.SRCReportSeparate = "STANDARD" Then
+
+                        Dim ModelName As DataTable = Maria.MyQuery("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
+
+                        If ModelName.Rows.Count >= 1 Then
+
+                            Dim parID1 As String = ""
+                            Dim parID2 As String = ""
+                            Dim parID3 As String = ""
+                            Dim parIDD As String = ""
+                            Dim parIDN As String = ""
+
+                            Maria.AddMySqlParameters("parID", globalVariables.DailyRepID)
+                            Dim DTAllID As DataTable = Maria.SPSelect("SP_SRCDailyReport_SelectIDByID")
+
+                            parID1 = DTAllID.Rows(0).Item("fld1st").ToString
+                            parID2 = DTAllID.Rows(0).Item("fld2nd").ToString
+                            parID3 = DTAllID.Rows(0).Item("fld3rd").ToString
+                            parIDD = DTAllID.Rows(0).Item("fldDay").ToString
+                            parIDN = DTAllID.Rows(0).Item("fldNight").ToString
+
+                            Slipknot.addReportParameter("parID1", parID1)
+                            Slipknot.addReportParameter("parID2", parID2)
+                            Slipknot.addReportParameter("parID3", parID3)
+                            Slipknot.addReportParameter("parIDD", parIDD)
+                            Slipknot.addReportParameter("parIDN", parIDN)
+                            Slipknot.addReportParameter("parModel", ModelName.Rows(0).Item("fldModelName").ToString)
+                            uriReportSource.Uri = "MIA/rptBookSRCAssyDailyReport"
+
+                            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+                        Else
+                            RadMessageBox.Show("Model does not exist.")
+                        End If
+
+                    Else
+                        Dim ModelName As DataTable = Maria.MyQuery("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
+
+                        If ModelName.Rows.Count >= 1 Then
+
+                            If globalVariables.SRCReportSeparate = "MANPOWER" Then
+
+                                Slipknot.addReportParameter("parID", GetIDArray)
+                                Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                                Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                                uriReportSource.Uri = "MIA/rptSRCDailyManpower"
+                                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                            ElseIf globalVariables.SRCReportSeparate = "HOURLY" Then
+
+                                Slipknot.addReportParameter("parID", GetIDArray)
+                                Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                                Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                                uriReportSource.Uri = "MIA/rptSRCDailyHourlyZwei"
+                                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                            ElseIf globalVariables.SRCReportSeparate = "ASSY LINE EFF." Then
+
+                                Slipknot.addReportParameter("parID", GetIDArray)
+                                Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                                Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                                uriReportSource.Uri = "MIA/rptSRCDailyAssyEffZwei"
+                                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                            ElseIf globalVariables.SRCReportSeparate = "SRC ASSY" Then
+
+                                Slipknot.addReportParameter("parID", GetIDArray)
+                                Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                                Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                                uriReportSource.Uri = "MIA/rptSRCDailySRCAssyZwei"
+                                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                            ElseIf globalVariables.SRCReportSeparate = "DEFECTS" Then
+                              
+                                Slipknot.addReportParameter("parID", GetIDArray)
+                                Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                                Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                                uriReportSource.Uri = "MIA/rptSRCDailySRCDefectZwei"
+                                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                            ElseIf globalVariables.SRCReportSeparate = "OTHERS" Then
+
+                                Slipknot.addReportParameter("parID", GetIDArray)
+                                Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                                Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                                uriReportSource.Uri = "MIA/rptSRCDailySRCOthersZwei"
+                                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                            ElseIf globalVariables.SRCReportSeparate = "LOTNO" Then
+
+                                Slipknot.addReportParameter("parID", GetIDArray)
+                                Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                                Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                                uriReportSource.Uri = "MIA/rptSRCDailySRCLotNoZwei"
+                                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                            ElseIf globalVariables.SRCReportSeparate = "ALL (WORK BOOK)" Then
+
+                                Slipknot.addReportParameter("parID", GetIDArray)
+                                Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
+                                Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
+                                uriReportSource.Uri = "MIA/rptBookSRCDaily"
+                                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
+
+                            End If
+
+                        End If
+
+                    End If
+
+                Case "Down Time"
+
+                    Slipknot.addReportParameter("parID", globalVariables.AssyDownTimeID)
+                    uriReportSource.Uri = "MIA/rptSRCDowntimeReport"
+
+                Case "Welding Daily Report"
+
+                    Slipknot.addReportParameter("parID", globalVariables.parDRID)
+                    Slipknot.addReportParameter("parType", globalVariables.parType)
+                    Slipknot.addReportParameter("parGroup", globalVariables.parGroup)
+                    Slipknot.addReportParameter("parModel", globalVariables.parModel)
+                    Slipknot.addReportParameter("parLine", globalVariables.parLine)
+                    Slipknot.addReportParameter("parDate", globalVariables.parDate)
+                    Slipknot.addReportParameter("parLotNo", globalVariables.parLotNo)
+                    Slipknot.addReportParameter("parShift", globalVariables.parShift)
+                    Slipknot.addReportParameter("parTeamLeader", globalVariables.parTeamLeader)
+                    Slipknot.addReportParameter("parPartName1", globalVariables.parPartName1)
+                    Slipknot.addReportParameter("parPartName2", globalVariables.parPartName2)
+                    Slipknot.addReportParameter("parWeldingNo1", globalVariables.parWeldingNo1)
+                    Slipknot.addReportParameter("parWeldingNo2", globalVariables.parWeldingNo2)
+                    Slipknot.addReportParameter("parLot1", globalVariables.parLot1)
+                    Slipknot.addReportParameter("parLot2", globalVariables.parLot2)
+                    Slipknot.addReportParameter("parLot3", globalVariables.parLot3)
+                    Slipknot.addReportParameter("parLot4", globalVariables.parLot4)
+                    Slipknot.addReportParameter("parLot5", globalVariables.parLot5)
+                    Slipknot.addReportParameter("parGoodQty1", globalVariables.parGoodQty1)
+                    Slipknot.addReportParameter("parGoodQty2", globalVariables.parGoodQty2)
+
+                    If globalVariables.parType = "PW" Then
+                        uriReportSource.Uri = "MIA/rptPWDailyReport"
+                    ElseIf globalVariables.parType = "FW" Then
+                        uriReportSource.Uri = "MIA/rptFWDailyReport"
+                    End If
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+                Case "Auto Taping"
+
+                    Slipknot.addReportParameter("parDRID", Mio.ReportATDrid)
+                    Slipknot.addReportParameter("parNo1", Mio.ReportATNo1)
+                    Slipknot.addReportParameter("parNo2", Mio.ReportATNo2)
+                    Slipknot.addReportParameter("parModel", Mio.ReportATModel)
+                    Slipknot.addReportParameter("parShift", Mio.ReportATShift)
+                    Slipknot.addReportParameter("parDate", Mio.ReportATDate)
+                    Slipknot.addReportParameter("Lot1", Mio.ReportATLot1)
+                    Slipknot.addReportParameter("Lot2", Mio.ReportATLot2)
+                    Slipknot.addReportParameter("Lot3", Mio.ReportATLot3)
+                    Slipknot.addReportParameter("Lot4", Mio.ReportATLot4)
+                    Slipknot.addReportParameter("Lot5", Mio.ReportATLot5)
+
+                    uriReportSource.Uri = "MIA/rptAutoTapingDailyReport"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
             End Select
 
-            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
-
             myReportParam.ForEach(Function(p) uriReportSource.Parameters.Add(p))
-
             ReportViewer1.ReportSource = uriReportSource
-
             ReportViewer1.ZoomPercent = 100
-
             ReportViewer1.RefreshReport()
-
             myReportParam.Clear()
 
         End If

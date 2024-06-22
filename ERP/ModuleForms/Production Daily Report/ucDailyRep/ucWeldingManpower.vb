@@ -15,7 +15,7 @@ Public Class ucWeldingManpower
         ReloadWelding()
         GridColManPower()
 
-        lblType.Text = globalVariables.SRCReportType & "-"
+        lblType.Text = globalVariables.reportType & "-"
         'ManpowerPerfGrid()
         Timerelated()
         AddHandler ddType.SelectedIndexChanged, AddressOf ddType_SelectedIndexChanged
@@ -75,7 +75,7 @@ Public Class ucWeldingManpower
         Else
             Maria.AddMySqlParameters("parDate", globalVariables.DailyReportDate)
             Maria.AddMySqlParameters("parModel", globalVariables.DailyReportModel)
-            Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+            Maria.AddMySqlParameters("parType", globalVariables.reportType)
             Maria.AddMySqlParameters("parShift", globalVariables.DailyRepShift)
             Maria.AddMySqlParameters("parPlan", 1)
             Maria.AddMySqlParameters("parNo", ddType.Text)
@@ -98,7 +98,7 @@ Public Class ucWeldingManpower
 
             Maria.AddMySqlParameters("parDate", globalVariables.DailyReportDate)
             Maria.AddMySqlParameters("parModel", globalVariables.DailyReportModel)
-            Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+            Maria.AddMySqlParameters("parType", globalVariables.reportType)
             Maria.AddMySqlParameters("parShift", globalVariables.DailyRepShift)
             Maria.AddMySqlParameters("parPlan", 0)
             Maria.AddMySqlParameters("parNo", ddType.Text)
@@ -125,9 +125,9 @@ Public Class ucWeldingManpower
 
     Private Sub ReloadData()
 
-        Dim DTEmp As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingManpowerEmp where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.SRCReportType & "' and fldFWPWNo='" & ddType.Text & "'")
-        Dim DTMain As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingManpower where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.SRCReportType & "' and fldFWPWNo='" & ddType.Text & "'")
-        Dim DTGoodQty As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingManpowerGoodQty where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.SRCReportType & "' and fldPWFWNo='" & ddType.Text & "'")
+        Dim DTEmp As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingManpowerEmp where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
+        Dim DTMain As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingManpower where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
+        Dim DTGoodQty As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingManpowerGoodQty where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldPWFWNo='" & ddType.Text & "'")
 
         gvEmpStatus.DataSource = Nothing
         gvEmpStatus.MasterTemplate.Rows.Clear()
@@ -184,7 +184,7 @@ Public Class ucWeldingManpower
         Else
 
             gvPartNames.Columns.Clear()
-            Dim DTPartNames As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "' and fldPWFWNo='" & ddType.Text & "'")
+            Dim DTPartNames As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldPWFWNo='" & ddType.Text & "'")
 
             For Each row As DataRow In DTPartNames.Rows
 
@@ -207,7 +207,7 @@ Public Class ucWeldingManpower
 
     Private Sub ReloadWelding()
         'MessageBox.Show(globalVariables.ModelCode & " " & globalVariables.SRCReportType)
-        Dim DTModel As DataTable = Maria.MyQuery("Select fldPWFWNo from (SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "') as tblOwO group by fldPWFWNo")
+        Dim DTModel As DataTable = Maria.MyQuery("Select fldPWFWNo from (SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "') as tblOwO group by fldPWFWNo")
 
         ddType.DataSource = DTModel
         ddType.DisplayMember = "fldPWFWNo"
@@ -270,13 +270,13 @@ Public Class ucWeldingManpower
 
     Private Sub ManpowerPerfGrid()
 
-        If globalVariables.SRCReportType = "FW" Then
+        If globalVariables.reportType = "FW" Then
 
             gvEmpStatus.Rows.Add("Mold Key Insertion & Bending")
             gvEmpStatus.Rows.Add("FFC Bending")
             gvEmpStatus.Rows.Add("Visual Inspection")
 
-        ElseIf globalVariables.SRCReportType = "PW" Then
+        ElseIf globalVariables.reportType = "PW" Then
 
             gvEmpStatus.Rows.Add("Pigtail Assy")
             gvEmpStatus.Rows.Add("Pigtail Insertion & Welding")
@@ -297,7 +297,7 @@ Public Class ucWeldingManpower
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
 
         Maria.AddMySqlParameters("parID", globalVariables.DailyRepID)
-        Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+        Maria.AddMySqlParameters("parType", globalVariables.reportType)
         Maria.AddMySqlParameters("parFWPWNo", ddType.Text)
         Maria.SPADE("SP_SRCDailyReport_DeleteWeldingManpower")
 
@@ -305,7 +305,7 @@ Public Class ucWeldingManpower
 
             Try
                 Dim parDRID As Integer = globalVariables.DailyRepID
-                Dim parType As String = globalVariables.SRCReportType
+                Dim parType As String = globalVariables.reportType
                 Dim parFWPWNo As String = ddType.Text
                 Dim parProcName As String = gvEmpStatus.Rows(rowcounter).Cells("fldProcName").Value.ToString
 
@@ -341,7 +341,7 @@ Public Class ucWeldingManpower
         Next
         Try
             Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+            Maria.AddMySqlParameters("parType", globalVariables.reportType)
             Maria.AddMySqlParameters("parFWPWNo", ddType.Text)
             Maria.AddMySqlParameters("parLineTimePart", tbTimePart.Text)
             Maria.AddMySqlParameters("parStart", spnHotto.Value)
@@ -364,7 +364,7 @@ Public Class ucWeldingManpower
 
                 Try
                     Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                    Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+                    Maria.AddMySqlParameters("parType", globalVariables.reportType)
                     Maria.AddMySqlParameters("parPWFWNo", ddType.Text)
                     Maria.AddMySqlParameters("parPartName", gvPartNames.Columns(partcolcounter).Name)
                     If gvPartNames.Rows(partrowcounter).Cells(partcolcounter).Value = Nothing Or IsDBNull(gvPartNames.Rows(partrowcounter).Cells(partcolcounter).Value) Then

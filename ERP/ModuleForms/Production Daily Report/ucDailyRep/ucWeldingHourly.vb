@@ -4,7 +4,7 @@ Imports Telerik.WinControls.UI
 Public Class ucWeldingHourly
     Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub ucWeldingHourly_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        lblType.Text = globalVariables.SRCReportType & "-"
+        lblType.Text = globalVariables.reportType & "-"
         RemoveHandler ddType.SelectedIndexChanged, AddressOf ddType_SelectedIndexChanged
         ReloadWelding()
         GridCol()
@@ -62,7 +62,7 @@ Public Class ucWeldingHourly
     End Sub
     Private Sub ReloadWelding()
         'MessageBox.Show(globalVariables.ModelCode & " " & globalVariables.SRCReportType)
-        Dim DTModel As DataTable = Maria.MyQuery("Select fldPWFWNo from (SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.SRCReportType & "') as tblOwO group by fldPWFWNo")
+        Dim DTModel As DataTable = Maria.MyQuery("Select fldPWFWNo from (SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "') as tblOwO group by fldPWFWNo")
 
         ddType.DataSource = DTModel
         ddType.DisplayMember = "fldPWFWNo"
@@ -77,7 +77,7 @@ Public Class ucWeldingHourly
     Private Sub GetShiftTime()
         gvData.DataSource = Nothing
         gvData.MasterTemplate.Rows.Clear()
-        Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingHourlyProd where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.SRCReportType & "' and fldFWPWNo='" & ddType.Text & "'")
+        Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingHourlyProd where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
 
         Dim PlanPerShift As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingPlan where fldShift='" & globalVariables.DailyRepShift & "'")
 
@@ -193,12 +193,12 @@ Public Class ucWeldingHourly
 
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 
-        Maria.MyQuery("Delete From tblDailyReportWeldingHourlyProd where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.SRCReportType & "' and fldFWPWNo='" & ddType.Text & "'")
+        Maria.MyQuery("Delete From tblDailyReportWeldingHourlyProd where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
 
         For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
 
             Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parType", globalVariables.SRCReportType)
+            Maria.AddMySqlParameters("parType", globalVariables.reportType)
             Maria.AddMySqlParameters("parFWPWNo", ddType.Text)
             Maria.AddMySqlParameters("parHour", gvData.Rows(rowcounter).Cells("fldHour").Value)
             Maria.AddMySqlParameters("parPlan", gvData.Rows(rowcounter).Cells("fldPlan").Value)

@@ -167,7 +167,7 @@ Public Class FrmAutoTapingDailyReport
     End Sub
 
     Private Sub cbbReport_Click(sender As Object, e As EventArgs) Handles cbbReport.Click
-        globalVariables.SRCReportType = "Auto Taping"
+        globalVariables.reportType = "Auto Taping"
         Mio.ReportATDrid = gvData.CurrentRow.Cells("fldID").Value
         Dim DTNo As DataTable = Maria.MyQuery("Select fldMachNo from tblDailyReportATManpowerTemp where fldModel='" & gvData.CurrentRow.Cells("fldModel").Value.ToString & "' and fldLine=" & gvData.CurrentRow.Cells("fldLineNo").Value & "")
         Mio.ReportATNo1 = DTNo.Rows(0).Item("fldMachNo").ToString

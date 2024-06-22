@@ -29,7 +29,7 @@ Module globalVariables
 
     Public aedType As Integer = 0
 
-    Public reportType As Integer
+    Public reportType As String
 
     Public confirmCode As Boolean = False
 
@@ -80,7 +80,7 @@ Module globalVariables
     Public AssyDownTimeLine As String
     Public AssyDownTimeDate As Date
     Public AssyDownTimeShift As String
-    Public SRCReportType As String
+    'Public SRCReportType As String
     Public DailyReportModelZwei As String
     Public DailyReportDateZwei As String
     Public DailyReportModel As String
