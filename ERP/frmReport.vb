@@ -6,6 +6,7 @@ Imports Telerik.WinControls.UI
 Public Class FrmReport
     Private uriReportSource = New Telerik.Reporting.UriReportSource
     Private Sub FrmReport_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
         Slipknot.changeTheme(Me)
 
         If reportType = 100 Then
@@ -224,6 +225,10 @@ Public Class FrmReport
                     'Case 103
                     '    Me.Text = "IM Vertical Processing Kanban"
                     '    uriReportSource.Uri = "MIA/rptIMVerticalProcessingKanban"
+
+                Case Else
+
+
 
             End Select
 

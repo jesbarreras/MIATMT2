@@ -298,7 +298,7 @@ Partial Class FrmATDailyReport
         Me.RadPageView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPageView1.Location = New System.Drawing.Point(0, 36)
         Me.RadPageView1.Name = "RadPageView1"
-        Me.RadPageView1.SelectedPage = Me.Interupt
+        Me.RadPageView1.SelectedPage = Me.Manpower
         Me.RadPageView1.Size = New System.Drawing.Size(1285, 715)
         Me.RadPageView1.TabIndex = 5
         Me.RadPageView1.ThemeName = "FluentDark"
@@ -308,7 +308,7 @@ Partial Class FrmATDailyReport
         '
         Me.Manpower.Controls.Add(Me.RadPanel1)
         Me.Manpower.Image = CType(resources.GetObject("Manpower.Image"), System.Drawing.Image)
-        Me.Manpower.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
+        Me.Manpower.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
         Me.Manpower.Location = New System.Drawing.Point(281, 30)
         Me.Manpower.Name = "Manpower"
         Me.Manpower.Size = New System.Drawing.Size(1003, 684)
@@ -371,7 +371,6 @@ Partial Class FrmATDailyReport
         '
         'ddMPPW
         '
-        Me.ddMPPW.DropDownAnimationEnabled = True
         Me.ddMPPW.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddMPPW.Location = New System.Drawing.Point(106, 7)
         Me.ddMPPW.Name = "ddMPPW"
@@ -416,7 +415,6 @@ Partial Class FrmATDailyReport
         '
         'ddMPStatus
         '
-        Me.ddMPStatus.DropDownAnimationEnabled = True
         Me.ddMPStatus.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem1.Text = "Qualified"
         RadListDataItem2.Text = "Transferred"
@@ -456,7 +454,6 @@ Partial Class FrmATDailyReport
         '
         'ddMPProc
         '
-        Me.ddMPProc.DropDownAnimationEnabled = True
         Me.ddMPProc.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddMPProc.Location = New System.Drawing.Point(106, 45)
         Me.ddMPProc.Name = "ddMPProc"
@@ -477,7 +474,7 @@ Partial Class FrmATDailyReport
         '
         Me.GoodQty.Controls.Add(Me.RadPanel3)
         Me.GoodQty.Image = CType(resources.GetObject("GoodQty.Image"), System.Drawing.Image)
-        Me.GoodQty.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
+        Me.GoodQty.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
         Me.GoodQty.Location = New System.Drawing.Point(281, 30)
         Me.GoodQty.Name = "GoodQty"
         Me.GoodQty.Size = New System.Drawing.Size(1003, 684)
@@ -574,7 +571,6 @@ Partial Class FrmATDailyReport
         '
         'ddGQPartName
         '
-        Me.ddGQPartName.DropDownAnimationEnabled = True
         Me.ddGQPartName.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddGQPartName.Location = New System.Drawing.Point(85, 57)
         Me.ddGQPartName.Name = "ddGQPartName"
@@ -593,7 +589,6 @@ Partial Class FrmATDailyReport
         '
         'ddGQPWNo
         '
-        Me.ddGQPWNo.DropDownAnimationEnabled = True
         Me.ddGQPWNo.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddGQPWNo.Location = New System.Drawing.Point(85, 19)
         Me.ddGQPWNo.Name = "ddGQPWNo"
@@ -614,10 +609,10 @@ Partial Class FrmATDailyReport
         '
         Me.Interupt.Controls.Add(Me.RadPanel5)
         Me.Interupt.Image = CType(resources.GetObject("Interupt.Image"), System.Drawing.Image)
-        Me.Interupt.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
-        Me.Interupt.Location = New System.Drawing.Point(281, 37)
+        Me.Interupt.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
+        Me.Interupt.Location = New System.Drawing.Point(281, 30)
         Me.Interupt.Name = "Interupt"
-        Me.Interupt.Size = New System.Drawing.Size(1003, 677)
+        Me.Interupt.Size = New System.Drawing.Size(1003, 684)
         Me.Interupt.Text = "Interuption Time"
         '
         'RadPanel5
@@ -626,7 +621,7 @@ Partial Class FrmATDailyReport
         Me.RadPanel5.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPanel5.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel5.Name = "RadPanel5"
-        Me.RadPanel5.Size = New System.Drawing.Size(1003, 677)
+        Me.RadPanel5.Size = New System.Drawing.Size(1003, 684)
         Me.RadPanel5.TabIndex = 1
         Me.RadPanel5.ThemeName = "CrystalDark"
         '
@@ -657,7 +652,6 @@ Partial Class FrmATDailyReport
         '
         'ddITType
         '
-        Me.ddITType.DropDownAnimationEnabled = True
         Me.ddITType.Location = New System.Drawing.Point(171, 11)
         Me.ddITType.Name = "ddITType"
         Me.ddITType.Size = New System.Drawing.Size(146, 20)
@@ -818,7 +812,7 @@ Partial Class FrmATDailyReport
         '
         Me.Defects.Controls.Add(Me.RadPanel9)
         Me.Defects.Image = CType(resources.GetObject("Defects.Image"), System.Drawing.Image)
-        Me.Defects.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
+        Me.Defects.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
         Me.Defects.Location = New System.Drawing.Point(281, 30)
         Me.Defects.Name = "Defects"
         Me.Defects.Size = New System.Drawing.Size(1003, 684)
@@ -940,7 +934,6 @@ Partial Class FrmATDailyReport
         '
         'ddDEFPart
         '
-        Me.ddDEFPart.DropDownAnimationEnabled = True
         Me.ddDEFPart.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem4.Text = "A. Function Tester"
         RadListDataItem5.Text = "B. Electrical Test"
@@ -969,7 +962,7 @@ Partial Class FrmATDailyReport
         Me.Others.Controls.Add(Me.rgvOthers)
         Me.Others.Controls.Add(Me.RadPanel7)
         Me.Others.Image = Global.MIA.My.Resources.Resources.other
-        Me.Others.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
+        Me.Others.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
         Me.Others.Location = New System.Drawing.Point(281, 30)
         Me.Others.Name = "Others"
         Me.Others.Size = New System.Drawing.Size(1003, 684)
@@ -1059,7 +1052,7 @@ Partial Class FrmATDailyReport
         '
         Me.Lot.Controls.Add(Me.RadPanel12)
         Me.Lot.Image = CType(resources.GetObject("Lot.Image"), System.Drawing.Image)
-        Me.Lot.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
+        Me.Lot.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
         Me.Lot.Location = New System.Drawing.Point(281, 30)
         Me.Lot.Name = "Lot"
         Me.Lot.Size = New System.Drawing.Size(1003, 684)
@@ -1124,7 +1117,6 @@ Partial Class FrmATDailyReport
         '
         'ddLotAssy
         '
-        Me.ddLotAssy.DropDownAnimationEnabled = True
         Me.ddLotAssy.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddLotAssy.Location = New System.Drawing.Point(84, 14)
         Me.ddLotAssy.Name = "ddLotAssy"
@@ -1201,7 +1193,6 @@ Partial Class FrmATDailyReport
         '
         'ddLotPartName
         '
-        Me.ddLotPartName.DropDownAnimationEnabled = True
         Me.ddLotPartName.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddLotPartName.Location = New System.Drawing.Point(84, 88)
         Me.ddLotPartName.Name = "ddLotPartName"
@@ -1220,7 +1211,6 @@ Partial Class FrmATDailyReport
         '
         'ddLotTime
         '
-        Me.ddLotTime.DropDownAnimationEnabled = True
         Me.ddLotTime.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddLotTime.Location = New System.Drawing.Point(84, 51)
         Me.ddLotTime.Name = "ddLotTime"

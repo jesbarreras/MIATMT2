@@ -22,18 +22,8 @@ Partial Class FrmATMaster
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim RadListDataItem78 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem79 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem80 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem81 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem82 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem83 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem84 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem85 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem86 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem87 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem88 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmATMaster))
         Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
@@ -89,7 +79,18 @@ Partial Class FrmATMaster
         Dim RadListDataItem53 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem54 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem55 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmATMaster))
+        Dim RadListDataItem56 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem57 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem58 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem59 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem60 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem61 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem62 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem63 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem64 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem65 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem66 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim RadListDataItem67 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem68 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem69 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
@@ -101,18 +102,17 @@ Partial Class FrmATMaster
         Dim RadListDataItem75 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem76 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem77 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem89 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem90 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem91 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem92 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem93 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem94 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem95 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem96 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem97 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem98 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem99 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim RadListDataItem78 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem79 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem80 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem81 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem82 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem83 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem84 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem85 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem86 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem87 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem88 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Me.Office2007BlackTheme1 = New Telerik.WinControls.Themes.Office2007BlackTheme()
         Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
         Me.RadPageView1 = New Telerik.WinControls.UI.RadPageView()
@@ -147,6 +147,7 @@ Partial Class FrmATMaster
         Me.RadLabel19 = New Telerik.WinControls.UI.RadLabel()
         Me.dpDate = New Telerik.WinControls.UI.RadDateTimePicker()
         Me.pvLot = New Telerik.WinControls.UI.RadPageViewPage()
+        Me.gvDataLot = New Telerik.WinControls.UI.RadGridView()
         Me.RadCommandBar2 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement2 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement2 = New Telerik.WinControls.UI.CommandBarStripElement()
@@ -155,15 +156,14 @@ Partial Class FrmATMaster
         Me.cbbAddLot = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDeleteLot = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadPanel2 = New Telerik.WinControls.UI.RadPanel()
+        Me.ddItemCode = New Telerik.WinControls.UI.RadDropDownList()
+        Me.RadLabel11 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel9 = New Telerik.WinControls.UI.RadLabel()
         Me.tbGroup = New Telerik.WinControls.UI.RadTextBox()
         Me.spnLineLot = New Telerik.WinControls.UI.RadSpinEditor()
         Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
         Me.ddModelLot = New Telerik.WinControls.UI.RadDropDownList()
         Me.RadLabel16 = New Telerik.WinControls.UI.RadLabel()
-        Me.ddItemCode = New Telerik.WinControls.UI.RadDropDownList()
-        Me.RadLabel11 = New Telerik.WinControls.UI.RadLabel()
-        Me.gvDataLot = New Telerik.WinControls.UI.RadGridView()
         CType(Me.RadPageView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPageView1.SuspendLayout()
         Me.pvManpower.SuspendLayout()
@@ -193,19 +193,19 @@ Partial Class FrmATMaster
         CType(Me.RadLabel19, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.dpDate, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pvLot.SuspendLayout()
+        CType(Me.gvDataLot, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.gvDataLot.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCommandBar2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel2.SuspendLayout()
+        CType(Me.ddItemCode, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel11, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel9, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.tbGroup, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.spnLineLot, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ddModelLot, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel16, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.ddItemCode, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel11, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.gvDataLot, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.gvDataLot.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -216,7 +216,7 @@ Partial Class FrmATMaster
         Me.RadPageView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPageView1.Location = New System.Drawing.Point(0, 0)
         Me.RadPageView1.Name = "RadPageView1"
-        Me.RadPageView1.SelectedPage = Me.pvLot
+        Me.RadPageView1.SelectedPage = Me.pvManpower
         Me.RadPageView1.Size = New System.Drawing.Size(1058, 538)
         Me.RadPageView1.TabIndex = 0
         Me.RadPageView1.ThemeName = "CrystalDark"
@@ -246,7 +246,7 @@ Partial Class FrmATMaster
         Me.gvData.MasterTemplate.AllowAddNewRow = False
         Me.gvData.MasterTemplate.AllowDeleteRow = False
         Me.gvData.MasterTemplate.AllowDragToGroup = False
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition4
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
         Me.gvData.Size = New System.Drawing.Size(776, 288)
         Me.gvData.TabIndex = 19
@@ -395,29 +395,28 @@ Partial Class FrmATMaster
         '
         'ddEmpN
         '
-        Me.ddEmpN.DropDownAnimationEnabled = True
-        RadListDataItem78.Text = "1"
-        RadListDataItem79.Text = "2"
-        RadListDataItem80.Text = "3"
-        RadListDataItem81.Text = "4"
-        RadListDataItem82.Text = "5"
-        RadListDataItem83.Text = "6"
-        RadListDataItem84.Text = "7"
-        RadListDataItem85.Text = "8"
-        RadListDataItem86.Text = "9"
-        RadListDataItem87.Text = "11"
-        RadListDataItem88.Text = "11"
-        Me.ddEmpN.Items.Add(RadListDataItem78)
-        Me.ddEmpN.Items.Add(RadListDataItem79)
-        Me.ddEmpN.Items.Add(RadListDataItem80)
-        Me.ddEmpN.Items.Add(RadListDataItem81)
-        Me.ddEmpN.Items.Add(RadListDataItem82)
-        Me.ddEmpN.Items.Add(RadListDataItem83)
-        Me.ddEmpN.Items.Add(RadListDataItem84)
-        Me.ddEmpN.Items.Add(RadListDataItem85)
-        Me.ddEmpN.Items.Add(RadListDataItem86)
-        Me.ddEmpN.Items.Add(RadListDataItem87)
-        Me.ddEmpN.Items.Add(RadListDataItem88)
+        RadListDataItem1.Text = "1"
+        RadListDataItem2.Text = "2"
+        RadListDataItem3.Text = "3"
+        RadListDataItem4.Text = "4"
+        RadListDataItem5.Text = "5"
+        RadListDataItem6.Text = "6"
+        RadListDataItem7.Text = "7"
+        RadListDataItem8.Text = "8"
+        RadListDataItem9.Text = "9"
+        RadListDataItem10.Text = "11"
+        RadListDataItem11.Text = "11"
+        Me.ddEmpN.Items.Add(RadListDataItem1)
+        Me.ddEmpN.Items.Add(RadListDataItem2)
+        Me.ddEmpN.Items.Add(RadListDataItem3)
+        Me.ddEmpN.Items.Add(RadListDataItem4)
+        Me.ddEmpN.Items.Add(RadListDataItem5)
+        Me.ddEmpN.Items.Add(RadListDataItem6)
+        Me.ddEmpN.Items.Add(RadListDataItem7)
+        Me.ddEmpN.Items.Add(RadListDataItem8)
+        Me.ddEmpN.Items.Add(RadListDataItem9)
+        Me.ddEmpN.Items.Add(RadListDataItem10)
+        Me.ddEmpN.Items.Add(RadListDataItem11)
         Me.ddEmpN.Location = New System.Drawing.Point(314, 119)
         Me.ddEmpN.Name = "ddEmpN"
         Me.ddEmpN.Size = New System.Drawing.Size(188, 24)
@@ -434,29 +433,28 @@ Partial Class FrmATMaster
         '
         'ddEmpD
         '
-        Me.ddEmpD.DropDownAnimationEnabled = True
-        RadListDataItem1.Text = "1"
-        RadListDataItem2.Text = "2"
-        RadListDataItem3.Text = "3"
-        RadListDataItem4.Text = "4"
-        RadListDataItem5.Text = "5"
-        RadListDataItem6.Text = "6"
-        RadListDataItem7.Text = "7"
-        RadListDataItem8.Text = "8"
-        RadListDataItem9.Text = "9"
-        RadListDataItem10.Text = "11"
-        RadListDataItem11.Text = "11"
-        Me.ddEmpD.Items.Add(RadListDataItem1)
-        Me.ddEmpD.Items.Add(RadListDataItem2)
-        Me.ddEmpD.Items.Add(RadListDataItem3)
-        Me.ddEmpD.Items.Add(RadListDataItem4)
-        Me.ddEmpD.Items.Add(RadListDataItem5)
-        Me.ddEmpD.Items.Add(RadListDataItem6)
-        Me.ddEmpD.Items.Add(RadListDataItem7)
-        Me.ddEmpD.Items.Add(RadListDataItem8)
-        Me.ddEmpD.Items.Add(RadListDataItem9)
-        Me.ddEmpD.Items.Add(RadListDataItem10)
-        Me.ddEmpD.Items.Add(RadListDataItem11)
+        RadListDataItem12.Text = "1"
+        RadListDataItem13.Text = "2"
+        RadListDataItem14.Text = "3"
+        RadListDataItem15.Text = "4"
+        RadListDataItem16.Text = "5"
+        RadListDataItem17.Text = "6"
+        RadListDataItem18.Text = "7"
+        RadListDataItem19.Text = "8"
+        RadListDataItem20.Text = "9"
+        RadListDataItem21.Text = "11"
+        RadListDataItem22.Text = "11"
+        Me.ddEmpD.Items.Add(RadListDataItem12)
+        Me.ddEmpD.Items.Add(RadListDataItem13)
+        Me.ddEmpD.Items.Add(RadListDataItem14)
+        Me.ddEmpD.Items.Add(RadListDataItem15)
+        Me.ddEmpD.Items.Add(RadListDataItem16)
+        Me.ddEmpD.Items.Add(RadListDataItem17)
+        Me.ddEmpD.Items.Add(RadListDataItem18)
+        Me.ddEmpD.Items.Add(RadListDataItem19)
+        Me.ddEmpD.Items.Add(RadListDataItem20)
+        Me.ddEmpD.Items.Add(RadListDataItem21)
+        Me.ddEmpD.Items.Add(RadListDataItem22)
         Me.ddEmpD.Location = New System.Drawing.Point(62, 119)
         Me.ddEmpD.Name = "ddEmpD"
         Me.ddEmpD.Size = New System.Drawing.Size(188, 24)
@@ -473,29 +471,28 @@ Partial Class FrmATMaster
         '
         'ddEmp3
         '
-        Me.ddEmp3.DropDownAnimationEnabled = True
-        RadListDataItem12.Text = "1"
-        RadListDataItem13.Text = "2"
-        RadListDataItem14.Text = "3"
-        RadListDataItem15.Text = "4"
-        RadListDataItem16.Text = "5"
-        RadListDataItem17.Text = "6"
-        RadListDataItem18.Text = "7"
-        RadListDataItem19.Text = "8"
-        RadListDataItem20.Text = "9"
-        RadListDataItem21.Text = "11"
-        RadListDataItem22.Text = "11"
-        Me.ddEmp3.Items.Add(RadListDataItem12)
-        Me.ddEmp3.Items.Add(RadListDataItem13)
-        Me.ddEmp3.Items.Add(RadListDataItem14)
-        Me.ddEmp3.Items.Add(RadListDataItem15)
-        Me.ddEmp3.Items.Add(RadListDataItem16)
-        Me.ddEmp3.Items.Add(RadListDataItem17)
-        Me.ddEmp3.Items.Add(RadListDataItem18)
-        Me.ddEmp3.Items.Add(RadListDataItem19)
-        Me.ddEmp3.Items.Add(RadListDataItem20)
-        Me.ddEmp3.Items.Add(RadListDataItem21)
-        Me.ddEmp3.Items.Add(RadListDataItem22)
+        RadListDataItem23.Text = "1"
+        RadListDataItem24.Text = "2"
+        RadListDataItem25.Text = "3"
+        RadListDataItem26.Text = "4"
+        RadListDataItem27.Text = "5"
+        RadListDataItem28.Text = "6"
+        RadListDataItem29.Text = "7"
+        RadListDataItem30.Text = "8"
+        RadListDataItem31.Text = "9"
+        RadListDataItem32.Text = "11"
+        RadListDataItem33.Text = "11"
+        Me.ddEmp3.Items.Add(RadListDataItem23)
+        Me.ddEmp3.Items.Add(RadListDataItem24)
+        Me.ddEmp3.Items.Add(RadListDataItem25)
+        Me.ddEmp3.Items.Add(RadListDataItem26)
+        Me.ddEmp3.Items.Add(RadListDataItem27)
+        Me.ddEmp3.Items.Add(RadListDataItem28)
+        Me.ddEmp3.Items.Add(RadListDataItem29)
+        Me.ddEmp3.Items.Add(RadListDataItem30)
+        Me.ddEmp3.Items.Add(RadListDataItem31)
+        Me.ddEmp3.Items.Add(RadListDataItem32)
+        Me.ddEmp3.Items.Add(RadListDataItem33)
         Me.ddEmp3.Location = New System.Drawing.Point(556, 86)
         Me.ddEmp3.Name = "ddEmp3"
         Me.ddEmp3.Size = New System.Drawing.Size(188, 24)
@@ -512,29 +509,28 @@ Partial Class FrmATMaster
         '
         'ddEmp2
         '
-        Me.ddEmp2.DropDownAnimationEnabled = True
-        RadListDataItem23.Text = "1"
-        RadListDataItem24.Text = "2"
-        RadListDataItem25.Text = "3"
-        RadListDataItem26.Text = "4"
-        RadListDataItem27.Text = "5"
-        RadListDataItem28.Text = "6"
-        RadListDataItem29.Text = "7"
-        RadListDataItem30.Text = "8"
-        RadListDataItem31.Text = "9"
-        RadListDataItem32.Text = "11"
-        RadListDataItem33.Text = "11"
-        Me.ddEmp2.Items.Add(RadListDataItem23)
-        Me.ddEmp2.Items.Add(RadListDataItem24)
-        Me.ddEmp2.Items.Add(RadListDataItem25)
-        Me.ddEmp2.Items.Add(RadListDataItem26)
-        Me.ddEmp2.Items.Add(RadListDataItem27)
-        Me.ddEmp2.Items.Add(RadListDataItem28)
-        Me.ddEmp2.Items.Add(RadListDataItem29)
-        Me.ddEmp2.Items.Add(RadListDataItem30)
-        Me.ddEmp2.Items.Add(RadListDataItem31)
-        Me.ddEmp2.Items.Add(RadListDataItem32)
-        Me.ddEmp2.Items.Add(RadListDataItem33)
+        RadListDataItem34.Text = "1"
+        RadListDataItem35.Text = "2"
+        RadListDataItem36.Text = "3"
+        RadListDataItem37.Text = "4"
+        RadListDataItem38.Text = "5"
+        RadListDataItem39.Text = "6"
+        RadListDataItem40.Text = "7"
+        RadListDataItem41.Text = "8"
+        RadListDataItem42.Text = "9"
+        RadListDataItem43.Text = "11"
+        RadListDataItem44.Text = "11"
+        Me.ddEmp2.Items.Add(RadListDataItem34)
+        Me.ddEmp2.Items.Add(RadListDataItem35)
+        Me.ddEmp2.Items.Add(RadListDataItem36)
+        Me.ddEmp2.Items.Add(RadListDataItem37)
+        Me.ddEmp2.Items.Add(RadListDataItem38)
+        Me.ddEmp2.Items.Add(RadListDataItem39)
+        Me.ddEmp2.Items.Add(RadListDataItem40)
+        Me.ddEmp2.Items.Add(RadListDataItem41)
+        Me.ddEmp2.Items.Add(RadListDataItem42)
+        Me.ddEmp2.Items.Add(RadListDataItem43)
+        Me.ddEmp2.Items.Add(RadListDataItem44)
         Me.ddEmp2.Location = New System.Drawing.Point(309, 86)
         Me.ddEmp2.Name = "ddEmp2"
         Me.ddEmp2.Size = New System.Drawing.Size(188, 24)
@@ -551,29 +547,28 @@ Partial Class FrmATMaster
         '
         'ddEmp
         '
-        Me.ddEmp.DropDownAnimationEnabled = True
-        RadListDataItem34.Text = "1"
-        RadListDataItem35.Text = "2"
-        RadListDataItem36.Text = "3"
-        RadListDataItem37.Text = "4"
-        RadListDataItem38.Text = "5"
-        RadListDataItem39.Text = "6"
-        RadListDataItem40.Text = "7"
-        RadListDataItem41.Text = "8"
-        RadListDataItem42.Text = "9"
-        RadListDataItem43.Text = "11"
-        RadListDataItem44.Text = "11"
-        Me.ddEmp.Items.Add(RadListDataItem34)
-        Me.ddEmp.Items.Add(RadListDataItem35)
-        Me.ddEmp.Items.Add(RadListDataItem36)
-        Me.ddEmp.Items.Add(RadListDataItem37)
-        Me.ddEmp.Items.Add(RadListDataItem38)
-        Me.ddEmp.Items.Add(RadListDataItem39)
-        Me.ddEmp.Items.Add(RadListDataItem40)
-        Me.ddEmp.Items.Add(RadListDataItem41)
-        Me.ddEmp.Items.Add(RadListDataItem42)
-        Me.ddEmp.Items.Add(RadListDataItem43)
-        Me.ddEmp.Items.Add(RadListDataItem44)
+        RadListDataItem45.Text = "1"
+        RadListDataItem46.Text = "2"
+        RadListDataItem47.Text = "3"
+        RadListDataItem48.Text = "4"
+        RadListDataItem49.Text = "5"
+        RadListDataItem50.Text = "6"
+        RadListDataItem51.Text = "7"
+        RadListDataItem52.Text = "8"
+        RadListDataItem53.Text = "9"
+        RadListDataItem54.Text = "11"
+        RadListDataItem55.Text = "11"
+        Me.ddEmp.Items.Add(RadListDataItem45)
+        Me.ddEmp.Items.Add(RadListDataItem46)
+        Me.ddEmp.Items.Add(RadListDataItem47)
+        Me.ddEmp.Items.Add(RadListDataItem48)
+        Me.ddEmp.Items.Add(RadListDataItem49)
+        Me.ddEmp.Items.Add(RadListDataItem50)
+        Me.ddEmp.Items.Add(RadListDataItem51)
+        Me.ddEmp.Items.Add(RadListDataItem52)
+        Me.ddEmp.Items.Add(RadListDataItem53)
+        Me.ddEmp.Items.Add(RadListDataItem54)
+        Me.ddEmp.Items.Add(RadListDataItem55)
         Me.ddEmp.Location = New System.Drawing.Point(62, 86)
         Me.ddEmp.Name = "ddEmp"
         Me.ddEmp.Size = New System.Drawing.Size(188, 24)
@@ -590,29 +585,28 @@ Partial Class FrmATMaster
         '
         'ddModel
         '
-        Me.ddModel.DropDownAnimationEnabled = True
-        RadListDataItem45.Text = "1"
-        RadListDataItem46.Text = "2"
-        RadListDataItem47.Text = "3"
-        RadListDataItem48.Text = "4"
-        RadListDataItem49.Text = "5"
-        RadListDataItem50.Text = "6"
-        RadListDataItem51.Text = "7"
-        RadListDataItem52.Text = "8"
-        RadListDataItem53.Text = "9"
-        RadListDataItem54.Text = "11"
-        RadListDataItem55.Text = "11"
-        Me.ddModel.Items.Add(RadListDataItem45)
-        Me.ddModel.Items.Add(RadListDataItem46)
-        Me.ddModel.Items.Add(RadListDataItem47)
-        Me.ddModel.Items.Add(RadListDataItem48)
-        Me.ddModel.Items.Add(RadListDataItem49)
-        Me.ddModel.Items.Add(RadListDataItem50)
-        Me.ddModel.Items.Add(RadListDataItem51)
-        Me.ddModel.Items.Add(RadListDataItem52)
-        Me.ddModel.Items.Add(RadListDataItem53)
-        Me.ddModel.Items.Add(RadListDataItem54)
-        Me.ddModel.Items.Add(RadListDataItem55)
+        RadListDataItem56.Text = "1"
+        RadListDataItem57.Text = "2"
+        RadListDataItem58.Text = "3"
+        RadListDataItem59.Text = "4"
+        RadListDataItem60.Text = "5"
+        RadListDataItem61.Text = "6"
+        RadListDataItem62.Text = "7"
+        RadListDataItem63.Text = "8"
+        RadListDataItem64.Text = "9"
+        RadListDataItem65.Text = "11"
+        RadListDataItem66.Text = "11"
+        Me.ddModel.Items.Add(RadListDataItem56)
+        Me.ddModel.Items.Add(RadListDataItem57)
+        Me.ddModel.Items.Add(RadListDataItem58)
+        Me.ddModel.Items.Add(RadListDataItem59)
+        Me.ddModel.Items.Add(RadListDataItem60)
+        Me.ddModel.Items.Add(RadListDataItem61)
+        Me.ddModel.Items.Add(RadListDataItem62)
+        Me.ddModel.Items.Add(RadListDataItem63)
+        Me.ddModel.Items.Add(RadListDataItem64)
+        Me.ddModel.Items.Add(RadListDataItem65)
+        Me.ddModel.Items.Add(RadListDataItem66)
         Me.ddModel.Location = New System.Drawing.Point(62, 20)
         Me.ddModel.Name = "ddModel"
         Me.ddModel.Size = New System.Drawing.Size(137, 24)
@@ -677,13 +671,28 @@ Partial Class FrmATMaster
         Me.pvLot.Size = New System.Drawing.Size(776, 506)
         Me.pvLot.Text = "Lot"
         '
+        'gvDataLot
+        '
+        Me.gvDataLot.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.gvDataLot.Location = New System.Drawing.Point(0, 174)
+        '
+        '
+        '
+        Me.gvDataLot.MasterTemplate.AllowAddNewRow = False
+        Me.gvDataLot.MasterTemplate.AllowDeleteRow = False
+        Me.gvDataLot.MasterTemplate.AllowDragToGroup = False
+        Me.gvDataLot.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.gvDataLot.Name = "gvDataLot"
+        Me.gvDataLot.Size = New System.Drawing.Size(776, 332)
+        Me.gvDataLot.TabIndex = 21
+        '
         'RadCommandBar2
         '
         Me.RadCommandBar2.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadCommandBar2.Location = New System.Drawing.Point(0, 116)
         Me.RadCommandBar2.Name = "RadCommandBar2"
         Me.RadCommandBar2.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement2})
-        Me.RadCommandBar2.Size = New System.Drawing.Size(776, 83)
+        Me.RadCommandBar2.Size = New System.Drawing.Size(776, 58)
         Me.RadCommandBar2.TabIndex = 20
         '
         'CommandBarRowElement2
@@ -774,6 +783,44 @@ Partial Class FrmATMaster
         Me.RadPanel2.TabIndex = 19
         Me.RadPanel2.ThemeName = "CrystalDark"
         '
+        'ddItemCode
+        '
+        RadListDataItem67.Text = "1"
+        RadListDataItem68.Text = "2"
+        RadListDataItem69.Text = "3"
+        RadListDataItem70.Text = "4"
+        RadListDataItem71.Text = "5"
+        RadListDataItem72.Text = "6"
+        RadListDataItem73.Text = "7"
+        RadListDataItem74.Text = "8"
+        RadListDataItem75.Text = "9"
+        RadListDataItem76.Text = "11"
+        RadListDataItem77.Text = "11"
+        Me.ddItemCode.Items.Add(RadListDataItem67)
+        Me.ddItemCode.Items.Add(RadListDataItem68)
+        Me.ddItemCode.Items.Add(RadListDataItem69)
+        Me.ddItemCode.Items.Add(RadListDataItem70)
+        Me.ddItemCode.Items.Add(RadListDataItem71)
+        Me.ddItemCode.Items.Add(RadListDataItem72)
+        Me.ddItemCode.Items.Add(RadListDataItem73)
+        Me.ddItemCode.Items.Add(RadListDataItem74)
+        Me.ddItemCode.Items.Add(RadListDataItem75)
+        Me.ddItemCode.Items.Add(RadListDataItem76)
+        Me.ddItemCode.Items.Add(RadListDataItem77)
+        Me.ddItemCode.Location = New System.Drawing.Point(96, 80)
+        Me.ddItemCode.Name = "ddItemCode"
+        Me.ddItemCode.Size = New System.Drawing.Size(301, 24)
+        Me.ddItemCode.TabIndex = 160
+        '
+        'RadLabel11
+        '
+        Me.RadLabel11.ForeColor = System.Drawing.Color.White
+        Me.RadLabel11.Location = New System.Drawing.Point(29, 80)
+        Me.RadLabel11.Name = "RadLabel11"
+        Me.RadLabel11.Size = New System.Drawing.Size(61, 18)
+        Me.RadLabel11.TabIndex = 159
+        Me.RadLabel11.Text = "Item Code:"
+        '
         'RadLabel9
         '
         Me.RadLabel9.ForeColor = System.Drawing.Color.White
@@ -808,29 +855,28 @@ Partial Class FrmATMaster
         '
         'ddModelLot
         '
-        Me.ddModelLot.DropDownAnimationEnabled = True
-        RadListDataItem67.Text = "1"
-        RadListDataItem68.Text = "2"
-        RadListDataItem69.Text = "3"
-        RadListDataItem70.Text = "4"
-        RadListDataItem71.Text = "5"
-        RadListDataItem72.Text = "6"
-        RadListDataItem73.Text = "7"
-        RadListDataItem74.Text = "8"
-        RadListDataItem75.Text = "9"
-        RadListDataItem76.Text = "11"
-        RadListDataItem77.Text = "11"
-        Me.ddModelLot.Items.Add(RadListDataItem67)
-        Me.ddModelLot.Items.Add(RadListDataItem68)
-        Me.ddModelLot.Items.Add(RadListDataItem69)
-        Me.ddModelLot.Items.Add(RadListDataItem70)
-        Me.ddModelLot.Items.Add(RadListDataItem71)
-        Me.ddModelLot.Items.Add(RadListDataItem72)
-        Me.ddModelLot.Items.Add(RadListDataItem73)
-        Me.ddModelLot.Items.Add(RadListDataItem74)
-        Me.ddModelLot.Items.Add(RadListDataItem75)
-        Me.ddModelLot.Items.Add(RadListDataItem76)
-        Me.ddModelLot.Items.Add(RadListDataItem77)
+        RadListDataItem78.Text = "1"
+        RadListDataItem79.Text = "2"
+        RadListDataItem80.Text = "3"
+        RadListDataItem81.Text = "4"
+        RadListDataItem82.Text = "5"
+        RadListDataItem83.Text = "6"
+        RadListDataItem84.Text = "7"
+        RadListDataItem85.Text = "8"
+        RadListDataItem86.Text = "9"
+        RadListDataItem87.Text = "11"
+        RadListDataItem88.Text = "11"
+        Me.ddModelLot.Items.Add(RadListDataItem78)
+        Me.ddModelLot.Items.Add(RadListDataItem79)
+        Me.ddModelLot.Items.Add(RadListDataItem80)
+        Me.ddModelLot.Items.Add(RadListDataItem81)
+        Me.ddModelLot.Items.Add(RadListDataItem82)
+        Me.ddModelLot.Items.Add(RadListDataItem83)
+        Me.ddModelLot.Items.Add(RadListDataItem84)
+        Me.ddModelLot.Items.Add(RadListDataItem85)
+        Me.ddModelLot.Items.Add(RadListDataItem86)
+        Me.ddModelLot.Items.Add(RadListDataItem87)
+        Me.ddModelLot.Items.Add(RadListDataItem88)
         Me.ddModelLot.Location = New System.Drawing.Point(96, 20)
         Me.ddModelLot.Name = "ddModelLot"
         Me.ddModelLot.Size = New System.Drawing.Size(137, 24)
@@ -844,60 +890,6 @@ Partial Class FrmATMaster
         Me.RadLabel16.Size = New System.Drawing.Size(41, 18)
         Me.RadLabel16.TabIndex = 142
         Me.RadLabel16.Text = "Model:"
-        '
-        'ddItemCode
-        '
-        Me.ddItemCode.DropDownAnimationEnabled = True
-        RadListDataItem89.Text = "1"
-        RadListDataItem90.Text = "2"
-        RadListDataItem91.Text = "3"
-        RadListDataItem92.Text = "4"
-        RadListDataItem93.Text = "5"
-        RadListDataItem94.Text = "6"
-        RadListDataItem95.Text = "7"
-        RadListDataItem96.Text = "8"
-        RadListDataItem97.Text = "9"
-        RadListDataItem98.Text = "11"
-        RadListDataItem99.Text = "11"
-        Me.ddItemCode.Items.Add(RadListDataItem89)
-        Me.ddItemCode.Items.Add(RadListDataItem90)
-        Me.ddItemCode.Items.Add(RadListDataItem91)
-        Me.ddItemCode.Items.Add(RadListDataItem92)
-        Me.ddItemCode.Items.Add(RadListDataItem93)
-        Me.ddItemCode.Items.Add(RadListDataItem94)
-        Me.ddItemCode.Items.Add(RadListDataItem95)
-        Me.ddItemCode.Items.Add(RadListDataItem96)
-        Me.ddItemCode.Items.Add(RadListDataItem97)
-        Me.ddItemCode.Items.Add(RadListDataItem98)
-        Me.ddItemCode.Items.Add(RadListDataItem99)
-        Me.ddItemCode.Location = New System.Drawing.Point(96, 80)
-        Me.ddItemCode.Name = "ddItemCode"
-        Me.ddItemCode.Size = New System.Drawing.Size(301, 24)
-        Me.ddItemCode.TabIndex = 160
-        '
-        'RadLabel11
-        '
-        Me.RadLabel11.ForeColor = System.Drawing.Color.White
-        Me.RadLabel11.Location = New System.Drawing.Point(29, 80)
-        Me.RadLabel11.Name = "RadLabel11"
-        Me.RadLabel11.Size = New System.Drawing.Size(61, 18)
-        Me.RadLabel11.TabIndex = 159
-        Me.RadLabel11.Text = "Item Code:"
-        '
-        'gvDataLot
-        '
-        Me.gvDataLot.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvDataLot.Location = New System.Drawing.Point(0, 199)
-        '
-        '
-        '
-        Me.gvDataLot.MasterTemplate.AllowAddNewRow = False
-        Me.gvDataLot.MasterTemplate.AllowDeleteRow = False
-        Me.gvDataLot.MasterTemplate.AllowDragToGroup = False
-        Me.gvDataLot.MasterTemplate.ViewDefinition = TableViewDefinition3
-        Me.gvDataLot.Name = "gvDataLot"
-        Me.gvDataLot.Size = New System.Drawing.Size(776, 307)
-        Me.gvDataLot.TabIndex = 21
         '
         'FrmATMaster
         '
@@ -941,20 +933,20 @@ Partial Class FrmATMaster
         CType(Me.dpDate, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pvLot.ResumeLayout(False)
         Me.pvLot.PerformLayout()
+        CType(Me.gvDataLot.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.gvDataLot, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadCommandBar2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadPanel2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadPanel2.ResumeLayout(False)
         Me.RadPanel2.PerformLayout()
+        CType(Me.ddItemCode, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel11, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel9, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.tbGroup, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.spnLineLot, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ddModelLot, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel16, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.ddItemCode, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel11, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.gvDataLot.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.gvDataLot, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 

@@ -23,19 +23,19 @@ Partial Class FrmSRCDailyReportNew
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmSRCDailyReportNew))
-        Dim TableViewDefinition13 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim RadListDataItem4 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem5 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem6 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim TableViewDefinition15 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition16 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition17 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition14 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim RadListDataItem7 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem8 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem9 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem10 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim TableViewDefinition18 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadPageView1 = New Telerik.WinControls.UI.RadPageView()
         Me.Manpower = New Telerik.WinControls.UI.RadPageViewPage()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
@@ -431,7 +431,7 @@ Partial Class FrmSRCDailyReportNew
         Me.RadPageView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPageView1.Location = New System.Drawing.Point(0, 36)
         Me.RadPageView1.Name = "RadPageView1"
-        Me.RadPageView1.SelectedPage = Me.Defects
+        Me.RadPageView1.SelectedPage = Me.Manpower
         Me.RadPageView1.Size = New System.Drawing.Size(1299, 724)
         Me.RadPageView1.TabIndex = 1
         Me.RadPageView1.ThemeName = "FluentDark"
@@ -476,7 +476,7 @@ Partial Class FrmSRCDailyReportNew
         Me.rgvManpower.MasterTemplate.AllowRowHeaderContextMenu = False
         Me.rgvManpower.MasterTemplate.AllowRowResize = False
         Me.rgvManpower.MasterTemplate.AutoSizeColumnsMode = Telerik.WinControls.UI.GridViewAutoSizeColumnsMode.Fill
-        Me.rgvManpower.MasterTemplate.ViewDefinition = TableViewDefinition13
+        Me.rgvManpower.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.rgvManpower.Name = "rgvManpower"
         Me.rgvManpower.Size = New System.Drawing.Size(1017, 511)
         Me.rgvManpower.TabIndex = 1
@@ -529,14 +529,13 @@ Partial Class FrmSRCDailyReportNew
         '
         'ddStatus
         '
-        Me.ddStatus.DropDownAnimationEnabled = True
         Me.ddStatus.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem4.Text = "Qualified"
-        RadListDataItem5.Text = "Transferred"
-        RadListDataItem6.Text = "Trainee"
-        Me.ddStatus.Items.Add(RadListDataItem4)
-        Me.ddStatus.Items.Add(RadListDataItem5)
-        Me.ddStatus.Items.Add(RadListDataItem6)
+        RadListDataItem1.Text = "Qualified"
+        RadListDataItem2.Text = "Transferred"
+        RadListDataItem3.Text = "Trainee"
+        Me.ddStatus.Items.Add(RadListDataItem1)
+        Me.ddStatus.Items.Add(RadListDataItem2)
+        Me.ddStatus.Items.Add(RadListDataItem3)
         Me.ddStatus.Location = New System.Drawing.Point(106, 93)
         Me.ddStatus.Name = "ddStatus"
         Me.ddStatus.Size = New System.Drawing.Size(253, 24)
@@ -569,7 +568,6 @@ Partial Class FrmSRCDailyReportNew
         '
         'ddProc
         '
-        Me.ddProc.DropDownAnimationEnabled = True
         Me.ddProc.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddProc.Location = New System.Drawing.Point(106, 16)
         Me.ddProc.Name = "ddProc"
@@ -624,7 +622,7 @@ Partial Class FrmSRCDailyReportNew
         Me.rgvHourly.MasterTemplate.AllowEditRow = False
         Me.rgvHourly.MasterTemplate.AllowRowHeaderContextMenu = False
         Me.rgvHourly.MasterTemplate.AllowRowResize = False
-        Me.rgvHourly.MasterTemplate.ViewDefinition = TableViewDefinition15
+        Me.rgvHourly.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.rgvHourly.Name = "rgvHourly"
         Me.rgvHourly.Size = New System.Drawing.Size(1017, 376)
         Me.rgvHourly.TabIndex = 2
@@ -974,7 +972,6 @@ Partial Class FrmSRCDailyReportNew
         '
         'ddHQTime
         '
-        Me.ddHQTime.DropDownAnimationEnabled = True
         Me.ddHQTime.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddHQTime.Location = New System.Drawing.Point(51, 9)
         Me.ddHQTime.Name = "ddHQTime"
@@ -1027,7 +1024,7 @@ Partial Class FrmSRCDailyReportNew
         Me.rgvAssyLineEff.MasterTemplate.AllowEditRow = False
         Me.rgvAssyLineEff.MasterTemplate.AllowRowHeaderContextMenu = False
         Me.rgvAssyLineEff.MasterTemplate.AllowRowResize = False
-        Me.rgvAssyLineEff.MasterTemplate.ViewDefinition = TableViewDefinition16
+        Me.rgvAssyLineEff.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.rgvAssyLineEff.Name = "rgvAssyLineEff"
         Me.rgvAssyLineEff.Size = New System.Drawing.Size(1017, 391)
         Me.rgvAssyLineEff.TabIndex = 3
@@ -1415,7 +1412,7 @@ Partial Class FrmSRCDailyReportNew
         Me.rgvSRCAssy.MasterTemplate.AllowEditRow = False
         Me.rgvSRCAssy.MasterTemplate.AllowRowHeaderContextMenu = False
         Me.rgvSRCAssy.MasterTemplate.AllowRowResize = False
-        Me.rgvSRCAssy.MasterTemplate.ViewDefinition = TableViewDefinition17
+        Me.rgvSRCAssy.MasterTemplate.ViewDefinition = TableViewDefinition4
         Me.rgvSRCAssy.Name = "rgvSRCAssy"
         Me.rgvSRCAssy.Size = New System.Drawing.Size(1017, 530)
         Me.rgvSRCAssy.TabIndex = 4
@@ -1572,7 +1569,6 @@ Partial Class FrmSRCDailyReportNew
         '
         'ddSAPartNo
         '
-        Me.ddSAPartNo.DropDownAnimationEnabled = True
         Me.ddSAPartNo.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddSAPartNo.Location = New System.Drawing.Point(72, 13)
         Me.ddSAPartNo.Name = "ddSAPartNo"
@@ -1627,7 +1623,7 @@ Partial Class FrmSRCDailyReportNew
         Me.rgvSRCDefects.MasterTemplate.AllowEditRow = False
         Me.rgvSRCDefects.MasterTemplate.AllowRowHeaderContextMenu = False
         Me.rgvSRCDefects.MasterTemplate.AllowRowResize = False
-        Me.rgvSRCDefects.MasterTemplate.ViewDefinition = TableViewDefinition14
+        Me.rgvSRCDefects.MasterTemplate.ViewDefinition = TableViewDefinition5
         Me.rgvSRCDefects.Name = "rgvSRCDefects"
         Me.rgvSRCDefects.Size = New System.Drawing.Size(1017, 496)
         Me.rgvSRCDefects.TabIndex = 5
@@ -1810,7 +1806,6 @@ Partial Class FrmSRCDailyReportNew
         '
         'ddSPDCode
         '
-        Me.ddSPDCode.DropDownAnimationEnabled = True
         Me.ddSPDCode.Location = New System.Drawing.Point(108, 49)
         Me.ddSPDCode.Name = "ddSPDCode"
         Me.ddSPDCode.Size = New System.Drawing.Size(193, 24)
@@ -1827,16 +1822,15 @@ Partial Class FrmSRCDailyReportNew
         '
         'ddSPDCategory
         '
-        Me.ddSPDCategory.DropDownAnimationEnabled = True
         Me.ddSPDCategory.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem7.Text = "A. Function Tester"
-        RadListDataItem8.Text = "B. Electrical Test"
-        RadListDataItem9.Text = "C. Final Tester"
-        RadListDataItem10.Text = "D. Others"
+        RadListDataItem4.Text = "A. Function Tester"
+        RadListDataItem5.Text = "B. Electrical Test"
+        RadListDataItem6.Text = "C. Final Tester"
+        RadListDataItem7.Text = "D. Others"
+        Me.ddSPDCategory.Items.Add(RadListDataItem4)
+        Me.ddSPDCategory.Items.Add(RadListDataItem5)
+        Me.ddSPDCategory.Items.Add(RadListDataItem6)
         Me.ddSPDCategory.Items.Add(RadListDataItem7)
-        Me.ddSPDCategory.Items.Add(RadListDataItem8)
-        Me.ddSPDCategory.Items.Add(RadListDataItem9)
-        Me.ddSPDCategory.Items.Add(RadListDataItem10)
         Me.ddSPDCategory.Location = New System.Drawing.Point(108, 13)
         Me.ddSPDCategory.Name = "ddSPDCategory"
         Me.ddSPDCategory.Size = New System.Drawing.Size(193, 24)
@@ -2026,7 +2020,7 @@ Partial Class FrmSRCDailyReportNew
         Me.rgvLotNo.MasterTemplate.AllowRowHeaderContextMenu = False
         Me.rgvLotNo.MasterTemplate.AllowRowResize = False
         Me.rgvLotNo.MasterTemplate.AutoSizeColumnsMode = Telerik.WinControls.UI.GridViewAutoSizeColumnsMode.Fill
-        Me.rgvLotNo.MasterTemplate.ViewDefinition = TableViewDefinition18
+        Me.rgvLotNo.MasterTemplate.ViewDefinition = TableViewDefinition6
         Me.rgvLotNo.Name = "rgvLotNo"
         Me.rgvLotNo.Size = New System.Drawing.Size(1017, 460)
         Me.rgvLotNo.TabIndex = 6
@@ -2131,7 +2125,6 @@ Partial Class FrmSRCDailyReportNew
         '
         'ddLotPartName
         '
-        Me.ddLotPartName.DropDownAnimationEnabled = True
         Me.ddLotPartName.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddLotPartName.Location = New System.Drawing.Point(80, 50)
         Me.ddLotPartName.Name = "ddLotPartName"
@@ -2150,7 +2143,6 @@ Partial Class FrmSRCDailyReportNew
         '
         'ddLotTime
         '
-        Me.ddLotTime.DropDownAnimationEnabled = True
         Me.ddLotTime.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddLotTime.Location = New System.Drawing.Point(80, 13)
         Me.ddLotTime.Name = "ddLotTime"
