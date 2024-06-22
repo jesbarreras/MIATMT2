@@ -76,12 +76,13 @@ Partial Class FrmSettings
         Me.gbDatabase.Controls.Add(Me.txtDbPassword)
         Me.gbDatabase.Controls.Add(Me.txtDbUser)
         Me.gbDatabase.Controls.Add(Me.txtDbHost)
-        Me.gbDatabase.HeaderText = "Database Connection"
+        Me.gbDatabase.HeaderMargin = New System.Windows.Forms.Padding(1)
+        Me.gbDatabase.HeaderText = "Database Connection Main"
         Me.gbDatabase.Location = New System.Drawing.Point(12, 22)
         Me.gbDatabase.Name = "gbDatabase"
         Me.gbDatabase.Size = New System.Drawing.Size(399, 189)
         Me.gbDatabase.TabIndex = 0
-        Me.gbDatabase.Text = "Database Connection"
+        Me.gbDatabase.Text = "Database Connection Main"
         '
         'btnSaveDb
         '
@@ -127,7 +128,7 @@ Partial Class FrmSettings
         '
         Me.txtDbName.Location = New System.Drawing.Point(125, 108)
         Me.txtDbName.Name = "txtDbName"
-        Me.txtDbName.Size = New System.Drawing.Size(188, 20)
+        Me.txtDbName.Size = New System.Drawing.Size(188, 24)
         Me.txtDbName.TabIndex = 3
         '
         'txtDbPassword
@@ -135,21 +136,21 @@ Partial Class FrmSettings
         Me.txtDbPassword.Location = New System.Drawing.Point(125, 82)
         Me.txtDbPassword.Name = "txtDbPassword"
         Me.txtDbPassword.PasswordChar = Global.Microsoft.VisualBasic.ChrW(8226)
-        Me.txtDbPassword.Size = New System.Drawing.Size(188, 20)
+        Me.txtDbPassword.Size = New System.Drawing.Size(188, 24)
         Me.txtDbPassword.TabIndex = 2
         '
         'txtDbUser
         '
         Me.txtDbUser.Location = New System.Drawing.Point(125, 56)
         Me.txtDbUser.Name = "txtDbUser"
-        Me.txtDbUser.Size = New System.Drawing.Size(188, 20)
+        Me.txtDbUser.Size = New System.Drawing.Size(188, 24)
         Me.txtDbUser.TabIndex = 1
         '
         'txtDbHost
         '
         Me.txtDbHost.Location = New System.Drawing.Point(125, 30)
         Me.txtDbHost.Name = "txtDbHost"
-        Me.txtDbHost.Size = New System.Drawing.Size(188, 20)
+        Me.txtDbHost.Size = New System.Drawing.Size(188, 24)
         Me.txtDbHost.TabIndex = 0
         '
         'gbReportServer
@@ -162,6 +163,7 @@ Partial Class FrmSettings
         Me.gbReportServer.Controls.Add(Me.txtRepPassword)
         Me.gbReportServer.Controls.Add(Me.txtRepUser)
         Me.gbReportServer.Controls.Add(Me.txtRepHost)
+        Me.gbReportServer.HeaderMargin = New System.Windows.Forms.Padding(1)
         Me.gbReportServer.HeaderText = "Report Server Connection"
         Me.gbReportServer.Location = New System.Drawing.Point(12, 217)
         Me.gbReportServer.Name = "gbReportServer"
@@ -206,21 +208,21 @@ Partial Class FrmSettings
         Me.txtRepPassword.Location = New System.Drawing.Point(125, 80)
         Me.txtRepPassword.Name = "txtRepPassword"
         Me.txtRepPassword.PasswordChar = Global.Microsoft.VisualBasic.ChrW(8226)
-        Me.txtRepPassword.Size = New System.Drawing.Size(188, 20)
+        Me.txtRepPassword.Size = New System.Drawing.Size(188, 24)
         Me.txtRepPassword.TabIndex = 2
         '
         'txtRepUser
         '
         Me.txtRepUser.Location = New System.Drawing.Point(125, 54)
         Me.txtRepUser.Name = "txtRepUser"
-        Me.txtRepUser.Size = New System.Drawing.Size(188, 20)
+        Me.txtRepUser.Size = New System.Drawing.Size(188, 24)
         Me.txtRepUser.TabIndex = 1
         '
         'txtRepHost
         '
         Me.txtRepHost.Location = New System.Drawing.Point(125, 28)
         Me.txtRepHost.Name = "txtRepHost"
-        Me.txtRepHost.Size = New System.Drawing.Size(188, 20)
+        Me.txtRepHost.Size = New System.Drawing.Size(188, 24)
         Me.txtRepHost.TabIndex = 0
         '
         'FrmSettings
@@ -228,16 +230,12 @@ Partial Class FrmSettings
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.Gainsboro
-        Me.ClientSize = New System.Drawing.Size(429, 429)
+        Me.ClientSize = New System.Drawing.Size(426, 403)
         Me.Controls.Add(Me.gbReportServer)
         Me.Controls.Add(Me.gbDatabase)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSettings"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Settings"

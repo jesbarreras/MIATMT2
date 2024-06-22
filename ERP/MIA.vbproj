@@ -1777,12 +1777,6 @@
     <Compile Include="ModuleForms\Production Daily Report\frmSRCAssyTemplate.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmSRCDailyReportViewer.Designer.vb">
-      <DependentUpon>frmSRCDailyReportViewer.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\Production Daily Report\frmSRCDailyReportViewer.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="ModuleForms\Production Daily Report\frmSRCReportSelectorSeparate.Designer.vb">
       <DependentUpon>frmSRCReportSelectorSeparate.vb</DependentUpon>
     </Compile>
@@ -3155,9 +3149,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSRCAssyTemplate.resx">
       <DependentUpon>frmSRCAssyTemplate.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSRCDailyReportViewer.resx">
-      <DependentUpon>frmSRCDailyReportViewer.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\frmSRCReportSelectorSeparate.resx">
       <DependentUpon>frmSRCReportSelectorSeparate.vb</DependentUpon>

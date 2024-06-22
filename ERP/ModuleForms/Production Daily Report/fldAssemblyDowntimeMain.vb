@@ -192,7 +192,7 @@ Public Class FldAssemblyDowntimeMain
     Private Sub cbbReport_Click(sender As Object, e As EventArgs) Handles cbbReport.Click
         globalVariables.AssyDownTimeID = gvData.CurrentRow.Cells("fldID").Value
         globalVariables.SRCReportType = "Down Time"
-        FrmSRCDailyReportViewer.Show()
+        FrmReport.Show()
     End Sub
 
     Private Sub ddType_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddType.SelectedIndexChanged

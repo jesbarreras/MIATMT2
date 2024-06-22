@@ -309,7 +309,7 @@ Public Class FrmFWPWDailyReport
         globalVariables.parGoodQty2 = Convert.ToInt32(CheckGoodQtyCount2.Rows(0).Item("fldCount"))
 
 
-        FrmSRCDailyReportViewer.Show()
+        FrmReport.Show()
 
     End Sub
 

@@ -202,6 +202,6 @@ Public Class FrmAutoTapingDailyReport
         Catch ex As Exception
             Mio.ReportATLot5 = " "
         End Try
-        FrmSRCDailyReportViewer.Show()
+        FrmReport.Show()
     End Sub
 End Class

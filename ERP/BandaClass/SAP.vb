@@ -14,7 +14,7 @@ Public Class SAP
     End Function
     Shared Function dbAED(ByVal query As String) As Boolean
 
-        Dim myConn As New SqlConnection(Sapsap)
+        Dim myConn As New SqlConnection(ConnSAP)
 
         Try
             myConn.Open()
@@ -47,7 +47,7 @@ Public Class SAP
 
         Dim myData As DataTable = Nothing
 
-        Dim myConn As New SqlConnection(Sapsap)
+        Dim myConn As New SqlConnection(ConnSAP)
 
         Try
             myConn.Open()
@@ -82,7 +82,7 @@ Public Class SAP
         Dim myCmd As New SqlClient.SqlCommand
         Dim myAdapter As New SqlClient.SqlDataAdapter
 
-        Dim conn As New SqlClient.SqlConnection(Sapsap)
+        Dim conn As New SqlClient.SqlConnection(ConnSAP)
 
         Try
             conn.Open()
@@ -111,7 +111,7 @@ Public Class SAP
         Dim myCmd As New SqlClient.SqlCommand
         Dim myAdapter As New SqlClient.SqlDataAdapter
 
-        Dim conn As New SqlClient.SqlConnection(Sapsap)
+        Dim conn As New SqlClient.SqlConnection(ConnSAP)
 
         Try
             conn.Open()
