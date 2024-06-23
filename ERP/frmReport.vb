@@ -7,9 +7,6 @@ Imports FEAPNS.DataAccess
 Public Class FrmReport
     Private uriReportSource = New Telerik.Reporting.UriReportSource
 
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim Catherine As New DB("192.168.191.12", "dbReportServer", "feap", "45|iF$")
-    'Dim DTReportCred As DataTable = Catherine.MyQuery("SELECT * FROM tblConfig")
     Private Sub FrmReport_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
@@ -25,8 +22,6 @@ Public Class FrmReport
             reportServerUser = Convert.ToString(settings.Item("fldReportServerUser"))
             reportServerPwd = Convert.ToString(settings.Item("fldReportServerPwd"))
         End If
-
-        'Dim dailyReport As New FEAPNS.DataAccess.Report(reportServerURI, reportServerUser, reportServerPwd, 10000)
 
         If reportType = "100" Then
 
@@ -265,7 +260,7 @@ Public Class FrmReport
 
                     If globalVariables.SRCReportSeparate = "STANDARD" Then
 
-                        Dim ModelName As DataTable = Maria.MyQuery("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
+                        Dim ModelName As DataTable = Slipknot.dbSelectManual("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
 
                         If ModelName.Rows.Count >= 1 Then
 
@@ -357,7 +352,7 @@ Public Class FrmReport
 
                     If globalVariables.SRCReportSeparate = "STANDARD" Then
 
-                        Dim ModelName As DataTable = Maria.MyQuery("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
+                        Dim ModelName As DataTable = Slipknot.dbSelectManual("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
 
                         If ModelName.Rows.Count >= 1 Then
 
@@ -367,8 +362,8 @@ Public Class FrmReport
                             Dim parIDD As String = ""
                             Dim parIDN As String = ""
 
-                            Maria.AddMySqlParameters("parID", globalVariables.DailyRepID)
-                            Dim DTAllID As DataTable = Maria.SPSelect("SP_SRCDailyReport_SelectIDByID")
+                            Slipknot.addParameter("parID", globalVariables.DailyRepID)
+                            Dim DTAllID As DataTable = Slipknot.dbSelect("SP_SRCDailyReport_SelectIDByID")
 
                             parID1 = DTAllID.Rows(0).Item("fld1st").ToString
                             parID2 = DTAllID.Rows(0).Item("fld2nd").ToString
@@ -391,7 +386,7 @@ Public Class FrmReport
                         End If
 
                     Else
-                        Dim ModelName As DataTable = Maria.MyQuery("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
+                        Dim ModelName As DataTable = Slipknot.dbSelectManual("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
 
                         If ModelName.Rows.Count >= 1 Then
 
@@ -541,8 +536,8 @@ Public Class FrmReport
         Dim parIDD As String = ""
         Dim parIDN As String = ""
 
-        Maria.AddMySqlParameters("parID", globalVariables.DailyRepID)
-        Dim DTAllID As DataTable = Maria.SPSelect("SP_SRCDailyReport_SelectIDByID")
+        Slipknot.addParameter("parID", globalVariables.DailyRepID)
+        Dim DTAllID As DataTable = Slipknot.dbSelect("SP_SRCDailyReport_SelectIDByID")
 
         parID1 = DTAllID.Rows(0).Item("fld1st").ToString
         parID2 = DTAllID.Rows(0).Item("fld2nd").ToString
