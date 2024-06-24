@@ -172,9 +172,9 @@ Public Class FrmProdDailyReportSRC
             Mio.DRID = gvData.CurrentRow.Cells("fldID").Value
             Mio.Model = gvData.CurrentRow.Cells("fldModel").Value.ToString
             Mio.ModelCode = gvData.CurrentRow.Cells("fldCode").Value.ToString
-            Mio.Line = gvData.CurrentRow.Cells("fldLineNo").Value
+            globalVariables.line = gvData.CurrentRow.Cells("fldLineNo").Value
             Mio.Type = "ASSY"
-            Mio.Shift = gvData.CurrentRow.Cells("fldShift").Value.ToString
+            globalVariables.shift = gvData.CurrentRow.Cells("fldShift").Value.ToString
             Mio.DRDate = gvData.CurrentRow.Cells("fldDate").Value
             FrmSRCDailyReportNew.MdiParent = frmBase
             FrmSRCDailyReportNew.Show()

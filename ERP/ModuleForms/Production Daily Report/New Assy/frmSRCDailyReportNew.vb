@@ -31,15 +31,15 @@ Public Class FrmSRCDailyReportNew
 
         Dim ShiftConv As String = ""
 
-        If Mio.Shift = "6AM-2PM(1st Shift)" Then
+        If globalVariables.shift = "6AM-2PM(1st Shift)" Then
             ShiftConv = "1st Shift"
-        ElseIf Mio.Shift = "6AM-6PM" Then
+        ElseIf globalVariables.Shift = "6AM-6PM" Then
             ShiftConv = "Day Shift"
-        ElseIf Mio.Shift = "2PM-10PM(2nd Shift)" Then
+        ElseIf globalVariables.Shift = "2PM-10PM(2nd Shift)" Then
             ShiftConv = "2nd Shift"
-        ElseIf Mio.Shift = "6PM-6AM" Then
+        ElseIf globalVariables.Shift = "6PM-6AM" Then
             ShiftConv = "Night Shift"
-        ElseIf Mio.Shift = "10PM-6AM(3rd Shift)" Then
+        ElseIf globalVariables.Shift = "10PM-6AM(3rd Shift)" Then
             ShiftConv = "3rd Shift"
         End If
 
@@ -113,7 +113,7 @@ Public Class FrmSRCDailyReportNew
 
 
 
-        Dim DTProc As DataTable = Tohka.SelectSrcTemplate("tblDailyReportSRCManpowerTemp", Mio.ModelCode, Mio.Line)
+        Dim DTProc As DataTable = Tohka.SelectSrcTemplate("tblDailyReportSRCManpowerTemp", Mio.ModelCode, globalVariables.line)
         ddProc.DataSource = DTProc
         ddProc.DisplayMember = "fldProcessName"
         ddProc.ValueMember = "fldProcessName"
@@ -270,7 +270,7 @@ Public Class FrmSRCDailyReportNew
     Private Sub GetHourlyShiftTime()
         ddHQTime.Items.Clear()
 
-        If Mio.Shift = "6AM-2PM(1st Shift)" Then
+        If globalVariables.shift = "6AM-2PM(1st Shift)" Then
             Dim InitialTime As Integer = 6
             Dim InitialHour As Integer = 0
             While InitialHour < 8
@@ -282,7 +282,7 @@ Public Class FrmSRCDailyReportNew
 
                 ddHQTime.Items.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
             End While
-        ElseIf Mio.Shift = "6AM-6PM" Then
+        ElseIf globalVariables.Shift = "6AM-6PM" Then
             Dim InitialTime As Integer = 6
             Dim InitialHour As Integer = 0
             While InitialHour < 12
@@ -293,7 +293,7 @@ Public Class FrmSRCDailyReportNew
                 'gvData.Rows.Add(InitialTime)
                 ddHQTime.Items.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
             End While
-        ElseIf Mio.Shift = "2PM-10PM(2nd Shift)" Then
+        ElseIf globalVariables.Shift = "2PM-10PM(2nd Shift)" Then
             Dim InitialTime As Integer = 14
             Dim InitialHour As Integer = 0
             While InitialHour < 8
@@ -304,7 +304,7 @@ Public Class FrmSRCDailyReportNew
                 'gvData.Rows.Add(InitialTime)
                 ddHQTime.Items.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
             End While
-        ElseIf Mio.Shift = "6PM-6AM" Then
+        ElseIf globalVariables.Shift = "6PM-6AM" Then
             Dim InitialTime As Integer = 18
             Dim InitialHour As Integer = 0
             Dim After24Hrs As Integer = 0
@@ -323,7 +323,7 @@ Public Class FrmSRCDailyReportNew
                     'gvData.CurrentRow.Cells("fldDeviation").Value = 0
                 End If
             End While
-        ElseIf Mio.Shift = "10PM-6AM(3rd Shift)" Then
+        ElseIf globalVariables.Shift = "10PM-6AM(3rd Shift)" Then
             Dim InitialTime As Integer = 22
             Dim InitialHour As Integer = 0
             Dim After24Hrs As Integer = 0
@@ -657,7 +657,7 @@ Public Class FrmSRCDailyReportNew
     Private Sub GetDefaultALETime()
         tbALETime.Enabled = False
         tbALEOpTime.Enabled = False
-        If Mio.Shift = "6AM-2PM(1st Shift)" Then
+        If globalVariables.shift = "6AM-2PM(1st Shift)" Then
 
             Dim Timeline As String = "06:00-14:00"
             Dim TimeLineMin As Integer = 480
@@ -665,7 +665,7 @@ Public Class FrmSRCDailyReportNew
             tbALETime.Text = Timeline
             tbALEOpTime.Text = TimeLineMin
 
-        ElseIf Mio.Shift = "6AM-6PM" Then
+        ElseIf globalVariables.Shift = "6AM-6PM" Then
 
             Dim Timeline As String = "06:00-18:00"
             Dim TimeLineMin As Integer = 720
@@ -673,7 +673,7 @@ Public Class FrmSRCDailyReportNew
             tbALETime.Text = Timeline
             tbALEOpTime.Text = TimeLineMin
 
-        ElseIf Mio.Shift = "2PM-10PM(2nd Shift)" Then
+        ElseIf globalVariables.Shift = "2PM-10PM(2nd Shift)" Then
 
             Dim Timeline As String = "14:00-22:00"
             Dim TimeLineMin As Integer = 480
@@ -681,7 +681,7 @@ Public Class FrmSRCDailyReportNew
             tbALETime.Text = Timeline
             tbALEOpTime.Text = TimeLineMin
 
-        ElseIf Mio.Shift = "6PM-6AM" Then
+        ElseIf globalVariables.Shift = "6PM-6AM" Then
 
             Dim Timeline As String = "18:00-06:00"
             Dim TimeLineMin As Integer = 720
@@ -689,7 +689,7 @@ Public Class FrmSRCDailyReportNew
             tbALETime.Text = Timeline
             tbALEOpTime.Text = TimeLineMin
 
-        ElseIf Mio.Shift = "10PM-6AM(3rd Shift)" Then
+        ElseIf globalVariables.Shift = "10PM-6AM(3rd Shift)" Then
 
             Dim Timeline As String = "22:00-06:00"
             Dim TimeLineMin As Integer = 480
@@ -764,7 +764,7 @@ Public Class FrmSRCDailyReportNew
 
     Private Sub GetSAPart()
         RemoveHandler ddSAPartNo.SelectedIndexChanged, AddressOf ddSAPartNo_SelectedIndexChanged
-        Dim DTPart As DataTable = Tohka.SelectSrcTemplate("tblDailyReportSRCAssyTemplate", Mio.ModelCode, Mio.Line)
+        Dim DTPart As DataTable = Tohka.SelectSrcTemplate("tblDailyReportSRCAssyTemplate", Mio.ModelCode, globalVariables.line)
         ddSAPartNo.DataSource = DTPart
         ddSAPartNo.DisplayMember = "fldPartNo"
         ddSAPartNo.ValueMember = "fldPartName"
@@ -1121,7 +1121,7 @@ Public Class FrmSRCDailyReportNew
         RemoveHandler ddLotTime.SelectedIndexChanged, AddressOf ddLotTime_SelectedIndexChanged
         ddLotTime.Items.Clear()
 
-        If Mio.Shift = "6AM-2PM(1st Shift)" Then
+        If globalVariables.shift = "6AM-2PM(1st Shift)" Then
             Dim InitialTime As Integer = 6
             Dim InitialHour As Integer = 0
             While InitialHour < 8
@@ -1133,7 +1133,7 @@ Public Class FrmSRCDailyReportNew
 
                 ddLotTime.Items.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
             End While
-        ElseIf Mio.Shift = "6AM-6PM" Then
+        ElseIf globalVariables.Shift = "6AM-6PM" Then
             Dim InitialTime As Integer = 6
             Dim InitialHour As Integer = 0
             While InitialHour < 12
@@ -1144,7 +1144,7 @@ Public Class FrmSRCDailyReportNew
                 'gvData.Rows.Add(InitialTime)
                 ddLotTime.Items.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
             End While
-        ElseIf Mio.Shift = "2PM-10PM(2nd Shift)" Then
+        ElseIf globalVariables.Shift = "2PM-10PM(2nd Shift)" Then
             Dim InitialTime As Integer = 14
             Dim InitialHour As Integer = 0
             While InitialHour < 8
@@ -1155,7 +1155,7 @@ Public Class FrmSRCDailyReportNew
                 'gvData.Rows.Add(InitialTime)
                 ddLotTime.Items.Add(InitialTime - 1 & ":00-" & InitialTime & ":00")
             End While
-        ElseIf Mio.Shift = "6PM-6AM" Then
+        ElseIf globalVariables.Shift = "6PM-6AM" Then
             Dim InitialTime As Integer = 18
             Dim InitialHour As Integer = 0
             Dim After24Hrs As Integer = 0
@@ -1174,7 +1174,7 @@ Public Class FrmSRCDailyReportNew
                     'gvData.CurrentRow.Cells("fldDeviation").Value = 0
                 End If
             End While
-        ElseIf Mio.Shift = "10PM-6AM(3rd Shift)" Then
+        ElseIf globalVariables.Shift = "10PM-6AM(3rd Shift)" Then
             Dim InitialTime As Integer = 22
             Dim InitialHour As Integer = 0
             Dim After24Hrs As Integer = 0
@@ -1207,7 +1207,7 @@ Public Class FrmSRCDailyReportNew
 
     Private Sub GetLotNoPartName()
 
-        Dim DTPartName As DataTable = Tohka.SelectSrcTemplate("tblDailyReportSRCRawMatsTemplate", Mio.Model, Mio.Line)
+        Dim DTPartName As DataTable = Tohka.SelectSrcTemplate("tblDailyReportSRCRawMatsTemplate", Mio.Model, globalVariables.line)
         ddLotPartName.DataSource = DTPartName
         ddLotPartName.DisplayMember = "fldPartName"
         ddLotPartName.ValueMember = "fldPartName"
@@ -1466,7 +1466,7 @@ Public Class FrmSRCDailyReportNew
                 lblLoading.Visible = False
                 Exit Sub
             End If
-            Dim DTPart As DataTable = Tohka.SelectSrcTemplate("tblDailyReportSRCAssyTemplate", Mio.ModelCode, Mio.Line)
+            Dim DTPart As DataTable = Tohka.SelectSrcTemplate("tblDailyReportSRCAssyTemplate", Mio.ModelCode, globalVariables.line)
 
             For Each row As DataRow In DTPart.Rows
 
@@ -1526,7 +1526,7 @@ Public Class FrmSRCDailyReportNew
             End If
 
             Dim TimeCount As Integer = 0
-            Dim DTPartName As DataTable = Tohka.SelectSrcTemplate("tblDailyReportSRCRawMatsTemplate", Mio.Model, Mio.Line)
+            Dim DTPartName As DataTable = Tohka.SelectSrcTemplate("tblDailyReportSRCRawMatsTemplate", Mio.Model, globalVariables.line)
             While TimeCount <= ddLotTime.Items.Count - 1
                 Dim UwU As String = ddLotTime.Items(TimeCount).ToString
                 counter = 0
