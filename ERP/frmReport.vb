@@ -514,6 +514,10 @@ Public Class FrmReport
 
                     ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
+                Case "PCB"
+
+
+
             End Select
 
             myReportParam.ForEach(Function(p) uriReportSource.Parameters.Add(p))
