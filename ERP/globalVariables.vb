@@ -67,6 +67,13 @@ Module globalVariables
     Public BSSAProcess As String
     Public BFID As String
     Public BSSItemSub As String
+    'Public SRCReportType As String
+
+    Public ReportParDate As Date
+    Public ReportRPTLine As String
+
+
+    Public ReportParDateSummary As Date
 
     '---------SRC Daily Report
     Public DailyRepID As Integer
@@ -106,8 +113,6 @@ Module globalVariables
     Public XpointMain As Integer
     Public YpointMain As Integer
 
-    Public HeaderName As String
-
     'Andon Report
 
     Public AndonReportID As Integer
@@ -143,5 +148,81 @@ Module globalVariables
     Public parGoodQty2 As Integer
     '--------- Welding<End>
     '--------- DailyReport Params<End>
+
+    'TMT 003 Daily Report
+
+    Public shift As String
+    Public FgCode As String
+    Public ProdOutputId As String
+    Public HourlyStatType As String
+    Public HeaderName As String
+    Public OverTimeOrEdit As String
+    Public CheckBy As String
+    Public PCBAssy As String
+    Public SerialLabel As String
+    Public PCBAssyCut
+    Public lotForm As String
+    Public CurrentPDB As String
+    Public CurrentSerial As String
+    Public CurrentPDBCut As String
+    Public defectType As String
+    Public fourM As String
+    Public defectName As String
+    Public quantity As String
+    Public linkTo As String
+    Public PreviousValue As Integer
+    Public PreviousStock As String
+
+    'PostLot
+    Public lot As String
+    Public lot1 As String
+    Public lot2 As String
+    Public lot3 As String
+    Public lot4 As String
+    Public lot5 As String
+
+    Public shiftEdit As String
+    Public actualEdit As String
+    Public checkbyEdit As String
+    Public barcodeEdit As String
+    Public remarksEdit As String
+    Public SIDShiftEdit As String
+    Public hourlyIdUrethane As String
+    Public hourlyIdXRay As String
+    Public hourlyIdPCB As String
+    Public hourlyIdMiddle As String
+    Public GetHourlyId As String
+    Public GetStockId As String
+    Public labelChange As String
+
+    Public TimeShift As String ' Ex. 7:00 - : 8:00
+    Public StockNum As String
+    Public CurrentStockId As String
+    Public CurrentLotId As String
+
+    Public ProdEdit As String
+
+    'Urethane Lot
+    Public lowercase As String
+    Public A3600 As String
+    Public B3600 As String
+
+    'For Lot data Transfer
+    Public data As String
+    Public data1 As String
+    Public data2 As String
+    Public data3 As String
+    Public data4 As String
+    Public data5 As String
+    Public data6 As String
+
+    Public hourlyType As String 'For Report in Urethane / Oven Curing
+
+    Public CopyLotId As String
+
+    'Public reportId As String
+    'Public defectIDs As String
+    Public formattedDate As String
+    Public line As String
 
 End Module

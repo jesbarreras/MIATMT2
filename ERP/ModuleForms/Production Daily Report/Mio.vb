@@ -5,9 +5,7 @@
     Public DRID As Integer
     Public Model As String
     Public ModelCode As String
-    Public Line As String
     Public Type As String
-    Public Shift As String
     Public DRDate As Date
 
     Public PWDRID As Integer

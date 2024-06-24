@@ -1,0 +1,93 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class frmProdPass
+    Inherits Telerik.WinControls.UI.RadForm
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
+        Me.txtPassPermission = New Telerik.WinControls.UI.RadTextBox()
+        Me.RadLabel2 = New Telerik.WinControls.UI.RadLabel()
+        Me.btnSubmit = New Telerik.WinControls.UI.RadButton()
+        CType(Me.txtPassPermission, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnSubmit, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'txtPassPermission
+        '
+        Me.txtPassPermission.Location = New System.Drawing.Point(56, 67)
+        Me.txtPassPermission.Name = "txtPassPermission"
+        Me.txtPassPermission.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
+        Me.txtPassPermission.Size = New System.Drawing.Size(209, 24)
+        Me.txtPassPermission.TabIndex = 3
+        Me.txtPassPermission.ThemeName = "CrystalDark"
+        '
+        'RadLabel2
+        '
+        Me.RadLabel2.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!)
+        Me.RadLabel2.Location = New System.Drawing.Point(56, 39)
+        Me.RadLabel2.Name = "RadLabel2"
+        Me.RadLabel2.Size = New System.Drawing.Size(104, 22)
+        Me.RadLabel2.TabIndex = 4
+        Me.RadLabel2.Text = "PASSWORD"
+        Me.RadLabel2.ThemeName = "CrystalDark"
+        '
+        'btnSubmit
+        '
+        Me.btnSubmit.Location = New System.Drawing.Point(271, 67)
+        Me.btnSubmit.Name = "btnSubmit"
+        Me.btnSubmit.Size = New System.Drawing.Size(84, 24)
+        Me.btnSubmit.TabIndex = 5
+        Me.btnSubmit.Text = "SUBMIT"
+        Me.btnSubmit.ThemeName = "CrystalDark"
+        '
+        'frmProdPass
+        '
+        Me.AcceptButton = Me.btnSubmit
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(406, 128)
+        Me.Controls.Add(Me.btnSubmit)
+        Me.Controls.Add(Me.txtPassPermission)
+        Me.Controls.Add(Me.RadLabel2)
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
+        Me.Name = "frmProdPass"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "Password"
+        Me.ThemeName = "CrystalDark"
+        CType(Me.txtPassPermission, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnSubmit, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+        Me.PerformLayout()
+
+    End Sub
+
+    Friend WithEvents CrystalDarkTheme1 As Telerik.WinControls.Themes.CrystalDarkTheme
+    Friend WithEvents txtPassPermission As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents RadLabel2 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents btnSubmit As Telerik.WinControls.UI.RadButton
+End Class
+

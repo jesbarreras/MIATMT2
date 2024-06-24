@@ -609,4 +609,8 @@ Public Class frmProdOutputGroup
             FrmBSSTL.Show(Me)
         End If
     End Sub
+
+    Private Sub gvData_Click(sender As Object, e As EventArgs) Handles gvData.Click
+
+    End Sub
 End Class

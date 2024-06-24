@@ -249,7 +249,7 @@ Partial Class FrmRMWorkProcess
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Left
-        Me.gvData.Location = New System.Drawing.Point(0, 175)
+        Me.gvData.Location = New System.Drawing.Point(0, 177)
         '
         '
         '
@@ -261,9 +261,9 @@ Partial Class FrmRMWorkProcess
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 502)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 504)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(979, 26)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(979, 24)
         Me.RadStatusStrip1.TabIndex = 15
         '
         'RadCommandBar1
@@ -272,13 +272,13 @@ Partial Class FrmRMWorkProcess
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 119)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(979, 56)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(979, 58)
         Me.RadCommandBar1.TabIndex = 14
         '
         'gvRm
         '
         Me.gvRm.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvRm.Location = New System.Drawing.Point(421, 175)
+        Me.gvRm.Location = New System.Drawing.Point(421, 177)
         '
         '
         '
@@ -318,7 +318,7 @@ Partial Class FrmRMWorkProcess
         Me.txtPCode.Enabled = False
         Me.txtPCode.Location = New System.Drawing.Point(737, 86)
         Me.txtPCode.Name = "txtPCode"
-        Me.txtPCode.Size = New System.Drawing.Size(38, 20)
+        Me.txtPCode.Size = New System.Drawing.Size(38, 24)
         Me.txtPCode.TabIndex = 133
         '
         'RadLabel5
@@ -342,7 +342,7 @@ Partial Class FrmRMWorkProcess
         Me.txtItemCode.Enabled = False
         Me.txtItemCode.Location = New System.Drawing.Point(344, 32)
         Me.txtItemCode.Name = "txtItemCode"
-        Me.txtItemCode.Size = New System.Drawing.Size(157, 20)
+        Me.txtItemCode.Size = New System.Drawing.Size(157, 24)
         Me.txtItemCode.TabIndex = 130
         '
         'RadLabel1
@@ -390,7 +390,7 @@ Partial Class FrmRMWorkProcess
         Me.mcbTitle.Location = New System.Drawing.Point(344, 58)
         Me.mcbTitle.Name = "mcbTitle"
         Me.mcbTitle.NullText = "-- Select Title --"
-        Me.mcbTitle.Size = New System.Drawing.Size(431, 20)
+        Me.mcbTitle.Size = New System.Drawing.Size(431, 24)
         Me.mcbTitle.TabIndex = 123
         Me.mcbTitle.TabStop = False
         '
@@ -442,7 +442,7 @@ Partial Class FrmRMWorkProcess
         Me.mcbProcess.Location = New System.Drawing.Point(344, 84)
         Me.mcbProcess.Name = "mcbProcess"
         Me.mcbProcess.NullText = "-- Select Main Process --"
-        Me.mcbProcess.Size = New System.Drawing.Size(309, 20)
+        Me.mcbProcess.Size = New System.Drawing.Size(309, 24)
         Me.mcbProcess.TabIndex = 121
         Me.mcbProcess.TabStop = False
         '
@@ -452,7 +452,7 @@ Partial Class FrmRMWorkProcess
         Me.rtpTime.MaxValue = New Date(9999, 12, 31, 23, 59, 59, 0)
         Me.rtpTime.MinValue = New Date(CType(0, Long))
         Me.rtpTime.Name = "rtpTime"
-        Me.rtpTime.Size = New System.Drawing.Size(159, 20)
+        Me.rtpTime.Size = New System.Drawing.Size(159, 24)
         Me.rtpTime.TabIndex = 125
         Me.rtpTime.TabStop = False
         Me.rtpTime.Value = New Date(2021, 3, 16, 7, 0, 0, 0)
@@ -478,7 +478,7 @@ Partial Class FrmRMWorkProcess
         '
         Me.txtMainID.Location = New System.Drawing.Point(898, 13)
         Me.txtMainID.Name = "txtMainID"
-        Me.txtMainID.Size = New System.Drawing.Size(28, 20)
+        Me.txtMainID.Size = New System.Drawing.Size(28, 24)
         Me.txtMainID.TabIndex = 86
         Me.txtMainID.Visible = False
         '
@@ -486,7 +486,7 @@ Partial Class FrmRMWorkProcess
         '
         Me.txtPOSPID.Location = New System.Drawing.Point(932, 13)
         Me.txtPOSPID.Name = "txtPOSPID"
-        Me.txtPOSPID.Size = New System.Drawing.Size(28, 20)
+        Me.txtPOSPID.Size = New System.Drawing.Size(28, 24)
         Me.txtPOSPID.TabIndex = 85
         Me.txtPOSPID.Visible = False
         '
@@ -501,10 +501,6 @@ Partial Class FrmRMWorkProcess
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.z)
         Me.Name = "FrmRMWorkProcess"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "RM Work Process"
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()

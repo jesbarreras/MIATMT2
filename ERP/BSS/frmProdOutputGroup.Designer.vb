@@ -157,7 +157,7 @@ Partial Class frmProdOutputGroup
         '
         Me.txtMaterialHandler.Location = New System.Drawing.Point(102, 105)
         Me.txtMaterialHandler.Name = "txtMaterialHandler"
-        Me.txtMaterialHandler.Size = New System.Drawing.Size(164, 20)
+        Me.txtMaterialHandler.Size = New System.Drawing.Size(164, 24)
         Me.txtMaterialHandler.TabIndex = 121
         '
         'ddlTeamLeader
@@ -186,7 +186,7 @@ Partial Class frmProdOutputGroup
         Me.ddlTeamLeader.Location = New System.Drawing.Point(661, 57)
         Me.ddlTeamLeader.Name = "ddlTeamLeader"
         Me.ddlTeamLeader.NullText = "--Team Leader --"
-        Me.ddlTeamLeader.Size = New System.Drawing.Size(254, 20)
+        Me.ddlTeamLeader.Size = New System.Drawing.Size(254, 24)
         Me.ddlTeamLeader.TabIndex = 3
         Me.ddlTeamLeader.TabStop = False
         '
@@ -224,7 +224,7 @@ Partial Class frmProdOutputGroup
         Me.ddlSubLeader.Location = New System.Drawing.Point(661, 33)
         Me.ddlSubLeader.Name = "ddlSubLeader"
         Me.ddlSubLeader.NullText = "-- Sub Leader --"
-        Me.ddlSubLeader.Size = New System.Drawing.Size(254, 20)
+        Me.ddlSubLeader.Size = New System.Drawing.Size(254, 24)
         Me.ddlSubLeader.TabIndex = 3
         Me.ddlSubLeader.TabStop = False
         '
@@ -233,7 +233,7 @@ Partial Class frmProdOutputGroup
         Me.txtItemCode.Enabled = False
         Me.txtItemCode.Location = New System.Drawing.Point(102, 30)
         Me.txtItemCode.Name = "txtItemCode"
-        Me.txtItemCode.Size = New System.Drawing.Size(164, 20)
+        Me.txtItemCode.Size = New System.Drawing.Size(164, 24)
         Me.txtItemCode.TabIndex = 118
         '
         'RadLabel20
@@ -277,7 +277,7 @@ Partial Class frmProdOutputGroup
         Me.mcbPartName.EditorControl.TabIndex = 0
         Me.mcbPartName.Location = New System.Drawing.Point(102, 6)
         Me.mcbPartName.Name = "mcbPartName"
-        Me.mcbPartName.Size = New System.Drawing.Size(352, 20)
+        Me.mcbPartName.Size = New System.Drawing.Size(352, 24)
         Me.mcbPartName.TabIndex = 116
         Me.mcbPartName.TabStop = False
         '
@@ -299,9 +299,10 @@ Partial Class frmProdOutputGroup
         '
         'dtpDate
         '
+        Me.dtpDate.CalendarSize = New System.Drawing.Size(290, 320)
         Me.dtpDate.Location = New System.Drawing.Point(102, 79)
         Me.dtpDate.Name = "dtpDate"
-        Me.dtpDate.Size = New System.Drawing.Size(164, 20)
+        Me.dtpDate.Size = New System.Drawing.Size(164, 24)
         Me.dtpDate.TabIndex = 1
         Me.dtpDate.TabStop = False
         Me.dtpDate.Text = "Monday, January 25, 2021"
@@ -341,7 +342,7 @@ Partial Class frmProdOutputGroup
         Me.mcbWarehouse.Location = New System.Drawing.Point(661, 81)
         Me.mcbWarehouse.Name = "mcbWarehouse"
         Me.mcbWarehouse.NullText = "-- Select Warehouse --"
-        Me.mcbWarehouse.Size = New System.Drawing.Size(254, 20)
+        Me.mcbWarehouse.Size = New System.Drawing.Size(254, 24)
         Me.mcbWarehouse.TabIndex = 5
         Me.mcbWarehouse.TabStop = False
         '
@@ -379,7 +380,7 @@ Partial Class frmProdOutputGroup
         Me.mcbShift.Location = New System.Drawing.Point(661, 7)
         Me.mcbShift.Name = "mcbShift"
         Me.mcbShift.NullText = "-- Select Shift --"
-        Me.mcbShift.Size = New System.Drawing.Size(254, 20)
+        Me.mcbShift.Size = New System.Drawing.Size(254, 24)
         Me.mcbShift.TabIndex = 2
         Me.mcbShift.TabStop = False
         '
@@ -409,7 +410,7 @@ Partial Class frmProdOutputGroup
         Me.mcbLine.Location = New System.Drawing.Point(661, 107)
         Me.mcbLine.Name = "mcbLine"
         Me.mcbLine.NullText = "-- Select Line --"
-        Me.mcbLine.Size = New System.Drawing.Size(254, 20)
+        Me.mcbLine.Size = New System.Drawing.Size(254, 24)
         Me.mcbLine.TabIndex = 6
         Me.mcbLine.TabStop = False
         '
@@ -441,15 +442,15 @@ Partial Class frmProdOutputGroup
         '
         Me.txtTitle.Location = New System.Drawing.Point(102, 54)
         Me.txtTitle.Name = "txtTitle"
-        Me.txtTitle.Size = New System.Drawing.Size(352, 20)
+        Me.txtTitle.Size = New System.Drawing.Size(352, 24)
         Me.txtTitle.TabIndex = 0
         '
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadLabelElement2, Me.lePermission, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 600)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 602)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(1061, 26)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(1061, 24)
         Me.RadStatusStrip1.TabIndex = 9
         '
         'RadLabelElement1
@@ -504,7 +505,7 @@ Partial Class frmProdOutputGroup
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 132)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1061, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1061, 83)
         Me.RadCommandBar1.TabIndex = 10
         '
         'CommandBarRowElement1
@@ -662,7 +663,7 @@ Partial Class frmProdOutputGroup
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 213)
+        Me.gvData.Location = New System.Drawing.Point(0, 215)
         '
         '
         '
@@ -688,10 +689,6 @@ Partial Class frmProdOutputGroup
         Me.Controls.Add(Me.RadStatusStrip1)
         Me.Controls.Add(Me.panelMore)
         Me.Name = "frmProdOutputGroup"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.ShowIcon = False
         Me.Text = "Production Output Group"
         CType(Me.panelMore, System.ComponentModel.ISupportInitialize).EndInit()

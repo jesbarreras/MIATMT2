@@ -8,6 +8,7 @@ Public Class FrmBSSTL
 
     Private Sub FetchData()
         gvData.DataSource = Slipknot.dbSelect("SP_SelectAllBSSTLSL")
+        'gvData.DataSource = Slipknot.dbSelect("SP_TrialSelectAllBSSSTLWithOperator")
     End Sub
 
     Private Sub readRM()
@@ -66,7 +67,8 @@ Public Class FrmBSSTL
             Slipknot.addParameter("_Name", txtEmpName.Text)
             Slipknot.addParameter("EmpNo", Convert.ToString(txtEmpNo.Text))
             Slipknot.addParameter("Category", ddlCategory.Text)
-            Slipknot.dbAED("SP_InsertBSSTL")
+            'Changed Slipknot.dbAED("SP_InsertBSSTL")
+            Slipknot.dbAED("SP_TrialInsertBSSTLWithOperator")
             RadMessageBox.Show("Record Saved Successfully!", "Info", MessageBoxButtons.OK, RadMessageIcon.Info)
             FetchData()
         End If
@@ -91,4 +93,6 @@ Public Class FrmBSSTL
             FetchData()
         End If
     End Sub
+
+
 End Class

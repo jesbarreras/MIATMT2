@@ -33,6 +33,8 @@ Public Class FrmRMWorkProcess
         leCountRec.Text = gvData.Rows.Count
     End Sub
     Private Sub readyGrid()
+
+
         Dim fldHID As New GridViewDecimalColumn("RMID") With {
             .FieldName = "fldRMID",
             .IsVisible = True
@@ -58,7 +60,7 @@ Public Class FrmRMWorkProcess
         }
         gvData.Columns.Add(fldTime)
 
-        Dim fldTrayNo As New GridViewTextBoxColumn("Tray No") With {
+        Dim fldTrayNo As New GridViewTextBoxColumn("Tray No.") With {
             .FieldName = "fldTrayNo",
             .Width = 200,
             .IsVisible = True

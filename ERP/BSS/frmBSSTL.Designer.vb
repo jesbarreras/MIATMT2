@@ -24,6 +24,7 @@ Partial Class FrmBSSTL
     Private Sub InitializeComponent()
         Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmBSSTL))
         Me.lbl = New Telerik.WinControls.UI.RadPanel()
@@ -73,13 +74,16 @@ Partial Class FrmBSSTL
         '
         'ddlCategory
         '
+        Me.ddlCategory.DropDownAnimationEnabled = True
         RadListDataItem1.Text = "Team Leader"
         RadListDataItem2.Text = "Sub Team Leader"
+        RadListDataItem3.Text = "Operator"
         Me.ddlCategory.Items.Add(RadListDataItem1)
         Me.ddlCategory.Items.Add(RadListDataItem2)
+        Me.ddlCategory.Items.Add(RadListDataItem3)
         Me.ddlCategory.Location = New System.Drawing.Point(77, 63)
         Me.ddlCategory.Name = "ddlCategory"
-        Me.ddlCategory.Size = New System.Drawing.Size(253, 20)
+        Me.ddlCategory.Size = New System.Drawing.Size(253, 24)
         Me.ddlCategory.TabIndex = 170
         '
         'RadLabel6
@@ -95,14 +99,14 @@ Partial Class FrmBSSTL
         '
         Me.txtEmpName.Location = New System.Drawing.Point(77, 35)
         Me.txtEmpName.Name = "txtEmpName"
-        Me.txtEmpName.Size = New System.Drawing.Size(253, 20)
+        Me.txtEmpName.Size = New System.Drawing.Size(253, 24)
         Me.txtEmpName.TabIndex = 161
         '
         'txtEmpNo
         '
         Me.txtEmpNo.Location = New System.Drawing.Point(77, 12)
         Me.txtEmpNo.Name = "txtEmpNo"
-        Me.txtEmpNo.Size = New System.Drawing.Size(105, 20)
+        Me.txtEmpNo.Size = New System.Drawing.Size(105, 24)
         Me.txtEmpNo.TabIndex = 160
         '
         'RadLabel18
@@ -126,13 +130,13 @@ Partial Class FrmBSSTL
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 183)
+        Me.gvData.Location = New System.Drawing.Point(0, 156)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(763, 252)
+        Me.gvData.Size = New System.Drawing.Size(763, 279)
         Me.gvData.TabIndex = 87
         '
         'RadCommandBar1
@@ -141,7 +145,7 @@ Partial Class FrmBSSTL
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 102)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(763, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(763, 54)
         Me.RadCommandBar1.TabIndex = 136
         '
         'CommandBarRowElement1
@@ -192,10 +196,6 @@ Partial Class FrmBSSTL
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.lbl)
         Me.Name = "FrmBSSTL"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.Text = "BSS TL"
         CType(Me.lbl, System.ComponentModel.ISupportInitialize).EndInit()
         Me.lbl.ResumeLayout(False)

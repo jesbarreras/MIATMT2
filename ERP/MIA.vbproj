@@ -489,137 +489,337 @@
     <Compile Include="BandaClass\ProgressBarCellElement.vb" />
     <Compile Include="BandaClass\ProgressBarColumn.vb" />
     <Compile Include="BandaClass\SAP.vb" />
-    <Compile Include="BSS\frmAddBSSLotNoAfterOven.designer.vb">
+    <Compile Include="BSS Class\ATP.vb" />
+    <Compile Include="BSS Class\CalculateTotalDefects.vb" />
+    <Compile Include="BSS Class\Downtime.vb" />
+    <Compile Include="BSS Class\GoodQTY.vb" />
+    <Compile Include="BSS Class\MTDGoodProdOutputSummary.vb" />
+    <Compile Include="BSS Class\PPM.vb" />
+    <Compile Include="BSS Class\ProdNewline.vb" />
+    <Compile Include="BSS\ForProdOutBSS.vb" />
+    <Compile Include="BSS\frmAddBSSLotNoAfterOven.Designer.vb">
       <DependentUpon>frmAddBSSLotNoAfterOven.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmAddBSSLotNoAfterOven.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmAddBSSLotNoBeforeOven.designer.vb">
+    <Compile Include="BSS\frmAddBSSLotNoBeforeOven.Designer.vb">
       <DependentUpon>frmAddBSSLotNoBeforeOven.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmAddBSSLotNoBeforeOven.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmAddProdMainProcess.designer.vb">
+    <Compile Include="BSS\frmAddProdMainProcess.Designer.vb">
       <DependentUpon>frmAddProdMainProcess.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmAddProdMainProcess.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmAddProdOutputGroupProc.designer.vb">
+    <Compile Include="BSS\frmAddProdOutputGroupProc.Designer.vb">
       <DependentUpon>frmAddProdOutputGroupProc.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmAddProdOutputGroupProc.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmAddRMWorkProcess.designer.vb">
+    <Compile Include="BSS\frmAddRMWorkProcess.Designer.vb">
       <DependentUpon>frmAddRMWorkProcess.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmAddRMWorkProcess.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSCopyLotNo.designer.vb">
+    <Compile Include="BSS\frmBSSCopyLotNo.Designer.vb">
       <DependentUpon>frmBSSCopyLotNo.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSCopyLotNo.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSDefect.designer.vb">
+    <Compile Include="BSS\frmBSSDefect.Designer.vb">
       <DependentUpon>frmBSSDefect.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSDefect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSEditRMWorkProcess.designer.vb">
+    <Compile Include="BSS\frmBSSEditRMWorkProcess.Designer.vb">
       <DependentUpon>frmBSSEditRMWorkProcess.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSEditRMWorkProcess.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSOtherDetails.designer.vb">
+    <Compile Include="BSS\frmBSSOtherDetails.Designer.vb">
       <DependentUpon>frmBSSOtherDetails.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSOtherDetails.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSProcessDefects.designer.vb">
+    <Compile Include="BSS\frmBSSProcessDefects.Designer.vb">
       <DependentUpon>frmBSSProcessDefects.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSProcessDefects.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSSample.designer.vb">
+    <Compile Include="BSS\frmBSSSample.Designer.vb">
       <DependentUpon>frmBSSSample.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSSample.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSTemplate.designer.vb">
+    <Compile Include="BSS\frmBSSTemplate.Designer.vb">
       <DependentUpon>frmBSSTemplate.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSTemplate.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSTemplateAddDefect.designer.vb">
+    <Compile Include="BSS\frmBSSTemplateAddDefect.Designer.vb">
       <DependentUpon>frmBSSTemplateAddDefect.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSTemplateAddDefect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSTemplateUpdate.designer.vb">
+    <Compile Include="BSS\frmBSSTemplateUpdate.Designer.vb">
       <DependentUpon>frmBSSTemplateUpdate.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSTemplateUpdate.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSTemplateUpdateBack.designer.vb">
+    <Compile Include="BSS\frmBSSTemplateUpdateBack.Designer.vb">
       <DependentUpon>frmBSSTemplateUpdateBack.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSTemplateUpdateBack.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSTL.designer.vb">
+    <Compile Include="BSS\frmBSSTL.Designer.vb">
       <DependentUpon>frmBSSTL.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSTL.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmBSSUpdateDefect.designer.vb">
+    <Compile Include="BSS\frmBSSUpdateDefect.Designer.vb">
       <DependentUpon>frmBSSUpdateDefect.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmBSSUpdateDefect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmHourlyProdMnt.designer.vb">
+    <Compile Include="BSS\frmHourlyProdMnt.Designer.vb">
       <DependentUpon>frmHourlyProdMnt.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmHourlyProdMnt.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmProdOutputGroup.designer.vb">
+    <Compile Include="BSS\frmProdAllLotNo.Designer.vb">
+      <DependentUpon>frmProdAllLotNo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdAllLotNo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdDailyReportTemplate.Designer.vb">
+      <DependentUpon>frmProdDailyReportTemplate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdDailyReportTemplate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdDefects.Designer.vb">
+      <DependentUpon>frmProdDefects.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdDefects.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdDefectsEdit.Designer.vb">
+      <DependentUpon>frmProdDefectsEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdDefectsEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdLotOtherDetails.Designer.vb">
+      <DependentUpon>frmProdLotOtherDetails.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdLotOtherDetails.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdNewLineBase.Designer.vb">
+      <DependentUpon>frmProdNewLineBase.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdNewLineBase.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdNewLineBaseLine3.Designer.vb">
+      <DependentUpon>frmProdNewLineBaseLine3.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdNewLineBaseLine3.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdNewLineEdit.Designer.vb">
+      <DependentUpon>frmProdNewLineEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdNewLineEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdOutputDailyMorningReport.Designer.vb">
+      <DependentUpon>frmProdOutputDailyMorningReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdOutputDailyMorningReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdOutputEdit.Designer.vb">
+      <DependentUpon>frmProdOutputEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdOutputEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdOutputGroup.Designer.vb">
       <DependentUpon>frmProdOutputGroup.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmProdOutputGroup.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmProdOutputGroupProc.designer.vb">
+    <Compile Include="BSS\frmProdOutputGroupNewLine.Designer.vb">
+      <DependentUpon>frmProdOutputGroupNewLine.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdOutputGroupNewLine.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdOutputGroupProc.Designer.vb">
       <DependentUpon>frmProdOutputGroupProc.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmProdOutputGroupProc.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmProdOutputPass.designer.vb">
+    <Compile Include="BSS\frmProdOutputNewLineForAddLotRow.Designer.vb">
+      <DependentUpon>frmProdOutputNewLineForAddLotRow.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdOutputNewLineForAddLotRow.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdOutPutNewLineForLotCopy.Designer.vb">
+      <DependentUpon>frmProdOutPutNewLineForLotCopy.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdOutPutNewLineForLotCopy.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdOutputPass.Designer.vb">
       <DependentUpon>frmProdOutputPass.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmProdOutputPass.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BSS\frmRMWorkProcess.designer.vb">
+    <Compile Include="BSS\frmProdOutputRemarks.Designer.vb">
+      <DependentUpon>frmProdOutputRemarks.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdOutputRemarks.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdPass.Designer.vb">
+      <DependentUpon>frmProdPass.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdPass.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdPlanTemplate.Designer.vb">
+      <DependentUpon>frmProdPlanTemplate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdPlanTemplate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdProcessRemarks.Designer.vb">
+      <DependentUpon>frmProdProcessRemarks.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdProcessRemarks.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdSummary.Designer.vb">
+      <DependentUpon>frmProdSummary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdSummary.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmProdSummaryMiddlePost.Designer.vb">
+      <DependentUpon>frmProdSummaryMiddlePost.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\frmProdSummaryMiddlePost.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\frmRMWorkProcess.Designer.vb">
       <DependentUpon>frmRMWorkProcess.vb</DependentUpon>
     </Compile>
     <Compile Include="BSS\frmRMWorkProcess.vb">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BSS\ucMiddleProcess.Designer.vb">
+      <DependentUpon>ucMiddleProcess.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucMiddleProcess.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucNothing.Designer.vb">
+      <DependentUpon>ucNothing.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucNothing.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucOvenCurring.Designer.vb">
+      <DependentUpon>ucOvenCurring.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucOvenCurring.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucPCBPreperation.Designer.vb">
+      <DependentUpon>ucPCBPreperation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucPCBPreperation.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucPostProcess.Designer.vb">
+      <DependentUpon>ucPostProcess.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucPostProcess.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucProdHourlyEditFormMiddle.Designer.vb">
+      <DependentUpon>ucProdHourlyEditFormMiddle.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucProdHourlyEditFormMiddle.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucProdHourlyEditForPCB.Designer.vb">
+      <DependentUpon>ucProdHourlyEditForPCB.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucProdHourlyEditForPCB.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucProdHourlyEditForUrethaneOven.Designer.vb">
+      <DependentUpon>ucProdHourlyEditForUrethaneOven.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucProdHourlyEditForUrethaneOven.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucProdHourlyEditForXRay.Designer.vb">
+      <DependentUpon>ucProdHourlyEditForXRay.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucProdHourlyEditForXRay.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\UcProdSummaryMiddle.Designer.vb">
+      <DependentUpon>UcProdSummaryMiddle.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\UcProdSummaryMiddle.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucProdXray.Designer.vb">
+      <DependentUpon>ucProdXray.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucProdXray.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucUrethane.Designer.vb">
+      <DependentUpon>ucUrethane.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucUrethane.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BSS\ucUrethaneLine3.Designer.vb">
+      <DependentUpon>ucUrethaneLine3.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BSS\ucUrethaneLine3.vb">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="EditForms\frmDRIM.Designer.vb">
       <DependentUpon>frmDRIM.vb</DependentUpon>
@@ -1011,6 +1211,7 @@
     <Compile Include="MasterDataForms\frmQRReg.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ModuleForms\ForAndon.vb" />
     <Compile Include="ModuleForms\frmAddDemandGroup.Designer.vb">
       <DependentUpon>frmAddDemandGroup.vb</DependentUpon>
     </Compile>
@@ -2146,17 +2347,113 @@
     <EmbeddedResource Include="BSS\frmHourlyProdMnt.resx">
       <DependentUpon>frmHourlyProdMnt.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdAllLotNo.resx">
+      <DependentUpon>frmProdAllLotNo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdDailyReportTemplate.resx">
+      <DependentUpon>frmProdDailyReportTemplate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdDefects.resx">
+      <DependentUpon>frmProdDefects.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdDefectsEdit.resx">
+      <DependentUpon>frmProdDefectsEdit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdLotOtherDetails.resx">
+      <DependentUpon>frmProdLotOtherDetails.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdNewLineBase.resx">
+      <DependentUpon>frmProdNewLineBase.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdNewLineBaseLine3.resx">
+      <DependentUpon>frmProdNewLineBaseLine3.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdNewLineEdit.resx">
+      <DependentUpon>frmProdNewLineEdit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdOutputDailyMorningReport.resx">
+      <DependentUpon>frmProdOutputDailyMorningReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdOutputEdit.resx">
+      <DependentUpon>frmProdOutputEdit.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="BSS\frmProdOutputGroup.resx">
       <DependentUpon>frmProdOutputGroup.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdOutputGroupNewLine.resx">
+      <DependentUpon>frmProdOutputGroupNewLine.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="BSS\frmProdOutputGroupProc.resx">
       <DependentUpon>frmProdOutputGroupProc.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdOutputNewLineForAddLotRow.resx">
+      <DependentUpon>frmProdOutputNewLineForAddLotRow.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdOutPutNewLineForLotCopy.resx">
+      <DependentUpon>frmProdOutPutNewLineForLotCopy.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="BSS\frmProdOutputPass.resx">
       <DependentUpon>frmProdOutputPass.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdOutputRemarks.resx">
+      <DependentUpon>frmProdOutputRemarks.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdPass.resx">
+      <DependentUpon>frmProdPass.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdPlanTemplate.resx">
+      <DependentUpon>frmProdPlanTemplate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdProcessRemarks.resx">
+      <DependentUpon>frmProdProcessRemarks.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdSummary.resx">
+      <DependentUpon>frmProdSummary.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\frmProdSummaryMiddlePost.resx">
+      <DependentUpon>frmProdSummaryMiddlePost.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="BSS\frmRMWorkProcess.resx">
       <DependentUpon>frmRMWorkProcess.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucMiddleProcess.resx">
+      <DependentUpon>ucMiddleProcess.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucNothing.resx">
+      <DependentUpon>ucNothing.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucOvenCurring.resx">
+      <DependentUpon>ucOvenCurring.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucPCBPreperation.resx">
+      <DependentUpon>ucPCBPreperation.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucPostProcess.resx">
+      <DependentUpon>ucPostProcess.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucProdHourlyEditFormMiddle.resx">
+      <DependentUpon>ucProdHourlyEditFormMiddle.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucProdHourlyEditForPCB.resx">
+      <DependentUpon>ucProdHourlyEditForPCB.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucProdHourlyEditForUrethaneOven.resx">
+      <DependentUpon>ucProdHourlyEditForUrethaneOven.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucProdHourlyEditForXRay.resx">
+      <DependentUpon>ucProdHourlyEditForXRay.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\UcProdSummaryMiddle.resx">
+      <DependentUpon>UcProdSummaryMiddle.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucProdXray.resx">
+      <DependentUpon>ucProdXray.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucUrethane.resx">
+      <DependentUpon>ucUrethane.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BSS\ucUrethaneLine3.resx">
+      <DependentUpon>ucUrethaneLine3.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="EditForms\frmDRIM.resx">
       <DependentUpon>frmDRIM.vb</DependentUpon>

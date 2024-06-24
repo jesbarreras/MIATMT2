@@ -22,16 +22,16 @@ Partial Class frmAddProdOutputGroupProc
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition7 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition8 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition9 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition10 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition11 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition12 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition13 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition14 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition15 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition16 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition17 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition18 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition19 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition20 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.panelMore = New Telerik.WinControls.UI.RadPanel()
         Me.txtRemarks = New Telerik.WinControls.UI.RadTextBox()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
@@ -80,7 +80,6 @@ Partial Class frmAddProdOutputGroupProc
         Me.chkStatus = New Telerik.WinControls.UI.RadCheckBox()
         Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
         Me.seNoOfPIC = New Telerik.WinControls.UI.RadSpinEditor()
-        Me.btnAdd = New Telerik.WinControls.UI.RadButton()
         Me.gvAssyProcessName = New Telerik.WinControls.UI.RadGridView()
         Me.RadLabel15 = New Telerik.WinControls.UI.RadLabel()
         Me.mcbAssemblyProcessName = New Telerik.WinControls.UI.RadMultiColumnComboBox()
@@ -90,6 +89,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.btnContinue = New Telerik.WinControls.UI.RadButton()
         Me.btnCancel = New Telerik.WinControls.UI.RadButton()
         Me.mcbTitle = New Telerik.WinControls.UI.RadMultiColumnComboBox()
+        Me.btnAdd = New Telerik.WinControls.UI.RadButton()
         CType(Me.panelMore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.panelMore.SuspendLayout()
         CType(Me.txtRemarks, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -149,7 +149,6 @@ Partial Class frmAddProdOutputGroupProc
         CType(Me.chkStatus, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.seNoOfPIC, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnAdd, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvAssyProcessName, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvAssyProcessName.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel15, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -166,6 +165,7 @@ Partial Class frmAddProdOutputGroupProc
         CType(Me.mcbTitle, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbTitle.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbTitle.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnAdd, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -238,7 +238,7 @@ Partial Class frmAddProdOutputGroupProc
         '
         Me.txtRemarks.Location = New System.Drawing.Point(269, 225)
         Me.txtRemarks.Name = "txtRemarks"
-        Me.txtRemarks.Size = New System.Drawing.Size(150, 20)
+        Me.txtRemarks.Size = New System.Drawing.Size(150, 24)
         Me.txtRemarks.TabIndex = 15
         '
         'RadPanel1
@@ -264,7 +264,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.txtGQTY.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.txtGQTY.Name = "txtGQTY"
         Me.txtGQTY.ShowUpDownButtons = False
-        Me.txtGQTY.Size = New System.Drawing.Size(94, 20)
+        Me.txtGQTY.Size = New System.Drawing.Size(94, 24)
         Me.txtGQTY.TabIndex = 13
         Me.txtGQTY.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
         Me.txtGQTY.ThousandsSeparator = True
@@ -291,7 +291,7 @@ Partial Class frmAddProdOutputGroupProc
         '
         '
         '
-        Me.rgvCustomerLot.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.rgvCustomerLot.MasterTemplate.ViewDefinition = TableViewDefinition11
         Me.rgvCustomerLot.Name = "rgvCustomerLot"
         Me.rgvCustomerLot.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
         Me.rgvCustomerLot.Size = New System.Drawing.Size(535, 102)
@@ -322,7 +322,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbCustomer.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbCustomer.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbCustomer.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCustomer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.mcbCustomer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition12
         Me.mcbCustomer.EditorControl.Name = "NestedRadGridView"
         Me.mcbCustomer.EditorControl.ReadOnly = True
         Me.mcbCustomer.EditorControl.ShowGroupPanel = False
@@ -331,7 +331,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbCustomer.Location = New System.Drawing.Point(72, 199)
         Me.mcbCustomer.Name = "mcbCustomer"
         Me.mcbCustomer.NullText = "-- Select Customer --"
-        Me.mcbCustomer.Size = New System.Drawing.Size(134, 20)
+        Me.mcbCustomer.Size = New System.Drawing.Size(134, 24)
         Me.mcbCustomer.TabIndex = 12
         Me.mcbCustomer.TabStop = False
         '
@@ -339,7 +339,7 @@ Partial Class frmAddProdOutputGroupProc
         '
         Me.txtLotNo.Location = New System.Drawing.Point(72, 224)
         Me.txtLotNo.Name = "txtLotNo"
-        Me.txtLotNo.Size = New System.Drawing.Size(134, 20)
+        Me.txtLotNo.Size = New System.Drawing.Size(134, 24)
         Me.txtLotNo.TabIndex = 14
         '
         'RadLabel13
@@ -357,7 +357,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.seAScrap.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.seAScrap.Name = "seAScrap"
         Me.seAScrap.ShowUpDownButtons = False
-        Me.seAScrap.Size = New System.Drawing.Size(88, 20)
+        Me.seAScrap.Size = New System.Drawing.Size(88, 24)
         Me.seAScrap.TabIndex = 16
         Me.seAScrap.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
         Me.seAScrap.ThousandsSeparator = True
@@ -374,7 +374,7 @@ Partial Class frmAddProdOutputGroupProc
         '
         Me.txtPOSPID.Location = New System.Drawing.Point(848, 427)
         Me.txtPOSPID.Name = "txtPOSPID"
-        Me.txtPOSPID.Size = New System.Drawing.Size(25, 20)
+        Me.txtPOSPID.Size = New System.Drawing.Size(25, 24)
         Me.txtPOSPID.TabIndex = 118
         Me.txtPOSPID.Visible = False
         '
@@ -383,14 +383,14 @@ Partial Class frmAddProdOutputGroupProc
         Me.txtPartName.Enabled = False
         Me.txtPartName.Location = New System.Drawing.Point(629, 36)
         Me.txtPartName.Name = "txtPartName"
-        Me.txtPartName.Size = New System.Drawing.Size(247, 20)
+        Me.txtPartName.Size = New System.Drawing.Size(247, 24)
         Me.txtPartName.TabIndex = 116
         '
         'txtReplacement
         '
         Me.txtReplacement.Location = New System.Drawing.Point(698, 305)
         Me.txtReplacement.Name = "txtReplacement"
-        Me.txtReplacement.Size = New System.Drawing.Size(183, 20)
+        Me.txtReplacement.Size = New System.Drawing.Size(183, 24)
         Me.txtReplacement.TabIndex = 18
         '
         'RadLabel20
@@ -426,7 +426,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbItemCode.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbItemCode.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbItemCode.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbItemCode.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition3
+        Me.mcbItemCode.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition13
         Me.mcbItemCode.EditorControl.Name = "NestedRadGridView"
         Me.mcbItemCode.EditorControl.ReadOnly = True
         Me.mcbItemCode.EditorControl.ShowGroupPanel = False
@@ -435,7 +435,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbItemCode.Enabled = False
         Me.mcbItemCode.Location = New System.Drawing.Point(629, 10)
         Me.mcbItemCode.Name = "mcbItemCode"
-        Me.mcbItemCode.Size = New System.Drawing.Size(247, 20)
+        Me.mcbItemCode.Size = New System.Drawing.Size(247, 24)
         Me.mcbItemCode.TabIndex = 114
         Me.mcbItemCode.TabStop = False
         '
@@ -451,7 +451,7 @@ Partial Class frmAddProdOutputGroupProc
         '
         Me.txtSample.Location = New System.Drawing.Point(698, 279)
         Me.txtSample.Name = "txtSample"
-        Me.txtSample.Size = New System.Drawing.Size(183, 20)
+        Me.txtSample.Size = New System.Drawing.Size(183, 24)
         Me.txtSample.TabIndex = 17
         '
         'RadLabel6
@@ -470,7 +470,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.seGoodQty.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.seGoodQty.Name = "seGoodQty"
         Me.seGoodQty.ShowUpDownButtons = False
-        Me.seGoodQty.Size = New System.Drawing.Size(88, 20)
+        Me.seGoodQty.Size = New System.Drawing.Size(88, 24)
         Me.seGoodQty.TabIndex = 15
         Me.seGoodQty.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
         Me.seGoodQty.ThousandsSeparator = True
@@ -489,7 +489,7 @@ Partial Class frmAddProdOutputGroupProc
         '
         '
         '
-        Me.gvbTimePartition.MasterTemplate.ViewDefinition = TableViewDefinition4
+        Me.gvbTimePartition.MasterTemplate.ViewDefinition = TableViewDefinition14
         Me.gvbTimePartition.Name = "gvbTimePartition"
         Me.gvbTimePartition.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
         Me.gvbTimePartition.Size = New System.Drawing.Size(359, 108)
@@ -509,7 +509,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.rtpFrom.MaxValue = New Date(9999, 12, 31, 23, 59, 59, 0)
         Me.rtpFrom.MinValue = New Date(CType(0, Long))
         Me.rtpFrom.Name = "rtpFrom"
-        Me.rtpFrom.Size = New System.Drawing.Size(94, 20)
+        Me.rtpFrom.Size = New System.Drawing.Size(94, 24)
         Me.rtpFrom.TabIndex = 99
         Me.rtpFrom.TabStop = False
         Me.rtpFrom.Value = New Date(2021, 3, 16, 6, 0, 0, 0)
@@ -520,7 +520,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.rtpTo.MaxValue = New Date(9999, 12, 31, 23, 59, 59, 0)
         Me.rtpTo.MinValue = New Date(CType(0, Long))
         Me.rtpTo.Name = "rtpTo"
-        Me.rtpTo.Size = New System.Drawing.Size(94, 20)
+        Me.rtpTo.Size = New System.Drawing.Size(94, 24)
         Me.rtpTo.TabIndex = 104
         Me.rtpTo.TabStop = False
         Me.rtpTo.Value = New Date(2021, 3, 16, 16, 0, 0, 0)
@@ -542,7 +542,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbShift.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbShift.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbShift.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbShift.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition5
+        Me.mcbShift.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition15
         Me.mcbShift.EditorControl.Name = "NestedRadGridView"
         Me.mcbShift.EditorControl.ReadOnly = True
         Me.mcbShift.EditorControl.ShowGroupPanel = False
@@ -552,7 +552,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbShift.Location = New System.Drawing.Point(85, 365)
         Me.mcbShift.Name = "mcbShift"
         Me.mcbShift.NullText = "-- Select Shift --"
-        Me.mcbShift.Size = New System.Drawing.Size(94, 20)
+        Me.mcbShift.Size = New System.Drawing.Size(94, 24)
         Me.mcbShift.TabIndex = 100
         Me.mcbShift.TabStop = False
         '
@@ -597,7 +597,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbFGNo.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbFGNo.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbFGNo.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbFGNo.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition6
+        Me.mcbFGNo.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition16
         Me.mcbFGNo.EditorControl.Name = "NestedRadGridView"
         Me.mcbFGNo.EditorControl.ReadOnly = True
         Me.mcbFGNo.EditorControl.ShowGroupPanel = False
@@ -606,7 +606,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbFGNo.Location = New System.Drawing.Point(696, 227)
         Me.mcbFGNo.Name = "mcbFGNo"
         Me.mcbFGNo.NullText = "-- Select FG No. --"
-        Me.mcbFGNo.Size = New System.Drawing.Size(183, 20)
+        Me.mcbFGNo.Size = New System.Drawing.Size(183, 24)
         Me.mcbFGNo.TabIndex = 13
         Me.mcbFGNo.TabStop = False
         '
@@ -622,7 +622,7 @@ Partial Class frmAddProdOutputGroupProc
         '
         Me.txtMainID.Location = New System.Drawing.Point(848, 453)
         Me.txtMainID.Name = "txtMainID"
-        Me.txtMainID.Size = New System.Drawing.Size(25, 20)
+        Me.txtMainID.Size = New System.Drawing.Size(25, 24)
         Me.txtMainID.TabIndex = 86
         Me.txtMainID.Visible = False
         '
@@ -642,7 +642,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.seUnPlanDowntime.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.seUnPlanDowntime.Name = "seUnPlanDowntime"
         Me.seUnPlanDowntime.ShowUpDownButtons = False
-        Me.seUnPlanDowntime.Size = New System.Drawing.Size(88, 20)
+        Me.seUnPlanDowntime.Size = New System.Drawing.Size(88, 24)
         Me.seUnPlanDowntime.TabIndex = 11
         Me.seUnPlanDowntime.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
         Me.seUnPlanDowntime.ThousandsSeparator = True
@@ -663,7 +663,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.sePlanDowntime.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.sePlanDowntime.Name = "sePlanDowntime"
         Me.sePlanDowntime.ShowUpDownButtons = False
-        Me.sePlanDowntime.Size = New System.Drawing.Size(88, 20)
+        Me.sePlanDowntime.Size = New System.Drawing.Size(88, 24)
         Me.sePlanDowntime.TabIndex = 10
         Me.sePlanDowntime.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
         Me.sePlanDowntime.ThousandsSeparator = True
@@ -684,7 +684,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.seBStartUp.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.seBStartUp.Name = "seBStartUp"
         Me.seBStartUp.ShowUpDownButtons = False
-        Me.seBStartUp.Size = New System.Drawing.Size(88, 20)
+        Me.seBStartUp.Size = New System.Drawing.Size(88, 24)
         Me.seBStartUp.TabIndex = 9
         Me.seBStartUp.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
         Me.seBStartUp.ThousandsSeparator = True
@@ -705,7 +705,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.seOprTime.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.seOprTime.Name = "seOprTime"
         Me.seOprTime.ShowUpDownButtons = False
-        Me.seOprTime.Size = New System.Drawing.Size(88, 20)
+        Me.seOprTime.Size = New System.Drawing.Size(88, 24)
         Me.seOprTime.TabIndex = 8
         Me.seOprTime.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
         Me.seOprTime.ThousandsSeparator = True
@@ -745,18 +745,10 @@ Partial Class frmAddProdOutputGroupProc
         Me.seNoOfPIC.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.seNoOfPIC.Name = "seNoOfPIC"
         Me.seNoOfPIC.ShowUpDownButtons = False
-        Me.seNoOfPIC.Size = New System.Drawing.Size(88, 20)
+        Me.seNoOfPIC.Size = New System.Drawing.Size(88, 24)
         Me.seNoOfPIC.TabIndex = 16
         Me.seNoOfPIC.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
         Me.seNoOfPIC.ThousandsSeparator = True
-        '
-        'btnAdd
-        '
-        Me.btnAdd.Location = New System.Drawing.Point(498, 36)
-        Me.btnAdd.Name = "btnAdd"
-        Me.btnAdd.Size = New System.Drawing.Size(45, 19)
-        Me.btnAdd.TabIndex = 2
-        Me.btnAdd.Text = "Add"
         '
         'gvAssyProcessName
         '
@@ -764,7 +756,7 @@ Partial Class frmAddProdOutputGroupProc
         '
         '
         '
-        Me.gvAssyProcessName.MasterTemplate.ViewDefinition = TableViewDefinition7
+        Me.gvAssyProcessName.MasterTemplate.ViewDefinition = TableViewDefinition17
         Me.gvAssyProcessName.Name = "gvAssyProcessName"
         Me.gvAssyProcessName.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
         Me.gvAssyProcessName.Size = New System.Drawing.Size(534, 130)
@@ -795,7 +787,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition8
+        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition18
         Me.mcbAssemblyProcessName.EditorControl.Name = "NestedRadGridView"
         Me.mcbAssemblyProcessName.EditorControl.ReadOnly = True
         Me.mcbAssemblyProcessName.EditorControl.ShowGroupPanel = False
@@ -804,7 +796,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbAssemblyProcessName.Location = New System.Drawing.Point(145, 37)
         Me.mcbAssemblyProcessName.Name = "mcbAssemblyProcessName"
         Me.mcbAssemblyProcessName.NullText = "-- Select Assembly Process Name --"
-        Me.mcbAssemblyProcessName.Size = New System.Drawing.Size(246, 20)
+        Me.mcbAssemblyProcessName.Size = New System.Drawing.Size(246, 24)
         Me.mcbAssemblyProcessName.TabIndex = 1
         Me.mcbAssemblyProcessName.TabStop = False
         '
@@ -825,7 +817,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbProcess.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbProcess.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbProcess.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbProcess.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition9
+        Me.mcbProcess.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition19
         Me.mcbProcess.EditorControl.Name = "NestedRadGridView"
         Me.mcbProcess.EditorControl.ReadOnly = True
         Me.mcbProcess.EditorControl.ShowGroupPanel = False
@@ -835,7 +827,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbProcess.Location = New System.Drawing.Point(145, 11)
         Me.mcbProcess.Name = "mcbProcess"
         Me.mcbProcess.NullText = "-- Select Main Process --"
-        Me.mcbProcess.Size = New System.Drawing.Size(246, 20)
+        Me.mcbProcess.Size = New System.Drawing.Size(246, 24)
         Me.mcbProcess.TabIndex = 0
         Me.mcbProcess.TabStop = False
         '
@@ -888,7 +880,7 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbTitle.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbTitle.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbTitle.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbTitle.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition10
+        Me.mcbTitle.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition20
         Me.mcbTitle.EditorControl.Name = "NestedRadGridView"
         Me.mcbTitle.EditorControl.ReadOnly = True
         Me.mcbTitle.EditorControl.ShowGroupPanel = False
@@ -898,9 +890,17 @@ Partial Class frmAddProdOutputGroupProc
         Me.mcbTitle.Location = New System.Drawing.Point(149, 14)
         Me.mcbTitle.Name = "mcbTitle"
         Me.mcbTitle.NullText = "-- Select Title --"
-        Me.mcbTitle.Size = New System.Drawing.Size(398, 20)
+        Me.mcbTitle.Size = New System.Drawing.Size(398, 24)
         Me.mcbTitle.TabIndex = 58
         Me.mcbTitle.TabStop = False
+        '
+        'btnAdd
+        '
+        Me.btnAdd.Location = New System.Drawing.Point(498, 36)
+        Me.btnAdd.Name = "btnAdd"
+        Me.btnAdd.Size = New System.Drawing.Size(45, 19)
+        Me.btnAdd.TabIndex = 2
+        Me.btnAdd.Text = "Add"
         '
         'frmAddProdOutputGroupProc
         '
@@ -914,10 +914,6 @@ Partial Class frmAddProdOutputGroupProc
         Me.Controls.Add(Me.panelMore)
         Me.Controls.Add(Me.RadLabel1)
         Me.Name = "frmAddProdOutputGroupProc"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Add Production Output Group Process"
@@ -981,7 +977,6 @@ Partial Class frmAddProdOutputGroupProc
         CType(Me.chkStatus, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.seNoOfPIC, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnAdd, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvAssyProcessName.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvAssyProcessName, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel15, System.ComponentModel.ISupportInitialize).EndInit()
@@ -998,6 +993,7 @@ Partial Class frmAddProdOutputGroupProc
         CType(Me.mcbTitle.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbTitle.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbTitle, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnAdd, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -1008,7 +1004,6 @@ Partial Class frmAddProdOutputGroupProc
     Friend WithEvents RadLabel1 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents mcbProcess As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents RadLabel3 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents btnAdd As Telerik.WinControls.UI.RadButton
     Friend WithEvents gvAssyProcessName As Telerik.WinControls.UI.RadGridView
     Friend WithEvents RadLabel15 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents mcbAssemblyProcessName As Telerik.WinControls.UI.RadMultiColumnComboBox
@@ -1062,5 +1057,6 @@ Partial Class frmAddProdOutputGroupProc
     Friend WithEvents RadLabel22 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents txtRemarks As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel23 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents btnAdd As Telerik.WinControls.UI.RadButton
 End Class
 

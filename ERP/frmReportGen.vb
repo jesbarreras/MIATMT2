@@ -219,7 +219,7 @@ Public Class FrmReportGen
                 End If
                 testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                 If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                    'MsgBox(compDescription)
                     If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                         If checkExists(tempTable, compCode) = False Then
 
@@ -311,7 +311,7 @@ Public Class FrmReportGen
                     End If
                     testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                     If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                        'MsgBox(compDescription)
                         If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                             If checkExists(tempTable, compCode) = False Then
 
@@ -404,7 +404,7 @@ Public Class FrmReportGen
                         End If
                         testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                         If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                            'MsgBox(compDescription)
                             If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                 If checkExists(tempTable, compCode) = False Then
 
@@ -497,7 +497,7 @@ Public Class FrmReportGen
                             End If
                             testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                             If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                'MsgBox(compDescription)
                                 If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                     If checkExists(tempTable, compCode) = False Then
 
@@ -591,7 +591,7 @@ Public Class FrmReportGen
                                 End If
                                 testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                                 If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                    'MsgBox(compDescription)
                                     If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                         If checkExists(tempTable, compCode) = False Then
 
@@ -684,7 +684,7 @@ Public Class FrmReportGen
                                     End If
                                     testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                                     If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                        'MsgBox(compDescription)
                                         If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                             If checkExists(tempTable, compCode) = False Then
 
@@ -777,7 +777,7 @@ Public Class FrmReportGen
                                         End If
                                         testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                                         If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                            'MsgBox(compDescription)
                                             If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                                 If checkExists(tempTable, compCode) = False Then
 
@@ -870,7 +870,7 @@ Public Class FrmReportGen
                                             End If
                                             testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                                             If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                                'MsgBox(compDescription)
                                                 If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                                     If checkExists(tempTable, compCode) = False Then
 
@@ -963,7 +963,7 @@ Public Class FrmReportGen
                                                 End If
                                                 testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                                                 If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                                    'MsgBox(compDescription)
                                                     If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                                         If checkExists(tempTable, compCode) = False Then
 
@@ -1056,7 +1056,7 @@ Public Class FrmReportGen
                                                     End If
                                                     testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                                                     If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                                        'MsgBox(compDescription)
                                                         If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                                             If checkExists(tempTable, compCode) = False Then
 
@@ -1149,7 +1149,7 @@ Public Class FrmReportGen
                                                         End If
                                                         testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                                                         If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                                            'MsgBox(compDescription)
                                                             If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                                                 If checkExists(tempTable, compCode) = False Then
 
@@ -1242,7 +1242,7 @@ Public Class FrmReportGen
                                                             End If
                                                             testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                                                             If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                                                'MsgBox(compDescription)
                                                                 If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                                                     If checkExists(tempTable, compCode) = False Then
 
@@ -1335,7 +1335,7 @@ Public Class FrmReportGen
                                                                 End If
                                                                 testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                                                                 If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                                                    'MsgBox(compDescription)
                                                                     If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                                                         If checkExists(tempTable, compCode) = False Then
 
@@ -1428,7 +1428,7 @@ Public Class FrmReportGen
                                                                     End If
                                                                     testTable.Rows.Add(father, fatherPartName, subParent, model, getMType(compCode), compCode, compDescription, whse, getSupplier(compCode), quantity, unit, latestDemand, PriceBudJPY, PriceBudUSD, PriceBudPHP, PriceActJPY, PriceActUSD, PriceActPHP, SAPAvgPrice, customer, curreny, salesPrice, packCost, shipCost, depCost, FAScode)
                                                                     If compCode.Contains("RM") Or compCode.Contains("rm") Or compCode.Contains("Rm") Or compCode.Contains("rM") Then
-
+                                                                        'MsgBox(compDescription)
                                                                         If compDescription.Contains("Runner") = False And compDescription.Contains("runner") = False And compDescription.Contains("RUNNER") = False And compDescription.Contains("Recycled") = False And compDescription.Contains("recycled") = False And compDescription.Contains("RECYCLED") = False And compCode.Contains("NCV") = False And compCode.Contains("ncv") = False And compCode.Contains("Ncv") = False Then
                                                                             If checkExists(tempTable, compCode) = False Then
 
@@ -1471,7 +1471,7 @@ Public Class FrmReportGen
 
         Next
 
-        'MsgBox(tempTable2.Rows.Count.ToString & " " & tempTable.Rows.Count.ToString)
+        MsgBox(tempTable2.Rows.Count.ToString & " " & tempTable.Rows.Count.ToString)
 
         For Each row As DataRow In tempTable2.Rows
 
