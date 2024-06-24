@@ -929,7 +929,6 @@
     <Compile Include="frmReportGen.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmTestDan.vb" />
     <Compile Include="ImportForms\frmImportAdditionalInfo.Designer.vb">
       <DependentUpon>frmImportAdditionalInfo.vb</DependentUpon>
     </Compile>
