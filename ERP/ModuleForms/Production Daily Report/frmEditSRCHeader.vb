@@ -1,7 +1,7 @@
 ﻿Imports Telerik.WinControls
 
 Public Class FrmEditSRCHeader
-    Dim Maria As New Kurumi.DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New Kurumi.DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub FrmEditSRCHeader_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         ddModel.Text = Mio.EditAssyModel
@@ -85,14 +85,14 @@ Public Class FrmEditSRCHeader
                 DTTo = Convert.ToDateTime(Year(dpDate.Value) & "-" & Month(dpDate.Value) & "-" & dpDate.Value.ToString("dd") & " " & DateToStr)
             End If
 
-            Maria.AddMySqlParameters("parID", Mio.EditAssyID)
-            Maria.AddMySqlParameters("parLine", spnLine.Value)
-            Maria.AddMySqlParameters("parDate", dpDate.Value)
-            Maria.AddMySqlParameters("parShift", ddShift.Text)
-            Maria.AddMySqlParameters("parFrom", DTFrom)
-            Maria.AddMySqlParameters("parTo", DTTo)
-            Maria.AddMySqlParameters("parGroup", spnGroup.Value)
-            Maria.SPADE("SP_SRC_EditAssyHeader")
+            Slipknot.addParameter("parID", Mio.EditAssyID)
+            Slipknot.addParameter("parLine", spnLine.Value)
+            Slipknot.addParameter("parDate", dpDate.Value)
+            Slipknot.addParameter("parShift", ddShift.Text)
+            Slipknot.addParameter("parFrom", DTFrom)
+            Slipknot.addParameter("parTo", DTTo)
+            Slipknot.addParameter("parGroup", spnGroup.Value)
+            Slipknot.dbAED("SP_SRC_EditAssyHeader")
             RadMessageBox.Show("Done")
             Me.Close()
 
