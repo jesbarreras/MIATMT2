@@ -7,9 +7,9 @@ Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmATDailyReport
-    Dim Furina As New Kurumi.DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim ManPowerTemplate As DataTable = Furina.MyQuery("SELECT * FROM tblDailyReportATManpowerTemp")
-    Dim GoodQtyTemplate As DataTable = Furina.MyQuery("SELECT * FROM tblDailyReportATGoodQtyTemp")
+    'Dim Furina As New Kurumi.DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    Dim ManPowerTemplate As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportATManpowerTemp")
+    Dim GoodQtyTemplate As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportATGoodQtyTemp")
     Dim CurrUser As String = globalVariables.currentUser(1)
     Dim DTLotTime As New DataTable
     Public Shared Function convertToDatatable(Of T)(ByVal data As IList(Of T)) As DataTable
@@ -260,13 +260,13 @@ Public Class FrmATDailyReport
             ShiftConv = "3rd Shift"
         End If
 
-        Furina.AddMySqlParameters("parModel", Mio.ATModel)
-        Furina.AddMySqlParameters("parShift", ShiftConv)
-        Furina.AddMySqlParameters("parDate", Mio.ATDate)
-        Furina.AddMySqlParameters("parPlan", 1)
-        Furina.AddMySqlParameters("parType", "TM")
-        Furina.AddMySqlParameters("parMachNo", ddITType.Text)
-        Dim DTDownTimeCheckPlan As DataTable = Furina.SPSelect("SP_SRCDownTime_SelectByDailyReportByMachine")
+        Slipknot.addParameter("parModel", Mio.ATModel)
+        Slipknot.addParameter("parShift", ShiftConv)
+        Slipknot.addParameter("parDate", Mio.ATDate)
+        Slipknot.addParameter("parPlan", 1)
+        Slipknot.addParameter("parType", "TM")
+        Slipknot.addParameter("parMachNo", ddITType.Text)
+        Dim DTDownTimeCheckPlan As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectByDailyReportByMachine")
         If DTDownTimeCheckPlan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckPlan.Rows(0).Item("TotalDT")) Then
                 spnITPlanDT.Value = 0
@@ -277,13 +277,13 @@ Public Class FrmATDailyReport
             spnITPlanDT.Value = 0
         End If
 
-        Furina.AddMySqlParameters("parModel", Mio.ATModel)
-        Furina.AddMySqlParameters("parShift", ShiftConv)
-        Furina.AddMySqlParameters("parDate", Mio.ATDate)
-        Furina.AddMySqlParameters("parPlan", 0)
-        Furina.AddMySqlParameters("parType", "TM")
-        Furina.AddMySqlParameters("parMachNo", ddITType.Text)
-        Dim DTDownTimeCheckUnPlan As DataTable = Furina.SPSelect("SP_SRCDownTime_SelectByDailyReportByMachine")
+        Slipknot.addParameter("parModel", Mio.ATModel)
+        Slipknot.addParameter("parShift", ShiftConv)
+        Slipknot.addParameter("parDate", Mio.ATDate)
+        Slipknot.addParameter("parPlan", 0)
+        Slipknot.addParameter("parType", "TM")
+        Slipknot.addParameter("parMachNo", ddITType.Text)
+        Dim DTDownTimeCheckUnPlan As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectByDailyReportByMachine")
         If DTDownTimeCheckUnPlan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckUnPlan.Rows(0).Item("TotalDT")) Then
                 spnITUnplanDT.Value = 0
@@ -294,10 +294,10 @@ Public Class FrmATDailyReport
             spnITUnplanDT.Value = 0
         End If
 
-        Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-        Furina.AddMySqlParameters("parType", "AT")
-        Furina.AddMySqlParameters("parMachNo", ddITType.Text)
-        Dim DTOpTime As DataTable = Furina.SPSelect("SP_SRC_SelectATOpTimeByMachine")
+        Slipknot.addParameter("parDRID", Mio.ATDRID)
+        Slipknot.addParameter("parType", "AT")
+        Slipknot.addParameter("parMachNo", ddITType.Text)
+        Dim DTOpTime As DataTable = Slipknot.dbSelect("SP_SRC_SelectATOpTimeByMachine")
         If DTOpTime.Rows.Count >= 1 Then
             If IsDBNull(DTOpTime.Rows(0).Item("TotalTime")) Then
                 spnITOPTime.Value = 0
@@ -308,7 +308,7 @@ Public Class FrmATDailyReport
             spnITOPTime.Value = 0
         End If
 
-        Dim DTLineTimePart As DataTable = Furina.MyQuery("SELECT concat(Date_Format(fldTimeFrom,'%k:%i'),'-',Date_Format(fldTimeTo,'%k:%i')) as fldTimePart FROM tblDailyReportTime where fldDRID=" & Mio.ATDRID & " and fldType='AT' and fldMachNo='" & ddITType.Text & "'")
+        Dim DTLineTimePart As DataTable = Slipknot.dbSelectManual("SELECT concat(Date_Format(fldTimeFrom,'%k:%i'),'-',Date_Format(fldTimeTo,'%k:%i')) as fldTimePart FROM tblDailyReportTime where fldDRID=" & Mio.ATDRID & " and fldType='AT' and fldMachNo='" & ddITType.Text & "'")
         If DTLineTimePart.Rows.Count = 1 Then
             tbITTimePart.Text = DTLineTimePart.Rows(0).Item("fldTimePart").ToString
         ElseIf DTLineTimePart.Rows.Count > 1 Then
@@ -347,12 +347,12 @@ Public Class FrmATDailyReport
 
     Private Sub btnGQSubmit_Click(sender As Object, e As EventArgs) Handles btnGQSubmit.Click
         Try
-            Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-            Furina.AddMySqlParameters("parNo", ddGQPWNo.Text)
-            Furina.AddMySqlParameters("parPartName", ddGQPartName.Text)
-            Furina.AddMySqlParameters("parQty", spnGQQty.Value)
-            Furina.AddMySqlParameters("parAddedBy", CurrUser)
-            Furina.SPADE("SP_SRC_InsertATGoodQty")
+            Slipknot.addParameter("parDRID", Mio.ATDRID)
+            Slipknot.addParameter("parNo", ddGQPWNo.Text)
+            Slipknot.addParameter("parPartName", ddGQPartName.Text)
+            Slipknot.addParameter("parQty", spnGQQty.Value)
+            Slipknot.addParameter("parAddedBy", CurrUser)
+            Slipknot.dbAED("SP_SRC_InsertATGoodQty")
             RadMessageBox.Show("Item Added")
         Catch ex As Exception
             RadMessageBox.Show(ex.Message)
@@ -363,30 +363,30 @@ Public Class FrmATDailyReport
     Private Sub btnMPSubmit_Click(sender As Object, e As EventArgs) Handles btnMPSubmit.Click
 
         Try
-            Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-            Furina.AddMySqlParameters("parNo", ddMPPW.Text)
-            Furina.AddMySqlParameters("parProcName", ddMPProc.Text)
-            Furina.AddMySqlParameters("parEmployee", tbMPEmpName.Text)
+            Slipknot.addParameter("parDRID", Mio.ATDRID)
+            Slipknot.addParameter("parNo", ddMPPW.Text)
+            Slipknot.addParameter("parProcName", ddMPProc.Text)
+            Slipknot.addParameter("parEmployee", tbMPEmpName.Text)
             If ddMPStatus.Text = "Qualified" Then
-                Furina.AddMySqlParameters("parQualified", 1)
-                Furina.AddMySqlParameters("parTransfer", 0)
-                Furina.AddMySqlParameters("parTrainee", 0)
+                Slipknot.addParameter("parQualified", 1)
+                Slipknot.addParameter("parTransfer", 0)
+                Slipknot.addParameter("parTrainee", 0)
             ElseIf ddMPStatus.Text = "Transferred" Then
-                Furina.AddMySqlParameters("parQualified", 0)
-                Furina.AddMySqlParameters("parTransfer", 1)
-                Furina.AddMySqlParameters("parTrainee", 0)
+                Slipknot.addParameter("parQualified", 0)
+                Slipknot.addParameter("parTransfer", 1)
+                Slipknot.addParameter("parTrainee", 0)
             ElseIf ddMPStatus.Text = "Trainee" Then
-                Furina.AddMySqlParameters("parQualified", 0)
-                Furina.AddMySqlParameters("parTransfer", 0)
-                Furina.AddMySqlParameters("parTrainee", 1)
+                Slipknot.addParameter("parQualified", 0)
+                Slipknot.addParameter("parTransfer", 0)
+                Slipknot.addParameter("parTrainee", 1)
             Else
-                Furina.AddMySqlParameters("parQualified", 0)
-                Furina.AddMySqlParameters("parTransfer", 0)
-                Furina.AddMySqlParameters("parTrainee", 0)
+                Slipknot.addParameter("parQualified", 0)
+                Slipknot.addParameter("parTransfer", 0)
+                Slipknot.addParameter("parTrainee", 0)
             End If
 
-            Furina.AddMySqlParameters("parAddedBy", CurrUser)
-            Furina.SPADE("SP_SRC_InsertATManpower")
+            Slipknot.addParameter("parAddedBy", CurrUser)
+            Slipknot.dbAED("SP_SRC_InsertATManpower")
 
             RadMessageBox.Show("Item Added!")
         Catch ex As Exception
@@ -476,11 +476,11 @@ Public Class FrmATDailyReport
 
     End Sub
     Private Sub ReloadManPower()
-        rgvManpower.DataSource = Furina.MyQuery("Select * From tblDailyReportATManpower where fldDRID=" & Mio.ATDRID & " and fldNo='" & ddMPPW.Text & "'")
+        rgvManpower.DataSource = Slipknot.dbSelectManual("Select * From tblDailyReportATManpower where fldDRID=" & Mio.ATDRID & " and fldNo='" & ddMPPW.Text & "'")
     End Sub
 
     Private Sub ReloadGoodQty()
-        rgvGoodQty.DataSource = Furina.MyQuery("Select * From tblDailyReportATGoodQty where fldDRID=" & Mio.ATDRID & " and fldNo='" & ddGQPWNo.Text & "'")
+        rgvGoodQty.DataSource = Slipknot.dbSelectManual("Select * From tblDailyReportATGoodQty where fldDRID=" & Mio.ATDRID & " and fldNo='" & ddGQPWNo.Text & "'")
     End Sub
 
     Private Sub rgvManpower_KeyDown(sender As Object, e As KeyEventArgs) Handles rgvManpower.KeyDown
@@ -489,7 +489,7 @@ Public Class FrmATDailyReport
             If result = DialogResult.No Then
             Else
                 Try
-                    Furina.MyQuery("Delete From tblDailyReportATManpower where fldID=" & rgvManpower.CurrentRow.Cells("fldID").Value & "")
+                    Slipknot.dbAED_SQL("Delete From tblDailyReportATManpower where fldID=" & rgvManpower.CurrentRow.Cells("fldID").Value & "")
                     RadMessageBox.Show("Item Deleted")
                 Catch ex As Exception
                     RadMessageBox.Show(ex.Message)
@@ -505,7 +505,7 @@ Public Class FrmATDailyReport
             If result = DialogResult.No Then
             Else
                 Try
-                    Furina.MyQuery("Delete From tblDailyReportATGoodQty where fldID=" & rgvGoodQty.CurrentRow.Cells("fldID").Value & "")
+                    Slipknot.dbAED_SQL("Delete From tblDailyReportATGoodQty where fldID=" & rgvGoodQty.CurrentRow.Cells("fldID").Value & "")
                     RadMessageBox.Show("Item Deleted")
                 Catch ex As Exception
                     RadMessageBox.Show(ex.Message)
@@ -516,7 +516,7 @@ Public Class FrmATDailyReport
     End Sub
 
     Private Sub LoadPartNoDefects()
-        Dim DefPartNo As DataTable = Furina.MyQuery("SELECT distinct(fldPartNo) as fldPartNo FROM tblDailyReportATGoodQtyTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & "")
+        Dim DefPartNo As DataTable = Slipknot.dbSelectManual("SELECT distinct(fldPartNo) as fldPartNo FROM tblDailyReportATGoodQtyTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & "")
         ddDEFPart.DataSource = DefPartNo
         ddDEFPart.DisplayMember = "fldPartNo"
         ddDEFPart.ValueMember = "fldPartNo"
@@ -530,23 +530,23 @@ Public Class FrmATDailyReport
     Private Sub btnSPDSubmit_Click(sender As Object, e As EventArgs) Handles btnSPDSubmit.Click
         If btnSPDSubmit.Text = "SAVE" Then
             Try
-                Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-                Furina.AddMySqlParameters("parDefect", tbDEFDefect.Text)
-                Furina.AddMySqlParameters("parPartNo", ddDEFPart.Text)
-                Furina.AddMySqlParameters("parNo", spnDEFNo.Value)
-                Furina.AddMySqlParameters("parAddedBy", currentUser)
-                Furina.SPADE("SP_SRC_InsertATDefects")
+                Slipknot.addParameter("parDRID", Mio.ATDRID)
+                Slipknot.addParameter("parDefect", tbDEFDefect.Text)
+                Slipknot.addParameter("parPartNo", ddDEFPart.Text)
+                Slipknot.addParameter("parNo", spnDEFNo.Value)
+                Slipknot.addParameter("parAddedBy", currentUser)
+                Slipknot.dbAED("SP_SRC_InsertATDefects")
                 RadMessageBox.Show("Item Added!")
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
             End Try
         Else
-            Furina.AddMySqlParameters("parID", lblDefectID.Text)
-            Furina.AddMySqlParameters("parDefect", tbDEFDefect.Text)
-            Furina.AddMySqlParameters("parPartNo", ddDEFPart.Text)
-            Furina.AddMySqlParameters("parNo", spnDEFNo.Value)
-            Furina.AddMySqlParameters("parAddedBy", currentUser)
-            Furina.SPADE("SP_SRC_EditATDefects")
+            Slipknot.addParameter("parID", lblDefectID.Text)
+            Slipknot.addParameter("parDefect", tbDEFDefect.Text)
+            Slipknot.addParameter("parPartNo", ddDEFPart.Text)
+            Slipknot.addParameter("parNo", spnDEFNo.Value)
+            Slipknot.addParameter("parAddedBy", currentUser)
+            Slipknot.dbAED("SP_SRC_EditATDefects")
             RadMessageBox.Show("Item Edited!")
             btnSPDSubmit.Text = "SAVE"
             btnSPDCancel.Visible = False
@@ -591,7 +591,7 @@ Public Class FrmATDailyReport
 
     End Sub
     Private Sub ReloadDefects()
-        rgvSRCDefects.DataSource = Furina.MyQuery("SELECT * FROM tblDailyReportATDefect where fldDRID=" & Mio.ATDRID & "")
+        rgvSRCDefects.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportATDefect where fldDRID=" & Mio.ATDRID & "")
     End Sub
 
     Private Sub rgvSRCDefects_CellDoubleClick(sender As Object, e As GridViewCellEventArgs) Handles rgvSRCDefects.CellDoubleClick
@@ -610,7 +610,7 @@ Public Class FrmATDailyReport
 
     Private Sub LoadLotGroup()
         RemoveHandler ddLotAssy.SelectedIndexChanged, AddressOf ddLotAssy_SelectedIndexChanged
-        Dim DTLotGroup As DataTable = Furina.MyQuery("SELECT distinct(fldLotGroup) as fldLotGroup FROM tblDailyReportATLotTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & "")
+        Dim DTLotGroup As DataTable = Slipknot.dbSelectManual("SELECT distinct(fldLotGroup) as fldLotGroup FROM tblDailyReportATLotTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & "")
         ddLotAssy.DataSource = DTLotGroup
         ddLotAssy.DisplayMember = "fldLotGroup"
         ddLotAssy.ValueMember = "fldLotGroup"
@@ -626,12 +626,12 @@ Public Class FrmATDailyReport
 
     Private Sub btnITSubmit_Click(sender As Object, e As EventArgs) Handles btnITSubmit.Click
         Try
-            Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-            Furina.AddMySqlParameters("parNo", ddITType.Text)
-            Furina.AddMySqlParameters("parStart", spnITHotto.Value)
-            Furina.AddMySqlParameters("parTL", spnITPersons.Value)
-            Furina.AddMySqlParameters("parAddedBy", CurrUser)
-            Furina.SPADE("SP_SRC_InsertATTimePart")
+            Slipknot.addParameter("parDRID", Mio.ATDRID)
+            Slipknot.addParameter("parNo", ddITType.Text)
+            Slipknot.addParameter("parStart", spnITHotto.Value)
+            Slipknot.addParameter("parTL", spnITPersons.Value)
+            Slipknot.addParameter("parAddedBy", CurrUser)
+            Slipknot.dbAED("SP_SRC_InsertATTimePart")
             RadMessageBox.Show("Data Saved")
         Catch ex As Exception
             RadMessageBox.Show(ex.Message)
@@ -658,22 +658,22 @@ Public Class FrmATDailyReport
 
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As DoWorkEventArgs) Handles BackgroundWorker1.DoWork
 
-        Furina.MyQuery("Delete From tblDailyReportATDefect where fldDRID=" & Mio.ATDRID & "")
-        Furina.MyQuery("Delete From tblDailyReportATLot where fldDRID=" & Mio.ATDRID & "")
+        Slipknot.dbAED_SQL("Delete From tblDailyReportATDefect where fldDRID=" & Mio.ATDRID & "")
+        Slipknot.dbAED_SQL("Delete From tblDailyReportATLot where fldDRID=" & Mio.ATDRID & "")
 
         Dim counter As Integer = 0
 
-        Dim DefPartNo As DataTable = Furina.MyQuery("SELECT distinct(fldPartNo) as fldPartNo FROM tblDailyReportATGoodQtyTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & "")
+        Dim DefPartNo As DataTable = Slipknot.dbSelectManual("SELECT distinct(fldPartNo) as fldPartNo FROM tblDailyReportATGoodQtyTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & "")
 
         For Each row As DataRow In DefPartNo.Rows
 
             Try
-                Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-                Furina.AddMySqlParameters("parDefect", "")
-                Furina.AddMySqlParameters("parPartNo", row.Item("fldPartNo").ToString)
-                Furina.AddMySqlParameters("parNo", 0)
-                Furina.AddMySqlParameters("parAddedBy", currentUser)
-                Furina.SPADE("SP_SRC_InsertATDefects")
+                Slipknot.addParameter("parDRID", Mio.ATDRID)
+                Slipknot.addParameter("parDefect", "")
+                Slipknot.addParameter("parPartNo", row.Item("fldPartNo").ToString)
+                Slipknot.addParameter("parNo", 0)
+                Slipknot.addParameter("parAddedBy", currentUser)
+                Slipknot.dbAED("SP_SRC_InsertATDefects")
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
             End Try
@@ -685,25 +685,25 @@ Public Class FrmATDailyReport
             counter = counter + 1
         Next
 
-        Dim DTLotGroup As DataTable = Furina.MyQuery("SELECT distinct(fldLotGroup) as fldLotGroup FROM tblDailyReportATLotTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & "")
+        Dim DTLotGroup As DataTable = Slipknot.dbSelectManual("SELECT distinct(fldLotGroup) as fldLotGroup FROM tblDailyReportATLotTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & "")
 
         For Each rowLotGroup As DataRow In DTLotGroup.Rows
 
-            Dim DTWIPNo As DataTable = Furina.MyQuery("SELECT fldLotNo FROM tblDailyReportATLotTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & " and fldLotGroup='" & rowLotGroup.Item("fldLotGroup").ToString & "'")
+            Dim DTWIPNo As DataTable = Slipknot.dbSelectManual("SELECT fldLotNo FROM tblDailyReportATLotTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & " and fldLotGroup='" & rowLotGroup.Item("fldLotGroup").ToString & "'")
 
             For Each rowTime As DataRow In DTLotTime.Rows
                 counter = 0
                 For Each rowWipNo As DataRow In DTWIPNo.Rows
 
                     Try
-                        Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-                        Furina.AddMySqlParameters("parGroup", rowLotGroup.Item("fldLotGroup").ToString)
-                        Furina.AddMySqlParameters("parPartName", rowWipNo.Item("fldLotNo").ToString)
-                        Furina.AddMySqlParameters("parTime", rowTime.Item("fldTime").ToString)
-                        Furina.AddMySqlParameters("parBoxNo", "")
-                        Furina.AddMySqlParameters("parLotNo", "")
-                        Furina.AddMySqlParameters("parAddedBy", CurrUser)
-                        Furina.SPADE("SP_SRC_InsertATLotNo")
+                        Slipknot.addParameter("parDRID", Mio.ATDRID)
+                        Slipknot.addParameter("parGroup", rowLotGroup.Item("fldLotGroup").ToString)
+                        Slipknot.addParameter("parPartName", rowWipNo.Item("fldLotNo").ToString)
+                        Slipknot.addParameter("parTime", rowTime.Item("fldTime").ToString)
+                        Slipknot.addParameter("parBoxNo", "")
+                        Slipknot.addParameter("parLotNo", "")
+                        Slipknot.addParameter("parAddedBy", CurrUser)
+                        Slipknot.dbAED("SP_SRC_InsertATLotNo")
                     Catch ex As Exception
                         RadMessageBox.Show(ex.Message)
                     End Try
@@ -767,7 +767,7 @@ Public Class FrmATDailyReport
     End Sub
     Private Sub ddLotAssy_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddLotAssy.SelectedIndexChanged
         RemoveHandler ddLotPartName.SelectedIndexChanged, AddressOf ddLotPartName_SelectedIndexChanged
-        Dim DTLotNo As DataTable = Furina.MyQuery("SELECT fldLotNo FROM tblDailyReportATLotTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & " and fldLotGroup='" & ddLotAssy.Text & "'")
+        Dim DTLotNo As DataTable = Slipknot.dbSelectManual("SELECT fldLotNo FROM tblDailyReportATLotTemp where fldModel='" & Mio.ATModel & "' and fldLine=" & Mio.ATLine & " and fldLotGroup='" & ddLotAssy.Text & "'")
         DTLotNo.Rows.Add("-Select-")
         ddLotPartName.DataSource = DTLotNo
         ddLotPartName.DisplayMember = "fldLotNo"
@@ -784,10 +784,10 @@ Public Class FrmATDailyReport
         If ddLotPartName.Text = "-Select-" Then
             rgvLotNo.DataSource = Nothing
         Else
-            Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-            Furina.AddMySqlParameters("parGroup", ddLotAssy.Text)
-            Furina.AddMySqlParameters("parPartName", ddLotPartName.Text)
-            rgvLotNo.DataSource = Furina.SPSelect("SP_SRC_SelectATLotByPart")
+            Slipknot.addParameter("parDRID", Mio.ATDRID)
+            Slipknot.addParameter("parGroup", ddLotAssy.Text)
+            Slipknot.addParameter("parPartName", ddLotPartName.Text)
+            rgvLotNo.DataSource = Slipknot.dbSelect("SP_SRC_SelectATLotByPart")
         End If
     End Sub
 
@@ -808,69 +808,69 @@ Public Class FrmATDailyReport
     Private Sub btnLotSubmit_Click(sender As Object, e As EventArgs) Handles btnLotSubmit.Click
         If btnLotSubmit.Text = "SAVE" Then
             Try
-                Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-                Furina.AddMySqlParameters("parGroup", ddLotAssy.Text)
-                Furina.AddMySqlParameters("parPartName", ddLotPartName.Text)
-                Furina.AddMySqlParameters("parTime", ddLotTime.Text)
-                Furina.AddMySqlParameters("parBoxNo", tbLotBoxNo.Text)
-                Furina.AddMySqlParameters("parLotNo", tbLotLotNo.Text)
-                Furina.AddMySqlParameters("parAddedBy", CurrUser)
-                Furina.SPADE("SP_SRC_InsertATLotNo")
+                Slipknot.addParameter("parDRID", Mio.ATDRID)
+                Slipknot.addParameter("parGroup", ddLotAssy.Text)
+                Slipknot.addParameter("parPartName", ddLotPartName.Text)
+                Slipknot.addParameter("parTime", ddLotTime.Text)
+                Slipknot.addParameter("parBoxNo", tbLotBoxNo.Text)
+                Slipknot.addParameter("parLotNo", tbLotLotNo.Text)
+                Slipknot.addParameter("parAddedBy", CurrUser)
+                Slipknot.dbAED("SP_SRC_InsertATLotNo")
                 RadMessageBox.Show("Item Added")
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
             End Try
         Else
             Try
-                Furina.AddMySqlParameters("parID", lblLotID.Text)
-                Furina.AddMySqlParameters("parGroup", ddLotAssy.Text)
-                Furina.AddMySqlParameters("parPartName", ddLotPartName.Text)
-                Furina.AddMySqlParameters("parTime", ddLotTime.Text)
-                Furina.AddMySqlParameters("parBoxNo", tbLotBoxNo.Text)
-                Furina.AddMySqlParameters("parLotNo", tbLotLotNo.Text)
-                Furina.AddMySqlParameters("parAddedBy", CurrUser)
-                Furina.SPADE("SP_SRC_EditATLotNo")
+                Slipknot.addParameter("parID", lblLotID.Text)
+                Slipknot.addParameter("parGroup", ddLotAssy.Text)
+                Slipknot.addParameter("parPartName", ddLotPartName.Text)
+                Slipknot.addParameter("parTime", ddLotTime.Text)
+                Slipknot.addParameter("parBoxNo", tbLotBoxNo.Text)
+                Slipknot.addParameter("parLotNo", tbLotLotNo.Text)
+                Slipknot.addParameter("parAddedBy", CurrUser)
+                Slipknot.dbAED("SP_SRC_EditATLotNo")
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
             End Try
             Try
-                Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-                Furina.AddMySqlParameters("parGroup", ddLotAssy.Text)
-                Furina.AddMySqlParameters("parTime", ddLotTime.Text)
-                Furina.AddMySqlParameters("parBoxNo", tbLotBoxNo.Text)
-                Furina.SPADE("SP_SRC_EditATLotNoBox")
+                Slipknot.addParameter("parDRID", Mio.ATDRID)
+                Slipknot.addParameter("parGroup", ddLotAssy.Text)
+                Slipknot.addParameter("parTime", ddLotTime.Text)
+                Slipknot.addParameter("parBoxNo", tbLotBoxNo.Text)
+                Slipknot.dbAED("SP_SRC_EditATLotNoBox")
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
             End Try
             RadMessageBox.Show("Done!")
         End If
-        ReloadLotItem
+        ReloadLotItem()
     End Sub
 
     Private Sub ReloadLotItem()
-        Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-        Furina.AddMySqlParameters("parGroup", ddLotAssy.Text)
-        Furina.AddMySqlParameters("parPartName", ddLotPartName.Text)
-        rgvLotNo.DataSource = Furina.SPSelect("SP_SRC_SelectATLotByPart")
+        Slipknot.addParameter("parDRID", Mio.ATDRID)
+        Slipknot.addParameter("parGroup", ddLotAssy.Text)
+        Slipknot.addParameter("parPartName", ddLotPartName.Text)
+        rgvLotNo.DataSource = Slipknot.dbSelect("SP_SRC_SelectATLotByPart")
     End Sub
 
     Private Sub btnOthSave_Click(sender As Object, e As EventArgs) Handles btnOthSave.Click
         If btnOthSave.Text = "SAVE" Then
             Try
-                Furina.AddMySqlParameters("parDRID", Mio.ATDRID)
-                Furina.AddMySqlParameters("parDetails", tbOthDetails.Text)
-                Furina.AddMySqlParameters("parAddedBy", CurrUser)
-                Furina.SPADE("SP_SRC_InsertATOthers")
+                Slipknot.addParameter("parDRID", Mio.ATDRID)
+                Slipknot.addParameter("parDetails", tbOthDetails.Text)
+                Slipknot.addParameter("parAddedBy", CurrUser)
+                Slipknot.dbAED("SP_SRC_InsertATOthers")
                 RadMessageBox.Show("Item Added")
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
             End Try
         Else
             Try
-                Furina.AddMySqlParameters("parID", lblOtherID.Text)
-                Furina.AddMySqlParameters("parDetails", tbOthDetails.Text)
-                Furina.AddMySqlParameters("parAddedBy", CurrUser)
-                Furina.SPADE("SP_SRC_EditATOthers")
+                Slipknot.addParameter("parID", lblOtherID.Text)
+                Slipknot.addParameter("parDetails", tbOthDetails.Text)
+                Slipknot.addParameter("parAddedBy", CurrUser)
+                Slipknot.dbAED("SP_SRC_EditATOthers")
                 RadMessageBox.Show("Item Edited")
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
@@ -910,7 +910,7 @@ Public Class FrmATDailyReport
     End Sub
 
     Private Sub ReloadOtherDetails()
-        rgvOthers.DataSource = Furina.MyQuery("Select * From tblDailyReportATOthers where fldDRID=" & Mio.ATDRID & "")
+        rgvOthers.DataSource = Slipknot.dbSelectManual("Select * From tblDailyReportATOthers where fldDRID=" & Mio.ATDRID & "")
     End Sub
 
 End Class
