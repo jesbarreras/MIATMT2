@@ -2,7 +2,7 @@
 Imports Telerik.WinControls.UI
 
 Public Class FrmSRCDailyReportNew
-    Dim Furina As New Kurumi.DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Furina As New Kurumi.DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim ProgressText As String = ""
     Private Sub FrmSRCDailyReportNew_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GetProcessName()
@@ -43,12 +43,12 @@ Public Class FrmSRCDailyReportNew
             ShiftConv = "3rd Shift"
         End If
 
-        Furina.AddMySqlParameters("parModel", Mio.Model)
-        Furina.AddMySqlParameters("parShift", ShiftConv)
-        Furina.AddMySqlParameters("parDate", Mio.DRDate)
-        Furina.AddMySqlParameters("parPlan", 1)
-        Furina.AddMySqlParameters("parType", "ASSY")
-        Dim DTDownTimeCheckPlan As DataTable = Furina.SPSelect("SP_SRCDownTime_SelectByDailyReport")
+        Slipknot.addParameter("parModel", Mio.Model)
+        Slipknot.addParameter("parShift", ShiftConv)
+        Slipknot.addParameter("parDate", Mio.DRDate)
+        Slipknot.addParameter("parPlan", 1)
+        Slipknot.addParameter("parType", "ASSY")
+        Dim DTDownTimeCheckPlan As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectByDailyReport")
         If DTDownTimeCheckPlan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckPlan.Rows(0).Item("TotalDT")) Then
                 tbPlanned.Text = 0
@@ -59,13 +59,12 @@ Public Class FrmSRCDailyReportNew
             tbPlanned.Text = 0
         End If
 
-
-        Furina.AddMySqlParameters("parModel", Mio.Model)
-        Furina.AddMySqlParameters("parShift", ShiftConv)
-        Furina.AddMySqlParameters("parDate", Mio.DRDate)
-        Furina.AddMySqlParameters("parPlan", 0)
-        Furina.AddMySqlParameters("parType", "ASSY")
-        Dim DTDownTimeCheckUnplan As DataTable = Furina.SPSelect("SP_SRCDownTime_SelectByDailyReport2")
+        Slipknot.addParameter("parModel", Mio.Model)
+        Slipknot.addParameter("parShift", ShiftConv)
+        Slipknot.addParameter("parDate", Mio.DRDate)
+        Slipknot.addParameter("parPlan", 0)
+        Slipknot.addParameter("parType", "ASSY")
+        Dim DTDownTimeCheckUnplan As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectByDailyReport2")
         If DTDownTimeCheckUnplan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckUnplan.Rows(0).Item("TotalDT")) Then
                 tbUnplanned.Text = 0
