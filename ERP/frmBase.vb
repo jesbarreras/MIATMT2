@@ -1139,6 +1139,7 @@ Public Class frmBase
         treeModules.Nodes("nodeProduction").Nodes("nodeLineIssuance").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeProduction").Nodes("nodeProdDailyRepSRC").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeProduction").Nodes("nodeProductionOutputGroup").Image = My.Resources.folder__1___1_
+        treeModules.Nodes("nodeProduction").Nodes("nodeProductionOutGroupNewLine").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeProduction").Nodes("nodeProductionOutput").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeProduction").Nodes("nodeInventoryMonitoring").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeProduction").Nodes("nodeCountingReference").Image = My.Resources.folder__1___1_
@@ -1344,6 +1345,8 @@ Public Class frmBase
                 openProductionOutput()
             Case "nodeProductionOutputGroup"
                 openProductionOutputGroup()
+            Case "nodeProductionOutGroupNewLine"
+                openProductionOutputGroupNewLine()
             Case "nodeLineIssuance"
                 openLineIssuance()
             Case "nodeInventoryMonitoring"
@@ -1937,6 +1940,24 @@ Public Class frmBase
             'Else
             '    Slapshock.NoAccessToMasterMessage()
             'End If
+        End If
+
+    End Sub
+
+    Private Sub openProductionOutputGroupNewLine()
+
+        If Slipknot.IsFormOpen(FrmProdOutputGroupNewLine) Then
+            FrmProdOutputGroupNewLine.Focus()
+        Else
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModProductionOutput")
+
+            If check <> "NA" Then
+                FrmProdOutputGroupNewLine.MdiParent = Me
+                FrmProdOutputGroupNewLine.lePermission.Text = check
+                FrmProdOutputGroupNewLine.Show()
+            Else
+                Slapshock.NoAccessToMasterMessage()
+            End If
         End If
 
     End Sub
