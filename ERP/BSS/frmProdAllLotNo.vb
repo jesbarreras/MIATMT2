@@ -27,9 +27,6 @@
 
         readyGrid()
 
-
-
-
     End Sub
 
     Private Sub readyGrid()
