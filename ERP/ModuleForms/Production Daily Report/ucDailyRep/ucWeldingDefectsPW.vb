@@ -1,9 +1,9 @@
 ﻿Imports System.ComponentModel
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.UI
 
 Public Class ucWeldingDefectsPW
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
 
     Private Sub ucWeldingDefectsPW_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'GridCol()
@@ -13,13 +13,13 @@ Public Class ucWeldingDefectsPW
 
     Private Sub ReloadGrid()
 
-        Dim DTPW As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "'")
+        Dim DTPW As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "'")
 
         If DTPW.Rows.Count >= 1 Then
 
             Dim DTOwO As New DataTable
-            Dim DTPW1 As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldTableNo=1")
-            Dim DTPW2 As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldTableNo=2")
+            Dim DTPW1 As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldTableNo=1")
+            Dim DTPW2 As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldTableNo=2")
 
             Dim i As Integer = 0
 
@@ -127,7 +127,7 @@ Public Class ucWeldingDefectsPW
         fldDefects.PinPosition = PinnedColumnPosition.Left
         gvData.Columns.Add(fldDefects)
 
-        Dim DTWip As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='PW'")
+        Dim DTWip As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='PW'")
 
         For Each row As DataRow In DTWip.Rows
 
@@ -152,7 +152,7 @@ Public Class ucWeldingDefectsPW
         fldDefects2.PinPosition = PinnedColumnPosition.Left
         gvMaterialDefects.Columns.Add(fldDefects2)
 
-        Dim DTWip As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='PW'")
+        Dim DTWip As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='PW'")
 
         For Each row As DataRow In DTWip.Rows
 
@@ -190,20 +190,22 @@ Public Class ucWeldingDefectsPW
 
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; Delete FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & "; SET SQL_SAFE_UPDATES = 1;")
+        KillSwitch.deleteDailyReportWeldingDefectsPW(globalVariables.DailyRepID)
+
+        'Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; Delete FROM tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & "; SET SQL_SAFE_UPDATES = 1;")
 
         For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
 
             For colcounter As Integer = 1 To Me.gvData.Columns.Count - 1
 
-                Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                Maria.AddMySqlParameters("parType", globalVariables.reportType)
-                Maria.AddMySqlParameters("parDefects", gvData.Rows(rowcounter).Cells(0).Value.ToString)
-                Maria.AddMySqlParameters("parWIP", gvData.Columns(colcounter).FieldName)
-                Maria.AddMySqlParameters("parQty", gvData.Rows(rowcounter).Cells(colcounter).Value)
-                Maria.AddMySqlParameters("parTableNo", 1)
-                Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                Maria.SPADE("SP_SRCDailyReport_InsertWeldingDefectsPW")
+                Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+                Slipknot.addParameter("parType", globalVariables.reportType)
+                Slipknot.addParameter("parDefects", gvData.Rows(rowcounter).Cells(0).Value.ToString)
+                Slipknot.addParameter("parWIP", gvData.Columns(colcounter).FieldName)
+                Slipknot.addParameter("parQty", gvData.Rows(rowcounter).Cells(colcounter).Value)
+                Slipknot.addParameter("parTableNo", 1)
+                Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingDefectsPW")
 
             Next
 
@@ -213,14 +215,14 @@ Public Class ucWeldingDefectsPW
 
             For colcounter As Integer = 1 To Me.gvMaterialDefects.Columns.Count - 1
 
-                Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                Maria.AddMySqlParameters("parType", globalVariables.reportType)
-                Maria.AddMySqlParameters("parDefects", gvMaterialDefects.Rows(rowcounter).Cells(0).Value.ToString)
-                Maria.AddMySqlParameters("parWIP", gvMaterialDefects.Columns(colcounter).FieldName)
-                Maria.AddMySqlParameters("parQty", gvMaterialDefects.Rows(rowcounter).Cells(colcounter).Value)
-                Maria.AddMySqlParameters("parTableNo", 2)
-                Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                Maria.SPADE("SP_SRCDailyReport_InsertWeldingDefectsPW")
+                Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+                Slipknot.addParameter("parType", globalVariables.reportType)
+                Slipknot.addParameter("parDefects", gvMaterialDefects.Rows(rowcounter).Cells(0).Value.ToString)
+                Slipknot.addParameter("parWIP", gvMaterialDefects.Columns(colcounter).FieldName)
+                Slipknot.addParameter("parQty", gvMaterialDefects.Rows(rowcounter).Cells(colcounter).Value)
+                Slipknot.addParameter("parTableNo", 2)
+                Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingDefectsPW")
 
             Next
 

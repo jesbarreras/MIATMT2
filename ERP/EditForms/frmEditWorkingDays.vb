@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 
 Public Class FrmEditWorkingDays
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
     Private workingDaysID As Integer
 
@@ -16,8 +16,8 @@ Public Class FrmEditWorkingDays
 
         Slipknot.changeTheme(Me)
 
-        myDB.AddMySqlParameters("id", workingDaysID)
-        Dim myData As DataTable = myDB.SPSelect("SP_P_GetWorkingDaysPerID")
+        Slipknot.addParameter("id", workingDaysID)
+        Dim myData As DataTable = Slipknot.dbSelect("SP_P_GetWorkingDaysPerID")
 
         txtID.Text = workingDaysID
         If myData.Rows.Count > 0 Then
@@ -33,9 +33,9 @@ Public Class FrmEditWorkingDays
 
         Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to update record/s?", "Updating Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
         If result = DialogResult.Yes Then
-            Me.myDB.AddMySqlParameters("id", Me.txtID.Text)
-            Me.myDB.AddMySqlParameters("workingDays", Me.numWorkingDays.Value)
-            Me.myDB.SPADE("SP_P_UpdateWorkingDays")
+            Slipknot.addParameter("id", Me.txtID.Text)
+            Slipknot.addParameter("workingDays", Me.numWorkingDays.Value)
+            Slipknot.dbAED("SP_P_UpdateWorkingDays")
             Me.Close()
         End If
 

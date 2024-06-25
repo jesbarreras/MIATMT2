@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class ucSRCInProcDefects
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim rowIndex As Integer
     Dim CurrTable As String
     Dim TotalProd As Integer
@@ -13,7 +13,7 @@ Public Class ucSRCInProcDefects
         ReloadGridC()
         ReloadGridD()
         ReloadData()
-        Dim ProdDt As DataTable = Maria.MyQuery("SELECT ifnull(max(fldActual),0) as fldActual FROM dbMIA.tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim ProdDt As DataTable = Slipknot.dbSelectManual("SELECT ifnull(max(fldActual),0) as fldActual FROM dbMIA.tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
         If ProdDt.Rows.Count >= 1 Then
             TotalProd = Convert.ToInt32(ProdDt.Rows(0).Item("fldActual"))
         Else
@@ -30,21 +30,21 @@ Public Class ucSRCInProcDefects
 
     Private Sub ReloadData()
 
-        Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim CheckExist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & "")
         If CheckExist.Rows.Count >= 1 Then
 
-            Dim GridValA As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='A'")
-            Dim GridValB As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='B'")
-            Dim GridValC As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='C'")
-            Dim GridValD As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='D'")
+            Dim GridValA As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='A'")
+            Dim GridValB As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='B'")
+            Dim GridValC As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='C'")
+            Dim GridValD As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='D'")
 
             gvDataA.DataSource = GridValA
             gvDataB.DataSource = GridValB
             gvDataC.DataSource = GridValC
             gvDataD.DataSource = GridValD
 
-            Dim GridValDefQty As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='None' and fldDefCode='D. Defective Quantity. (pcs)'")
-            Dim GridValTotalProd As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='None' and fldDefCode='C: Total Production Output'")
+            Dim GridValDefQty As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='None' and fldDefCode='D. Defective Quantity. (pcs)'")
+            Dim GridValTotalProd As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & " and fldCateg='None' and fldDefCode='C: Total Production Output'")
 
             If GridValDefQty.Rows.Count >= 1 Then
                 spnDefectQty.Value = GridValDefQty.Rows(0).Item("fldVal")
@@ -329,9 +329,9 @@ Public Class ucSRCInProcDefects
     End Sub
 
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
-        Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim CheckExist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & "")
         If CheckExist.Rows.Count >= 1 Then
-            Maria.MyQuery("Delete From tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & "")
+            Slipknot.dbAED_SQL("Delete From tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & "")
         End If
         For ascii = 65 To 68
 
@@ -350,18 +350,18 @@ Public Class ucSRCInProcDefects
                         Dim parCateg As String = Chr(ascii)
                         Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                        Maria.AddMySqlParameters("parDRID", parDRID)
-                        Maria.AddMySqlParameters("parDefCode", parDefCode)
-                        Maria.AddMySqlParameters("parPartName", parPartName)
-                        Maria.AddMySqlParameters("parMan", parMan)
-                        Maria.AddMySqlParameters("parMachine", parMachine)
-                        Maria.AddMySqlParameters("parIM", parIM)
-                        Maria.AddMySqlParameters("parFFC", parFFC)
-                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                        Maria.AddMySqlParameters("parRM", parRM)
-                        Maria.AddMySqlParameters("parCateg", parCateg)
-                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Slipknot.addParameter("parDRID", parDRID)
+                        Slipknot.addParameter("parDefCode", parDefCode)
+                        Slipknot.addParameter("parPartName", parPartName)
+                        Slipknot.addParameter("parMan", parMan)
+                        Slipknot.addParameter("parMachine", parMachine)
+                        Slipknot.addParameter("parIM", parIM)
+                        Slipknot.addParameter("parFFC", parFFC)
+                        Slipknot.addParameter("parSubAssy", parSubAssy)
+                        Slipknot.addParameter("parRM", parRM)
+                        Slipknot.addParameter("parCateg", parCateg)
+                        Slipknot.addParameter("parAddedBy", parAddedBy)
+                        Slipknot.dbAED("SP_SRC_InsertSRCInProcDefect")
 
                         Threading.Thread.Sleep(60)
                         Dim RowCount As Integer = gvDataA.Rows.Count
@@ -371,7 +371,6 @@ Public Class ucSRCInProcDefects
                         BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
                     Catch ex As Exception
                         RadMessageBox.Show(ex.Message)
-                        Maria.Connection.Close()
 
                         cbbClear.Enabled = True
                         cbbSave.Enabled = True
@@ -393,18 +392,18 @@ Public Class ucSRCInProcDefects
                         Dim parCateg As String = Chr(ascii)
                         Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                        Maria.AddMySqlParameters("parDRID", parDRID)
-                        Maria.AddMySqlParameters("parDefCode", parDefCode)
-                        Maria.AddMySqlParameters("parPartName", parPartName)
-                        Maria.AddMySqlParameters("parMan", parMan)
-                        Maria.AddMySqlParameters("parMachine", parMachine)
-                        Maria.AddMySqlParameters("parIM", parIM)
-                        Maria.AddMySqlParameters("parFFC", parFFC)
-                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                        Maria.AddMySqlParameters("parRM", parRM)
-                        Maria.AddMySqlParameters("parCateg", parCateg)
-                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Slipknot.addParameter("parDRID", parDRID)
+                        Slipknot.addParameter("parDefCode", parDefCode)
+                        Slipknot.addParameter("parPartName", parPartName)
+                        Slipknot.addParameter("parMan", parMan)
+                        Slipknot.addParameter("parMachine", parMachine)
+                        Slipknot.addParameter("parIM", parIM)
+                        Slipknot.addParameter("parFFC", parFFC)
+                        Slipknot.addParameter("parSubAssy", parSubAssy)
+                        Slipknot.addParameter("parRM", parRM)
+                        Slipknot.addParameter("parCateg", parCateg)
+                        Slipknot.addParameter("parAddedBy", parAddedBy)
+                        Slipknot.dbAED("SP_SRC_InsertSRCInProcDefect")
 
                         Threading.Thread.Sleep(60)
                         Dim RowCount As Integer = gvDataB.Rows.Count
@@ -414,7 +413,6 @@ Public Class ucSRCInProcDefects
                         BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
                     Catch ex As Exception
                         RadMessageBox.Show(ex.Message)
-                        Maria.Connection.Close()
 
                         cbbClear.Enabled = True
                         cbbSave.Enabled = True
@@ -437,18 +435,18 @@ Public Class ucSRCInProcDefects
                         Dim parCateg As String = Chr(ascii)
                         Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                        Maria.AddMySqlParameters("parDRID", parDRID)
-                        Maria.AddMySqlParameters("parDefCode", parDefCode)
-                        Maria.AddMySqlParameters("parPartName", parPartName)
-                        Maria.AddMySqlParameters("parMan", parMan)
-                        Maria.AddMySqlParameters("parMachine", parMachine)
-                        Maria.AddMySqlParameters("parIM", parIM)
-                        Maria.AddMySqlParameters("parFFC", parFFC)
-                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                        Maria.AddMySqlParameters("parRM", parRM)
-                        Maria.AddMySqlParameters("parCateg", parCateg)
-                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Slipknot.addParameter("parDRID", parDRID)
+                        Slipknot.addParameter("parDefCode", parDefCode)
+                        Slipknot.addParameter("parPartName", parPartName)
+                        Slipknot.addParameter("parMan", parMan)
+                        Slipknot.addParameter("parMachine", parMachine)
+                        Slipknot.addParameter("parIM", parIM)
+                        Slipknot.addParameter("parFFC", parFFC)
+                        Slipknot.addParameter("parSubAssy", parSubAssy)
+                        Slipknot.addParameter("parRM", parRM)
+                        Slipknot.addParameter("parCateg", parCateg)
+                        Slipknot.addParameter("parAddedBy", parAddedBy)
+                        Slipknot.dbAED("SP_SRC_InsertSRCInProcDefect")
 
                         Threading.Thread.Sleep(60)
                         Dim RowCount As Integer = gvDataC.Rows.Count
@@ -458,7 +456,6 @@ Public Class ucSRCInProcDefects
                         BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
                     Catch ex As Exception
                         RadMessageBox.Show(ex.Message)
-                        Maria.Connection.Close()
 
                         cbbClear.Enabled = True
                         cbbSave.Enabled = True
@@ -481,18 +478,18 @@ Public Class ucSRCInProcDefects
                         Dim parCateg As String = Chr(ascii)
                         Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                        Maria.AddMySqlParameters("parDRID", parDRID)
-                        Maria.AddMySqlParameters("parDefCode", parDefCode)
-                        Maria.AddMySqlParameters("parPartName", parPartName)
-                        Maria.AddMySqlParameters("parMan", parMan)
-                        Maria.AddMySqlParameters("parMachine", parMachine)
-                        Maria.AddMySqlParameters("parIM", parIM)
-                        Maria.AddMySqlParameters("parFFC", parFFC)
-                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                        Maria.AddMySqlParameters("parRM", parRM)
-                        Maria.AddMySqlParameters("parCateg", parCateg)
-                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Slipknot.addParameter("parDRID", parDRID)
+                        Slipknot.addParameter("parDefCode", parDefCode)
+                        Slipknot.addParameter("parPartName", parPartName)
+                        Slipknot.addParameter("parMan", parMan)
+                        Slipknot.addParameter("parMachine", parMachine)
+                        Slipknot.addParameter("parIM", parIM)
+                        Slipknot.addParameter("parFFC", parFFC)
+                        Slipknot.addParameter("parSubAssy", parSubAssy)
+                        Slipknot.addParameter("parRM", parRM)
+                        Slipknot.addParameter("parCateg", parCateg)
+                        Slipknot.addParameter("parAddedBy", parAddedBy)
+                        Slipknot.dbAED("SP_SRC_InsertSRCInProcDefect")
 
                         Threading.Thread.Sleep(60)
                         Dim RowCount As Integer = gvDataD.Rows.Count
@@ -503,7 +500,6 @@ Public Class ucSRCInProcDefects
 
                     Catch ex As Exception
                         RadMessageBox.Show(ex.Message)
-                        Maria.Connection.Close()
 
                         cbbClear.Enabled = True
                         cbbSave.Enabled = True
@@ -515,11 +511,10 @@ Public Class ucSRCInProcDefects
 
         Next
         Try
-            Maria.MyQuery("Insert Into tblDailyReportSRCInProcDefect(fldDRID,fldDefCode,fldCateg,fldVal)values(" & globalVariables.DailyRepID & ",'D. Defective Quantity. (pcs)','None'," & spnDefectQty.Value & ")")
-            Maria.MyQuery("Insert Into tblDailyReportSRCInProcDefect(fldDRID,fldDefCode,fldCateg,fldVal)values(" & globalVariables.DailyRepID & ",'C: Total Production Output','None'," & spnTotalProd.Value & ")")
+            Slipknot.dbAED_SQL("Insert Into tblDailyReportSRCInProcDefect(fldDRID,fldDefCode,fldCateg,fldVal)values(" & globalVariables.DailyRepID & ",'D. Defective Quantity. (pcs)','None'," & spnDefectQty.Value & ")")
+            Slipknot.dbAED_SQL("Insert Into tblDailyReportSRCInProcDefect(fldDRID,fldDefCode,fldCateg,fldVal)values(" & globalVariables.DailyRepID & ",'C: Total Production Output','None'," & spnTotalProd.Value & ")")
         Catch ex As Exception
             RadMessageBox.Show(ex.Message)
-            Maria.Connection.Close()
 
             cbbClear.Enabled = True
             cbbSave.Enabled = True

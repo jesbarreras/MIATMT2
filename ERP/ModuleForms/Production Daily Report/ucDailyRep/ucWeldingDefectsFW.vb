@@ -1,9 +1,9 @@
 ﻿Imports System.ComponentModel
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.UI
 
 Public Class ucWeldingDefectsFW
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub ucWeldingDefectsFW_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ReloadPartName()
 
@@ -11,7 +11,7 @@ Public Class ucWeldingDefectsFW
 
     Private Sub ReloadPartName()
 
-        Dim DTWip As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='FW'")
+        Dim DTWip As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='FW'")
 
         ddType.DataSource = DTWip
         ddType.DisplayMember = "fldPartName"
@@ -85,7 +85,7 @@ Public Class ucWeldingDefectsFW
 
         Else
 
-            Dim checkExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingDefectsFW where fldDRID=" & globalVariables.DailyRepID & " and fldWIP='" & ddType.Text & "'")
+            Dim checkExist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingDefectsFW where fldDRID=" & globalVariables.DailyRepID & " and fldWIP='" & ddType.Text & "'")
 
             If checkExist.Rows.Count >= 1 Then
                 Dim Col As New DataTable
@@ -174,38 +174,38 @@ Public Class ucWeldingDefectsFW
 
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 
-        Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-        Maria.AddMySqlParameters("parType", globalVariables.reportType)
-        Maria.AddMySqlParameters("parWip", ddType.Text)
-        Maria.SPADE("SP_SRCDailyReport_DeleteWeldingDefectsFW")
+        Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+        Slipknot.addParameter("parType", globalVariables.reportType)
+        Slipknot.addParameter("parWip", ddType.Text)
+        Slipknot.dbAED("SP_SRCDailyReport_DeleteWeldingDefectsFW")
 
         For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
 
             For colcounter As Integer = 1 To Me.gvData.Columns.Count - 1
 
-                Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                Maria.AddMySqlParameters("parType", globalVariables.reportType)
-                Maria.AddMySqlParameters("parDefects", gvData.Rows(rowcounter).Cells(0).Value.ToString)
-                Maria.AddMySqlParameters("parWIP", ddType.Text)
-                Maria.AddMySqlParameters("parWIPType", gvData.Columns(colcounter).FieldName)
-                Maria.AddMySqlParameters("parQty", gvData.Rows(rowcounter).Cells(colcounter).Value)
-                Maria.AddMySqlParameters("parTableNo", 1)
-                Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                Maria.SPADE("SP_SRCDailyReport_InsertWeldingDefectsFW")
+                Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+                Slipknot.addParameter("parType", globalVariables.reportType)
+                Slipknot.addParameter("parDefects", gvData.Rows(rowcounter).Cells(0).Value.ToString)
+                Slipknot.addParameter("parWIP", ddType.Text)
+                Slipknot.addParameter("parWIPType", gvData.Columns(colcounter).FieldName)
+                Slipknot.addParameter("parQty", gvData.Rows(rowcounter).Cells(colcounter).Value)
+                Slipknot.addParameter("parTableNo", 1)
+                Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingDefectsFW")
 
             Next
 
         Next
 
-        Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-        Maria.AddMySqlParameters("parType", globalVariables.reportType)
-        Maria.AddMySqlParameters("parDefects", "Material Defects")
-        Maria.AddMySqlParameters("parWIP", ddType.Text)
-        Maria.AddMySqlParameters("parWIPType", "")
-        Maria.AddMySqlParameters("parQty", spnMatsDef.Value)
-        Maria.AddMySqlParameters("parTableNo", 2)
-        Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-        Maria.SPADE("SP_SRCDailyReport_InsertWeldingDefectsFW")
+        Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+        Slipknot.addParameter("parType", globalVariables.reportType)
+        Slipknot.addParameter("parDefects", "Material Defects")
+        Slipknot.addParameter("parWIP", ddType.Text)
+        Slipknot.addParameter("parWIPType", "")
+        Slipknot.addParameter("parQty", spnMatsDef.Value)
+        Slipknot.addParameter("parTableNo", 2)
+        Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+        Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingDefectsFW")
 
         MessageBox.Show("Done!")
 

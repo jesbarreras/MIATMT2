@@ -1,9 +1,9 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 Public Class FrmHistoryCustomerStdLeadTime
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtCustomerStdLeadTimeHistory As DataTable
     Private customerCode As String = String.Empty
 
@@ -13,8 +13,8 @@ Public Class FrmHistoryCustomerStdLeadTime
         Slipknot.changeTheme(Me)
         Me.SetUpColumns(Me.gvData)
 
-        myDB.AddMySqlParameters("parCustomerCode", customerCode)
-        dtCustomerStdLeadTimeHistory = Me.myDB.SPSelect("SP_P_GetCustomerStdLeadTimeHistoryPerItem")
+        Slipknot.addParameter("parCustomerCode", customerCode)
+        dtCustomerStdLeadTimeHistory = Slipknot.dbSelect("SP_P_GetCustomerStdLeadTimeHistoryPerItem")
 
         gvData.DataSource = dtCustomerStdLeadTimeHistory
         gvData.BestFitColumns()

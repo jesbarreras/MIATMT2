@@ -3169,4 +3169,169 @@ Public Class KillSwitch
         Return success
     End Function
 
+    Shared Function updateDailyReportWeldingPlan(ByVal parId As Integer, ByVal parVal As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "Update tblDailyReportWeldingPlan set fldPlan = @fldPlan where fldID = @fldID "
+            myCmd.Parameters.AddWithValue("@fldID", parId)
+            myCmd.Parameters.AddWithValue("@fldPlan", parVal)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDailyReportSRCOtherDetails(ByVal ID As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "Delete From tblDailyReportSRCOtherDetails where fldDRID = @fldDRID"
+            myCmd.Parameters.AddWithValue("@fldDRID", ID)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDailyReportSRCAssy(ByVal ID As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "Delete From tblDailyReportSRCAssy where fldDRID = @fldDRID"
+            myCmd.Parameters.AddWithValue("@fldDRID", ID)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDailyReportWeldingDefectsPW(ByVal ID As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "Delete From tblDailyReportWeldingDefectsPW where fldDRID = @fldDRID"
+            myCmd.Parameters.AddWithValue("@fldDRID", ID)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDailyReportSRCRMWIP(ByVal ID As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "Delete From tblDailyReportSRCRMWIP where fldID = @fldID"
+            myCmd.Parameters.AddWithValue("@fldID", ID)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function updateDailyReportSRCRMWIP(ByVal ID As Integer, ByVal parBoxNo As String, ByVal parLotNo As String, ByVal parCavNo As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "Update tblDailyReportSRCRMWIP set fldBoxNo = @fldBoxNo, fldLotNo = @fldLotNo, fldCavNo = @fldCavNo where fldID = @fldID "
+            myCmd.Parameters.AddWithValue("@fldID", ID)
+            myCmd.Parameters.AddWithValue("@fldBoxNo", parBoxNo)
+            myCmd.Parameters.AddWithValue("@fldLotNo", parLotNo)
+            myCmd.Parameters.AddWithValue("@parCavNo", parCavNo)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteDailyReportSRCManpower(ByVal ID As Integer) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "Delete from tblDailyReportSRCManpower where fldDRID = @fldDRID "
+            myCmd.Parameters.AddWithValue("@fldDRID", ID)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
 End Class

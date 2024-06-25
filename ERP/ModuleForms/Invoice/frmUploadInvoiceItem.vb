@@ -2,14 +2,14 @@
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports System.ComponentModel
 
 Public Class FrmUploadInvoiceItem
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
-    Private dtAllItemMasterPerCustomer As DataTable = myDB.SPSelect("SP_SelectAllItemMasterPerCustomer")
-    Private dtAllPartNoHistory As DataTable = myDB.MyQuery("SELECT * FROM tblPartNoHistory")
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    Private dtAllItemMasterPerCustomer As DataTable = Slipknot.dbSelect("SP_SelectAllItemMasterPerCustomer")
+    Private dtAllPartNoHistory As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPartNoHistory")
     Private dtModel As DataTable
     Private dtCustomer As DataTable
 
@@ -308,7 +308,7 @@ Public Class FrmUploadInvoiceItem
 
             Dim result As DialogResult = RadMessageBox.Show(Me, "Records have been checked. Do you still want to proceed in saving?", "Saving", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
             If result = DialogResult.Yes Then
-                dtModel = myDB.SPSelect("SP_SelectAllModel")
+                dtModel = Slipknot.dbSelect("SP_SelectAllModel")
                 bwUpload.RunWorkerAsync()
             End If
 

@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.UI
 
 Public Class FrmHistoryPurchaseOrder
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtPurchaseOrderHistory As DataTable
     Private id As Integer = 0
 
@@ -11,8 +11,8 @@ Public Class FrmHistoryPurchaseOrder
         Slipknot.changeTheme(Me)
         Me.SetUpColumns(Me.gvData)
 
-        myDB.AddMySqlParameters("parID", id)
-        dtPurchaseOrderHistory = Me.myDB.SPSelect("SP_P_GetPurchaseOrderHistoryPerItem")
+        Slipknot.addParameter("parID", id)
+        dtPurchaseOrderHistory = Slipknot.dbSelect("SP_P_GetPurchaseOrderHistoryPerItem")
 
         gvData.DataSource = dtPurchaseOrderHistory
         gvData.BestFitColumns()

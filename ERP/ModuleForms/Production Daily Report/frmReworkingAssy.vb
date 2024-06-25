@@ -1,8 +1,8 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.UI
 
 Public Class FrmReworkingAssy
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub FrmReworkingAssy_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GridCol()
         LoadModelFrom()
@@ -11,7 +11,7 @@ Public Class FrmReworkingAssy
     End Sub
 
     Private Sub LoadModelFrom()
-        Dim DTModelFrom As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModelFrom As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModelFrom.DataSource = DTModelFrom
         ddModelFrom.DisplayMember = "fldModelName"
@@ -25,7 +25,7 @@ Public Class FrmReworkingAssy
 
     Private Sub LoadModelTo()
 
-        Dim DTModelTo As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModelTo As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModelTo.DataSource = DTModelTo
         ddModelTo.DisplayMember = "fldModelName"
@@ -118,7 +118,7 @@ Public Class FrmReworkingAssy
 
     Private Sub ReloadGrid()
 
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM dbMIA.tblDailyReportRework where fldStatus=1")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM dbMIA.tblDailyReportRework where fldStatus=1")
 
     End Sub
 
@@ -128,17 +128,17 @@ Public Class FrmReworkingAssy
         If result = DialogResult.No Then
         Else
             If AllowAdd() Then
-                Maria.AddMySqlParameters("parDate", dpDate.Value)
-                Maria.AddMySqlParameters("parShift", ddShift.Text)
-                Maria.AddMySqlParameters("parLine", spnLine.Value)
-                Maria.AddMySqlParameters("parTL", tbTL.Text)
-                Maria.AddMySqlParameters("parAux", tbAux.Text)
-                Maria.AddMySqlParameters("parQty", spnQty.Value)
-                Maria.AddMySqlParameters("parFrom", ddModelFrom.Text)
-                Maria.AddMySqlParameters("parTo", ddModelTo.Text)
-                Maria.AddMySqlParameters("parReason", tbReason.Text)
-                Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                Maria.SPADE("SP_SRCDailyReport_InsertReworking")
+                Slipknot.addParameter("parDate", dpDate.Value)
+                Slipknot.addParameter("parShift", ddShift.Text)
+                Slipknot.addParameter("parLine", spnLine.Value)
+                Slipknot.addParameter("parTL", tbTL.Text)
+                Slipknot.addParameter("parAux", tbAux.Text)
+                Slipknot.addParameter("parQty", spnQty.Value)
+                Slipknot.addParameter("parFrom", ddModelFrom.Text)
+                Slipknot.addParameter("parTo", ddModelTo.Text)
+                Slipknot.addParameter("parReason", tbReason.Text)
+                Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                Slipknot.dbAED("SP_SRCDailyReport_InsertReworking")
                 MessageBox.Show("Done!")
                 ReloadGrid()
             Else
@@ -189,7 +189,7 @@ Public Class FrmReworkingAssy
         If result = DialogResult.No Then
         Else
             Dim DeleteID As Integer = gvData.CurrentRow.Cells("fldID").Value
-            Maria.MyQuery("Update dbMIA.tblDailyReportRework set fldStatus=0 where fldID=" & DeleteID & "")
+            Slipknot.dbAED_SQL("Update dbMIA.tblDailyReportRework set fldStatus=0 where fldID=" & DeleteID & "")
         End If
         ReloadGrid()
     End Sub

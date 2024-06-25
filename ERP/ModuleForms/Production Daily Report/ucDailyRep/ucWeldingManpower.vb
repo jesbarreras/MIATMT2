@@ -1,11 +1,11 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class ucWeldingManpower
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim Kurumi As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
-    Dim ProdEmp As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Kurumi As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
+    Dim ProdEmp As DataTable = Slipknot.dbSelectManual("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
     Private Sub cbbTemplate_Click(sender As Object, e As EventArgs) Handles cbbTemplate.Click
         FrmWeldingTemplates.ShowDialog()
     End Sub
@@ -73,13 +73,13 @@ Public Class ucWeldingManpower
 
         If ddType.Text = "" Then
         Else
-            Maria.AddMySqlParameters("parDate", globalVariables.DailyReportDate)
-            Maria.AddMySqlParameters("parModel", globalVariables.DailyReportModel)
-            Maria.AddMySqlParameters("parType", globalVariables.reportType)
-            Maria.AddMySqlParameters("parShift", globalVariables.DailyRepShift)
-            Maria.AddMySqlParameters("parPlan", 1)
-            Maria.AddMySqlParameters("parNo", ddType.Text)
-            Dim DTPlanned As DataTable = Maria.SPSelect("SP_SRCDailyReport_SelectWeldingDowntimePlanned")
+            Slipknot.addParameter("parDate", globalVariables.DailyReportDate)
+            Slipknot.addParameter("parModel", globalVariables.DailyReportModel)
+            Slipknot.addParameter("parType", globalVariables.reportType)
+            Slipknot.addParameter("parShift", globalVariables.DailyRepShift)
+            Slipknot.addParameter("parPlan", 1)
+            Slipknot.addParameter("parNo", ddType.Text)
+            Dim DTPlanned As DataTable = Slipknot.dbSelect("SP_SRCDailyReport_SelectWeldingDowntimePlanned")
 
             If DTPlanned.Rows.Count >= 1 Then
                 If IsDBNull(DTPlanned.Rows(0).Item("fldTime")) Then
@@ -96,13 +96,13 @@ Public Class ucWeldingManpower
                 spnPlanDT.Value = 0.00
             End If
 
-            Maria.AddMySqlParameters("parDate", globalVariables.DailyReportDate)
-            Maria.AddMySqlParameters("parModel", globalVariables.DailyReportModel)
-            Maria.AddMySqlParameters("parType", globalVariables.reportType)
-            Maria.AddMySqlParameters("parShift", globalVariables.DailyRepShift)
-            Maria.AddMySqlParameters("parPlan", 0)
-            Maria.AddMySqlParameters("parNo", ddType.Text)
-            Dim DTUnplanned As DataTable = Maria.SPSelect("SP_SRCDailyReport_SelectWeldingDowntimePlanned")
+            Slipknot.addParameter("parDate", globalVariables.DailyReportDate)
+            Slipknot.addParameter("parModel", globalVariables.DailyReportModel)
+            Slipknot.addParameter("parType", globalVariables.reportType)
+            Slipknot.addParameter("parShift", globalVariables.DailyRepShift)
+            Slipknot.addParameter("parPlan", 0)
+            Slipknot.addParameter("parNo", ddType.Text)
+            Dim DTUnplanned As DataTable = Slipknot.dbSelect("SP_SRCDailyReport_SelectWeldingDowntimePlanned")
 
             If DTUnplanned.Rows.Count >= 1 Then
                 If IsDBNull(DTUnplanned.Rows(0).Item("fldTime")) Then
@@ -125,9 +125,9 @@ Public Class ucWeldingManpower
 
     Private Sub ReloadData()
 
-        Dim DTEmp As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingManpowerEmp where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
-        Dim DTMain As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingManpower where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
-        Dim DTGoodQty As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingManpowerGoodQty where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldPWFWNo='" & ddType.Text & "'")
+        Dim DTEmp As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingManpowerEmp where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
+        Dim DTMain As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingManpower where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
+        Dim DTGoodQty As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingManpowerGoodQty where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldPWFWNo='" & ddType.Text & "'")
 
         gvEmpStatus.DataSource = Nothing
         gvEmpStatus.MasterTemplate.Rows.Clear()
@@ -184,7 +184,7 @@ Public Class ucWeldingManpower
         Else
 
             gvPartNames.Columns.Clear()
-            Dim DTPartNames As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldPWFWNo='" & ddType.Text & "'")
+            Dim DTPartNames As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldPWFWNo='" & ddType.Text & "'")
 
             For Each row As DataRow In DTPartNames.Rows
 
@@ -199,15 +199,15 @@ Public Class ucWeldingManpower
 
         End If
         GetDownTime()
-        'Maria.AddMySqlParameters("parDate",)
-        'Dim DTDownTimes As DataTable = Maria.SPSelect("SP_SRCDownTime_SelectDownTimeByShift")
+        'slipknot.addParameter("parDate",)
+        'Dim DTDownTimes As DataTable = slipknot.dbSelect("SP_SRCDownTime_SelectDownTimeByShift")
 
     End Sub
 
 
     Private Sub ReloadWelding()
         'MessageBox.Show(globalVariables.ModelCode & " " & globalVariables.SRCReportType)
-        Dim DTModel As DataTable = Maria.MyQuery("Select fldPWFWNo from (SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "') as tblOwO group by fldPWFWNo")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("Select fldPWFWNo from (SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "') as tblOwO group by fldPWFWNo")
 
         ddType.DataSource = DTModel
         ddType.DisplayMember = "fldPWFWNo"
@@ -296,10 +296,10 @@ Public Class ucWeldingManpower
 
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
 
-        Maria.AddMySqlParameters("parID", globalVariables.DailyRepID)
-        Maria.AddMySqlParameters("parType", globalVariables.reportType)
-        Maria.AddMySqlParameters("parFWPWNo", ddType.Text)
-        Maria.SPADE("SP_SRCDailyReport_DeleteWeldingManpower")
+        Slipknot.addParameter("parID", globalVariables.DailyRepID)
+        Slipknot.addParameter("parType", globalVariables.reportType)
+        Slipknot.addParameter("parFWPWNo", ddType.Text)
+        Slipknot.dbAED("SP_SRCDailyReport_DeleteWeldingManpower")
 
         For rowcounter As Integer = 0 To Me.gvEmpStatus.Rows.Count - 1
 
@@ -321,39 +321,37 @@ Public Class ucWeldingManpower
                 Dim parTrainee As Boolean = gvEmpStatus.Rows(rowcounter).Cells("fldTrainee").Value
                 Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                Maria.AddMySqlParameters("parDRID", parDRID)
-                Maria.AddMySqlParameters("parType", parType)
-                Maria.AddMySqlParameters("parFWPWNo", parFWPWNo)
-                Maria.AddMySqlParameters("parProcName", parProcName)
-                Maria.AddMySqlParameters("parEmployee", parEmployee)
-                Maria.AddMySqlParameters("parQualified", parQualified)
-                Maria.AddMySqlParameters("parTransfer", parTransfer)
-                Maria.AddMySqlParameters("parTrainee", parTrainee)
-                Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                Maria.SPADE("SP_SRCDailyReport_InsertWeldingManpowerEmp")
+                Slipknot.addParameter("parDRID", parDRID)
+                Slipknot.addParameter("parType", parType)
+                Slipknot.addParameter("parFWPWNo", parFWPWNo)
+                Slipknot.addParameter("parProcName", parProcName)
+                Slipknot.addParameter("parEmployee", parEmployee)
+                Slipknot.addParameter("parQualified", parQualified)
+                Slipknot.addParameter("parTransfer", parTransfer)
+                Slipknot.addParameter("parTrainee", parTrainee)
+                Slipknot.addParameter("parAddedBy", parAddedBy)
+                Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingManpowerEmp")
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
-                Maria.Connection.Close()
                 'pbEmp.Visible = True
             End Try
 
 
         Next
         Try
-            Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parType", globalVariables.reportType)
-            Maria.AddMySqlParameters("parFWPWNo", ddType.Text)
-            Maria.AddMySqlParameters("parLineTimePart", tbTimePart.Text)
-            Maria.AddMySqlParameters("parStart", spnHotto.Value)
-            Maria.AddMySqlParameters("parPlanned", spnPlanDT.Value)
-            Maria.AddMySqlParameters("parUnplanned", spnUnplanDT.Value)
-            Maria.AddMySqlParameters("parOPTime", spnOPTime.Value)
-            Maria.AddMySqlParameters("parNoPerson", spnPersons.Value)
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRCDailyReport_InsertWeldingManpower")
+            Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+            Slipknot.addParameter("parType", globalVariables.reportType)
+            Slipknot.addParameter("parFWPWNo", ddType.Text)
+            Slipknot.addParameter("parLineTimePart", tbTimePart.Text)
+            Slipknot.addParameter("parStart", spnHotto.Value)
+            Slipknot.addParameter("parPlanned", spnPlanDT.Value)
+            Slipknot.addParameter("parUnplanned", spnUnplanDT.Value)
+            Slipknot.addParameter("parOPTime", spnOPTime.Value)
+            Slipknot.addParameter("parNoPerson", spnPersons.Value)
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingManpower")
         Catch ex As Exception
             RadMessageBox.Show(ex.Message)
-            Maria.Connection.Close()
             'pbMain.Visible = True
         End Try
 
@@ -363,21 +361,20 @@ Public Class ucWeldingManpower
             For partrowcounter As Integer = 0 To Me.gvPartNames.Rows.Count - 1
 
                 Try
-                    Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                    Maria.AddMySqlParameters("parType", globalVariables.reportType)
-                    Maria.AddMySqlParameters("parPWFWNo", ddType.Text)
-                    Maria.AddMySqlParameters("parPartName", gvPartNames.Columns(partcolcounter).Name)
+                    Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+                    Slipknot.addParameter("parType", globalVariables.reportType)
+                    Slipknot.addParameter("parPWFWNo", ddType.Text)
+                    Slipknot.addParameter("parPartName", gvPartNames.Columns(partcolcounter).Name)
                     If gvPartNames.Rows(partrowcounter).Cells(partcolcounter).Value = Nothing Or IsDBNull(gvPartNames.Rows(partrowcounter).Cells(partcolcounter).Value) Then
-                        Maria.AddMySqlParameters("parQty", 0)
+                        Slipknot.addParameter("parQty", 0)
                     Else
-                        Maria.AddMySqlParameters("parQty", gvPartNames.Rows(partrowcounter).Cells(partcolcounter).Value)
+                        Slipknot.addParameter("parQty", gvPartNames.Rows(partrowcounter).Cells(partcolcounter).Value)
                     End If
-                    Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                    Maria.SPADE("SP_SRCDailyReport_InsertWeldingManpowerGoodQty")
+                    Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                    Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingManpowerGoodQty")
                 Catch ex As Exception
-                RadMessageBox.Show(ex.Message)
-                Maria.Connection.Close()
-                'pbGoodQty.Visible = True
+                    RadMessageBox.Show(ex.Message)
+                    'pbGoodQty.Visible = True
                 End Try
 
 

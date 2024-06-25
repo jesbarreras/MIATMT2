@@ -1,10 +1,10 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.NativeMethods
 Imports Telerik.WinControls.UI
 
 Public Class FrmWeldingUpload
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim dtManpower As New DataTable
     Dim dtGoodQty As New DataTable
     Dim dtGoodQtyTemp As New DataTable
@@ -91,19 +91,19 @@ Public Class FrmWeldingUpload
                 If globalVariables.reportType = "FW" Then
                     If globalVariables.FWGroup = 1 Or globalVariables.FWGroup = 2 Then
 
-                        GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & globalVariables.FWGroup & "")
-                        GetLotNo = Maria.MyQuery("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & globalVariables.FWGroup & "")
+                        GetWeldingNo = Slipknot.dbSelectManual("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & globalVariables.FWGroup & "")
+                        GetLotNo = Slipknot.dbSelectManual("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & globalVariables.FWGroup & "")
 
                     Else
 
-                        GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
-                        GetLotNo = Maria.MyQuery("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                        GetWeldingNo = Slipknot.dbSelectManual("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                        GetLotNo = Slipknot.dbSelectManual("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
 
                     End If
                 Else
 
-                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
-                    GetLotNo = Maria.MyQuery("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                    GetWeldingNo = Slipknot.dbSelectManual("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                    GetLotNo = Slipknot.dbSelectManual("Select distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
 
                 End If
 
@@ -381,7 +381,7 @@ Public Class FrmWeldingUpload
             End While
             ExcelDefect = DefectTemp
         Else
-            Dim DTWip As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldType='" & globalVariables.reportType & "'")
+            Dim DTWip As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldType='" & globalVariables.reportType & "'")
             Dim Pilgrim As New GridViewTextBoxColumn
             Pilgrim.HeaderText = "In Process Defects"
             Pilgrim.FieldName = "In Process Defects"
@@ -494,7 +494,7 @@ Public Class FrmWeldingUpload
         Dim OpenProgress As Decimal = 0
         Dim percent As Decimal = OpenProgress
         '---------- Col Manpower
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingManpowerEmp where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingManpowerEmp where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
         Dim Manpowerint As Integer = 0
         While Manpowerint <= gvDataManpower.Rows.Count - 1
             Dim parDRID As Integer = globalVariables.DailyRepID
@@ -514,16 +514,16 @@ Public Class FrmWeldingUpload
             Dim parTrainee As Boolean = gvDataManpower.Rows(Manpowerint).Cells(5).Value
             Dim parAddedBy As String = globalVariables.currentUser(1)
 
-            Maria.AddMySqlParameters("parDRID", parDRID)
-            Maria.AddMySqlParameters("parType", parType)
-            Maria.AddMySqlParameters("parFWPWNo", parFWPWNo)
-            Maria.AddMySqlParameters("parProcName", parProcName)
-            Maria.AddMySqlParameters("parEmployee", parEmployee)
-            Maria.AddMySqlParameters("parQualified", parQualified)
-            Maria.AddMySqlParameters("parTransfer", parTransfer)
-            Maria.AddMySqlParameters("parTrainee", parTrainee)
-            Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-            Maria.SPADE("SP_SRCDailyReport_InsertWeldingManpowerEmp")
+            Slipknot.addParameter("parDRID", parDRID)
+            Slipknot.addParameter("parType", parType)
+            Slipknot.addParameter("parFWPWNo", parFWPWNo)
+            Slipknot.addParameter("parProcName", parProcName)
+            Slipknot.addParameter("parEmployee", parEmployee)
+            Slipknot.addParameter("parQualified", parQualified)
+            Slipknot.addParameter("parTransfer", parTransfer)
+            Slipknot.addParameter("parTrainee", parTrainee)
+            Slipknot.addParameter("parAddedBy", parAddedBy)
+            Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingManpowerEmp")
 
             Manpowerint = Manpowerint + 1
 
@@ -537,20 +537,20 @@ Public Class FrmWeldingUpload
         End While
 
         '--------------- Col Good Qty
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingManpowerGoodQty where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingManpowerGoodQty where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
         Dim GoodQtyint As Integer = 0
         While GoodQtyint <= gvGQ.Rows.Count - 1
-            Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parType", globalVariables.reportType)
-            Maria.AddMySqlParameters("parPWFWNo", gvGQ.Rows(GoodQtyint).Cells(0).Value.ToString)
-            Maria.AddMySqlParameters("parPartName", gvGQ.Rows(GoodQtyint).Cells(1).Value.ToString)
+            Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+            Slipknot.addParameter("parType", globalVariables.reportType)
+            Slipknot.addParameter("parPWFWNo", gvGQ.Rows(GoodQtyint).Cells(0).Value.ToString)
+            Slipknot.addParameter("parPartName", gvGQ.Rows(GoodQtyint).Cells(1).Value.ToString)
             If gvGQ.Rows(GoodQtyint).Cells(2).Value Is Nothing Or IsDBNull(gvGQ.Rows(GoodQtyint).Cells(2).Value) Then
-                Maria.AddMySqlParameters("parQty", 0)
+                Slipknot.addParameter("parQty", 0)
             Else
-                Maria.AddMySqlParameters("parQty", gvGQ.Rows(GoodQtyint).Cells(2).Value)
+                Slipknot.addParameter("parQty", gvGQ.Rows(GoodQtyint).Cells(2).Value)
             End If
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRCDailyReport_InsertWeldingManpowerGoodQty")
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingManpowerGoodQty")
 
             GoodQtyint = GoodQtyint + 1
 
@@ -565,21 +565,21 @@ Public Class FrmWeldingUpload
 
 
         '--------------- Hourly Prod
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingHourlyProd where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingHourlyProd where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
 
         For rowcounter As Integer = 0 To Me.gvHourly.Rows.Count - 1
 
-            Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parType", globalVariables.reportType)
-            Maria.AddMySqlParameters("parFWPWNo", gvHourly.Rows(rowcounter).Cells(0).Value.ToString)
-            Maria.AddMySqlParameters("parHour", gvHourly.Rows(rowcounter).Cells(1).Value.ToString)
-            Maria.AddMySqlParameters("parPlan", gvHourly.Rows(rowcounter).Cells(2).Value)
-            Maria.AddMySqlParameters("parActual", gvHourly.Rows(rowcounter).Cells(3).Value)
-            Maria.AddMySqlParameters("parDeviation", gvHourly.Rows(rowcounter).Cells(3).Value - gvHourly.Rows(rowcounter).Cells(2).Value)
-            Maria.AddMySqlParameters("parCheckedBy", gvHourly.Rows(rowcounter).Cells(4).Value.ToString)
-            Maria.AddMySqlParameters("parRemarks", gvHourly.Rows(rowcounter).Cells(5).Value.ToString)
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRCDailyReport_InsertWeldingHourlyProd")
+            Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+            Slipknot.addParameter("parType", globalVariables.reportType)
+            Slipknot.addParameter("parFWPWNo", gvHourly.Rows(rowcounter).Cells(0).Value.ToString)
+            Slipknot.addParameter("parHour", gvHourly.Rows(rowcounter).Cells(1).Value.ToString)
+            Slipknot.addParameter("parPlan", gvHourly.Rows(rowcounter).Cells(2).Value)
+            Slipknot.addParameter("parActual", gvHourly.Rows(rowcounter).Cells(3).Value)
+            Slipknot.addParameter("parDeviation", gvHourly.Rows(rowcounter).Cells(3).Value - gvHourly.Rows(rowcounter).Cells(2).Value)
+            Slipknot.addParameter("parCheckedBy", gvHourly.Rows(rowcounter).Cells(4).Value.ToString)
+            Slipknot.addParameter("parRemarks", gvHourly.Rows(rowcounter).Cells(5).Value.ToString)
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingHourlyProd")
 
             Threading.Thread.Sleep(80)
             Dim Bruh As Decimal = 20 / gvHourly.Rows.Count
@@ -591,20 +591,20 @@ Public Class FrmWeldingUpload
 
         '--------------- Defects
         If globalVariables.reportType = "FW" Then
-            Maria.MyQuery("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingDefectsFW where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
+            Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingDefectsFW where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
 
             For rowcounter As Integer = 0 To Me.gvDefect.Rows.Count - 1
 
                 Try
-                    Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                    Maria.AddMySqlParameters("parType", globalVariables.reportType)
-                    Maria.AddMySqlParameters("parDefects", gvDefect.Rows(rowcounter).Cells(0).Value.ToString)
-                    Maria.AddMySqlParameters("parWIP", gvDefect.Rows(rowcounter).Cells(1).Value.ToString)
-                    Maria.AddMySqlParameters("parWIPType", gvDefect.Rows(rowcounter).Cells(2).Value.ToString)
-                    Maria.AddMySqlParameters("parQty", gvDefect.Rows(rowcounter).Cells(3).Value.ToString)
-                    Maria.AddMySqlParameters("parTableNo", 1)
-                    Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                    Maria.SPADE("SP_SRCDailyReport_InsertWeldingDefectsFW")
+                    Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+                    Slipknot.addParameter("parType", globalVariables.reportType)
+                    Slipknot.addParameter("parDefects", gvDefect.Rows(rowcounter).Cells(0).Value.ToString)
+                    Slipknot.addParameter("parWIP", gvDefect.Rows(rowcounter).Cells(1).Value.ToString)
+                    Slipknot.addParameter("parWIPType", gvDefect.Rows(rowcounter).Cells(2).Value.ToString)
+                    Slipknot.addParameter("parQty", gvDefect.Rows(rowcounter).Cells(3).Value.ToString)
+                    Slipknot.addParameter("parTableNo", 1)
+                    Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                    Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingDefectsFW")
                 Catch ex As Exception
                     MessageBox.Show(ex.Message)
                 End Try
@@ -617,20 +617,20 @@ Public Class FrmWeldingUpload
                 BackgroundWorker2.ReportProgress(Convert.ToInt32(percent))
             Next
         Else
-            Maria.MyQuery("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
+            Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingDefectsPW where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
 
             For rowcounter As Integer = 0 To Me.gvDefect.Rows.Count - 1
 
                 For colcounter As Integer = 1 To Me.gvDefect.Columns.Count - 1
                     Try
-                        Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                        Maria.AddMySqlParameters("parType", globalVariables.reportType)
-                        Maria.AddMySqlParameters("parDefects", gvDefect.Rows(rowcounter).Cells(0).Value.ToString)
-                        Maria.AddMySqlParameters("parWIP", gvDefect.Columns(colcounter).FieldName)
-                        Maria.AddMySqlParameters("parQty", gvDefect.Rows(rowcounter).Cells(colcounter).Value)
-                        Maria.AddMySqlParameters("parTableNo", 1)
-                        Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                        Maria.SPADE("SP_SRCDailyReport_InsertWeldingDefectsPW")
+                        Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+                        Slipknot.addParameter("parType", globalVariables.reportType)
+                        Slipknot.addParameter("parDefects", gvDefect.Rows(rowcounter).Cells(0).Value.ToString)
+                        Slipknot.addParameter("parWIP", gvDefect.Columns(colcounter).FieldName)
+                        Slipknot.addParameter("parQty", gvDefect.Rows(rowcounter).Cells(colcounter).Value)
+                        Slipknot.addParameter("parTableNo", 1)
+                        Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                        Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingDefectsPW")
                     Catch ex As Exception
                         MessageBox.Show(ex.Message)
                     End Try
@@ -646,20 +646,20 @@ Public Class FrmWeldingUpload
 
 
         '--------------- Lot No
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingLotNo where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0;Delete from dbMIA.tblDailyReportWeldingLotNo where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
 
         For rowcounter As Integer = 0 To Me.gvLot.Rows.Count - 1
 
-            Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parType", globalVariables.reportType)
-            Maria.AddMySqlParameters("parAssyNo", gvLot.Rows(rowcounter).Cells(0).Value.ToString)
-            Maria.AddMySqlParameters("parTime", gvLot.Rows(rowcounter).Cells(1).Value.ToString)
-            Maria.AddMySqlParameters("parBoxNo", gvLot.Rows(rowcounter).Cells(2).Value.ToString)
-            Maria.AddMySqlParameters("parBoxNo2", gvLot.Rows(rowcounter).Cells(3).Value.ToString)
-            Maria.AddMySqlParameters("parPartName", gvLot.Rows(rowcounter).Cells(4).Value.ToString)
-            Maria.AddMySqlParameters("parLotNo", If(gvLot.Rows(rowcounter).Cells(5).Value Is Nothing, "", gvLot.Rows(rowcounter).Cells(5).Value.ToString))
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRCDailyReport_InsertWeldingLotNo")
+            Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+            Slipknot.addParameter("parType", globalVariables.reportType)
+            Slipknot.addParameter("parAssyNo", gvLot.Rows(rowcounter).Cells(0).Value.ToString)
+            Slipknot.addParameter("parTime", gvLot.Rows(rowcounter).Cells(1).Value.ToString)
+            Slipknot.addParameter("parBoxNo", gvLot.Rows(rowcounter).Cells(2).Value.ToString)
+            Slipknot.addParameter("parBoxNo2", gvLot.Rows(rowcounter).Cells(3).Value.ToString)
+            Slipknot.addParameter("parPartName", gvLot.Rows(rowcounter).Cells(4).Value.ToString)
+            Slipknot.addParameter("parLotNo", If(gvLot.Rows(rowcounter).Cells(5).Value Is Nothing, "", gvLot.Rows(rowcounter).Cells(5).Value.ToString))
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingLotNo")
 
             Threading.Thread.Sleep(80)
             Dim Bruh As Decimal = 20 / gvLot.Rows.Count

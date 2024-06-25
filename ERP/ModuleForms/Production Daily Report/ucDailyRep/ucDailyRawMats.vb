@@ -1,10 +1,10 @@
 ﻿Imports System.ComponentModel
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class ucDailyRawMats
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub ucDailyRawMats_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'ReloadGrid()
         'ReloadPartName()
@@ -45,7 +45,7 @@ Public Class ucDailyRawMats
         gvData.DataSource = Nothing
         gvData.MasterTemplate.Rows.Clear()
         gvData.MasterTemplate.Columns.Clear()
-        Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCRMWIP where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim CheckExist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCRMWIP where fldDRID=" & globalVariables.DailyRepID & "")
 
         If CheckExist.Rows.Count >= 1 Then
             Dim DTCol As New DataTable
@@ -135,7 +135,7 @@ Public Class ucDailyRawMats
                 End If
 
             End While
-            Dim CheckTime As DataTable = Maria.MyQuery("SELECT distinct fldTime FROM tblDailyReportSRCRMWIP where fldDRID=" & globalVariables.DailyRepID & "")
+            Dim CheckTime As DataTable = Slipknot.dbSelectManual("SELECT distinct fldTime FROM tblDailyReportSRCRMWIP where fldDRID=" & globalVariables.DailyRepID & "")
             '------Extra time
             If globalVariables.DailyRepShift = "6AM-2PM(1st Shift)" Or globalVariables.DailyRepShift = "2PM-10PM(2nd Shift)" Or globalVariables.DailyRepShift = "10PM-6AM(3rd Shift)" Then
                 If CheckTime.Rows.Count >= 8 Then
@@ -265,7 +265,7 @@ Public Class ucDailyRawMats
         fldBoxNo.PinPosition = PinnedColumnPosition.Left
         gvData.Columns.Add(fldBoxNo)
 
-        Dim DTAssy As DataTable = Maria.MyQuery("SELECT fldPartName FROM tblDailyReportSRCRawMatsTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLine & "")
+        Dim DTAssy As DataTable = Slipknot.dbSelectManual("SELECT fldPartName FROM tblDailyReportSRCRawMatsTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLine & "")
 
         For Each row As DataRow In DTAssy.Rows
             Dim fldAssyNo As New GridViewTextBoxColumn
@@ -438,14 +438,14 @@ Public Class ucDailyRawMats
         BackgroundWorker1.RunWorkerAsync()
 
         'Try
-        '    Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-        '    Maria.AddMySqlParameters("parPartName", ddItemCode.Text)
-        '    Maria.AddMySqlParameters("parTime", ddTime.Text)
-        '    Maria.AddMySqlParameters("parBoxNo", tbBoxNo.Text)
-        '    Maria.AddMySqlParameters("parLotNo", tbLotNo.Text)
-        '    Maria.AddMySqlParameters("parCavNo", tbCavNo.Text)
-        '    Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-        '    Maria.SPADE("SP_SRCDailyReport_InsertRMWIP")
+        '    slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+        '    slipknot.addParameter("parPartName", ddItemCode.Text)
+        '    slipknot.addParameter("parTime", ddTime.Text)
+        '    slipknot.addParameter("parBoxNo", tbBoxNo.Text)
+        '    slipknot.addParameter("parLotNo", tbLotNo.Text)
+        '    slipknot.addParameter("parCavNo", tbCavNo.Text)
+        '    slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+        '    slipknot.dbAED("SP_SRCDailyReport_InsertRMWIP")
 
         '    ReloadData()
         'Catch ex As Exception
@@ -459,7 +459,9 @@ Public Class ucDailyRawMats
 
         If result = DialogResult.Yes Then
             Dim parID As Integer = gvData.CurrentRow.Cells("fldID").Value
-            Maria.MyQuery("Delete from tblDailyReportSRCRMWIP where fldID=" & parID & "")
+            KillSwitch.deleteDailyReportSRCRMWIP(parID)
+
+            'Maria.MyQuery("Delete from tblDailyReportSRCRMWIP where fldID=" & parID & "")
             ReloadData()
         End If
     End Sub
@@ -479,7 +481,9 @@ Public Class ucDailyRawMats
 
             End If
 
-            Maria.MyQuery("Update tblDailyReportSRCRMWIP set fldBoxNo='" & parBoxNo & "',fldLotNo='" & parLotNo & "',fldCavNo=" & parCavNo & " where fldID=" & parID & "")
+            KillSwitch.updateDailyReportSRCRMWIP(parID, parBoxNo, parLotNo, parCavNo)
+
+            'Maria.MyQuery("Update tblDailyReportSRCRMWIP set fldBoxNo='" & parBoxNo & "',fldLotNo='" & parLotNo & "',fldCavNo=" & parCavNo & " where fldID=" & parID & "")
         Catch ex As Exception
 
         End Try
@@ -487,10 +491,11 @@ Public Class ucDailyRawMats
 
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As DoWorkEventArgs) Handles BackgroundWorker1.DoWork
         Try
-            Maria.MyQuery("DELETE FROM tblDailyReportSRCRMWIP where fldDRID=" & globalVariables.DailyRepID & "")
+            KillSwitch.deleteDailyReportSRCRMWIP(globalVariables.DailyRepID)
+
+            'Maria.MyQuery("DELETE FROM tblDailyReportSRCRMWIP where fldDRID=" & globalVariables.DailyRepID & "")
         Catch ex As Exception
             RadMessageBox.Show(ex.Message)
-            Maria.Connection.Close()
             cbbReload.Enabled = True
             cbbSave.Enabled = True
             cbbTemplate.Enabled = True
@@ -505,17 +510,16 @@ Public Class ucDailyRawMats
             For colcounter As Integer = 2 To Me.gvData.Columns.Count - 1 Step 2
 
                 Try
-                    Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                    Maria.AddMySqlParameters("parTime", parTime)
-                    Maria.AddMySqlParameters("parBoxNo", parBoxNo)
-                    Maria.AddMySqlParameters("parPartName", gvData.Columns(colcounter).FieldName)
-                    Maria.AddMySqlParameters("parLotNo", If(gvData.Rows(rowcounter).Cells(colcounter).Value = Nothing, "", gvData.Rows(rowcounter).Cells(colcounter).Value.ToString))
-                    Maria.AddMySqlParameters("parCavNo", If(gvData.Rows(rowcounter).Cells(colcounter + 1).Value = Nothing, 0, gvData.Rows(rowcounter).Cells(colcounter + 1).Value))
-                    Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                    Maria.SPADE("SP_SRCDailyReport_InsertRMWIP")
+                    Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+                    Slipknot.addParameter("parTime", parTime)
+                    Slipknot.addParameter("parBoxNo", parBoxNo)
+                    Slipknot.addParameter("parPartName", gvData.Columns(colcounter).FieldName)
+                    Slipknot.addParameter("parLotNo", If(gvData.Rows(rowcounter).Cells(colcounter).Value = Nothing, "", gvData.Rows(rowcounter).Cells(colcounter).Value.ToString))
+                    Slipknot.addParameter("parCavNo", If(gvData.Rows(rowcounter).Cells(colcounter + 1).Value = Nothing, 0, gvData.Rows(rowcounter).Cells(colcounter + 1).Value))
+                    Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                    Slipknot.dbAED("SP_SRCDailyReport_InsertRMWIP")
                 Catch ex As Exception
                     RadMessageBox.Show(ex.Message)
-                    Maria.Connection.Close()
                     cbbReload.Enabled = True
                     cbbSave.Enabled = True
                     cbbTemplate.Enabled = True

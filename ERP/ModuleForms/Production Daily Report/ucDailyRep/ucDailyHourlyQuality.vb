@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class ucDailyHourlyQuality
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim rowIndex As Integer
     Private Sub ucDailyHourlyQuality_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GridCol()
@@ -128,7 +128,7 @@ Public Class ucDailyHourlyQuality
 
     Private Sub GetShiftTime()
         gvData.DataSource = Nothing
-        Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim CheckExist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
 
         If CheckExist.Rows.Count >= 1 Then
             gvData.DataSource = CheckExist
@@ -586,7 +586,7 @@ Public Class ucDailyHourlyQuality
         If BackgroundWorker1.IsBusy Then
             MessageBox.Show("Busy")
         Else
-            Maria.MyQuery("Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
+            Slipknot.dbAED_SQL("Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
             cbbSave.Enabled = False
             cbbClear.Enabled = False
             BackgroundWorker1.RunWorkerAsync()
@@ -596,11 +596,10 @@ Public Class ucDailyHourlyQuality
 
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
         Try
-            Maria.MyQuery("Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
+            Slipknot.dbAED_SQL("Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "")
         Catch ex As Exception
 
             RadMessageBox.Show(ex.Message)
-            Maria.Connection.Close()
             cbbSave.Enabled = True
             cbbClear.Enabled = True
             Exit Sub
@@ -625,24 +624,24 @@ Public Class ucDailyHourlyQuality
                 Dim parFinal As Integer = gvData.Rows(rowcounter).Cells("fldFinal").Value
                 Dim parUser As String = globalVariables.currentUser(1)
 
-                Maria.AddMySqlParameters("parDRID", parDRID)
-                Maria.AddMySqlParameters("parTime", parTime)
-                Maria.AddMySqlParameters("parCableG", parCableG)
-                Maria.AddMySqlParameters("parStatorG", parStatorG)
-                Maria.AddMySqlParameters("parFinalProdCheck", parFinalProdCheck)
-                Maria.AddMySqlParameters("parRotator", parRotator)
-                Maria.AddMySqlParameters("parStator", parStator)
-                Maria.AddMySqlParameters("parSubStator", parSubStator)
-                Maria.AddMySqlParameters("parSleeve", parSleeve)
-                Maria.AddMySqlParameters("parBarcode", parBarcode)
-                Maria.AddMySqlParameters("parPlan", parPlan)
-                Maria.AddMySqlParameters("parActual", parActual)
-                Maria.AddMySqlParameters("parDeviation", parDeviation)
-                Maria.AddMySqlParameters("parElectrical", parElectrical)
-                Maria.AddMySqlParameters("parFunction", parFunction)
-                Maria.AddMySqlParameters("parFinal", parFinal)
-                Maria.AddMySqlParameters("parUser", parUser)
-                Maria.SPADE("SP_SRC_InsertHourlyQuality")
+                Slipknot.addParameter("parDRID", parDRID)
+                Slipknot.addParameter("parTime", parTime)
+                Slipknot.addParameter("parCableG", parCableG)
+                Slipknot.addParameter("parStatorG", parStatorG)
+                Slipknot.addParameter("parFinalProdCheck", parFinalProdCheck)
+                Slipknot.addParameter("parRotator", parRotator)
+                Slipknot.addParameter("parStator", parStator)
+                Slipknot.addParameter("parSubStator", parSubStator)
+                Slipknot.addParameter("parSleeve", parSleeve)
+                Slipknot.addParameter("parBarcode", parBarcode)
+                Slipknot.addParameter("parPlan", parPlan)
+                Slipknot.addParameter("parActual", parActual)
+                Slipknot.addParameter("parDeviation", parDeviation)
+                Slipknot.addParameter("parElectrical", parElectrical)
+                Slipknot.addParameter("parFunction", parFunction)
+                Slipknot.addParameter("parFinal", parFinal)
+                Slipknot.addParameter("parUser", parUser)
+                Slipknot.dbAED("SP_SRC_InsertHourlyQuality")
 
                 Threading.Thread.Sleep(60)
                 Dim RowCount As Integer = gvData.Rows.Count
@@ -651,7 +650,6 @@ Public Class ucDailyHourlyQuality
                 BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
-                Maria.Connection.Close()
                 cbbSave.Enabled = True
                 cbbClear.Enabled = True
                 Exit Sub

@@ -1,8 +1,8 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Public Class FrmDailyReportData
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
 
     Private Sub FrmDailyReportData_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'Slipknot.changeTheme(Me)

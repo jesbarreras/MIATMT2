@@ -819,23 +819,23 @@ Public Class frmBase
 
     End Sub
 
-    Private Sub openLongTermForecast()
+    'Private Sub openLongTermForecast()
 
-        If Slipknot.IsFormOpen(FrmLongTermForecast2) Then
-            FrmLongTermForecast2.Focus()
-        Else
-            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModCapacityForecast")
+    '    If Slipknot.IsFormOpen(FrmLongTermForecast2) Then
+    '        FrmLongTermForecast2.Focus()
+    '    Else
+    '        Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModCapacityForecast")
 
-            If check <> "NA" Then
-                FrmLongTermForecast2.MdiParent = Me
-                'FrmCapacityForecast.lePermission.Text = check
-                FrmLongTermForecast2.Show()
-            Else
-                Slapshock.NoAccessToMasterMessage()
-            End If
-        End If
+    '        If check <> "NA" Then
+    '            FrmLongTermForecast2.MdiParent = Me
+    '            'FrmCapacityForecast.lePermission.Text = check
+    '            FrmLongTermForecast2.Show()
+    '        Else
+    '            Slapshock.NoAccessToMasterMessage()
+    '        End If
+    '    End If
 
-    End Sub
+    'End Sub
 
     Private Sub openInvoice()
 
@@ -1120,7 +1120,7 @@ Public Class frmBase
         treeModules.Nodes("nodeBOM").Nodes("nodeBOMProvider").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeBOM").Nodes("nodeCostTable").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeActualGroupAssignment").Image = My.Resources.folder__1___1_
-        treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeLongTermForecast").Image = My.Resources.folder__1___1_
+        'treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeLongTermForecast").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeInvoice").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeBudgetReference").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeProductionPlanning").Image = My.Resources.folder__1___1_
@@ -1334,8 +1334,8 @@ Public Class frmBase
                 openInventoryTransfer()
             Case "nodeCapacityForecast"
                 openCapacityForecast()
-            Case "nodeLongTermForecast"
-                openLongTermForecast()
+            'Case "nodeLongTermForecast"
+                'openLongTermForecast()
             Case "nodeInvoice"
                 openInvoice()
             Case "nodeProdDailyRepSRC"

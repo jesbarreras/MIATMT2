@@ -1,4 +1,4 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Imports System.ComponentModel
@@ -6,7 +6,7 @@ Imports System.Text.RegularExpressions
 
 Public Class FrmEditCustomerStdLeadTime
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
 
     Private id As Int64 = 0
@@ -16,8 +16,8 @@ Public Class FrmEditCustomerStdLeadTime
 
         Slipknot.changeTheme(Me)
 
-        myDB.AddMySqlParameters("id", id)
-        Dim myData As DataTable = myDB.SPSelect("SP_P_GetCustomerStdLeadTimePerID")
+        Slipknot.addParameter("id", id)
+        Dim myData As DataTable = Slipknot.dbSelect("SP_P_GetCustomerStdLeadTimePerID")
 
         If myData.Rows.Count > 0 Then
             Dim DR As DataRow = myData.Rows(0)
@@ -36,14 +36,14 @@ Public Class FrmEditCustomerStdLeadTime
         Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to update record/s?", "Updating Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
         If result = DialogResult.Yes Then
 
-            Me.myDB.AddMySqlParameters("id", id)
-            Me.myDB.AddMySqlParameters("parETDManilaSeaNOD", Me.numETDManilaSea.Value)
-            Me.myDB.AddMySqlParameters("parETDManilaAirNOD", Me.numETDManilaAir.Value)
-            Me.myDB.AddMySqlParameters("parETACustomerSeaNOD", Me.numETACustomerSea.Value)
-            Me.myDB.AddMySqlParameters("parETACustomerAirNOD", Me.numETACustomerAir.Value)
-            Me.myDB.AddMySqlParameters("parEffectivityDate", Me.dtEffectivityDate.Value)
-            Me.myDB.AddMySqlParameters("parAddedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
-            Me.myDB.SPADE("SP_P_UpdateCustomerStdLeadTime")
+            Slipknot.addParameter("id", id)
+            Slipknot.addParameter("parETDManilaSeaNOD", Me.numETDManilaSea.Value)
+            Slipknot.addParameter("parETDManilaAirNOD", Me.numETDManilaAir.Value)
+            Slipknot.addParameter("parETACustomerSeaNOD", Me.numETACustomerSea.Value)
+            Slipknot.addParameter("parETACustomerAirNOD", Me.numETACustomerAir.Value)
+            Slipknot.addParameter("parEffectivityDate", Me.dtEffectivityDate.Value)
+            Slipknot.addParameter("parAddedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
+            Slipknot.dbAED("SP_P_UpdateCustomerStdLeadTime")
             Me.Close()
         End If
 

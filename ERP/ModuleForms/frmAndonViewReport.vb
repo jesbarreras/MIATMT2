@@ -1,4 +1,4 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.Documents
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
@@ -6,7 +6,7 @@ Imports Telerik.Windows.Documents
 Imports Telerik.Windows.Documents.Spreadsheet.FormatProviders.TextBased
 
 Public Class frmAndonViewReport
-    Dim connectionDB As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim connectionDB As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
 
     Private Sub FrmAndonEngineerAction_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Dim andonModelType As DataTable = Slipknot.dbSelect("SP_SelectAndonModelType")

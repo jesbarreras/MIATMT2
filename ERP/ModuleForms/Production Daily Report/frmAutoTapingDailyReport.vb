@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmAutoTapingDailyReport
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub FrmAutoTapingDailyReport_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ddModel.Text = My.Settings.setSRCModel
         spnLine.Value = My.Settings.setSRCLine
@@ -13,7 +13,7 @@ Public Class FrmAutoTapingDailyReport
     End Sub
     Private Sub GetModels()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModel.DataSource = DTModel
         ddModel.DisplayMember = "fldModelName"
@@ -169,13 +169,13 @@ Public Class FrmAutoTapingDailyReport
     Private Sub cbbReport_Click(sender As Object, e As EventArgs) Handles cbbReport.Click
         globalVariables.reportType = "Auto Taping"
         Mio.ReportATDrid = gvData.CurrentRow.Cells("fldID").Value
-        Dim DTNo As DataTable = Maria.MyQuery("Select fldMachNo from tblDailyReportATManpowerTemp where fldModel='" & gvData.CurrentRow.Cells("fldModel").Value.ToString & "' and fldLine=" & gvData.CurrentRow.Cells("fldLineNo").Value & "")
+        Dim DTNo As DataTable = Slipknot.dbSelectManual("Select fldMachNo from tblDailyReportATManpowerTemp where fldModel='" & gvData.CurrentRow.Cells("fldModel").Value.ToString & "' and fldLine=" & gvData.CurrentRow.Cells("fldLineNo").Value & "")
         Mio.ReportATNo1 = DTNo.Rows(0).Item("fldMachNo").ToString
         Mio.ReportATNo2 = DTNo.Rows(1).Item("fldMachNo").ToString
         Mio.ReportATModel = gvData.CurrentRow.Cells("fldModel").Value.ToString
         Mio.ReportATShift = gvData.CurrentRow.Cells("fldShift").Value.ToString
         Mio.ReportATDate = gvData.CurrentRow.Cells("fldDate").Value
-        Dim DTLotNo As DataTable = Maria.MyQuery("SELECT distinct(fldLotGroup) as fldLotGroup FROM dbMIA.tblDailyReportATLotTemp where fldModel='" & gvData.CurrentRow.Cells("fldModel").Value.ToString & "' and fldLine=" & gvData.CurrentRow.Cells("fldLineNo").Value & "")
+        Dim DTLotNo As DataTable = Slipknot.dbSelectManual("SELECT distinct(fldLotGroup) as fldLotGroup FROM dbMIA.tblDailyReportATLotTemp where fldModel='" & gvData.CurrentRow.Cells("fldModel").Value.ToString & "' and fldLine=" & gvData.CurrentRow.Cells("fldLineNo").Value & "")
 
         Try
             Mio.ReportATLot1 = DTLotNo.Rows(0).Item("fldLotGroup").ToString

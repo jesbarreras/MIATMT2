@@ -1,11 +1,11 @@
 ﻿Imports DocumentFormat.OpenXml.Spreadsheet
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.UI
 
 Public Class FrmReworkingData
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim Catherine As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
-    Dim ProdEmp As DataTable = Catherine.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Catherine As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
+    Dim ProdEmp As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
     Private Sub FrmReworkingData_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ReloadCol()
         ReloadGrid()
@@ -92,12 +92,12 @@ Public Class FrmReworkingData
 
             End If
 
-            Maria.AddMySqlParameters("parID", globalVariables.ReworkID)
-            Maria.AddMySqlParameters("parTimeFrom", tpFrom.Value)
-            Maria.AddMySqlParameters("parTimeTo", tpTo.Value)
-            Maria.AddMySqlParameters("parEmpName", ddOpName.Text)
-            Maria.AddMySqlParameters("parStatus", TextStats)
-            Maria.SPADE("SP_SRCDailyReport_InsertReworkManpower")
+            Slipknot.addParameter("parID", globalVariables.ReworkID)
+            Slipknot.addParameter("parTimeFrom", tpFrom.Value)
+            Slipknot.addParameter("parTimeTo", tpTo.Value)
+            Slipknot.addParameter("parEmpName", ddOpName.Text)
+            Slipknot.addParameter("parStatus", TextStats)
+            Slipknot.dbAED("SP_SRCDailyReport_InsertReworkManpower")
             ReloadGrid()
         Catch ex As Exception
             MessageBox.Show(ex.Message)
@@ -106,7 +106,7 @@ Public Class FrmReworkingData
     End Sub
 
     Private Sub ReloadGrid()
-        gvManpower.DataSource = Maria.MyQuery("SELECT *,concat(fldTimeFrom,'-',fldTimeTo) as fldTime FROM dbMIA.tblDailyReportReworkManpower where fldDRID=" & globalVariables.ReworkID & "")
+        gvManpower.DataSource = Slipknot.dbSelectManual("SELECT *,concat(fldTimeFrom,'-',fldTimeTo) as fldTime FROM dbMIA.tblDailyReportReworkManpower where fldDRID=" & globalVariables.ReworkID & "")
     End Sub
 
     Private Sub gvManpower_KeyDown(sender As Object, e As KeyEventArgs) Handles gvManpower.KeyDown
@@ -116,7 +116,7 @@ Public Class FrmReworkingData
             Else
 
                 Try
-                    Maria.MyQuery("Delete From tblDailyReportReworkManpower where fldID=" & gvManpower.CurrentRow.Cells("fldID").Value & "")
+                    Slipknot.dbSelectManual("Delete From tblDailyReportReworkManpower where fldID=" & gvManpower.CurrentRow.Cells("fldID").Value & "")
                     MessageBox.Show("Deleted")
                     ReloadGrid()
                 Catch ex As Exception

@@ -1,15 +1,12 @@
 ﻿Imports System.ComponentModel
-Imports FEAPNS.DataAccess
 
 Public Module LinqSalesInvoice
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
-
     Public Function SelectSalesInvoiceSummary(argDateFrom As Date, argDateTo As Date) As DataTable
 
-        myDB.AddMySqlParameters("parDateFrom", argDateFrom)
-        myDB.AddMySqlParameters("parDateTo", argDateTo)
-        Dim dtSalesInvoiceSummary As DataTable = myDB.SPSelect("SP_P_SelectSalesInvoiceSummaryReport")
+        Slipknot.addParameter("parDateFrom", argDateFrom)
+        Slipknot.addParameter("parDateTo", argDateTo)
+        Dim dtSalesInvoiceSummary As DataTable = Slipknot.dbSelect("SP_P_SelectSalesInvoiceSummaryReport")
 
         Dim minInvoiceNo = (From T0 In dtSalesInvoiceSummary.AsEnumerable Select T0).ToList.Min(Function(x) x.Field(Of Int64)("fldInvoiceNo"))
         Dim maxInvoiceNo = (From T0 In dtSalesInvoiceSummary.AsEnumerable Select T0).ToList.Max(Function(x) x.Field(Of Int64)("fldInvoiceNo"))

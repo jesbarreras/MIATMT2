@@ -3,11 +3,11 @@ Imports System.Globalization
 Imports System.Text.RegularExpressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 Public Class FrmImportActual
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     'Private dtPartNoAnnex As DataTable
     Private dtItemMasterPerCustomer As DataTable
     Private dtModel As DataTable
@@ -57,9 +57,9 @@ Public Class FrmImportActual
         If gvData.Rows.Count > 0 Then
 
             'dtPartNoAnnex = myDB.SPSelect("SP_SelectAllPartyNoHistory")
-            dtItemMasterPerCustomer = myDB.SPSelect("SP_SelectAllItemMasterPerCustomer")
-            dtModel = myDB.SPSelect("SP_SelectAllModel")
-            dtCustomer = myDB.SPSelect("SP_SelectAllCustomers")
+            dtItemMasterPerCustomer = Slipknot.dbSelect("SP_SelectAllItemMasterPerCustomer")
+            dtModel = Slipknot.dbSelect("SP_SelectAllModel")
+            dtCustomer = Slipknot.dbSelect("SP_SelectAllCustomers")
             bwCheck.RunWorkerAsync()
 
         Else

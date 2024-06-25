@@ -119,10 +119,6 @@
     <Reference Include="ClosedXML">
       <HintPath>..\..\..\Jax System\MIA LATEST\ERP\bin\Debug\ClosedXML.dll</HintPath>
     </Reference>
-    <Reference Include="FEAPNS, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\MIA References\ERP\bin\Release\FEAPNS.dll</HintPath>
-    </Reference>
     <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Gma.QrCodeNet.0.4.1.2\lib\net40\Gma.QrCodeNet.Encoding.dll</HintPath>
     </Reference>
@@ -1623,12 +1619,6 @@
     <Compile Include="ModuleForms\frmInvoice.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\frmLongTermForecast2.designer.vb">
-      <DependentUpon>frmLongTermForecast2.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\frmLongTermForecast2.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="ModuleForms\frmLotControlTemplates.designer.vb">
       <DependentUpon>frmLotControlTemplates.vb</DependentUpon>
     </Compile>
@@ -1701,168 +1691,11 @@
     <Compile Include="ModuleForms\Invoice\Report\frmRptSalesInvoiceSummary.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Invoice\Report\frmRptSalesReport.designer.vb">
-      <DependentUpon>frmRptSalesReport.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\Invoice\Report\frmRptSalesReport.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="ModuleForms\Invoice\Report\frmSalesInvoiceReportSelector.designer.vb">
       <DependentUpon>frmSalesInvoiceReportSelector.vb</DependentUpon>
     </Compile>
     <Compile Include="ModuleForms\Invoice\Report\frmSalesInvoiceReportSelector.vb">
       <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\LINQ\Linq-DemandComparison.vb" />
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmBudgetReportSelector.designer.vb">
-      <DependentUpon>frmBudgetReportSelector.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmBudgetReportSelector.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmDemandPOMonitoringSelector.designer.vb">
-      <DependentUpon>frmDemandPOMonitoringSelector.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmDemandPOMonitoringSelector.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmDemandReportSelector.designer.vb">
-      <DependentUpon>frmDemandReportSelector.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmDemandReportSelector.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmLatestDemandReportSelector.designer.vb">
-      <DependentUpon>frmLatestDemandReportSelector.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmLatestDemandReportSelector.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBookDemandComparison.designer.vb">
-      <DependentUpon>frmRptBookDemandComparison.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBookDemandComparison.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBookLatestDemandPerCustomer.designer.vb">
-      <DependentUpon>frmRptBookLatestDemandPerCustomer.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBookLatestDemandPerCustomer.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetAllCustomer.designer.vb">
-      <DependentUpon>frmRptBudgetAllCustomer.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetAllCustomer.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetETDFEAP.designer.vb">
-      <DependentUpon>frmRptBudgetETDFEAP.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetETDFEAP.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetPerCustomer.designer.vb">
-      <DependentUpon>frmRptBudgetPerCustomer.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetPerCustomer.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetPerModel.designer.vb">
-      <DependentUpon>frmRptBudgetPerModel.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetPerModel.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptDemandComparison.designer.vb">
-      <DependentUpon>frmRptDemandComparison.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptDemandComparison.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptDemandComparisonPageView.designer.vb">
-      <DependentUpon>frmRptDemandComparisonPageView.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptDemandComparisonPageView.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptDemandETDFEAP.designer.vb">
-      <DependentUpon>frmRptDemandETDFEAP.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptDemandETDFEAP.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptForecastVsLatestDemand.designer.vb">
-      <DependentUpon>frmRptForecastVsLatestDemand.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptForecastVsLatestDemand.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandCustPageView.designer.vb">
-      <DependentUpon>frmRptLatestDemandCustPageView.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandCustPageView.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandForecast.designer.vb">
-      <DependentUpon>frmRptLatestDemandForecast.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandForecast.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandPerCustomer.designer.vb">
-      <DependentUpon>frmRptLatestDemandPerCustomer.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandPerCustomer.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptPurchaseOrder.designer.vb">
-      <DependentUpon>frmRptPurchaseOrder.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ReportSelector\frmRptPurchaseOrder.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\Template\frmActualUploaderTemplate.designer.vb">
-      <DependentUpon>frmActualUploaderTemplate.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\Template\frmActualUploaderTemplate.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\Template\frmLatestDemandUploaderTemplate.designer.vb">
-      <DependentUpon>frmLatestDemandUploaderTemplate.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\Template\frmLatestDemandUploaderTemplate.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ucActual.designer.vb">
-      <DependentUpon>ucActual.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ucActual.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ucBudget.designer.vb">
-      <DependentUpon>ucBudget.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ucBudget.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ucDemand.designer.vb">
-      <DependentUpon>ucDemand.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ucDemand.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ucLatestDemand.designer.vb">
-      <DependentUpon>ucLatestDemand.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ucLatestDemand.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ucPurchaseOrder.designer.vb">
-      <DependentUpon>ucPurchaseOrder.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\LongTermForecast\ucPurchaseOrder.vb">
-      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ModuleForms\Production Daily Report\Auto Taping\frmATDailyReport.designer.vb">
       <DependentUpon>frmATDailyReport.vb</DependentUpon>
@@ -3270,9 +3103,6 @@
     <EmbeddedResource Include="ModuleForms\frmInvoice.resx">
       <DependentUpon>frmInvoice.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\frmLongTermForecast2.resx">
-      <DependentUpon>frmLongTermForecast2.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\frmLotControlTemplates.resx">
       <DependentUpon>frmLotControlTemplates.vb</DependentUpon>
     </EmbeddedResource>
@@ -3309,86 +3139,8 @@
     <EmbeddedResource Include="ModuleForms\Invoice\Report\frmRptSalesInvoiceSummary.resx">
       <DependentUpon>frmRptSalesInvoiceSummary.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\Invoice\Report\frmRptSalesReport.resx">
-      <DependentUpon>frmRptSalesReport.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Invoice\Report\frmSalesInvoiceReportSelector.resx">
       <DependentUpon>frmSalesInvoiceReportSelector.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmBudgetReportSelector.resx">
-      <DependentUpon>frmBudgetReportSelector.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmDemandPOMonitoringSelector.resx">
-      <DependentUpon>frmDemandPOMonitoringSelector.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmDemandReportSelector.resx">
-      <DependentUpon>frmDemandReportSelector.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmLatestDemandReportSelector.resx">
-      <DependentUpon>frmLatestDemandReportSelector.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBookDemandComparison.resx">
-      <DependentUpon>frmRptBookDemandComparison.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBookLatestDemandPerCustomer.resx">
-      <DependentUpon>frmRptBookLatestDemandPerCustomer.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetAllCustomer.resx">
-      <DependentUpon>frmRptBudgetAllCustomer.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetETDFEAP.resx">
-      <DependentUpon>frmRptBudgetETDFEAP.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetPerCustomer.resx">
-      <DependentUpon>frmRptBudgetPerCustomer.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptBudgetPerModel.resx">
-      <DependentUpon>frmRptBudgetPerModel.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptDemandComparison.resx">
-      <DependentUpon>frmRptDemandComparison.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptDemandComparisonPageView.resx">
-      <DependentUpon>frmRptDemandComparisonPageView.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptDemandETDFEAP.resx">
-      <DependentUpon>frmRptDemandETDFEAP.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptForecastVsLatestDemand.resx">
-      <DependentUpon>frmRptForecastVsLatestDemand.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandCustPageView.resx">
-      <DependentUpon>frmRptLatestDemandCustPageView.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandForecast.resx">
-      <DependentUpon>frmRptLatestDemandForecast.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptLatestDemandPerCustomer.resx">
-      <DependentUpon>frmRptLatestDemandPerCustomer.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ReportSelector\frmRptPurchaseOrder.resx">
-      <DependentUpon>frmRptPurchaseOrder.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\Template\frmActualUploaderTemplate.resx">
-      <DependentUpon>frmActualUploaderTemplate.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\Template\frmLatestDemandUploaderTemplate.resx">
-      <DependentUpon>frmLatestDemandUploaderTemplate.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ucActual.resx">
-      <DependentUpon>ucActual.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ucBudget.resx">
-      <DependentUpon>ucBudget.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ucDemand.resx">
-      <DependentUpon>ucDemand.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ucLatestDemand.resx">
-      <DependentUpon>ucLatestDemand.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\LongTermForecast\ucPurchaseOrder.resx">
-      <DependentUpon>ucPurchaseOrder.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Production Daily Report\Auto Taping\frmATDailyReport.resx">
       <DependentUpon>frmATDailyReport.vb</DependentUpon>

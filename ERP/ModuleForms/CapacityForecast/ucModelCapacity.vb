@@ -1,5 +1,5 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports System.ComponentModel
 Imports System.Linq
 Imports Telerik.WinControls
@@ -11,7 +11,7 @@ Public Class ucModelCapacity
     Private workingDays As Integer
     Private errorMessage As String = String.Empty
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
     Private drLineGroup As DataRow()
     Private tblWorkingDays As DataTable
@@ -35,17 +35,17 @@ Public Class ucModelCapacity
 
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
 
-        Me.dtLineGroup = Me.myDB.SPSelect("SP_P_SelectAllLineGroup")
+        Me.dtLineGroup = Slipknot.dbSelect("SP_P_SelectAllLineGroup")
         Me.drLineGroup = Me.dtLineGroup.Select("fldYear = " & Me.numYear.Value & " AND " &
                                             "fldMonth = " & Me.drpMonth.SelectedIndex + 1 & "")
 
-        Me.tblWorkingDays = Me.myDB.SPSelect("SP_P_SelectWorkingDays")
+        Me.tblWorkingDays = Slipknot.dbSelect("SP_P_SelectWorkingDays")
         Me.workingDays = Me.tblWorkingDays.Select("fldYear = " & Me.numYear.Value & " AND " &
                                                   "fldMonth = " & Me.drpMonth.SelectedIndex + 1 & "")(0).Item("fldWorkingDays")
 
-        Me.myDB.AddMySqlParameters("_year", Me.numYear.Value)
-        Me.myDB.AddMySqlParameters("_month", Me.drpMonth.SelectedIndex + 1)
-        myData = Me.myDB.SPSelect("SP_P_SelectModelCapacityPreview")
+        Slipknot.addParameter("_year", Me.numYear.Value)
+        Slipknot.addParameter("_month", Me.drpMonth.SelectedIndex + 1)
+        myData = Slipknot.dbSelect("SP_P_SelectModelCapacityPreview")
 
     End Sub
 

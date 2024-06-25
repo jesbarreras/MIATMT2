@@ -1,8 +1,8 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Public Class FrmSRCAssyTemplate
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub FrmSRCAssyTemplate_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Slipknot.changeTheme(Me)
         dpDate.Value = DateTime.Now
@@ -14,7 +14,7 @@ Public Class FrmSRCAssyTemplate
     End Sub
     Private Sub GetModels()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModel.DataSource = DTModel
         ddModel.DisplayMember = "fldModelName"
@@ -28,7 +28,7 @@ Public Class FrmSRCAssyTemplate
     End Sub
     Private Sub GetRM()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT fldItemCode,fldPartName FROM tblItemMasterData where fldCategory='RM'")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT fldItemCode,fldPartName FROM tblItemMasterData where fldCategory='RM'")
 
         ddRMList.DataSource = DTModel
         ddRMList.DisplayMember = "fldItemCode"
@@ -40,13 +40,13 @@ Public Class FrmSRCAssyTemplate
 
     End Sub
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
-        Maria.AddMySqlParameters("parCode", ddModel.SelectedValue)
-        Maria.AddMySqlParameters("parDate", dpDate.Value)
-        Maria.AddMySqlParameters("parPartNo", ddRMList.Text)
-        Maria.AddMySqlParameters("parPartName", tbPartName.Text)
-        Maria.AddMySqlParameters("parUser", globalVariables.currentUser(1))
+        Slipknot.addParameter("parCode", ddModel.SelectedValue)
+        Slipknot.addParameter("parDate", dpDate.Value)
+        Slipknot.addParameter("parPartNo", ddRMList.Text)
+        Slipknot.addParameter("parPartName", tbPartName.Text)
+        Slipknot.addParameter("parUser", globalVariables.currentUser(1))
 
-        Maria.SPADE("SP_SRC_InsertSRCAssyTemplate")
+        Slipknot.dbAED("SP_SRC_InsertSRCAssyTemplate")
         RadMessageBox.Show("Process name added")
     End Sub
     Private Sub GridCol()
@@ -107,6 +107,6 @@ Public Class FrmSRCAssyTemplate
     End Sub
 
     Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportSRCAssyTemplate where fldModel='" & ddModel.SelectedValue & "'")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCAssyTemplate where fldModel='" & ddModel.SelectedValue & "'")
     End Sub
 End Class

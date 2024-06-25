@@ -1,12 +1,10 @@
 ﻿Imports System.IO
 Imports ClosedXML.Excel
-Imports FEAPNS.DataAccess
 Imports Org.BouncyCastle.Crypto.Tls
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmProdDailyReportSRC
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim DTExcelManpower, DTExcelHourly, DTExcelSRCAssy, DTExcelDefects, DTExcelLotNo As DataTable
     Private Sub FrmProdDailyReportSRC_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
@@ -81,7 +79,7 @@ Public Class FrmProdDailyReportSRC
 
     Private Sub GetModels()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModel.DataSource = DTModel
         ddModel.DisplayMember = "fldModelName"
@@ -108,22 +106,22 @@ Public Class FrmProdDailyReportSRC
             RadMessageBox.Show("Group is required")
         Else
 
-            Maria.AddMySqlParameters("parModel", ddModel.SelectedValue)
-            Maria.AddMySqlParameters("parDate", dpDate.Value)
-            Maria.AddMySqlParameters("parShift", ddShift.Text)
-            Maria.AddMySqlParameters("parLine", spnLine.Value)
-            Dim checkexist As DataTable = Maria.SPSelect("SP_SelectAssyDailyReport2")
+            Slipknot.addParameter("parModel", ddModel.SelectedValue)
+            Slipknot.addParameter("parDate", dpDate.Value)
+            Slipknot.addParameter("parShift", ddShift.Text)
+            Slipknot.addParameter("parLine", spnLine.Value)
+            Dim checkexist As DataTable = Slipknot.dbSelect("SP_SelectAssyDailyReport2")
 
             If checkexist.Rows.Count >= 1 Then
                 RadMessageBox.Show("Already Added!")
             Else
-                Maria.AddMySqlParameters("parModel", ddModel.SelectedValue)
-                Maria.AddMySqlParameters("parLine", spnLine.Value)
-                Maria.AddMySqlParameters("parDate", dpDate.Value)
-                Maria.AddMySqlParameters("parShift", ddShift.Text)
-                Maria.AddMySqlParameters("parGroup", spnGroup.Value)
-                Maria.AddMySqlParameters("parUser", globalVariables.currentUser(1))
-                Maria.SPADE("SP_SRC_InsertDailyReport")
+                Slipknot.addParameter("parModel", ddModel.SelectedValue)
+                Slipknot.addParameter("parLine", spnLine.Value)
+                Slipknot.addParameter("parDate", dpDate.Value)
+                Slipknot.addParameter("parShift", ddShift.Text)
+                Slipknot.addParameter("parGroup", spnGroup.Value)
+                Slipknot.addParameter("parUser", globalVariables.currentUser(1))
+                Slipknot.dbAED("SP_SRC_InsertDailyReport")
                 RadMessageBox.Show("Data Added!")
                 ReloadGrid()
             End If
@@ -141,8 +139,8 @@ Public Class FrmProdDailyReportSRC
         If result = DialogResult.No Then
         Else
 
-            Maria.AddMySqlParameters("parID", gvData.CurrentRow.Cells("fldID").Value)
-            Maria.SPADE("SP_SRCDailyReportDeleteRecord")
+            Slipknot.addParameter("parID", gvData.CurrentRow.Cells("fldID").Value)
+            Slipknot.dbAED("SP_SRCDailyReportDeleteRecord")
             RadMessageBox.Show("Item Deleted")
             ReloadGrid()
 
@@ -150,7 +148,7 @@ Public Class FrmProdDailyReportSRC
 
     End Sub
     Private Sub ReloadGrid()
-        gvData.DataSource = Maria.MyQuery("SELECT DR.fldID,DR.fldModel as fldCode,ML.fldModelName as fldModel,DR.fldLineNo,DR.fldDate,DR.fldShift,DR.fldGroup FROM tblDailyReportSRC DR join tblModelList ML on DR.fldModel=ML.fldCode order by  DR.fldID desc;")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT DR.fldID,DR.fldModel as fldCode,ML.fldModelName as fldModel,DR.fldLineNo,DR.fldDate,DR.fldShift,DR.fldGroup FROM tblDailyReportSRC DR join tblModelList ML on DR.fldModel=ML.fldCode order by  DR.fldID desc;")
     End Sub
 
     Private Sub cbbDailyReport_Click(sender As Object, e As EventArgs) Handles cbbDailyReport.Click
@@ -232,7 +230,6 @@ Public Class FrmProdDailyReportSRC
 
     End Sub
 
-
     Private Function ExcelManpower() As DataTable
         Dim ManPowerDT As New DataTable
         ManPowerDT.Columns.Add("Assembly Process Name")
@@ -241,9 +238,9 @@ Public Class FrmProdDailyReportSRC
         ManPowerDT.Columns.Add("Transferred")
         ManPowerDT.Columns.Add("TRAINEE")
 
-        Maria.AddMySqlParameters("parCode", globalVariables.ModelCode)
-        Maria.AddMySqlParameters("parLine", globalVariables.ModelLine)
-        For Each row As DataRow In Maria.SPSelect("SP_SRCDailyReport_SelectManpowerTemp2").Rows
+        Slipknot.addParameter("parCode", globalVariables.ModelCode)
+        Slipknot.addParameter("parLine", globalVariables.ModelLine)
+        For Each row As DataRow In Slipknot.dbSelect("SP_SRCDailyReport_SelectManpowerTemp2").Rows
 
             ManPowerDT.Rows.Add(row.Item("fldProcessName").ToString, row.Item("fldEmployee").ToString, False, False, False)
 
@@ -404,7 +401,7 @@ Public Class FrmProdDailyReportSRC
         SRCAssyDT.Columns.Add("Engineering Sample")
 
 
-        For Each row As DataRow In Maria.MyQuery("SELECT * FROM tblDailyReportSRCAssyTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLine & "").Rows
+        For Each row As DataRow In Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCAssyTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLine & "").Rows
 
             SRCAssyDT.Rows.Add(row.Item("fldPartNo").ToString, row.Item("fldPartName").ToString)
 
@@ -451,7 +448,7 @@ Public Class FrmProdDailyReportSRC
         LotNoDT.Columns.Add("Box/Cart No.")
 
         Dim OwOSpace As String = " "
-        For Each row As DataRow In Maria.MyQuery("SELECT fldPartName FROM tblDailyReportSRCRawMatsTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLine & "").Rows
+        For Each row As DataRow In Slipknot.dbSelectManual("SELECT fldPartName FROM tblDailyReportSRCRawMatsTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLine & "").Rows
 
             LotNoDT.Columns.Add(row.Item("fldPartName").ToString)
             LotNoDT.Columns.Add("Cav No" & OwOSpace)

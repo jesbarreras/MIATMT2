@@ -6,6 +6,7 @@ Module globalVariables
     Public ConnString As String = "server=" & My.Settings.setServerHost & ";" & "uid=" & My.Settings.setDBUID & ";" & "pwd=" & My.Settings.setDBPWD & ";" & "Convert Zero Datetime=True;" & "database=" & My.Settings.setDBName & ";"
     Public ConnStringMH As String = "server=192.168.191.252;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbManHour;"
     Public ConnStringLCS As String = "server=192.168.191.252;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbLotProducer;"
+    Public ConnStringEmp As String = "server=192.168.191.252;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbHRMSlive;"
     Public ConnSAP As String = "Server=192.168.191.48;Database=Furukawa_Live2022;User Id=SA;Password=FURUK@w@SQL@dmin"
 
     Public myParamSAP As New List(Of SqlParameter)

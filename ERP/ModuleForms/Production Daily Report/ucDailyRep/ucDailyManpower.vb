@@ -1,12 +1,12 @@
 ﻿Imports System.ComponentModel
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class ucDailyManpower
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim Kurumi As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
-    Dim ProdEmp As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Kurumi As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
+    Dim ProdEmp As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
     Dim rowIndex As Integer
     Private Sub ucDailyManpower_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Slipknot.changeThemeUC(Me)
@@ -65,16 +65,16 @@ Public Class ucDailyManpower
 
     Private Sub ReloadData()
 
-        Dim checkexist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim checkexist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
 
         If checkexist.Rows.Count >= 1 Then
 
             gvData.DataSource = checkexist
 
         Else
-            Maria.AddMySqlParameters("parCode", globalVariables.ModelCode)
-            Maria.AddMySqlParameters("parLine", globalVariables.ModelLine)
-            Dim OwO As DataTable = Maria.SPSelect("SP_SRCDailyReport_SelectManpowerTemp2")
+            Slipknot.addParameter("parCode", globalVariables.ModelCode)
+            Slipknot.addParameter("parLine", globalVariables.ModelLine)
+            Dim OwO As DataTable = Slipknot.dbSelect("SP_SRCDailyReport_SelectManpowerTemp2")
 
             If globalVariables.DailyRepShift = "6AM-2PM(1st Shift)" Then
                 Dim UwU = (From t1 In OwO.AsEnumerable
@@ -117,7 +117,7 @@ Public Class ucDailyManpower
 
                 gvData.DataSource = convertToDatatable(UwU)
             End If
-            'gvData.DataSource = Maria.SPSelect("SP_SRCDailyReport_SelectManpowerTemp")
+            'gvData.DataSource = slipknot.dbSelect("SP_SRCDailyReport_SelectManpowerTemp")
 
         End If
 
@@ -129,9 +129,12 @@ Public Class ucDailyManpower
     End Sub
 
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
-        Dim checkexist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim checkexist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
         If checkexist.Rows.Count >= 1 Then
-            Maria.MyQuery("Delete from tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
+
+            KillSwitch.deleteDailyReportSRCManpower(globalVariables.DailyRepID)
+
+            'Maria.MyQuery("Delete from tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
         End If
         cbbReload.Enabled = False
         cbbSave.Enabled = False
@@ -189,13 +192,15 @@ Public Class ucDailyManpower
     End Sub
 
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
-        Dim checkexistManpower As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim checkexistManpower As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
         If checkexistManpower.Rows.Count >= 1 Then
             Try
-                Maria.MyQuery("Delete from tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
+
+                KillSwitch.deleteDailyReportSRCManpower(globalVariables.DailyRepID)
+
+                'Maria.MyQuery("Delete from tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
-                Maria.Connection.Close()
             End Try
 
         End If
@@ -209,14 +214,14 @@ Public Class ucDailyManpower
                 Dim Trainee As Boolean = gvData.Rows(rowcounter).Cells("fldTrainee").Value
                 Dim CurrUser As String = globalVariables.currentUser(1)
 
-                Maria.AddMySqlParameters("parDRID", DRID)
-                Maria.AddMySqlParameters("parProcName", ProcessName)
-                Maria.AddMySqlParameters("parEmp", Employee)
-                Maria.AddMySqlParameters("parQualified", Qualified)
-                Maria.AddMySqlParameters("parTrans", Transferred)
-                Maria.AddMySqlParameters("parTrain", Trainee)
-                Maria.AddMySqlParameters("parUser", CurrUser)
-                Maria.SPADE("SP_SRC_InsertManpowerData")
+                Slipknot.addParameter("parDRID", DRID)
+                Slipknot.addParameter("parProcName", ProcessName)
+                Slipknot.addParameter("parEmp", Employee)
+                Slipknot.addParameter("parQualified", Qualified)
+                Slipknot.addParameter("parTrans", Transferred)
+                Slipknot.addParameter("parTrain", Trainee)
+                Slipknot.addParameter("parUser", CurrUser)
+                Slipknot.dbAED("SP_SRC_InsertManpowerData")
 
                 Threading.Thread.Sleep(60)
                 Dim RowCount As Integer = gvData.Rows.Count
@@ -225,7 +230,6 @@ Public Class ucDailyManpower
                 BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
-                Maria.Connection.Close()
 
                 cbbReload.Enabled = True
                 cbbSave.Enabled = True
@@ -253,10 +257,10 @@ Public Class ucDailyManpower
         Dim result As Integer = RadMessageBox.Show("Reloading Template will remove all the the data you inputed. Continue?", "Yes or No?", MessageBoxButtons.YesNo)
         If result = DialogResult.Yes Then
 
-            Maria.AddMySqlParameters("parCode", globalVariables.ModelCode)
-            Maria.AddMySqlParameters("parLine", globalVariables.ModelLine)
+            Slipknot.addParameter("parCode", globalVariables.ModelCode)
+            Slipknot.addParameter("parLine", globalVariables.ModelLine)
             gvData.DataSource = Nothing
-            gvData.DataSource = Maria.SPSelect("SP_SRCDailyReport_SelectManpowerTemp2")
+            gvData.DataSource = Slipknot.dbSelect("SP_SRCDailyReport_SelectManpowerTemp2")
         End If
 
     End Sub
@@ -265,9 +269,9 @@ Public Class ucDailyManpower
         Dim result As Integer = RadMessageBox.Show("Reloading Template will remove all the the data you inputed. Continue?", "Yes or No?", MessageBoxButtons.YesNo)
         If result = DialogResult.Yes Then
 
-            Maria.AddMySqlParameters("parCode", globalVariables.ModelCode)
+            Slipknot.addParameter("parCode", globalVariables.ModelCode)
             gvData.DataSource = Nothing
-            gvData.DataSource = Maria.SPSelect("SP_SRCDailyReport_SelectManpowerTemp")
+            gvData.DataSource = Slipknot.dbSelect("SP_SRCDailyReport_SelectManpowerTemp")
         End If
     End Sub
     Public Shared Function convertToDatatable(Of T)(ByVal data As IList(Of T)) As DataTable

@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class ucAssyLineEff
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim rowIndex As Integer
     Private Sub ucAssyLineEff_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GridCol()
@@ -12,7 +12,7 @@ Public Class ucAssyLineEff
     End Sub
 
     Private Sub ReloadGrid()
-        Dim DTCheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportAssyLineEff where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim DTCheckExist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportAssyLineEff where fldDRID=" & globalVariables.DailyRepID & "")
 
         If DTCheckExist.Rows.Count >= 1 Then
 
@@ -89,12 +89,12 @@ Public Class ucAssyLineEff
             ShiftConv = "3rd Shift"
         End If
 
-        Maria.AddMySqlParameters("parModel", globalVariables.AssyDownTimeModel)
-        Maria.AddMySqlParameters("parShift", ShiftConv)
-        Maria.AddMySqlParameters("parDate", globalVariables.AssyDownTimeDate)
-        Maria.AddMySqlParameters("parPlan", 1)
-        Maria.AddMySqlParameters("parType", "ASSY")
-        Dim DTDownTimeCheckPlan As DataTable = Maria.SPSelect("SP_SRCDownTime_SelectByDailyReport")
+        Slipknot.addParameter("parModel", globalVariables.AssyDownTimeModel)
+        Slipknot.addParameter("parShift", ShiftConv)
+        Slipknot.addParameter("parDate", globalVariables.AssyDownTimeDate)
+        Slipknot.addParameter("parPlan", 1)
+        Slipknot.addParameter("parType", "ASSY")
+        Dim DTDownTimeCheckPlan As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectByDailyReport")
         If DTDownTimeCheckPlan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckPlan.Rows(0).Item("TotalDT")) Then
                 spnPlanDT.Value = 0
@@ -106,12 +106,12 @@ Public Class ucAssyLineEff
         End If
 
 
-        Maria.AddMySqlParameters("parModel", globalVariables.AssyDownTimeModel)
-        Maria.AddMySqlParameters("parShift", ShiftConv)
-        Maria.AddMySqlParameters("parDate", globalVariables.AssyDownTimeDate)
-        Maria.AddMySqlParameters("parPlan", 0)
-        Maria.AddMySqlParameters("parType", "ASSY")
-        Dim DTDownTimeCheckUnplan As DataTable = Maria.SPSelect("SP_SRCDownTime_SelectByDailyReport2")
+        Slipknot.addParameter("parModel", globalVariables.AssyDownTimeModel)
+        Slipknot.addParameter("parShift", ShiftConv)
+        Slipknot.addParameter("parDate", globalVariables.AssyDownTimeDate)
+        Slipknot.addParameter("parPlan", 0)
+        Slipknot.addParameter("parType", "ASSY")
+        Dim DTDownTimeCheckUnplan As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectByDailyReport2")
         If DTDownTimeCheckUnplan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckUnplan.Rows(0).Item("TotalDT")) Then
                 spnUnplanDT.Value = 0
@@ -457,8 +457,8 @@ Public Class ucAssyLineEff
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
 
         Try
-            Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.SPADE("SP_SRCDailyReport_DeleteAssyLineEff")
+            Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+            Slipknot.dbAED("SP_SRCDailyReport_DeleteAssyLineEff")
             For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
 
                 Dim parDRID As Integer = globalVariables.DailyRepID
@@ -479,24 +479,24 @@ Public Class ucAssyLineEff
                 Dim parSample As Integer = gvData.Rows(rowcounter).Cells("fldSample").Value
                 Dim parUser As String = globalVariables.currentUser(1)
 
-                Maria.AddMySqlParameters("parDRID", parDRID)
-                Maria.AddMySqlParameters("parTimePartition", parTimePartition)
-                Maria.AddMySqlParameters("parOpTime", parOpTime)
-                Maria.AddMySqlParameters("parHotto", parHotto)
-                Maria.AddMySqlParameters("parPlanDownTime", parPlanDownTime)
-                Maria.AddMySqlParameters("parUnPlanDownTime", parUnPlanDownTime)
-                Maria.AddMySqlParameters("parCycleTime", parCycleTime)
-                Maria.AddMySqlParameters("parCustomer", parCustomer)
-                Maria.AddMySqlParameters("parFGNo", parFGNo)
-                Maria.AddMySqlParameters("parModel", parModel)
-                Maria.AddMySqlParameters("parModelCode", parModelCode)
-                Maria.AddMySqlParameters("parLotNo", parLotNo)
-                Maria.AddMySqlParameters("parGoodQty", parGoodQty)
-                Maria.AddMySqlParameters("parReplacement", parReplacement)
-                Maria.AddMySqlParameters("parAssyScrap", parAssyScrap)
-                Maria.AddMySqlParameters("parSample", parSample)
-                Maria.AddMySqlParameters("parUser", parUser)
-                Maria.SPADE("SP_SRC_InsertAssyLineEff")
+                Slipknot.addParameter("parDRID", parDRID)
+                Slipknot.addParameter("parTimePartition", parTimePartition)
+                Slipknot.addParameter("parOpTime", parOpTime)
+                Slipknot.addParameter("parHotto", parHotto)
+                Slipknot.addParameter("parPlanDownTime", parPlanDownTime)
+                Slipknot.addParameter("parUnPlanDownTime", parUnPlanDownTime)
+                Slipknot.addParameter("parCycleTime", parCycleTime)
+                Slipknot.addParameter("parCustomer", parCustomer)
+                Slipknot.addParameter("parFGNo", parFGNo)
+                Slipknot.addParameter("parModel", parModel)
+                Slipknot.addParameter("parModelCode", parModelCode)
+                Slipknot.addParameter("parLotNo", parLotNo)
+                Slipknot.addParameter("parGoodQty", parGoodQty)
+                Slipknot.addParameter("parReplacement", parReplacement)
+                Slipknot.addParameter("parAssyScrap", parAssyScrap)
+                Slipknot.addParameter("parSample", parSample)
+                Slipknot.addParameter("parUser", parUser)
+                Slipknot.dbAED("SP_SRC_InsertAssyLineEff")
 
                 Threading.Thread.Sleep(60)
                 Dim RowCount As Integer = gvData.Rows.Count
@@ -507,7 +507,6 @@ Public Class ucAssyLineEff
             Next
         Catch ex As Exception
             RadMessageBox.Show(ex.Message)
-            Maria.Connection.Close()
             cbbSave.Enabled = True
             cbbClear.Enabled = True
         End Try

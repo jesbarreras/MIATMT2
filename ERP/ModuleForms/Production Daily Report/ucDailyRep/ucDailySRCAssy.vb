@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class ucDailySRCAssy
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim rowIndex As Integer
     Private Sub cbbTemplate_Click(sender As Object, e As EventArgs) Handles cbbTemplate.Click
         FrmSRCAssyTemplate.ShowDialog(Me)
@@ -77,16 +77,16 @@ Public Class ucDailySRCAssy
     End Sub
 
     Private Sub ReloadTemplate()
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportSRCAssyTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLine & "")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCAssyTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLine & "")
     End Sub
 
     Private Sub ReloadData()
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "")
     End Sub
 
     Private Sub ucDailySRCAssy_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GridCol()
-        Dim checkexist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim checkexist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "")
         If checkexist.Rows.Count >= 1 Then
             ReloadData()
         Else
@@ -98,11 +98,13 @@ Public Class ucDailySRCAssy
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
         Dim result As Integer = RadMessageBox.Show("Are you sure you want to save?", "Yes or No?", MessageBoxButtons.YesNo)
         If result = DialogResult.Yes Then
-            Dim checkexist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "")
+            Dim checkexist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "")
 
             If checkexist.Rows.Count >= 1 Then
 
-                Maria.MyQuery("Delete from tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "")
+                KillSwitch.deleteDailyReportSRCAssy(globalVariables.DailyRepID)
+
+                'Maria.MyQuery("Delete from tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "")
 
             End If
             cbbClear.Enabled = False
@@ -115,11 +117,12 @@ Public Class ucDailySRCAssy
 
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
         Try
-            Maria.MyQuery("Delete from tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "")
+
+            KillSwitch.deleteDailyReportSRCAssy(globalVariables.DailyRepID)
+
+            'Maria.MyQuery("Delete from tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "")
         Catch ex As Exception
             RadMessageBox.Show(ex.Message)
-            Maria.Connection.Close()
-
             cbbClear.Enabled = True
             cbbReload.Enabled = True
             cbbSave.Enabled = True
@@ -127,7 +130,9 @@ Public Class ucDailySRCAssy
             Exit Sub
         End Try
         For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
+
             Try
+
                 Dim parDRID As Integer = globalVariables.DailyRepID
                 Dim parPartNo As String = gvData.Rows(rowcounter).Cells("fldPartNo").Value.ToString
                 Dim parPartName As String = gvData.Rows(rowcounter).Cells("fldPartName").Value.ToString
@@ -138,26 +143,25 @@ Public Class ucDailySRCAssy
                 Dim parEngSample As String = DirectCast(gvData.Rows(rowcounter).Cells("fldEngSample").Value, String)
                 Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                Maria.AddMySqlParameters("parDRID", parDRID)
-                Maria.AddMySqlParameters("parPartNo", parPartNo)
-                Maria.AddMySqlParameters("parPartName", parPartName)
-                Maria.AddMySqlParameters("parLotNo", parLotNo)
-                Maria.AddMySqlParameters("parScrapQty", parScrapQty)
-                Maria.AddMySqlParameters("parPurgeQty", parPurgeQty)
-                Maria.AddMySqlParameters("parQASample", parQASample)
-                Maria.AddMySqlParameters("parEngSample", parEngSample)
-                Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                Maria.SPADE("SP_SRC_InsertSRCAssy")
+                Slipknot.addParameter("parDRID", parDRID)
+                Slipknot.addParameter("parPartNo", parPartNo)
+                Slipknot.addParameter("parPartName", parPartName)
+                Slipknot.addParameter("parLotNo", parLotNo)
+                Slipknot.addParameter("parScrapQty", parScrapQty)
+                Slipknot.addParameter("parPurgeQty", parPurgeQty)
+                Slipknot.addParameter("parQASample", parQASample)
+                Slipknot.addParameter("parEngSample", parEngSample)
+                Slipknot.addParameter("parAddedBy", parAddedBy)
+                Slipknot.dbAED("SP_SRC_InsertSRCAssy")
 
                 Threading.Thread.Sleep(60)
                 Dim RowCount As Integer = gvData.Rows.Count
                 rowIndex = rowcounter
                 Dim percent As Double = (rowcounter / RowCount * 100)
                 BackgroundWorker1.ReportProgress(Convert.ToInt32(percent))
+
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message)
-                Maria.Connection.Close()
-
                 cbbClear.Enabled = True
                 cbbReload.Enabled = True
                 cbbSave.Enabled = True
@@ -166,6 +170,7 @@ Public Class ucDailySRCAssy
             End Try
 
         Next
+
     End Sub
 
     Private Sub BackgroundWorker1_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles BackgroundWorker1.ProgressChanged

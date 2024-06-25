@@ -1,10 +1,10 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 
 Public Class FrmViewInvoiceItem
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtInvoiceItem As DataTable = Nothing
 
     Private Property InvoiceID As Int64 = 0
@@ -27,8 +27,8 @@ Public Class FrmViewInvoiceItem
 
                     Dim id As Int64 = gvData.CurrentRow.Cells("fldID").Value
 
-                    myDB.AddMySqlParameters("IDArray", id)
-                    myDB.SPADE("SP_P_DeleteActual")
+                    Slipknot.addParameter("IDArray", id)
+                    Slipknot.dbAED("SP_P_DeleteActual")
 
                     gvData.DataSource = TblInvoiceItem()
 
@@ -40,8 +40,8 @@ Public Class FrmViewInvoiceItem
 
     Private Function TblInvoiceItem() As DataTable
 
-        myDB.AddMySqlParameters("parInvoiceID", InvoiceID)
-        Return myDB.SPSelect("SP_P_SelectInvoiceItemByInvID")
+        Slipknot.addParameter("parInvoiceID", InvoiceID)
+        Return Slipknot.dbSelect("SP_P_SelectInvoiceItemByInvID")
 
     End Function
 

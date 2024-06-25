@@ -1,9 +1,9 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 Public Class FrmHistoryBudget
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtBudgetHistory As DataTable
     Private id As Integer = 0
 
@@ -11,8 +11,8 @@ Public Class FrmHistoryBudget
         Slipknot.changeTheme(Me)
         Me.SetUpColumns(Me.gvData)
 
-        myDB.AddMySqlParameters("id", id)
-        dtBudgetHistory = Me.myDB.SPSelect("SP_P_GetBudgetHistoryPerItem")
+        Slipknot.addParameter("id", id)
+        dtBudgetHistory = Slipknot.dbSelect("SP_P_GetBudgetHistoryPerItem")
 
         gvData.DataSource = dtBudgetHistory
         gvData.BestFitColumns()

@@ -64,7 +64,6 @@ Partial Class FrmWeldingPlan
         '
         'ddShift
         '
-        Me.ddShift.DropDownAnimationEnabled = True
         Me.ddShift.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem1.Text = "1st Shift"
         RadListDataItem2.Text = "2nd Shift"
@@ -98,7 +97,7 @@ Partial Class FrmWeldingPlan
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 43)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(501, 82)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(501, 57)
         Me.RadCommandBar1.TabIndex = 19
         Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
@@ -148,7 +147,7 @@ Partial Class FrmWeldingPlan
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 125)
+        Me.gvData.Location = New System.Drawing.Point(0, 100)
         '
         '
         '
@@ -160,7 +159,7 @@ Partial Class FrmWeldingPlan
         Me.gvData.MasterTemplate.EnableSorting = False
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(501, 372)
+        Me.gvData.Size = New System.Drawing.Size(501, 395)
         Me.gvData.TabIndex = 20
         Me.gvData.ThemeName = "CrystalDark"
         '
@@ -168,7 +167,7 @@ Partial Class FrmWeldingPlan
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(501, 497)
+        Me.ClientSize = New System.Drawing.Size(501, 495)
         Me.Controls.Add(Me.gvData)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.panelMore)

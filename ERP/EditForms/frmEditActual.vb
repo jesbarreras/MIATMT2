@@ -1,4 +1,4 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Imports System.ComponentModel
@@ -6,7 +6,7 @@ Imports System.Text.RegularExpressions
 
 Public Class FrmEditActual
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
     Private id As Integer = 0
 
@@ -18,8 +18,8 @@ Public Class FrmEditActual
 
         Slipknot.changeTheme(Me)
 
-        myDB.AddMySqlParameters("id", id)
-        Dim myData As DataTable = myDB.SPSelect("SP_P_GetActualPerID")
+        Slipknot.addParameter("id", id)
+        Dim myData As DataTable = Slipknot.dbSelect("SP_P_GetActualPerID")
 
         If myData.Rows.Count > 0 Then
             Dim DR As DataRow = myData.Rows(0)
@@ -52,12 +52,12 @@ Public Class FrmEditActual
 
             Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to update record/s?", "Updating Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
             If result = DialogResult.Yes Then
-                Me.myDB.AddMySqlParameters("parID", Me.id)
-                Me.myDB.AddMySqlParameters("parUnitPrice", numUnitPrice.Value)
-                Me.myDB.AddMySqlParameters("parCurrency", ddCurrency.Text)
-                Me.myDB.AddMySqlParameters("parQuantity", numQuantity.Value)
-                Me.myDB.AddMySqlParameters("parAddedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
-                Me.myDB.SPADE("SP_P_UpdateActual")
+                Slipknot.addParameter("parID", Me.id)
+                Slipknot.addParameter("parUnitPrice", numUnitPrice.Value)
+                Slipknot.addParameter("parCurrency", ddCurrency.Text)
+                Slipknot.addParameter("parQuantity", numQuantity.Value)
+                Slipknot.addParameter("parAddedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
+                Slipknot.dbAED("SP_P_UpdateActual")
                 Me.Close()
 
             End If

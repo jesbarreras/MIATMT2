@@ -3,21 +3,21 @@ Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmWeldingTemplates
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim Kurumi As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Kurumi As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
 
-    Dim Emp As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmp As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmp2 As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmp3 As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmpD As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmpN As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim Emp As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp2 As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp3 As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmpD As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmpN As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
 
-    Dim ProdEmpGV As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmp2GV As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmp3GV As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmpDGV As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmpNGV As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmpGV As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp2GV As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp3GV As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmpDGV As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmpNGV As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
     Private Sub FrmWeldingTemplates_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
@@ -31,7 +31,7 @@ Public Class FrmWeldingTemplates
     End Sub
     Private Sub GetModels()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModel.DataSource = DTModel
         ddModel.DisplayMember = "fldModelName"
@@ -45,7 +45,7 @@ Public Class FrmWeldingTemplates
     End Sub
     Private Sub GetModelsMP()
 
-        Dim DTModelMP As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModelMP As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModelMP.DataSource = DTModelMP
         ddModelMP.DisplayMember = "fldModelName"
@@ -105,7 +105,7 @@ Public Class FrmWeldingTemplates
 
     Private Sub GetPartNames()
 
-        Dim DTPartNames As DataTable = Maria.MyQuery("SELECT concat(fldItemCode,' ',fldPartName) as fldItemCode FROM tblItemMasterData where fldCategory='WP'")
+        Dim DTPartNames As DataTable = Slipknot.dbSelectManual("SELECT concat(fldItemCode,' ',fldPartName) as fldItemCode FROM tblItemMasterData where fldCategory='WP'")
 
         ddPart.DataSource = DTPartNames
         ddPart.DisplayMember = "fldItemCode"
@@ -173,13 +173,13 @@ Public Class FrmWeldingTemplates
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
         Try
-            Maria.AddMySqlParameters("parType", ddType.Text)
-            Maria.AddMySqlParameters("parAssyNo", tbNo.Text)
-            Maria.AddMySqlParameters("parModel", ddModel.Text)
-            Maria.AddMySqlParameters("parPartName", ddPart.Text)
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.AddMySqlParameters("parGroup", ddGroup.Text)
-            Maria.SPADE("SP_SRCDailyReport_InsertWeldingTemplate")
+            Slipknot.addParameter("parType", ddType.Text)
+            Slipknot.addParameter("parAssyNo", tbNo.Text)
+            Slipknot.addParameter("parModel", ddModel.Text)
+            Slipknot.addParameter("parPartName", ddPart.Text)
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.addParameter("parGroup", ddGroup.Text)
+            Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingTemplate")
             MessageBox.Show("Successfuly Added!")
         Catch ex As Exception
             MessageBox.Show(ex.Message)
@@ -188,7 +188,7 @@ Public Class FrmWeldingTemplates
 
     Private Sub ReloadData()
 
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate order by fldID desc")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplate order by fldID desc")
 
     End Sub
 
@@ -198,25 +198,25 @@ Public Class FrmWeldingTemplates
 
     Private Sub cbbAddMP_Click(sender As Object, e As EventArgs) Handles cbbAddMP.Click
 
-        Maria.AddMySqlParameters("parModel", ddModelMP.Text)
-        Maria.AddMySqlParameters("parType", ddTypeMP.Text)
-        Maria.AddMySqlParameters("parWeldNo", ddWeldNoMP.Text)
-        Maria.AddMySqlParameters("parDate", dpDateMP.Value)
-        Maria.AddMySqlParameters("parProc", tbProcNameMP.Text)
-        Maria.AddMySqlParameters("parEmp1st", dd1stMP.Text)
-        Maria.AddMySqlParameters("parEmp2nd", dd2ndMP.Text)
-        Maria.AddMySqlParameters("parEmp3rd", dd3rdMP.Text)
-        Maria.AddMySqlParameters("parEmpDay", ddDayMP.Text)
-        Maria.AddMySqlParameters("parEmpNight", ddNightMP.Text)
-        Maria.AddMySqlParameters("parUser", globalVariables.currentUser(1))
-        Maria.AddMySqlParameters("parGroup", ddGroupMP.Text)
-        Maria.SPADE("SP_SRCDailyReport_InsertWeldingManpowerTemp")
+        Slipknot.addParameter("parModel", ddModelMP.Text)
+        Slipknot.addParameter("parType", ddTypeMP.Text)
+        Slipknot.addParameter("parWeldNo", ddWeldNoMP.Text)
+        Slipknot.addParameter("parDate", dpDateMP.Value)
+        Slipknot.addParameter("parProc", tbProcNameMP.Text)
+        Slipknot.addParameter("parEmp1st", dd1stMP.Text)
+        Slipknot.addParameter("parEmp2nd", dd2ndMP.Text)
+        Slipknot.addParameter("parEmp3rd", dd3rdMP.Text)
+        Slipknot.addParameter("parEmpDay", ddDayMP.Text)
+        Slipknot.addParameter("parEmpNight", ddNightMP.Text)
+        Slipknot.addParameter("parUser", globalVariables.currentUser(1))
+        Slipknot.addParameter("parGroup", ddGroupMP.Text)
+        Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingManpowerTemp")
         CheckFields()
     End Sub
 
     Private Sub GetMPData(parModel As String, parType As String, parNo As String)
 
-        gvManpower.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingManpowerTemp where fldModel='" & parModel & "' and fldType='" & parType & "' and fldWeldNo='" & parNo & "'")
+        gvManpower.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingManpowerTemp where fldModel='" & parModel & "' and fldType='" & parType & "' and fldWeldNo='" & parNo & "'")
 
     End Sub
 
@@ -313,7 +313,7 @@ Public Class FrmWeldingTemplates
 
     Private Sub ddTypeMP_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddTypeMP.SelectedIndexChanged
 
-        Dim getWeldNo As DataTable = Maria.MyQuery("Select distinct fldWeldNo FROM dbMIA.tblDailyReportWeldingManpowerTemp where fldModel='" & ddModelMP.Text & "' and fldType='" & ddTypeMP.Text & "'")
+        Dim getWeldNo As DataTable = Slipknot.dbSelectManual("Select distinct fldWeldNo FROM dbMIA.tblDailyReportWeldingManpowerTemp where fldModel='" & ddModelMP.Text & "' and fldType='" & ddTypeMP.Text & "'")
 
         ddWeldNoMP.DataSource = getWeldNo
         ddWeldNoMP.DisplayMember = "fldWeldNo"

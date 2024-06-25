@@ -3,12 +3,12 @@ Imports System.Globalization
 Imports System.Text.RegularExpressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 
 Public Class FrmCopyToModelGroup
 
-    Private myDB As New Db(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New Db(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtModelGroup As DataTable
     Private dtLines As DataTable
     Private dtModel As DataTable
@@ -34,7 +34,7 @@ Public Class FrmCopyToModelGroup
         If Not (Me.numYearFrom.Value = Me.numYearTo.Value AndAlso
             Me.drpMonthFrom.Text = Me.drpMonthTo.Text) Then
 
-            Me.dtModelGroup = Me.myDB.SPSelect("SP_P_SelectAllModelGroup")
+            Me.dtModelGroup = Slipknot.dbSelect("SP_P_SelectAllModelGroup")
             Dim modelGroupRows As DataRow() = Me.dtModelGroup.Select("fldYear = " & Me.numYearFrom.Value & " AND " &
                                                                  "fldMonth = " & Me.drpMonthFrom.SelectedIndex + 1)
 
@@ -59,9 +59,9 @@ Public Class FrmCopyToModelGroup
     End Sub
 
     Private Sub cbbStartImport_Click(sender As Object, e As EventArgs) Handles cbbStartImport.Click
-        Me.dtLines = Me.myDB.SPSelect("SP_SelectAllLines")
-        Me.dtModel = Me.myDB.SPSelect("SP_SelectAllModel")
-        Me.dtCustomer = Me.myDB.SPSelect("SP_SelectAllCustomers")
+        Me.dtLines = Slipknot.dbSelect("SP_SelectAllLines")
+        Me.dtModel = Slipknot.dbSelect("SP_SelectAllModel")
+        Me.dtCustomer = Slipknot.dbSelect("SP_SelectAllCustomers")
         bwUpload.RunWorkerAsync()
     End Sub
 

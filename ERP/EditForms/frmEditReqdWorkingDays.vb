@@ -1,11 +1,11 @@
 ﻿Imports System.Text.RegularExpressions
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmEditReqdWorkingDays
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
     Private lineGroupID As Integer
 
@@ -20,8 +20,8 @@ Public Class FrmEditReqdWorkingDays
 
         Me.LoadLineCode(Me.drpLineCode)
 
-        myDB.AddMySqlParameters("id", lineGroupID)
-        Dim myData As DataTable = myDB.SPSelect("SP_P_GetLineGroupPerID")
+        Slipknot.addParameter("id", lineGroupID)
+        Dim myData As DataTable = Slipknot.dbSelect("SP_P_GetLineGroupPerID")
 
         txtID.Text = lineGroupID
         If myData.Rows.Count > 0 Then
@@ -40,17 +40,17 @@ Public Class FrmEditReqdWorkingDays
 
         Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to update record/s?", "Updating Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
         If result = DialogResult.Yes Then
-            Me.myDB.AddMySqlParameters("id", Me.txtID.Text)
-            Me.myDB.AddMySqlParameters("reqdWorkingDays", Me.numReqWDays.Value)
-            Me.myDB.AddMySqlParameters("remarks", Regex.Replace(Trim(Me.txtRemarks.Text), "\s+", " "))
-            Me.myDB.SPADE("SP_P_UpdateReqdWorkingDays")
+            Slipknot.addParameter("id", Me.txtID.Text)
+            Slipknot.addParameter("reqdWorkingDays", Me.numReqWDays.Value)
+            Slipknot.addParameter("remarks", Regex.Replace(Trim(Me.txtRemarks.Text), "\s+", " "))
+            Slipknot.dbAED("SP_P_UpdateReqdWorkingDays")
             Me.Close()
         End If
 
     End Sub
 
     Private Sub LoadLineCode(drpLineCode As RadDropDownList)
-        drpLineCode.DataSource = Me.myDB.SPSelect("SP_P_SelectAllLineGroupSharingGrpd")
+        drpLineCode.DataSource = Slipknot.dbSelect("SP_P_SelectAllLineGroupSharingGrpd")
         drpLineCode.ValueMember = "fldSharingCode"
         drpLineCode.DisplayMember = "fldSharingCode"
     End Sub

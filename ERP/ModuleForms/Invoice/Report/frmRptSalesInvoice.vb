@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 
 Public Class FrmRptSalesInvoice
 
-    Private dbMIA As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private dbMIA As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
 
     Private Property InvoiceID As Int64
 
@@ -18,16 +18,18 @@ Public Class FrmRptSalesInvoice
 
         Me.rvSalesInvoice.ReportSource = Nothing
 
-        Dim report As New Report(ReportServer.reportServerURI, ReportServer.reportServerUser, ReportServer.reportServerPwd, 10000)
-        Me.rvSalesInvoice.ReportEngineConnection = report.Connection
-        report.AddReportParameters("parID", Me.InvoiceID)
-        If SetInvoiceClassification(Me.InvoiceID) = "EXPORT" Then
-            Me.rvSalesInvoice.ReportSource = report.GenerateReport("MIA/rptSalesInvoice")
-        ElseIf SetInvoiceClassification(Me.InvoiceID) = "LOCAL" Then
-            Me.rvSalesInvoice.ReportSource = report.GenerateReport("MIA/rptBookInvoiceLocal")
-        Else
-            RadMessageBox.Show(Me, "No Invoice Classification", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-        End If
+        'Dim report As New Report(ReportServer.reportServerURI, ReportServer.reportServerUser, ReportServer.reportServerPwd, 10000)
+        'Me.rvSalesInvoice.ReportEngineConnection = report.Connection
+
+
+        'report.AddReportParameters("parID", Me.InvoiceID)
+        'If SetInvoiceClassification(Me.InvoiceID) = "EXPORT" Then
+        '    Me.rvSalesInvoice.ReportSource = report.GenerateReport("MIA/rptSalesInvoice")
+        'ElseIf SetInvoiceClassification(Me.InvoiceID) = "LOCAL" Then
+        '    Me.rvSalesInvoice.ReportSource = report.GenerateReport("MIA/rptBookInvoiceLocal")
+        'Else
+        '    RadMessageBox.Show(Me, "No Invoice Classification", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+        'End If
 
         ' ---------- End Report Server Connection ----------
 
@@ -39,9 +41,9 @@ Public Class FrmRptSalesInvoice
 
     Private Function SetInvoiceClassification(invoiceID As Int64) As String
 
-        dbMIA.AddMySqlParameters("parInvoiceID", invoiceID)
-        dbMIA.AddMySqlParameters("parClassification", String.Empty)
-        Return dbMIA.SPOutput("SP_P_GetInvoiceClassificationByID", "parClassification")("parClassification").ToString
+        Slipknot.addParameter("parInvoiceID", invoiceID)
+        Slipknot.addParameter("parClassification", String.Empty)
+        Return Slipknot.SPOutput_MIA("SP_P_GetInvoiceClassificationByID", "parClassification")("parClassification").ToString
 
     End Function
 

@@ -1,9 +1,9 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 Public Class FrmHistoryDemand
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtDemandHistory As DataTable
     Private id As Integer = 0
 
@@ -11,8 +11,8 @@ Public Class FrmHistoryDemand
         Slipknot.changeTheme(Me)
         Me.SetUpColumns(Me.gvData)
 
-        myDB.AddMySqlParameters("id", id)
-        dtDemandHistory = Me.myDB.SPSelect("SP_P_GetDemandHistoryPerItem")
+        Slipknot.addParameter("id", id)
+        dtDemandHistory = Slipknot.dbSelect("SP_P_GetDemandHistoryPerItem")
 
         gvData.DataSource = dtDemandHistory
         gvData.BestFitColumns()

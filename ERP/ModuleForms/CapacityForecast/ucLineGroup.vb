@@ -1,5 +1,5 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports System.ComponentModel
 Imports Telerik.WinControls.Data
@@ -8,7 +8,7 @@ Imports Telerik.WinControls.UI.Export
 
 Public Class ucLineGroup
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
 
     Private Sub ucLineGroup_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -26,7 +26,7 @@ Public Class ucLineGroup
     End Sub
 
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
-        myData = Me.myDB.SPSelect("SP_P_SelectAllLineGroup")
+        myData = Slipknot.dbSelect("SP_P_SelectAllLineGroup")
     End Sub
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
@@ -86,12 +86,12 @@ Public Class ucLineGroup
 
             Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to save record/s?", "Saving Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
             If result = DialogResult.Yes Then
-                Me.myDB.AddMySqlParameters("_year", year)
-                Me.myDB.AddMySqlParameters("_month", month)
-                Me.myDB.AddMySqlParameters("lineSharingCode", lineSharingCode)
-                Me.myDB.AddMySqlParameters("actualGroup", actualGroup)
-                Me.myDB.AddMySqlParameters("addedBy", currentUser.Item("fldUsername"))
-                Me.myDB.SPADE("SP_P_InsertLineGroup")
+                Slipknot.addParameter("_year", year)
+                Slipknot.addParameter("_month", month)
+                Slipknot.addParameter("lineSharingCode", lineSharingCode)
+                Slipknot.addParameter("actualGroup", actualGroup)
+                Slipknot.addParameter("addedBy", currentUser.Item("fldUsername"))
+                Slipknot.dbAED("SP_P_InsertLineGroup")
 
                 RadMessageBox.Show(Me, "Line Group successfully added.", "Success", MessageBoxButtons.OK, RadMessageIcon.Info)
             End If
@@ -191,7 +191,7 @@ Public Class ucLineGroup
     End Sub
 
     Private Sub LoadLineCode(drpLineCode As RadDropDownList)
-        drpLineCode.DataSource = Me.myDB.SPSelect("SP_P_SelectAllLineGroupSharingGrpd")
+        drpLineCode.DataSource = Slipknot.dbSelect("SP_P_SelectAllLineGroupSharingGrpd")
         drpLineCode.ValueMember = "fldSharingCode"
         drpLineCode.DisplayMember = "fldSharingCode"
     End Sub

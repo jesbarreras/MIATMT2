@@ -3,9 +3,15 @@ Imports System.Data
 Imports Telerik.Reporting
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+
 Public Class FrmReport
     Private uriReportSource = New Telerik.Reporting.UriReportSource
+
+    Private parDateFrom As Date
+    Private parDateTo As Date
+
+    Private year As Integer
+    Private month As Integer
 
     Private Sub FrmReport_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
@@ -514,9 +520,52 @@ Public Class FrmReport
 
                     ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
-                Case "PCB"
+                Case "INVOICE"
 
+                    Me.ReportViewer1.RefreshReport()
+                    Me.ReportViewer1.ClearHistory()
 
+                    Slipknot.addReportParameter("parID", publicText)
+
+                    If SetInvoiceClassification(publicText) = "EXPORT" Then
+                        uriReportSource.Uri = "MIA/rptSalesInvoice"
+                    ElseIf SetInvoiceClassification(publicText) = "LOCAL" Then
+                        uriReportSource.Uri = "MIA/rptBookInvoiceLocal"
+                    Else
+                        RadMessageBox.Show(Me, "No Invoice Classification", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                    End If
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+                Case "INVOICE-SUMMARY"
+
+                    Me.ReportViewer1.RefreshReport()
+                    Me.ReportViewer1.ClearHistory()
+
+                    Slipknot.addReportParameter("parDateFrom", Me.parDateFrom)
+                    Slipknot.addReportParameter("parDateTo", Me.parDateTo)
+
+                    uriReportSource.Uri = "MIA/rptSalesInvoiceSummary"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+                Case "SALES-REPORT"
+
+                    Slipknot.addReportParameter("parYear", globalVariables.SalesReportYear)
+                    Slipknot.addReportParameter("parMonth", globalVariables.SalesReportMonth)
+                    Slipknot.addReportParameter("parCustomerCode", globalVariables.SalesReportCustCode)
+                    Slipknot.addReportParameter("parCustomerName", globalVariables.SalesReportCustName)
+                    uriReportSource.Uri = "MIA/rptSalesReportPerCustomer"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+                Case "CAPACITY-TEST"
+
+                    Slipknot.addReportParameter("parYear", Me.year)
+                    Slipknot.addReportParameter("parMonth", Me.month)
+                    uriReportSource.Uri = "MIA/rptModelCapacityTest3"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
             End Select
 
@@ -582,6 +631,30 @@ Public Class FrmReport
         Return ReturnVal
 
     End Function
+
+    Private Function SetInvoiceClassification(invoiceID As String) As String
+
+        Slipknot.addParameter("parInvoiceID", invoiceID)
+        Slipknot.addParameter("parClassification", String.Empty)
+        Return Slipknot.SPOutput_MIA("SP_P_GetInvoiceClassificationByID", "parClassification")("parClassification").ToString
+
+    End Function
+
+    Public Overloads Sub Show(argDateFrom As Date, argDateTo As Date)
+
+        Me.parDateFrom = argDateFrom
+        Me.parDateTo = argDateTo
+        Me.Show()
+
+    End Sub
+
+    Public Overloads Sub Show(year As Integer, month As Integer)
+
+        Me.year = year
+        Me.month = month
+        Me.Show()
+
+    End Sub
 
 End Class
 

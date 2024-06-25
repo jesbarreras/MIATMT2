@@ -1,11 +1,11 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmSRCAssyUpload
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim Kurumi As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
-    Dim ProdEmp As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Kurumi As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
+    Dim ProdEmp As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
 
     Dim CurrentProg As String = ""
 
@@ -524,7 +524,7 @@ Public Class FrmSRCAssyUpload
         fldBoxNo.PinPosition = PinnedColumnPosition.Left
         gvDataLotNo.Columns.Add(fldBoxNo)
 
-        Dim DTAssy As DataTable = Maria.MyQuery("SELECT fldPartName FROM tblDailyReportSRCRawMatsTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLine & "")
+        Dim DTAssy As DataTable = Slipknot.dbSelectManual("SELECT fldPartName FROM tblDailyReportSRCRawMatsTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLine & "")
 
         Dim CavSpace As String = " "
         For Each row As DataRow In DTAssy.Rows
@@ -805,7 +805,7 @@ Public Class FrmSRCAssyUpload
             ReloadGrid()
             ExcelLotNo.Columns.Add("Time")
             ExcelLotNo.Columns.Add("Box/Cart No.")
-            Dim DTAssy As DataTable = Maria.MyQuery("SELECT fldPartName FROM tblDailyReportSRCRawMatsTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLine & "")
+            Dim DTAssy As DataTable = Slipknot.dbSelectManual("SELECT fldPartName FROM tblDailyReportSRCRawMatsTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLine & "")
             Dim CavSpace As String = " "
             For Each row As DataRow In DTAssy.Rows
                 ExcelLotNo.Columns.Add(row.Item("fldPartName").ToString)
@@ -1022,9 +1022,9 @@ Public Class FrmSRCAssyUpload
     Private Sub BackgroundWorker2_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker2.DoWork
         '---------- Manpower ---------
         'rowIndex = 0
-        Dim checkexistManpower As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim checkexistManpower As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & "")
         If checkexistManpower.Rows.Count >= 1 Then
-            Maria.MyQuery(" SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
+            Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCManpower where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
         End If
         For rowcounter As Integer = 0 To Me.gvDataManpower.Rows.Count - 1
             Try
@@ -1036,14 +1036,14 @@ Public Class FrmSRCAssyUpload
                 Dim Trainee As Boolean = gvDataManpower.Rows(rowcounter).Cells("fldTrainee").Value
                 Dim CurrUser As String = globalVariables.currentUser(1)
 
-                Maria.AddMySqlParameters("parDRID", DRID)
-                Maria.AddMySqlParameters("parProcName", ProcessName)
-                Maria.AddMySqlParameters("parEmp", Employee)
-                Maria.AddMySqlParameters("parQualified", Qualified)
-                Maria.AddMySqlParameters("parTrans", Transferred)
-                Maria.AddMySqlParameters("parTrain", Trainee)
-                Maria.AddMySqlParameters("parUser", CurrUser)
-                Maria.SPADE("SP_SRC_InsertManpowerData")
+                Slipknot.addParameter("parDRID", DRID)
+                Slipknot.addParameter("parProcName", ProcessName)
+                Slipknot.addParameter("parEmp", Employee)
+                Slipknot.addParameter("parQualified", Qualified)
+                Slipknot.addParameter("parTrans", Transferred)
+                Slipknot.addParameter("parTrain", Trainee)
+                Slipknot.addParameter("parUser", CurrUser)
+                Slipknot.dbAED("SP_SRC_InsertManpowerData")
 
                 Threading.Thread.Sleep(60)
                 CurrentProg = "Saving Manpower"
@@ -1051,12 +1051,11 @@ Public Class FrmSRCAssyUpload
                 Dim percent As Double = (rowcounter / RowCount * 100)
                 BackgroundWorker2.ReportProgress(Convert.ToInt32(percent))
             Catch ex As Exception
-                Maria.Connection.Close()
                 RadMessageBox.Show(ex.Message)
             End Try
         Next
         '---------- Hourly ---------
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "; SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.DailyRepID & "; SET SQL_SAFE_UPDATES = 1;")
         For rowcounter As Integer = 0 To Me.gvDataHourly.Rows.Count - 1
             Try
                 Dim parDRID As Integer = globalVariables.DailyRepID
@@ -1077,24 +1076,24 @@ Public Class FrmSRCAssyUpload
                 Dim parFinal As String = gvDataHourly.Rows(rowcounter).Cells("fldFinal").Value.ToString
                 Dim parUser As String = globalVariables.currentUser(1)
 
-                Maria.AddMySqlParameters("parDRID", parDRID)
-                Maria.AddMySqlParameters("parTime", parTime)
-                Maria.AddMySqlParameters("parCableG", parCableG)
-                Maria.AddMySqlParameters("parStatorG", parStatorG)
-                Maria.AddMySqlParameters("parFinalProdCheck", parFinalProdCheck)
-                Maria.AddMySqlParameters("parRotator", parRotator)
-                Maria.AddMySqlParameters("parStator", parStator)
-                Maria.AddMySqlParameters("parSubStator", parSubStator)
-                Maria.AddMySqlParameters("parSleeve", parSleeve)
-                Maria.AddMySqlParameters("parBarcode", parBarcode)
-                Maria.AddMySqlParameters("parPlan", parPlan)
-                Maria.AddMySqlParameters("parActual", parActual)
-                Maria.AddMySqlParameters("parDeviation", parDeviation)
-                Maria.AddMySqlParameters("parElectrical", parElectrical)
-                Maria.AddMySqlParameters("parFunction", parFunction)
-                Maria.AddMySqlParameters("parFinal", parFinal)
-                Maria.AddMySqlParameters("parUser", parUser)
-                Maria.SPADE("SP_SRC_InsertHourlyQuality")
+                Slipknot.addParameter("parDRID", parDRID)
+                Slipknot.addParameter("parTime", parTime)
+                Slipknot.addParameter("parCableG", parCableG)
+                Slipknot.addParameter("parStatorG", parStatorG)
+                Slipknot.addParameter("parFinalProdCheck", parFinalProdCheck)
+                Slipknot.addParameter("parRotator", parRotator)
+                Slipknot.addParameter("parStator", parStator)
+                Slipknot.addParameter("parSubStator", parSubStator)
+                Slipknot.addParameter("parSleeve", parSleeve)
+                Slipknot.addParameter("parBarcode", parBarcode)
+                Slipknot.addParameter("parPlan", parPlan)
+                Slipknot.addParameter("parActual", parActual)
+                Slipknot.addParameter("parDeviation", parDeviation)
+                Slipknot.addParameter("parElectrical", parElectrical)
+                Slipknot.addParameter("parFunction", parFunction)
+                Slipknot.addParameter("parFinal", parFinal)
+                Slipknot.addParameter("parUser", parUser)
+                Slipknot.dbAED("SP_SRC_InsertHourlyQuality")
 
                 Threading.Thread.Sleep(60)
                 CurrentProg = "Saving Hourly Quality"
@@ -1102,12 +1101,12 @@ Public Class FrmSRCAssyUpload
                 Dim percent As Double = (rowcounter / RowCount * 100)
                 BackgroundWorker2.ReportProgress(Convert.ToInt32(percent))
             Catch ex As Exception
-                Maria.Connection.Close()
+
                 RadMessageBox.Show(ex.Message)
             End Try
         Next
         '---------- SRC Assy ---------
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "; SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCAssy where fldDRID=" & globalVariables.DailyRepID & "; SET SQL_SAFE_UPDATES = 1;")
         For rowcounter As Integer = 0 To Me.gvDataSRCAssy.Rows.Count - 1
 
             Try
@@ -1122,16 +1121,16 @@ Public Class FrmSRCAssyUpload
                 Dim parEngSample As String = If(IsDBNull(gvDataSRCAssy.Rows(rowcounter).Cells("fldEngSample").Value), "", DirectCast(gvDataSRCAssy.Rows(rowcounter).Cells("fldEngSample").Value, String))
                 Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                Maria.AddMySqlParameters("parDRID", parDRID)
-                Maria.AddMySqlParameters("parPartNo", parPartNo)
-                Maria.AddMySqlParameters("parPartName", parPartName)
-                Maria.AddMySqlParameters("parLotNo", parLotNo)
-                Maria.AddMySqlParameters("parScrapQty", parScrapQty)
-                Maria.AddMySqlParameters("parPurgeQty", parPurgeQty)
-                Maria.AddMySqlParameters("parQASample", parQASample)
-                Maria.AddMySqlParameters("parEngSample", parEngSample)
-                Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                Maria.SPADE("SP_SRC_InsertSRCAssy")
+                Slipknot.addParameter("parDRID", parDRID)
+                Slipknot.addParameter("parPartNo", parPartNo)
+                Slipknot.addParameter("parPartName", parPartName)
+                Slipknot.addParameter("parLotNo", parLotNo)
+                Slipknot.addParameter("parScrapQty", parScrapQty)
+                Slipknot.addParameter("parPurgeQty", parPurgeQty)
+                Slipknot.addParameter("parQASample", parQASample)
+                Slipknot.addParameter("parEngSample", parEngSample)
+                Slipknot.addParameter("parAddedBy", parAddedBy)
+                Slipknot.dbAED("SP_SRC_InsertSRCAssy")
 
                 Threading.Thread.Sleep(60)
                 CurrentProg = "Saving SRC Assy"
@@ -1139,14 +1138,13 @@ Public Class FrmSRCAssyUpload
                 Dim percent As Double = (rowcounter / RowCount * 100)
                 BackgroundWorker2.ReportProgress(Convert.ToInt32(percent))
             Catch ex As Exception
-                Maria.Connection.Close()
                 RadMessageBox.Show(ex.Message)
             End Try
 
         Next
 
         '---------- In Proc Defects ---------
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; Delete From tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & "; SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; Delete From tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.DailyRepID & "; SET SQL_SAFE_UPDATES = 1;")
         For ascii = 65 To 68
 
             If Chr(ascii) = "A" Then
@@ -1164,18 +1162,18 @@ Public Class FrmSRCAssyUpload
                         Dim parCateg As String = Chr(ascii)
                         Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                        Maria.AddMySqlParameters("parDRID", parDRID)
-                        Maria.AddMySqlParameters("parDefCode", parDefCode)
-                        Maria.AddMySqlParameters("parPartName", parPartName)
-                        Maria.AddMySqlParameters("parMan", parMan)
-                        Maria.AddMySqlParameters("parMachine", parMachine)
-                        Maria.AddMySqlParameters("parIM", parIM)
-                        Maria.AddMySqlParameters("parFFC", parFFC)
-                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                        Maria.AddMySqlParameters("parRM", parRM)
-                        Maria.AddMySqlParameters("parCateg", parCateg)
-                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Slipknot.addParameter("parDRID", parDRID)
+                        Slipknot.addParameter("parDefCode", parDefCode)
+                        Slipknot.addParameter("parPartName", parPartName)
+                        Slipknot.addParameter("parMan", parMan)
+                        Slipknot.addParameter("parMachine", parMachine)
+                        Slipknot.addParameter("parIM", parIM)
+                        Slipknot.addParameter("parFFC", parFFC)
+                        Slipknot.addParameter("parSubAssy", parSubAssy)
+                        Slipknot.addParameter("parRM", parRM)
+                        Slipknot.addParameter("parCateg", parCateg)
+                        Slipknot.addParameter("parAddedBy", parAddedBy)
+                        Slipknot.dbAED("SP_SRC_InsertSRCInProcDefect")
 
                         Threading.Thread.Sleep(60)
                         CurrentProg = "Saving In Process Defects"
@@ -1183,7 +1181,6 @@ Public Class FrmSRCAssyUpload
                         Dim percent As Double = (rowcounter / RowCount * 100)
                         BackgroundWorker2.ReportProgress(Convert.ToInt32(percent))
                     Catch ex As Exception
-                        Maria.Connection.Close()
                         RadMessageBox.Show(ex.Message)
                     End Try
 
@@ -1203,18 +1200,18 @@ Public Class FrmSRCAssyUpload
                         Dim parCateg As String = Chr(ascii)
                         Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                        Maria.AddMySqlParameters("parDRID", parDRID)
-                        Maria.AddMySqlParameters("parDefCode", parDefCode)
-                        Maria.AddMySqlParameters("parPartName", parPartName)
-                        Maria.AddMySqlParameters("parMan", parMan)
-                        Maria.AddMySqlParameters("parMachine", parMachine)
-                        Maria.AddMySqlParameters("parIM", parIM)
-                        Maria.AddMySqlParameters("parFFC", parFFC)
-                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                        Maria.AddMySqlParameters("parRM", parRM)
-                        Maria.AddMySqlParameters("parCateg", parCateg)
-                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Slipknot.addParameter("parDRID", parDRID)
+                        Slipknot.addParameter("parDefCode", parDefCode)
+                        Slipknot.addParameter("parPartName", parPartName)
+                        Slipknot.addParameter("parMan", parMan)
+                        Slipknot.addParameter("parMachine", parMachine)
+                        Slipknot.addParameter("parIM", parIM)
+                        Slipknot.addParameter("parFFC", parFFC)
+                        Slipknot.addParameter("parSubAssy", parSubAssy)
+                        Slipknot.addParameter("parRM", parRM)
+                        Slipknot.addParameter("parCateg", parCateg)
+                        Slipknot.addParameter("parAddedBy", parAddedBy)
+                        Slipknot.dbAED("SP_SRC_InsertSRCInProcDefect")
 
                         Threading.Thread.Sleep(60)
                         CurrentProg = "Saving In Process Defects"
@@ -1222,7 +1219,6 @@ Public Class FrmSRCAssyUpload
                         Dim percent As Double = (rowcounter / RowCount * 100)
                         BackgroundWorker2.ReportProgress(Convert.ToInt32(percent))
                     Catch ex As Exception
-                        Maria.Connection.Close()
                         RadMessageBox.Show(ex.Message)
                     End Try
 
@@ -1243,18 +1239,18 @@ Public Class FrmSRCAssyUpload
                         Dim parCateg As String = Chr(ascii)
                         Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                        Maria.AddMySqlParameters("parDRID", parDRID)
-                        Maria.AddMySqlParameters("parDefCode", parDefCode)
-                        Maria.AddMySqlParameters("parPartName", parPartName)
-                        Maria.AddMySqlParameters("parMan", parMan)
-                        Maria.AddMySqlParameters("parMachine", parMachine)
-                        Maria.AddMySqlParameters("parIM", parIM)
-                        Maria.AddMySqlParameters("parFFC", parFFC)
-                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                        Maria.AddMySqlParameters("parRM", parRM)
-                        Maria.AddMySqlParameters("parCateg", parCateg)
-                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Slipknot.addParameter("parDRID", parDRID)
+                        Slipknot.addParameter("parDefCode", parDefCode)
+                        Slipknot.addParameter("parPartName", parPartName)
+                        Slipknot.addParameter("parMan", parMan)
+                        Slipknot.addParameter("parMachine", parMachine)
+                        Slipknot.addParameter("parIM", parIM)
+                        Slipknot.addParameter("parFFC", parFFC)
+                        Slipknot.addParameter("parSubAssy", parSubAssy)
+                        Slipknot.addParameter("parRM", parRM)
+                        Slipknot.addParameter("parCateg", parCateg)
+                        Slipknot.addParameter("parAddedBy", parAddedBy)
+                        Slipknot.dbAED("SP_SRC_InsertSRCInProcDefect")
 
                         Threading.Thread.Sleep(60)
                         CurrentProg = "Saving In Process Defects"
@@ -1262,7 +1258,6 @@ Public Class FrmSRCAssyUpload
                         Dim percent As Double = (rowcounter / RowCount * 100)
                         BackgroundWorker2.ReportProgress(Convert.ToInt32(percent))
                     Catch ex As Exception
-                        Maria.Connection.Close()
                         RadMessageBox.Show(ex.Message)
                     End Try
 
@@ -1285,18 +1280,18 @@ Public Class FrmSRCAssyUpload
                         Dim parCateg As String = Chr(ascii)
                         Dim parAddedBy As String = globalVariables.currentUser(1)
 
-                        Maria.AddMySqlParameters("parDRID", parDRID)
-                        Maria.AddMySqlParameters("parDefCode", parDefCode)
-                        Maria.AddMySqlParameters("parPartName", parPartName)
-                        Maria.AddMySqlParameters("parMan", parMan)
-                        Maria.AddMySqlParameters("parMachine", parMachine)
-                        Maria.AddMySqlParameters("parIM", parIM)
-                        Maria.AddMySqlParameters("parFFC", parFFC)
-                        Maria.AddMySqlParameters("parSubAssy", parSubAssy)
-                        Maria.AddMySqlParameters("parRM", parRM)
-                        Maria.AddMySqlParameters("parCateg", parCateg)
-                        Maria.AddMySqlParameters("parAddedBy", parAddedBy)
-                        Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+                        Slipknot.addParameter("parDRID", parDRID)
+                        Slipknot.addParameter("parDefCode", parDefCode)
+                        Slipknot.addParameter("parPartName", parPartName)
+                        Slipknot.addParameter("parMan", parMan)
+                        Slipknot.addParameter("parMachine", parMachine)
+                        Slipknot.addParameter("parIM", parIM)
+                        Slipknot.addParameter("parFFC", parFFC)
+                        Slipknot.addParameter("parSubAssy", parSubAssy)
+                        Slipknot.addParameter("parRM", parRM)
+                        Slipknot.addParameter("parCateg", parCateg)
+                        Slipknot.addParameter("parAddedBy", parAddedBy)
+                        Slipknot.dbAED("SP_SRC_InsertSRCInProcDefect")
 
                         Threading.Thread.Sleep(60)
                         CurrentProg = "Saving In Process Defects"
@@ -1304,7 +1299,6 @@ Public Class FrmSRCAssyUpload
                         Dim percent As Double = (rowcounter / RowCount * 100)
                         BackgroundWorker2.ReportProgress(Convert.ToInt32(percent))
                     Catch ex As Exception
-                        Maria.Connection.Close()
                         RadMessageBox.Show(ex.Message)
                     End Try
 
@@ -1315,7 +1309,7 @@ Public Class FrmSRCAssyUpload
         Next
 
         '---------- Lot No ---------
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; DELETE FROM tblDailyReportSRCRMWIP where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; DELETE FROM tblDailyReportSRCRMWIP where fldDRID=" & globalVariables.DailyRepID & ";SET SQL_SAFE_UPDATES = 1;")
         For rowcounter As Integer = 0 To Me.gvDataLotNo.Rows.Count - 1
 
             Dim parTime As String = gvDataLotNo.Rows(rowcounter).Cells("Time").Value.ToString
@@ -1324,16 +1318,15 @@ Public Class FrmSRCAssyUpload
             For colcounter As Integer = 2 To Me.gvDataLotNo.Columns.Count - 1 Step 2
 
                 Try
-                    Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                    Maria.AddMySqlParameters("parTime", parTime)
-                    Maria.AddMySqlParameters("parBoxNo", parBoxNo)
-                    Maria.AddMySqlParameters("parPartName", gvDataLotNo.Columns(colcounter).FieldName)
-                    Maria.AddMySqlParameters("parLotNo", If(gvDataLotNo.Rows(rowcounter).Cells(colcounter).Value Is Nothing, "", gvDataLotNo.Rows(rowcounter).Cells(colcounter).Value.ToString))
-                    Maria.AddMySqlParameters("parCavNo", If(gvDataLotNo.Rows(rowcounter).Cells(colcounter + 1).Value Is Nothing, 0, gvDataLotNo.Rows(rowcounter).Cells(colcounter + 1).Value))
-                    Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                    Maria.SPADE("SP_SRCDailyReport_InsertRMWIP")
+                    Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+                    Slipknot.addParameter("parTime", parTime)
+                    Slipknot.addParameter("parBoxNo", parBoxNo)
+                    Slipknot.addParameter("parPartName", gvDataLotNo.Columns(colcounter).FieldName)
+                    Slipknot.addParameter("parLotNo", If(gvDataLotNo.Rows(rowcounter).Cells(colcounter).Value Is Nothing, "", gvDataLotNo.Rows(rowcounter).Cells(colcounter).Value.ToString))
+                    Slipknot.addParameter("parCavNo", If(gvDataLotNo.Rows(rowcounter).Cells(colcounter + 1).Value Is Nothing, 0, gvDataLotNo.Rows(rowcounter).Cells(colcounter + 1).Value))
+                    Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                    Slipknot.dbAED("SP_SRCDailyReport_InsertRMWIP")
                 Catch ex As Exception
-                    Maria.Connection.Close()
                     RadMessageBox.Show(ex.Message)
                 End Try
 

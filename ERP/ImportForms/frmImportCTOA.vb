@@ -3,11 +3,11 @@ Imports System.Globalization
 Imports System.Text.RegularExpressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 Public Class FrmImportCTOA
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtLines As DataTable
     Private dtModel As DataTable
     Private dtCustomer As DataTable
@@ -43,9 +43,9 @@ Public Class FrmImportCTOA
     End Sub
 
     Private Sub cbbStartImport_Click(sender As Object, e As EventArgs) Handles cbbStartImport.Click
-        Me.dtLines = Me.myDB.SPSelect("SP_SelectAllLines")
-        Me.dtModel = Me.myDB.SPSelect("SP_SelectAllModel")
-        Me.dtCustomer = Me.myDB.SPSelect("SP_SelectAllCustomers")
+        Me.dtLines = Slipknot.dbSelect("SP_SelectAllLines")
+        Me.dtModel = Slipknot.dbSelect("SP_SelectAllModel")
+        Me.dtCustomer = Slipknot.dbSelect("SP_SelectAllCustomers")
         bwUpload.RunWorkerAsync()
     End Sub
 

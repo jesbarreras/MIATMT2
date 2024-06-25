@@ -1,4 +1,4 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Imports System.ComponentModel
@@ -6,7 +6,7 @@ Imports System.Text.RegularExpressions
 
 Public Class FrmEditCustomerReference
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
 
     Private id As Integer = 0
@@ -15,8 +15,8 @@ Public Class FrmEditCustomerReference
 
         Slipknot.changeTheme(Me)
 
-        myDB.AddMySqlParameters("id", id)
-        Dim myData As DataTable = myDB.SPSelect("SP_P_GetCustomerReferencePerID")
+        Slipknot.addParameter("id", id)
+        Dim myData As DataTable = Slipknot.dbSelect("SP_P_GetCustomerReferencePerID")
 
         If myData.Rows.Count > 0 Then
             Dim DR As DataRow = myData.Rows(0)
@@ -38,18 +38,18 @@ Public Class FrmEditCustomerReference
 
         Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to update record/s?", "Updating Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
         If result = DialogResult.Yes Then
-            Me.myDB.AddMySqlParameters("id", Me.id)
-            Me.myDB.AddMySqlParameters("parAddress", Regex.Replace(Trim(Me.txtAddress.Text), "\s+", " "))
-            Me.myDB.AddMySqlParameters("parTelNo", Regex.Replace(Trim(Me.txtTelNo.Text), "\s+", " "))
-            Me.myDB.AddMySqlParameters("parFaxNo", Regex.Replace(Trim(Me.txtFaxNo.Text), "\s+", " "))
-            Me.myDB.AddMySqlParameters("parBusinessStyle", Regex.Replace(Trim(Me.txtBusinessStyle.Text), "\s+", " "))
-            Me.myDB.AddMySqlParameters("parCountryOrigin", Regex.Replace(Trim(Me.txtCountryOrigin.Text), "\s+", " "))
-            Me.myDB.AddMySqlParameters("parTIN", Regex.Replace(Trim(Me.txtTIN.Text), "\s+", " "))
-            Me.myDB.AddMySqlParameters("parContactPerson", Regex.Replace(Trim(Me.txtContactPerson.Text), "\s+", " "))
-            Me.myDB.AddMySqlParameters("parContactPosition", Regex.Replace(Trim(Me.txtContactPosition.Text), "\s+", " "))
-            Me.myDB.AddMySqlParameters("parClassification", Regex.Replace(Trim(Me.drpClassification.Text), "\s+", " "))
-            Me.myDB.AddMySqlParameters("parAddedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
-            Me.myDB.SPADE("SP_P_UpdateCustomerReference")
+            Slipknot.addParameter("id", Me.id)
+            Slipknot.addParameter("parAddress", Regex.Replace(Trim(Me.txtAddress.Text), "\s+", " "))
+            Slipknot.addParameter("parTelNo", Regex.Replace(Trim(Me.txtTelNo.Text), "\s+", " "))
+            Slipknot.addParameter("parFaxNo", Regex.Replace(Trim(Me.txtFaxNo.Text), "\s+", " "))
+            Slipknot.addParameter("parBusinessStyle", Regex.Replace(Trim(Me.txtBusinessStyle.Text), "\s+", " "))
+            Slipknot.addParameter("parCountryOrigin", Regex.Replace(Trim(Me.txtCountryOrigin.Text), "\s+", " "))
+            Slipknot.addParameter("parTIN", Regex.Replace(Trim(Me.txtTIN.Text), "\s+", " "))
+            Slipknot.addParameter("parContactPerson", Regex.Replace(Trim(Me.txtContactPerson.Text), "\s+", " "))
+            Slipknot.addParameter("parContactPosition", Regex.Replace(Trim(Me.txtContactPosition.Text), "\s+", " "))
+            Slipknot.addParameter("parClassification", Regex.Replace(Trim(Me.drpClassification.Text), "\s+", " "))
+            Slipknot.addParameter("parAddedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
+            Slipknot.dbAED("SP_P_UpdateCustomerReference")
             Me.Close()
 
         End If

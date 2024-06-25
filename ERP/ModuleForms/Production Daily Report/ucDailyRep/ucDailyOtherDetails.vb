@@ -1,8 +1,8 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 
 Public Class ucDailyOtherDetails
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub ucDailyOtherDetails_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ReloadData()
     End Sub
@@ -12,18 +12,21 @@ Public Class ucDailyOtherDetails
 
         If result = DialogResult.Yes Then
             Try
-                Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.DailyRepID & "")
+                Dim CheckExist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.DailyRepID & "")
 
                 If CheckExist.Rows.Count >= 1 Then
-                    Maria.MyQuery("Delete From tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.DailyRepID & "")
+
+                    KillSwitch.deleteDailyReportSRCOtherDetails(globalVariables.DailyRepID)
+
+                    'Maria.MyQuery("Delete From tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.DailyRepID & "")
                 End If
 
-                Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                Maria.AddMySqlParameters("parMoldParts", tbMoldParts.Text)
-                Maria.AddMySqlParameters("parInitProd", tbInitialProb.Text)
-                Maria.AddMySqlParameters("parOthers", tbOthers.Text)
-                Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                Maria.SPADE("SP_SRCDailyReport_InsertOtherDetails")
+                Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+                Slipknot.addParameter("parMoldParts", tbMoldParts.Text)
+                Slipknot.addParameter("parInitProd", tbInitialProb.Text)
+                Slipknot.addParameter("parOthers", tbOthers.Text)
+                Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                Slipknot.dbAED("SP_SRCDailyReport_InsertOtherDetails")
 
                 RadMessageBox.Show("Done!")
             Catch ex As Exception
@@ -34,7 +37,7 @@ Public Class ucDailyOtherDetails
     End Sub
 
     Private Sub ReloadData()
-        Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.DailyRepID & "")
+        Dim CheckExist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.DailyRepID & "")
 
         If CheckExist.Rows.Count >= 1 Then
 

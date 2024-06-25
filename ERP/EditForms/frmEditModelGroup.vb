@@ -1,10 +1,10 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmEditModelGroup
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
     Private ctoaID As Integer
 
@@ -21,8 +21,8 @@ Public Class FrmEditModelGroup
         Me.LoadModelCode(Me.drpModelCode)
         Me.LoadCustomerCode(Me.drpCustomerCode)
 
-        myDB.AddMySqlParameters("id", ctoaID)
-        Dim myData As DataTable = myDB.SPSelect("SP_P_GetModelGroupPerID")
+        Slipknot.addParameter("id", ctoaID)
+        Dim myData As DataTable = Slipknot.dbSelect("SP_P_GetModelGroupPerID")
 
         txtID.Text = ctoaID
         If myData.Rows.Count > 0 Then
@@ -42,8 +42,8 @@ Public Class FrmEditModelGroup
     Private Sub drpLineCode_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles drpLineCode.SelectedIndexChanged
 
         If Me.drpLineCode.Text <> "NOT IN LINE" Then
-            Me.myDB.AddMySqlParameters("lineCode", Me.drpLineCode.SelectedValue)
-            Me.drpGroupCode.DataSource = Me.myDB.SPSelect("SP_P_SelectGroupCodeByLineCode")
+            Slipknot.addParameter("lineCode", Me.drpLineCode.SelectedValue)
+            Me.drpGroupCode.DataSource = Slipknot.dbSelect("SP_P_SelectGroupCodeByLineCode")
             Me.drpGroupCode.ValueMember = "fldGroupCode"
             Me.drpGroupCode.DisplayMember = "fldGroupCode"
         Else
@@ -56,29 +56,29 @@ Public Class FrmEditModelGroup
 
         Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to update record/s?", "Updating Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
         If result = DialogResult.Yes Then
-            Me.myDB.AddMySqlParameters("id", Me.txtID.Text)
-            Me.myDB.AddMySqlParameters("lineNo", Me.numLineNo.Value)
-            Me.myDB.AddMySqlParameters("priority", Me.numPriority.Value)
-            Me.myDB.SPADE("SP_P_UpdateModelGroup")
+            Slipknot.addParameter("id", Me.txtID.Text)
+            Slipknot.addParameter("lineNo", Me.numLineNo.Value)
+            Slipknot.addParameter("priority", Me.numPriority.Value)
+            Slipknot.dbAED("SP_P_UpdateModelGroup")
             Me.Close()
         End If
 
     End Sub
 
     Private Sub LoadLineCode(drpLineCode As RadDropDownList)
-        drpLineCode.DataSource = Me.myDB.SPSelect("SP_SelectAllLines")
+        drpLineCode.DataSource = Slipknot.dbSelect("SP_SelectAllLines")
         drpLineCode.ValueMember = "fldCode"
         drpLineCode.DisplayMember = "fldLineName"
     End Sub
 
     Private Sub LoadModelCode(drpModelCode As RadDropDownList)
-        drpModelCode.DataSource = Me.myDB.SPSelect("SP_SelectAllModel")
+        drpModelCode.DataSource = Slipknot.dbSelect("SP_SelectAllModel")
         drpModelCode.ValueMember = "fldCode"
         drpModelCode.DisplayMember = "fldModelName"
     End Sub
 
     Private Sub LoadCustomerCode(drpCustomerCode As RadDropDownList)
-        drpCustomerCode.DataSource = Me.myDB.SPSelect("SP_SelectAllCustomers")
+        drpCustomerCode.DataSource = Slipknot.dbSelect("SP_SelectAllCustomers")
         drpCustomerCode.ValueMember = "fldCustomerCode"
         drpCustomerCode.DisplayMember = "fldCustomerName"
         drpCustomerCode.SelectedIndex = -1

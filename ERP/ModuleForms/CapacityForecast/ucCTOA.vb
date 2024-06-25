@@ -1,5 +1,5 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports System.ComponentModel
 Imports System.Text.RegularExpressions
@@ -9,7 +9,7 @@ Imports Telerik.WinControls.UI.Export
 
 Public Class ucCTOA
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
     Private dtModel As DataTable
 
@@ -29,7 +29,7 @@ Public Class ucCTOA
     End Sub
 
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
-        myData = Me.myDB.SPSelect("SP_P_SelectAllModelSettings")
+        myData = Slipknot.dbSelect("SP_P_SelectAllModelSettings")
     End Sub
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
@@ -75,8 +75,8 @@ Public Class ucCTOA
     Private Sub drpLineCode_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles drpLineCode.SelectedIndexChanged
 
         If Me.drpLineCode.Text <> "NOT IN LINE" Then
-            Me.myDB.AddMySqlParameters("lineCode", Me.drpLineCode.SelectedValue)
-            Me.drpModelCode.DataSource = Me.myDB.SPSelect("SP_P_SelectModelCodeByLineCode")
+            Slipknot.addParameter("lineCode", Me.drpLineCode.SelectedValue)
+            Me.drpModelCode.DataSource = Slipknot.dbSelect("SP_P_SelectModelCodeByLineCode")
             Me.drpModelCode.ValueMember = "fldModelCode"
             Me.drpModelCode.DisplayMember = "fldModelName"
         Else
@@ -96,7 +96,7 @@ Public Class ucCTOA
         If Me.drpLineCode.Text <> "NOT IN LINE" AndAlso
             Not String.IsNullOrWhiteSpace(Me.drpModelCode.Text) Then
 
-            Me.dtModel = Me.myDB.SPSelect("SP_SelectAllModel")
+            Me.dtModel = Slipknot.dbSelect("SP_SelectAllModel")
             Dim _modelCode As DataRow()
             _modelCode = Me.dtModel.Select("fldModelName = '" & Regex.Replace(Trim(Me.drpModelCode.Text), "\s+", "") & "'")
 
@@ -115,18 +115,18 @@ Public Class ucCTOA
 
                 Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to save record/s?", "Saving Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
                 If result = DialogResult.Yes Then
-                    Me.myDB.AddMySqlParameters("_year", year)
-                    Me.myDB.AddMySqlParameters("_month", month)
-                    Me.myDB.AddMySqlParameters("lineCode", lineCode)
-                    Me.myDB.AddMySqlParameters("modelCode", modelCode)
-                    Me.myDB.AddMySqlParameters("partName", partName)
-                    Me.myDB.AddMySqlParameters("customerCode", customerCode)
-                    Me.myDB.AddMySqlParameters("lineNo", lineNo)
-                    Me.myDB.AddMySqlParameters("priority", priority)
-                    Me.myDB.AddMySqlParameters("ct", ct)
-                    Me.myDB.AddMySqlParameters("oa", oa)
-                    Me.myDB.AddMySqlParameters("addedBy", currentUser.Item("fldUsername"))
-                    Me.myDB.SPADE("SP_P_InsertModelSettings")
+                    Slipknot.addParameter("_year", year)
+                    Slipknot.addParameter("_month", month)
+                    Slipknot.addParameter("lineCode", lineCode)
+                    Slipknot.addParameter("modelCode", modelCode)
+                    Slipknot.addParameter("partName", partName)
+                    Slipknot.addParameter("customerCode", customerCode)
+                    Slipknot.addParameter("lineNo", lineNo)
+                    Slipknot.addParameter("priority", priority)
+                    Slipknot.addParameter("ct", ct)
+                    Slipknot.addParameter("oa", oa)
+                    Slipknot.addParameter("addedBy", currentUser.Item("fldUsername"))
+                    Slipknot.dbAED("SP_P_InsertModelSettings")
 
                     RadMessageBox.Show(Me, "Model successfully added.", "Success", MessageBoxButtons.OK, RadMessageIcon.Info)
                 End If
@@ -232,13 +232,13 @@ Public Class ucCTOA
     End Sub
 
     Private Sub LoadLineCode(drpLineCode As RadDropDownList)
-        drpLineCode.DataSource = Me.myDB.SPSelect("SP_SelectAllLines")
+        drpLineCode.DataSource = Slipknot.dbSelect("SP_SelectAllLines")
         drpLineCode.ValueMember = "fldCode"
         drpLineCode.DisplayMember = "fldLineName"
     End Sub
 
     Private Sub LoadCustomerCode(drpCustomerCode As RadDropDownList)
-        drpCustomerCode.DataSource = Me.myDB.SPSelect("SP_SelectAllCustomers")
+        drpCustomerCode.DataSource = Slipknot.dbSelect("SP_SelectAllCustomers")
         drpCustomerCode.ValueMember = "fldCustomerCode"
         drpCustomerCode.DisplayMember = "fldCustomerName"
         drpCustomerCode.SelectedIndex = -1

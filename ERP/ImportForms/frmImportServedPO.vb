@@ -1,12 +1,12 @@
 ﻿Imports System.ComponentModel
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.UI
 
 Public Class FrmImportServedPO
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtOpenPO As DataTable
     Private parPONo As String = String.Empty
 
@@ -69,7 +69,7 @@ Public Class FrmImportServedPO
 
         For counter As Integer = 0 To gvData.Rows.Count - 1
 
-            Me.dtOpenPO = Me.myDB.SPSelect("SP_P_SelectAllOpenPO")
+            Me.dtOpenPO = Slipknot.dbSelect("SP_P_SelectAllOpenPO")
 
             If dtOpenPO.Select("fldPONo = '" & Trim(gvData.Rows(counter).Cells("fldPONo").Value) & "' AND " &
                                "fldPartName = '" & Trim(gvData.Rows(counter).Cells("fldPartName").Value) & "' AND " &

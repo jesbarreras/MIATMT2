@@ -3,12 +3,12 @@ Imports System.Globalization
 Imports System.Text.RegularExpressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.Data
 
 Public Class FrmImportLatestDemand
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtItemMasterPerCustomer As DataTable
     Private dtItemMasterData As DataTable
     Private dtCustomer As DataTable
@@ -84,8 +84,8 @@ Public Class FrmImportLatestDemand
             pnlContols.Enabled = False
             RadCommandBar1.Enabled = False
 
-            Me.dtItemMasterData = Me.myDB.SPSelect("SP_SelectAllItemMasterData")
-            Me.dtCustomer = Me.myDB.SPSelect("SP_SelectAllCustomers")
+            Me.dtItemMasterData = Slipknot.dbSelect("SP_SelectAllItemMasterData")
+            Me.dtCustomer = Slipknot.dbSelect("SP_SelectAllCustomers")
             bwCheck.RunWorkerAsync()
 
         Else
@@ -99,7 +99,7 @@ Public Class FrmImportLatestDemand
     Private Sub bwCheck_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwCheck.DoWork
         Dim delay As Integer = 30
 
-        dtItemMasterPerCustomer = Me.myDB.SPSelect("SP_SelectAllItemMasterPerCustomer")
+        dtItemMasterPerCustomer = Slipknot.dbSelect("SP_SelectAllItemMasterPerCustomer")
 
         For counter As Integer = 0 To gvData.Rows.Count - 1
 
@@ -198,8 +198,8 @@ Public Class FrmImportLatestDemand
         Dim noOfWeeks As UInt64 = ((dateDiff.Days - 1) / 7) + 1
         Dim weekNo As UInt32 = 0
 
-        Dim DTPartNoHistory As DataTable = myDB.MyQuery("SELECT * FROM tblPartNoHistory")
-        Dim DTCustomer As DataTable = myDB.MyQuery("SELECT * FROM tblCustomer")
+        Dim DTPartNoHistory As DataTable = Slipknot.dbSelect("SELECT * FROM tblPartNoHistory")
+        Dim DTCustomer As DataTable = Slipknot.dbSelect("SELECT * FROM tblCustomer")
 
 
         For counter As Integer = 0 To gvData.Rows.Count - 1

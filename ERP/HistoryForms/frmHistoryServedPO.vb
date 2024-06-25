@@ -1,10 +1,10 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmHistoryServedPO
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtServedPOInvoiceHistory As DataTable
     Private id As Integer = 0
 
@@ -12,8 +12,8 @@ Public Class FrmHistoryServedPO
         Slipknot.changeTheme(Me)
         Me.SetUpColumns(Me.gvData)
 
-        myDB.AddMySqlParameters("parID", id)
-        dtServedPOInvoiceHistory = Me.myDB.SPSelect("SP_P_GetServedPOInvoiceHistory")
+        Slipknot.addParameter("parID", id)
+        dtServedPOInvoiceHistory = Slipknot.dbSelect("SP_P_GetServedPOInvoiceHistory")
 
         gvData.DataSource = dtServedPOInvoiceHistory
         gvData.BestFitColumns()
@@ -33,11 +33,11 @@ Public Class FrmHistoryServedPO
 
                     Dim id As Int64 = gvData.CurrentRow.Cells("fldID").Value
 
-                    myDB.AddMySqlParameters("IDArray", id)
-                    myDB.SPADE("SP_P_DeleteServedPO")
+                    Slipknot.addParameter("IDArray", id)
+                    Slipknot.dbAED("SP_P_DeleteServedPO")
 
-                    myDB.AddMySqlParameters("parID", id)
-                    dtServedPOInvoiceHistory = Me.myDB.SPSelect("SP_P_GetServedPOInvoiceHistory")
+                    Slipknot.addParameter("parID", id)
+                    dtServedPOInvoiceHistory = Slipknot.dbSelect("SP_P_GetServedPOInvoiceHistory")
 
                     gvData.DataSource = dtServedPOInvoiceHistory
                     gvData.BestFitColumns()

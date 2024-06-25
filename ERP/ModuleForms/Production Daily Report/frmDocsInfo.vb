@@ -1,10 +1,10 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.Reporting
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmDocsInfo
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub FrmDocsInfo_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GridCol()
         ReloadGrid()
@@ -35,7 +35,7 @@ Public Class FrmDocsInfo
     End Sub
 
     Private Sub ReloadGrid()
-        gvData.DataSource = Maria.MyQuery("Select * From tblDailyReportDocsInfo")
+        gvData.DataSource = Slipknot.dbSelectManual("Select * From tblDailyReportDocsInfo")
     End Sub
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
         Dim arrImage() As Byte
@@ -47,10 +47,10 @@ Public Class FrmDocsInfo
             FileSize = mstream.Length
 
 
-            Maria.AddMySqlParameters("parEffDate", dpEffDate.Value)
-            Maria.AddMySqlParameters("parDocNo", tbDocNo.Text)
-            Maria.AddMySqlParameters("parStamp", arrImage)
-            Maria.SPADE("SP_SRCDailyReport_InsertDocInfo")
+            Slipknot.addParameter("parEffDate", dpEffDate.Value)
+            Slipknot.addParameter("parDocNo", tbDocNo.Text)
+            Slipknot.addParameter("parStamp", arrImage)
+            Slipknot.dbAED("SP_SRCDailyReport_InsertDocInfo")
             RadMessageBox.Show("Done")
         Catch ex As Exception
             RadMessageBox.Show(ex.Message)
@@ -80,7 +80,7 @@ Public Class FrmDocsInfo
 
     Private Sub gvData_CellDoubleClick(sender As Object, e As GridViewCellEventArgs) Handles gvData.CellDoubleClick
         Dim CheckID As Integer = gvData.CurrentRow.Cells("fldID").Value
-        Dim DTehe As DataTable = Maria.MyQuery("Select * From tblDailyReportDocsInfo where fldID=" & CheckID & "")
+        Dim DTehe As DataTable = Slipknot.dbSelectManual("Select * From tblDailyReportDocsInfo where fldID=" & CheckID & "")
         DoScan(DTehe)
     End Sub
     Private Sub DoScan(DTStamp As DataTable)

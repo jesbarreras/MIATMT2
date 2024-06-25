@@ -1,5 +1,5 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports System.Text.RegularExpressions
 Imports Telerik.WinControls
 Imports System.ComponentModel
@@ -10,7 +10,7 @@ Public Class FrmCapacityPlanning
     Private parMonth As Integer
     Private workingDays As Integer
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private tblWorkingDays As DataTable = Nothing
     Private tblLineGroup As DataTable = Nothing
     Private tblModelCapacity As DataTable = Nothing
@@ -21,11 +21,11 @@ Public Class FrmCapacityPlanning
 
         Slipknot.changeTheme(Me)
 
-        Me.tblWorkingDays = Me.myDB.SPSelect("SP_P_SelectWorkingDays")
-        Me.tblLineGroup = Me.myDB.SPSelect("SP_P_SelectAllLineGroup")
-        Me.myDB.AddMySqlParameters("_year", parYear)
-        Me.myDB.AddMySqlParameters("_month", parMonth)
-        Me.tblModelCapacity = Me.myDB.SPSelect("SP_P_SelectModelCapacityPreview")
+        Me.tblWorkingDays = Slipknot.dbSelect("SP_P_SelectWorkingDays")
+        Me.tblLineGroup = Slipknot.dbSelect("SP_P_SelectAllLineGroup")
+        Slipknot.addParameter("_year", parYear)
+        Slipknot.addParameter("_month", parMonth)
+        Me.tblModelCapacity = Slipknot.dbSelect("SP_P_SelectModelCapacityPreview")
 
         Me.lblMonthYear.Text = MonthName(parMonth) & " " & parYear.ToString()
         Me.workingDays = Me.tblWorkingDays.Select("fldYear = " & parYear & " AND " &
@@ -229,11 +229,11 @@ Public Class FrmCapacityPlanning
 
     Private Sub cbbCalculate_Click(sender As Object, e As EventArgs) Handles cbbCalculate.Click
 
-        Dim myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+        'Dim myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
 
-        myDB.AddMySqlParameters("_year", parYear)
-        myDB.AddMySqlParameters("_month", parMonth)
-        myDB.SPADE("SP_P_DeleteCapacityPlanningTest")
+        Slipknot.addParameter("_year", parYear)
+        Slipknot.addParameter("_month", parMonth)
+        Slipknot.dbAED("SP_P_DeleteCapacityPlanningTest")
 
         bwWDays.RunWorkerAsync()
 
@@ -319,10 +319,15 @@ Public Class FrmCapacityPlanning
     End Sub
 
     Private Sub bwPlanning_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwPlanning.RunWorkerCompleted
+
+        reportType = "CAPACITY-TEST"
+
         RadProgressBarElement1.Text = "Done"
         RadProgressBarElement1.Value1 = 100
-        Dim previewForm As New frmRptModelCapacityTest
-        previewForm.Show(parYear, parMonth)
+        Dim frm As New FrmReport
+        FrmReport.Show(parYear, parMonth)
+
+
     End Sub
 
     Private Sub cbbDeleteSelected_Click(sender As Object, e As EventArgs) Handles cbbDeleteSelected.Click

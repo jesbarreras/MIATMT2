@@ -1,11 +1,11 @@
 ﻿Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 Public Class FrmUpdateActual
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
 
     Private Sub FrmUpdateActual_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Slipknot.changeTheme(Me)
@@ -61,11 +61,11 @@ Public Class FrmUpdateActual
                 Dim result As DialogResult = RadMessageBox.Show(Me, "Please confirm to update Invoice.", "Saving", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
                 If result = DialogResult.Yes Then
 
-                    myDB.AddMySqlParameters("parInvoiceNo", Me.mcbInvoiceNo.SelectedValue)
-                    myDB.AddMySqlParameters("parATDFEAP", If((cbATDFEAP.Checked), Me.dtATDFEAP.Value, Nothing))
-                    myDB.AddMySqlParameters("parATDManila", If((cbATDManila.Checked), Me.dtATDManila.Value, Nothing))
-                    myDB.AddMySqlParameters("parATACustomer", If((cbATACustomer.Checked), Me.dtATACustomer.Value, Nothing))
-                    myDB.SPADE("SP_P_UpdateAllActualInvoiceNo")
+                    Slipknot.addParameter("parInvoiceNo", Me.mcbInvoiceNo.SelectedValue)
+                    Slipknot.addParameter("parATDFEAP", If((cbATDFEAP.Checked), Me.dtATDFEAP.Value, Nothing))
+                    Slipknot.addParameter("parATDManila", If((cbATDManila.Checked), Me.dtATDManila.Value, Nothing))
+                    Slipknot.addParameter("parATACustomer", If((cbATACustomer.Checked), Me.dtATACustomer.Value, Nothing))
+                    Slipknot.dbAED("SP_P_UpdateAllActualInvoiceNo")
 
                     RadMessageBox.Show("Invoice successfully updated.", "Success", MessageBoxButtons.OK, RadMessageIcon.Info)
                     Me.Close()

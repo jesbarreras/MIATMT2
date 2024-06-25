@@ -1,10 +1,10 @@
 ﻿Imports System.Text.RegularExpressions
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 
 Public Class FrmEditDemand
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
     Private id As Integer = 0
 
@@ -14,8 +14,8 @@ Public Class FrmEditDemand
 
         Slipknot.changeTheme(Me)
 
-        myDB.AddMySqlParameters("parID", id)
-        Dim myData As DataTable = myDB.SPSelect("SP_P_GetDemandPerID")
+        Slipknot.addParameter("parID", id)
+        Dim myData As DataTable = Slipknot.dbSelect("SP_P_GetDemandPerID")
 
         If myData.Rows.Count > 0 Then
             Dim DR As DataRow = myData.Rows(0)
@@ -34,10 +34,10 @@ Public Class FrmEditDemand
 
             Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to update record/s?", "Updating Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
             If result = DialogResult.Yes Then
-                Me.myDB.AddMySqlParameters("parID", Me.id)
-                Me.myDB.AddMySqlParameters("parDemand", seDemand.Value)
-                Me.myDB.AddMySqlParameters("parAddedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
-                Me.myDB.SPADE("SP_P_UpdateDemand")
+                Slipknot.addParameter("parID", Me.id)
+                Slipknot.addParameter("parDemand", seDemand.Value)
+                Slipknot.addParameter("parAddedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
+                Slipknot.dbAED("SP_P_UpdateDemand")
                 Me.Close()
 
             End If

@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.UI
 
 Public Class FrmDownTimeUpload
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
     Private Sub FrmDownTimeUpload_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         dpDate.Value = Now
@@ -31,11 +31,11 @@ Public Class FrmDownTimeUpload
         Dim LineString As String = ddLine.Text.Substring(0, 2)
         Dim ParType As String = ddType.Text
 
-        Maria.AddMySqlParameters("parDate", ParDate)
-        Maria.AddMySqlParameters("parAssy", ParAssy)
-        Maria.AddMySqlParameters("parLine", LineString)
-        Maria.AddMySqlParameters("parType", ParType)
-        Dim CheckDT As DataTable = Maria.SPSelect("SP_SRCDailyReport_SelectDownTimeByData")
+        Slipknot.addParameter("parDate", ParDate)
+        Slipknot.addParameter("parAssy", ParAssy)
+        Slipknot.addParameter("parLine", LineString)
+        Slipknot.addParameter("parType", ParType)
+        Dim CheckDT As DataTable = Slipknot.dbSelect("SP_SRCDailyReport_SelectDownTimeByData")
 
         If CheckDT.Rows.Count.ToString = 1 Then
             MessageBox.Show("Record Exists")

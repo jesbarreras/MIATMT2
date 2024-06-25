@@ -1,9 +1,7 @@
-﻿Imports FEAPNS.DataAccess
-Imports Telerik.WinControls
+﻿Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmNewAssyDailyReport
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub FrmNewAssyDailyReport_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         RemoveHandler ddModel.SelectedIndexChanged, AddressOf ddModel_SelectedIndexChanged
         GridCol()
@@ -18,7 +16,7 @@ Public Class FrmNewAssyDailyReport
     End Sub
     Private Sub GetModels()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModel.DataSource = DTModel
         ddModel.DisplayMember = "fldModelName"
@@ -113,11 +111,11 @@ Public Class FrmNewAssyDailyReport
             RadMessageBox.Show("Group is required")
         Else
 
-            Maria.AddMySqlParameters("parModel", ddModel.SelectedValue)
-            Maria.AddMySqlParameters("parDate", dpDate.Value)
-            Maria.AddMySqlParameters("parShift", ddShift.Text)
-            Maria.AddMySqlParameters("parLine", spnLine.Value)
-            Dim checkexist As DataTable = Maria.SPSelect("SP_SelectAssyDailyReport2")
+            Slipknot.addParameter("parModel", ddModel.SelectedValue)
+            Slipknot.addParameter("parDate", dpDate.Value)
+            Slipknot.addParameter("parShift", ddShift.Text)
+            Slipknot.addParameter("parLine", spnLine.Value)
+            Dim checkexist As DataTable = Slipknot.dbSelect("SP_SelectAssyDailyReport2")
 
             If checkexist.Rows.Count >= 1 Then
                 RadMessageBox.Show("Already Added!")
@@ -136,15 +134,15 @@ Public Class FrmNewAssyDailyReport
                     DTTo = Convert.ToDateTime(Year(dpDate.Value) & "-" & Month(dpDate.Value) & "-" & dpDate.Value.ToString("dd") & " " & DateToStr)
                 End If
 
-                Maria.AddMySqlParameters("parModel", ddModel.SelectedValue)
-                Maria.AddMySqlParameters("parLine", spnLine.Value)
-                Maria.AddMySqlParameters("parDate", dpDate.Value)
-                Maria.AddMySqlParameters("parShift", ddShift.Text)
-                Maria.AddMySqlParameters("parFrom", DTFrom)
-                Maria.AddMySqlParameters("parTo", DTTo)
-                Maria.AddMySqlParameters("parGroup", spnGroup.Value)
-                Maria.AddMySqlParameters("parUser", globalVariables.currentUser(1))
-                Maria.SPADE("SP_SRC_InsertDailyReport2")
+                Slipknot.addParameter("parModel", ddModel.SelectedValue)
+                Slipknot.addParameter("parLine", spnLine.Value)
+                Slipknot.addParameter("parDate", dpDate.Value)
+                Slipknot.addParameter("parShift", ddShift.Text)
+                Slipknot.addParameter("parFrom", DTFrom)
+                Slipknot.addParameter("parTo", DTTo)
+                Slipknot.addParameter("parGroup", spnGroup.Value)
+                Slipknot.addParameter("parUser", globalVariables.currentUser(1))
+                Slipknot.dbAED("SP_SRC_InsertDailyReport2")
                 RadMessageBox.Show("Data Added!")
                 ReloadGrid()
             End If
@@ -162,7 +160,7 @@ Public Class FrmNewAssyDailyReport
         My.Settings.setSRCLine = spnLine.Value
     End Sub
     Private Sub ReloadGrid()
-        gvData.DataSource = Maria.MyQuery("SELECT DR.fldID,DR.fldModel as fldCode,ML.fldModelName as fldModel,DR.fldLineNo,DR.fldDate,DR.fldShift,DR.fldTimeFrom,DR.fldTimeTo,DR.fldGroup FROM tblDailyReportSRC DR join tblModelList ML on DR.fldModel=ML.fldCode order by  DR.fldID desc;")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT DR.fldID,DR.fldModel as fldCode,ML.fldModelName as fldModel,DR.fldLineNo,DR.fldDate,DR.fldShift,DR.fldTimeFrom,DR.fldTimeTo,DR.fldGroup FROM tblDailyReportSRC DR join tblModelList ML on DR.fldModel=ML.fldCode order by  DR.fldID desc;")
     End Sub
 
     Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
@@ -216,8 +214,8 @@ Public Class FrmNewAssyDailyReport
         If result = DialogResult.No Then
         Else
 
-            Maria.AddMySqlParameters("parID", gvData.CurrentRow.Cells("fldID").Value)
-            Maria.SPADE("SP_SRCDailyReportDeleteRecord")
+            Slipknot.addParameter("parID", gvData.CurrentRow.Cells("fldID").Value)
+            Slipknot.dbAED("SP_SRCDailyReportDeleteRecord")
             RadMessageBox.Show("Item Deleted")
             ReloadGrid()
 

@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 
 Public Class FrmRptSalesInvoiceSummary
 
-    Private dbMIA As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private dbMIA As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private parDateFrom As Date
     Private parDateTo As Date
 
@@ -18,11 +18,11 @@ Public Class FrmRptSalesInvoiceSummary
 
         Me.rvSalesInvoice.ReportSource = Nothing
 
-        Dim report As New Report(ReportServer.reportServerURI, ReportServer.reportServerUser, ReportServer.reportServerPwd, 10000)
-        Me.rvSalesInvoice.ReportEngineConnection = report.Connection
-        report.AddReportParameters("parDateFrom", Me.parDateFrom)
-        report.AddReportParameters("parDateTo", Me.parDateTo)
-        Me.rvSalesInvoice.ReportSource = report.GenerateReport("MIA/rptSalesInvoiceSummary")
+        'Dim report As New Report(ReportServer.reportServerURI, ReportServer.reportServerUser, ReportServer.reportServerPwd, 10000)
+        'Me.rvSalesInvoice.ReportEngineConnection = report.Connection
+        'report.AddReportParameters("parDateFrom", Me.parDateFrom)
+        'report.AddReportParameters("parDateTo", Me.parDateTo)
+        'Me.rvSalesInvoice.ReportSource = report.GenerateReport("MIA/rptSalesInvoiceSummary")
 
         ' ---------- End Report Server Connection ----------
 

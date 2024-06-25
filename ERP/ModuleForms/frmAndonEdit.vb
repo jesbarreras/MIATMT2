@@ -1,5 +1,5 @@
-﻿Imports FEAPNS.DataAccess
-Imports FEAPNS.HRMS
+﻿'Imports FEAPNS.DataAccess
+'Imports FEAPNS.HRMS
 Imports Telerik.Documents
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
@@ -9,7 +9,7 @@ Imports Telerik.Windows.Documents.Fixed.Model.ColorSpaces
 Imports Telerik.Windows.Documents.Spreadsheet.FormatProviders.TextBased
 Public Class FrmAndonEdit
 
-    Dim ConnectionHRMS As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
+    'Dim ConnectionHRMS As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
     Dim CompositeFilter As New CompositeFilterDescriptor
     Dim code As New FilterDescriptor
     Dim partName As New FilterDescriptor
@@ -189,7 +189,7 @@ Public Class FrmAndonEdit
         fldEmpNo.Width = 80
         mcbVerifyLineLeader.MultiColumnComboBoxElement.Columns.Add(fldEmpNo)
 
-        Dim Employee As DataTable = ConnectionHRMS.MyQuery("Select fldEmpNo, fldEmpName FROM dbHRMSlive.tblEmployee Where fldEMpStatus = 'ACTIVE' ORDER BY fldEmpName ASC")
+        Dim Employee As DataTable = Slipknot.dbSelectEmp_Sql("Select fldEmpNo, fldEmpName FROM dbHRMSlive.tblEmployee Where fldEMpStatus = 'ACTIVE' ORDER BY fldEmpName ASC")
 
         mcbVerifyLineLeader.AutoCompleteMode = AutoCompleteMode.SuggestAppend
         mcbVerifyLineLeader.DataSource = Employee
@@ -223,7 +223,7 @@ Public Class FrmAndonEdit
         fldEmpNo.Width = 80
         mcbVerifyQC.MultiColumnComboBoxElement.Columns.Add(fldEmpNo)
 
-        Dim Employee As DataTable = ConnectionHRMS.MyQuery("Select fldEmpNo, fldEmpName FROM dbHRMSlive.tblEmployee Where fldEMpStatus = 'ACTIVE' ORDER BY fldEmpName ASC")
+        Dim Employee As DataTable = Slipknot.dbSelectEmp_Sql("Select fldEmpNo, fldEmpName FROM dbHRMSlive.tblEmployee Where fldEMpStatus = 'ACTIVE' ORDER BY fldEmpName ASC")
 
         mcbVerifyQC.AutoCompleteMode = AutoCompleteMode.SuggestAppend
         mcbVerifyQC.DataSource = Employee
@@ -257,7 +257,7 @@ Public Class FrmAndonEdit
         fldEmpNo.Width = 80
         mcbCheckedBy.MultiColumnComboBoxElement.Columns.Add(fldEmpNo)
 
-        Dim Employee As DataTable = ConnectionHRMS.MyQuery("Select fldEmpNo, fldEmpName FROM dbHRMSlive.tblEmployee Where fldEMpStatus = 'ACTIVE' ORDER BY fldEmpName ASC")
+        Dim Employee As DataTable = Slipknot.dbSelectEmp_Sql("Select fldEmpNo, fldEmpName FROM dbHRMSlive.tblEmployee Where fldEMpStatus = 'ACTIVE' ORDER BY fldEmpName ASC")
 
         mcbCheckedBy.AutoCompleteMode = AutoCompleteMode.SuggestAppend
         mcbCheckedBy.DataSource = Employee

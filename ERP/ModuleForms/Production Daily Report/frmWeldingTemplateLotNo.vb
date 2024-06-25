@@ -1,9 +1,9 @@
 ﻿Imports System.ComponentModel
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.UI
 
 Public Class FrmWeldingTemplateLotNo
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub FrmWeldingTemplateLotNo_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         RemoveHandler ddModel.SelectedIndexChanged, AddressOf ddModel_SelectedIndexChanged
         ReloadModel()
@@ -15,26 +15,26 @@ Public Class FrmWeldingTemplateLotNo
 
     Private Sub ReloadData()
 
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplateLotNo")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplateLotNo")
 
     End Sub
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
-        Maria.AddMySqlParameters("parType", ddType.Text)
-        Maria.AddMySqlParameters("parAssyNo", tbAssy.Text)
-        Maria.AddMySqlParameters("parModel", ddModel.Text)
-        Maria.AddMySqlParameters("parPartName", ddPart.Text)
-        Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-        Maria.AddMySqlParameters("parFWGroup", ddFWGroup.Text)
-        Maria.SPADE("SP_SRCDailyReport_InsertWeldingLotNoTemplate")
+        Slipknot.addParameter("parType", ddType.Text)
+        Slipknot.addParameter("parAssyNo", tbAssy.Text)
+        Slipknot.addParameter("parModel", ddModel.Text)
+        Slipknot.addParameter("parPartName", ddPart.Text)
+        Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+        Slipknot.addParameter("parFWGroup", ddFWGroup.Text)
+        Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingLotNoTemplate")
         MessageBox.Show("Saved!")
 
     End Sub
 
     Private Sub ReloadModel()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModel.DataSource = DTModel
         ddModel.DisplayMember = "fldModelName"
@@ -48,7 +48,7 @@ Public Class FrmWeldingTemplateLotNo
     End Sub
 
     Private Sub ReloadItem()
-        Dim DTPartNames As DataTable = Maria.MyQuery("SELECT concat(fldItemCode,' ',fldPartName) as fldItemCode FROM tblItemMasterData where fldCategory='WP' or fldCategory='RM'")
+        Dim DTPartNames As DataTable = Slipknot.dbSelectManual("SELECT concat(fldItemCode,' ',fldPartName) as fldItemCode FROM tblItemMasterData where fldCategory='WP' or fldCategory='RM'")
 
         'Dim DTPart As DataTable = Maria.MyQuery("SELECT concat(IMD.fldItemCode,' ',IMD.fldPartName) as fldPartName FROM tblItemPerModel IPM join tblItemMasterData IMD on IPM.fldItemCode=IMD.fldItemCode  where IPM.fldModel='" & ddModel.SelectedValue & "'")
 
@@ -135,7 +135,7 @@ Public Class FrmWeldingTemplateLotNo
 
         Dim result As Integer = MessageBox.Show("Are you sure you want to delete?", "Yes or No?", MessageBoxButtons.YesNo)
         If result = DialogResult.Yes Then
-            Maria.MyQuery("Delete from tblDailyReportWeldingTemplateLotNo where fldID=" & gvData.CurrentRow.Cells(0).Value & "")
+            Slipknot.dbAED_SQL("Delete from tblDailyReportWeldingTemplateLotNo where fldID=" & gvData.CurrentRow.Cells(0).Value & "")
             MessageBox.Show("Item Deleted")
             ReloadData()
         End If

@@ -3,12 +3,12 @@ Imports System.Text.RegularExpressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 Public Class FrmEditInvoice
 
-    Private dbMIA As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
-    Private dbHRMSlive As New DB("192.168.191.252", "dbHRMSlive", My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private dbMIA As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private dbHRMSlive As New DB("192.168.191.252", "dbHRMSlive", My.Settings.setDBUID, My.Settings.setDBPWD)
 
     Private Property InvoiceID As Int64 = 0
     Public Property Saved As Boolean = False
@@ -166,8 +166,8 @@ Public Class FrmEditInvoice
 
     Private Sub GetInvoice(invoiceID As Int64)
 
-        dbMIA.AddMySqlParameters("parInvoiceID", invoiceID)
-        Dim myData As DataTable = dbMIA.SPSelect("SP_P_SelectInvoiceByID")
+        Slipknot.addParameter("parInvoiceID", invoiceID)
+        Dim myData As DataTable = Slipknot.dbSelect("SP_P_SelectInvoiceByID")
 
         If myData.Rows.Count > 0 Then
 
@@ -240,9 +240,9 @@ Public Class FrmEditInvoice
 
     Private Function HasDuplicateInvoiceNo(invoiceNo As Int64) As Boolean
 
-        dbMIA.AddMySqlParameters("parInvoiceNo", invoiceNo)
-        dbMIA.AddMySqlParameters("parHasDuplicate", False)
-        Return Convert.ToInt64(dbMIA.SPOutput("SP_P_HasDuplicateInvoiceNo", "parHasDuplicate")("parHasDuplicate"))
+        Slipknot.addParameter("parInvoiceNo", invoiceNo)
+        Slipknot.addParameter("parHasDuplicate", False)
+        Return Convert.ToInt64(Slipknot.SPOutput_MIA("SP_P_HasDuplicateInvoiceNo", "parHasDuplicate")("parHasDuplicate"))
 
     End Function
 
@@ -423,10 +423,10 @@ Public Class FrmEditInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
-        dbHRMSlive.AddMySqlParameters("parDepartment", "PC/LOG")
-        dbHRMSlive.AddMySqlParameters("parSection", "LOG")
-        dbHRMSlive.AddMySqlParameters("parJobTitle", "LOG-05,LOG-11,LOG-12,LOG-14")
-        Dim dtFreightCondition As DataTable = dbHRMSlive.SPSelect("SP_SelectEmployeeByJobTitlePerSection")
+        Slipknot.addParameter("parDepartment", "PC/LOG")
+        Slipknot.addParameter("parSection", "LOG")
+        Slipknot.addParameter("parJobTitle", "LOG-05,LOG-11,LOG-12,LOG-14")
+        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_SP("SP_SelectEmployeeByJobTitlePerSection")
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
         mcb.ValueMember = "fldEmpNo"
@@ -460,10 +460,10 @@ Public Class FrmEditInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
-        dbHRMSlive.AddMySqlParameters("parDepartment", "PC/LOG")
-        dbHRMSlive.AddMySqlParameters("parSection", "LOG")
-        dbHRMSlive.AddMySqlParameters("parJobTitle", "LOG-01")
-        Dim dtFreightCondition As DataTable = dbHRMSlive.SPSelect("SP_SelectEmployeeByJobTitlePerSection")
+        Slipknot.addParameter("parDepartment", "PC/LOG")
+        Slipknot.addParameter("parSection", "LOG")
+        Slipknot.addParameter("parJobTitle", "LOG-01")
+        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_SP("SP_SelectEmployeeByJobTitlePerSection")
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
         mcb.ValueMember = "fldEmpNo"
@@ -497,10 +497,10 @@ Public Class FrmEditInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
-        dbHRMSlive.AddMySqlParameters("parDepartment", "PC/LOG")
-        dbHRMSlive.AddMySqlParameters("parSection", "OA")
-        dbHRMSlive.AddMySqlParameters("parJobTitle", "PC-01")
-        Dim dtFreightCondition As DataTable = dbHRMSlive.SPSelect("SP_SelectEmployeeByJobTitlePerSection")
+        Slipknot.addParameter("parDepartment", "PC/LOG")
+        Slipknot.addParameter("parSection", "OA")
+        Slipknot.addParameter("parJobTitle", "PC-01")
+        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_SP("SP_SelectEmployeeByJobTitlePerSection")
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
         mcb.ValueMember = "fldEmpNo"
@@ -534,10 +534,10 @@ Public Class FrmEditInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
-        dbHRMSlive.AddMySqlParameters("parDepartment", "PRODALL")
-        dbHRMSlive.AddMySqlParameters("parSection", "OA")
-        dbHRMSlive.AddMySqlParameters("parJobTitle", "DIVMNGR-05")
-        Dim dtFreightCondition As DataTable = dbHRMSlive.SPSelect("SP_SelectEmployeeByJobTitlePerSection")
+        Slipknot.addParameter("parDepartment", "PRODALL")
+        Slipknot.addParameter("parSection", "OA")
+        Slipknot.addParameter("parJobTitle", "DIVMNGR-05")
+        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_SP("SP_SelectEmployeeByJobTitlePerSection")
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
         mcb.ValueMember = "fldEmpNo"

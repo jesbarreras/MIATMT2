@@ -1,5 +1,5 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports System.ComponentModel
 Imports System.Text.RegularExpressions
@@ -8,7 +8,7 @@ Imports Telerik.WinControls.Data
 
 Public Class FrmLineGroupSharing
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
 
     Private colIndex As Integer
@@ -32,7 +32,7 @@ Public Class FrmLineGroupSharing
     End Sub
 
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
-        myData = Me.myDB.SPSelect("SP_P_SelectAllLineGroupSharing")
+        myData = Slipknot.dbSelect("SP_P_SelectAllLineGroupSharing")
     End Sub
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
@@ -59,8 +59,8 @@ Public Class FrmLineGroupSharing
             bwOperation.ReportProgress(Convert.ToInt32(percent))
         Next
 
-        Me.myDB.AddMySqlParameters("IDArray", id)
-        Me.myDB.SPADE("SP_P_DeleteLineGroupSharing")
+        Slipknot.addParameter("IDArray", id)
+        Slipknot.dbAED("SP_P_DeleteLineGroupSharing")
     End Sub
 
     Private Sub bwOperation_ProgressChanged(sender As Object, e As ProgressChangedEventArgs) Handles bwOperation.ProgressChanged
@@ -94,10 +94,10 @@ Public Class FrmLineGroupSharing
 
             Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to save record/s?", "Saving Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
             If result = DialogResult.Yes Then
-                Me.myDB.AddMySqlParameters("sharingCode", Regex.Replace(Trim(sharingCode), "\s+", ""))
-                Me.myDB.AddMySqlParameters("lineCode", lineCode)
-                Me.myDB.AddMySqlParameters("addedBy", currentUser.Item("fldUsername"))
-                Me.myDB.SPADE("SP_P_InsertLineGroupSharing")
+                Slipknot.addParameter("sharingCode", Regex.Replace(Trim(sharingCode), "\s+", ""))
+                Slipknot.addParameter("lineCode", lineCode)
+                Slipknot.addParameter("addedBy", currentUser.Item("fldUsername"))
+                Slipknot.dbAED("SP_P_InsertLineGroupSharing")
 
                 Slipknot.getCurrentRow(colIndex, ID, gvData)
                 RadMessageBox.Show(Me, "Line Group Sharing successfully added.", "Success", MessageBoxButtons.OK, RadMessageIcon.Info)
@@ -140,14 +140,14 @@ Public Class FrmLineGroupSharing
     End Sub
 
     Private Sub LoadSharingCode(drpSharingCode As RadDropDownList)
-        drpSharingCode.DataSource = Me.myDB.SPSelect("SP_P_SelectAllLineGroupSharingGrpd")
+        drpSharingCode.DataSource = Slipknot.dbSelect("SP_P_SelectAllLineGroupSharingGrpd")
         drpSharingCode.ValueMember = "fldSharingCode"
         drpSharingCode.DisplayMember = "fldSharingCode"
         drpSharingCode.Text = String.Empty
     End Sub
 
     Private Sub LoadLineCode(drpLineCode As RadDropDownList)
-        drpLineCode.DataSource = Me.myDB.SPSelect("SP_SelectAllLines")
+        drpLineCode.DataSource = Slipknot.dbSelect("SP_SelectAllLines")
         drpLineCode.ValueMember = "fldCode"
         drpLineCode.DisplayMember = "fldLineName"
     End Sub

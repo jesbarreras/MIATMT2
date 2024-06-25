@@ -40,6 +40,37 @@ Public Class Slipknot
         Return True
     End Function
 
+    Shared Function dbAED_SQL(ByVal query As String) As Boolean
+
+        Dim myConn As New MySqlConnection(ConnString)
+
+        Try
+            myConn.Open()
+
+            myCmd = New MySqlCommand(query, myConn)
+            'myCmd.CommandType = CommandType.StoredProcedure
+            'myParam.ForEach(Function(p) myCmd.Parameters.Add(p))
+            myCmd.ExecuteNonQuery()
+            myParam.Clear()
+
+            myConn.Close()
+
+        Catch ex As Exception
+            myConn.Close()
+            myParam.Clear()
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message, "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            Else
+                errorMessage = ex.Message
+            End If
+
+            Return False
+        End Try
+
+        Return True
+    End Function
+
     Shared Function dbSelect(ByVal query As String) As DataTable
 
         Dim myData As DataTable = Nothing
@@ -108,7 +139,7 @@ Public Class Slipknot
         Return myData
     End Function
 
-    Shared Function dbSelectLCS_Sql(ByVal query As String) As DataTable
+    Shared Function dbSelectLCS_SQL(ByVal query As String) As DataTable
 
         Dim myData As New DataTable
         Dim myCmd As New MySqlCommand
@@ -145,6 +176,67 @@ Public Class Slipknot
         Try
             conn.Open()
             myCmd.CommandText = mySQLcommand
+            myCmd.Connection = conn
+
+            myAdapter.SelectCommand = myCmd
+            myCmd.CommandTimeout = 0
+            myAdapter.Fill(myData)
+
+        Catch ex As System.Data.SqlClient.SqlException
+            RadMessageBox.Show(ex.Message, "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+        End Try
+
+        conn.Close()
+        conn = Nothing
+
+        Return myData
+    End Function
+
+    Shared Function dbSelectEmp_SP(ByVal query As String) As DataTable
+
+        Dim myData As DataTable = Nothing
+
+        Dim myConn As New MySqlConnection(ConnStringEmp)
+
+        Try
+            myConn.Open()
+
+            myCmd = New MySqlCommand(query, myConn)
+            myCmd.CommandType = CommandType.StoredProcedure
+            myCmd.CommandTimeout = 0
+            myParam.ForEach(Function(p) myCmd.Parameters.Add(p))
+
+            myData = New DataTable
+            myAdapter = New MySqlDataAdapter(myCmd)
+            myAdapter.Fill(myData)
+
+            myParam.Clear()
+
+            myConn.Close()
+        Catch ex As Exception
+            myConn.Close()
+            myParam.Clear()
+
+            RadMessageBox.Show(ex.Message, "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+
+        End Try
+
+        myConn = Nothing
+
+        Return myData
+    End Function
+
+    Shared Function dbSelectEmp_Sql(ByVal query As String) As DataTable
+
+        Dim myData As New DataTable
+        Dim myCmd As New MySqlCommand
+        Dim myAdapter As New MySql.Data.MySqlClient.MySqlDataAdapter
+
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnStringEmp)
+
+        Try
+            conn.Open()
+            myCmd.CommandText = query
             myCmd.Connection = conn
 
             myAdapter.SelectCommand = myCmd
@@ -251,6 +343,84 @@ Public Class Slipknot
         conn = Nothing
 
         Return rowSelectManualMH
+    End Function
+
+    Shared Function SPOutput_MIA(ByVal query As String, ParamArray paramName As String()) As IDictionary(Of String, Object)
+
+        Dim conn As New MySqlConnection(ConnString)
+
+        Dim paramValue As IDictionary(Of String, Object) = New Dictionary(Of String, Object)()
+        Dim myCmd As MySqlCommand = New MySqlCommand(query, conn) With {
+                .CommandType = CommandType.StoredProcedure
+            }
+        myParam.ForEach(Sub(p) myCmd.Parameters.Add(p))
+
+        For i As Integer = 0 To paramName.Length - 1
+            myCmd.Parameters(paramName(i)).Direction = ParameterDirection.Output
+        Next
+
+        conn.Open()
+        myCmd.ExecuteScalar()
+
+        For i As Integer = 0 To paramName.Length - 1
+            paramValue(paramName(i)) = myCmd.Parameters(paramName(i)).Value
+        Next
+
+        conn.Close()
+        myParam.Clear()
+        Return paramValue
+    End Function
+
+    Shared Function SPOutput_Emp(ByVal query As String, ParamArray paramName As String()) As IDictionary(Of String, Object)
+
+        Dim conn As New MySqlConnection(ConnStringEmp)
+
+        Dim paramValue As IDictionary(Of String, Object) = New Dictionary(Of String, Object)()
+        Dim myCmd As MySqlCommand = New MySqlCommand(query, conn) With {
+                .CommandType = CommandType.StoredProcedure
+            }
+        myParam.ForEach(Sub(p) myCmd.Parameters.Add(p))
+
+        For i As Integer = 0 To paramName.Length - 1
+            myCmd.Parameters(paramName(i)).Direction = ParameterDirection.Output
+        Next
+
+        conn.Open()
+        myCmd.ExecuteScalar()
+
+        For i As Integer = 0 To paramName.Length - 1
+            paramValue(paramName(i)) = myCmd.Parameters(paramName(i)).Value
+        Next
+
+        conn.Close()
+        myParam.Clear()
+        Return paramValue
+    End Function
+
+    Shared Function SPOutput_LCS(ByVal query As String, ParamArray paramName As String()) As IDictionary(Of String, Object)
+
+        Dim conn As New MySqlConnection(ConnStringLCS)
+
+        Dim paramValue As IDictionary(Of String, Object) = New Dictionary(Of String, Object)()
+        Dim myCmd As MySqlCommand = New MySqlCommand(query, conn) With {
+                .CommandType = CommandType.StoredProcedure
+            }
+        myParam.ForEach(Sub(p) myCmd.Parameters.Add(p))
+
+        For i As Integer = 0 To paramName.Length - 1
+            myCmd.Parameters(paramName(i)).Direction = ParameterDirection.Output
+        Next
+
+        conn.Open()
+        myCmd.ExecuteScalar()
+
+        For i As Integer = 0 To paramName.Length - 1
+            paramValue(paramName(i)) = myCmd.Parameters(paramName(i)).Value
+        Next
+
+        conn.Close()
+        myParam.Clear()
+        Return paramValue
     End Function
 
     Shared Function IsFormOpen(ByVal frm As Form) As Boolean

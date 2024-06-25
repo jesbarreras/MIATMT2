@@ -1,5 +1,5 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports System.ComponentModel
 Imports System.Text.RegularExpressions
@@ -9,7 +9,7 @@ Imports Telerik.WinControls.UI.Export
 
 Public Class ucModelGroup
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
 
     Private Sub ucModelGroup_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -29,7 +29,7 @@ Public Class ucModelGroup
     End Sub
 
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
-        myData = Me.myDB.SPSelect("SP_P_SelectAllModelGroup")
+        myData = Slipknot.dbSelect("SP_P_SelectAllModelGroup")
     End Sub
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
@@ -54,8 +54,8 @@ Public Class ucModelGroup
             bwOperation.ReportProgress(Convert.ToInt32(percent))
         Next
 
-        Me.myDB.AddMySqlParameters("IDArray", id)
-        Me.myDB.SPADE("SP_P_DeleteModelGroup")
+        Slipknot.addParameter("IDArray", id)
+        Slipknot.dbAED("SP_P_DeleteModelGroup")
     End Sub
 
     Private Sub bwOperation_ProgressChanged(sender As Object, e As ProgressChangedEventArgs) Handles bwOperation.ProgressChanged
@@ -75,8 +75,8 @@ Public Class ucModelGroup
     Private Sub drpLineCode_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles drpLineCode.SelectedIndexChanged
 
         If Me.drpLineCode.Text <> "NOT IN LINE" Then
-            Me.myDB.AddMySqlParameters("lineCode", Me.drpLineCode.SelectedValue)
-            Me.drpGroupCode.DataSource = Me.myDB.SPSelect("SP_P_SelectGroupCodeByLineCode")
+            Slipknot.addParameter("lineCode", Me.drpLineCode.SelectedValue)
+            Me.drpGroupCode.DataSource = Slipknot.dbSelect("SP_P_SelectGroupCodeByLineCode")
             Me.drpGroupCode.ValueMember = "fldGroupCode"
             Me.drpGroupCode.DisplayMember = "fldGroupCode"
         Else
@@ -108,17 +108,17 @@ Public Class ucModelGroup
 
             Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to save record/s?", "Saving Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
             If result = DialogResult.Yes Then
-                Me.myDB.AddMySqlParameters("_year", year)
-                Me.myDB.AddMySqlParameters("_month", month)
-                Me.myDB.AddMySqlParameters("lineCode", lineCode)
-                Me.myDB.AddMySqlParameters("groupCode", Regex.Replace(Trim(groupCode), "\s+", ""))
-                Me.myDB.AddMySqlParameters("modelCode", modelCode)
-                Me.myDB.AddMySqlParameters("partName", Regex.Replace(Trim(partName), "\s+", " "))
-                Me.myDB.AddMySqlParameters("customerCode", customerCode)
-                Me.myDB.AddMySqlParameters("lineNo", lineNo)
-                Me.myDB.AddMySqlParameters("priority", priority)
-                Me.myDB.AddMySqlParameters("addedBy", currentUser.Item("fldUsername"))
-                Me.myDB.SPADE("SP_P_InsertModelGroup")
+                Slipknot.addParameter("_year", year)
+                Slipknot.addParameter("_month", month)
+                Slipknot.addParameter("lineCode", lineCode)
+                Slipknot.addParameter("groupCode", Regex.Replace(Trim(groupCode), "\s+", ""))
+                Slipknot.addParameter("modelCode", modelCode)
+                Slipknot.addParameter("partName", Regex.Replace(Trim(partName), "\s+", " "))
+                Slipknot.addParameter("customerCode", customerCode)
+                Slipknot.addParameter("lineNo", lineNo)
+                Slipknot.addParameter("priority", priority)
+                Slipknot.addParameter("addedBy", currentUser.Item("fldUsername"))
+                Slipknot.dbAED("SP_P_InsertModelGroup")
                 RadMessageBox.Show(Me, "Model Group successfully added.", "Success", MessageBoxButtons.OK, RadMessageIcon.Info)
             End If
 
@@ -217,19 +217,19 @@ Public Class ucModelGroup
     End Sub
 
     Private Sub LoadLineCode(drpLineCode As RadDropDownList)
-        drpLineCode.DataSource = Me.myDB.SPSelect("SP_SelectAllLines")
+        drpLineCode.DataSource = Slipknot.dbSelect("SP_SelectAllLines")
         drpLineCode.ValueMember = "fldCode"
         drpLineCode.DisplayMember = "fldLineName"
     End Sub
 
     Private Sub LoadModelCode(drpModelCode As RadDropDownList)
-        drpModelCode.DataSource = Me.myDB.SPSelect("SP_SelectAllModel")
+        drpModelCode.DataSource = Slipknot.dbSelect("SP_SelectAllModel")
         drpModelCode.ValueMember = "fldCode"
         drpModelCode.DisplayMember = "fldModelName"
     End Sub
 
     Private Sub LoadCustomerCode(drpCustomerCode As RadDropDownList)
-        drpCustomerCode.DataSource = Me.myDB.SPSelect("SP_SelectAllCustomers")
+        drpCustomerCode.DataSource = Slipknot.dbSelect("SP_SelectAllCustomers")
         drpCustomerCode.ValueMember = "fldCustomerCode"
         drpCustomerCode.DisplayMember = "fldCustomerName"
         drpCustomerCode.SelectedIndex = -1

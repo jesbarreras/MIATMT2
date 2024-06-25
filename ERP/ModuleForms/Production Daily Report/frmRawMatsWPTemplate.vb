@@ -1,8 +1,8 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Public Class FrmRawMatsWPTemplate
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub FrmRawMatsWPTemplate_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Slipknot.changeTheme(Me)
         ReloadGrid()
@@ -11,7 +11,7 @@ Public Class FrmRawMatsWPTemplate
     End Sub
     Private Sub GetModels()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModel.DataSource = DTModel
         ddModel.DisplayMember = "fldModelName"
@@ -25,7 +25,7 @@ Public Class FrmRawMatsWPTemplate
     End Sub
     Private Sub GetPartNames()
 
-        Dim DTPartNames As DataTable = Maria.MyQuery("SELECT CONCAT(fldItemCode,' ',fldPartName) as fldPartName FROM tblItemMasterData")
+        Dim DTPartNames As DataTable = Slipknot.dbSelectManual("SELECT CONCAT(fldItemCode,' ',fldPartName) as fldPartName FROM tblItemMasterData")
 
         ddItemCode.DataSource = DTPartNames
         ddItemCode.DisplayMember = "fldPartName"
@@ -38,10 +38,10 @@ Public Class FrmRawMatsWPTemplate
     End Sub
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
-        Maria.AddMySqlParameters("parModel", ddModel.Text)
-        Maria.AddMySqlParameters("parPartName", ddItemCode.Text)
-        Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-        Maria.SPADE("SP_SRCDailyReport_InsertRMWIPTemplate")
+        Slipknot.addParameter("parModel", ddModel.Text)
+        Slipknot.addParameter("parPartName", ddItemCode.Text)
+        Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+        Slipknot.dbAED("SP_SRCDailyReport_InsertRMWIPTemplate")
         ReloadData()
 
     End Sub
@@ -51,7 +51,7 @@ Public Class FrmRawMatsWPTemplate
     End Sub
 
     Private Sub ReloadData()
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportSRCRawMatsTemplate where fldModel='" & ddModel.Text & "'")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportSRCRawMatsTemplate where fldModel='" & ddModel.Text & "'")
     End Sub
 
     Private Sub ReloadGrid()
@@ -101,7 +101,7 @@ Public Class FrmRawMatsWPTemplate
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
         Try
-            Maria.MyQuery("Delete From tblDailyReportSRCRawMatsTemplate where fldID=" & gvData.CurrentRow.Cells("fldID").Value & "")
+            Slipknot.dbAED_SQL("Delete From tblDailyReportSRCRawMatsTemplate where fldID=" & gvData.CurrentRow.Cells("fldID").Value & "")
             MessageBox.Show(gvData.CurrentRow.Cells("fldPartName").Value.ToString & " deleted!")
             ReloadData()
         Catch ex As Exception
@@ -116,7 +116,7 @@ Public Class FrmRawMatsWPTemplate
         'End If
 
         Try
-            Maria.MyQuery("Update tblDailyReportSRCRawMatsTemplate set fldPartName='" & gvData.CurrentRow.Cells("fldPartName").Value.ToString & "' where fldID=" & gvData.CurrentRow.Cells("fldID").Value & "")
+            Slipknot.dbAED_SQL("Update tblDailyReportSRCRawMatsTemplate set fldPartName='" & gvData.CurrentRow.Cells("fldPartName").Value.ToString & "' where fldID=" & gvData.CurrentRow.Cells("fldID").Value & "")
             MessageBox.Show("Updated to " & gvData.CurrentRow.Cells("fldPartName").Value.ToString)
         Catch ex As Exception
             MessageBox.Show(ex.Message)

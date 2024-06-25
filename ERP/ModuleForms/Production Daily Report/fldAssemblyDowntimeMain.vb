@@ -1,10 +1,10 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FldAssemblyDowntimeMain
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
     Private Sub FldAssemblyDowntimeMain_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         dpDate.Value = Now
         RemoveHandler ddModel.SelectedIndexChanged, AddressOf ddModel_SelectedIndexChanged
@@ -40,9 +40,9 @@ Public Class FldAssemblyDowntimeMain
     Private Sub ReloadGrid()
 
         If globalVariables.DowntimeType = "ASSY" Then
-            gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportDownMain where fldType='" & globalVariables.DowntimeType & "' and fldStatus='Active' order by fldDate desc")
+            gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportDownMain where fldType='" & globalVariables.DowntimeType & "' and fldStatus='Active' order by fldDate desc")
         Else
-            gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportDownMain where fldType='" & ddType.Text & "' and fldStatus='Active' order by fldDate desc")
+            gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportDownMain where fldType='" & ddType.Text & "' and fldStatus='Active' order by fldDate desc")
         End If
 
     End Sub
@@ -121,40 +121,39 @@ Public Class FldAssemblyDowntimeMain
             Else
                 Try
 
-                    Maria.AddMySqlParameters("parDate", dpDate.Value)
-                    Maria.AddMySqlParameters("parModel", ddModel.Text)
+                    Slipknot.addParameter("parDate", dpDate.Value)
+                    Slipknot.addParameter("parModel", ddModel.Text)
                     If globalVariables.DowntimeType = "ASSY" Then
-                        Maria.AddMySqlParameters("parType", globalVariables.DowntimeType)
-                        Maria.AddMySqlParameters("parNo", Nothing)
+                        Slipknot.addParameter("parType", globalVariables.DowntimeType)
+                        Slipknot.addParameter("parNo", Nothing)
                     Else
-                        Maria.AddMySqlParameters("parType", ddType.Text)
-                        Maria.AddMySqlParameters("parNo", ddWeldingNo.Text)
+                        Slipknot.addParameter("parType", ddType.Text)
+                        Slipknot.addParameter("parNo", ddWeldingNo.Text)
                     End If
 
-                    Dim checkexist As DataTable = Maria.SPSelect("SP_SRCDownTime_SelectDownTimeMainByDate")
+                    Dim checkexist As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectDownTimeMainByDate")
 
                     If checkexist.Rows.Count >= 1 Then
                         RadMessageBox.Show("Already Added!")
                     Else
-                        Maria.AddMySqlParameters("parDate", dpDate.Value)
-                        Maria.AddMySqlParameters("parModel", ddModel.Text)
-                        Maria.AddMySqlParameters("parLine", ddLine.Text)
+                        Slipknot.addParameter("parDate", dpDate.Value)
+                        Slipknot.addParameter("parModel", ddModel.Text)
+                        Slipknot.addParameter("parLine", ddLine.Text)
                         If globalVariables.DowntimeType = "ASSY" Then
-                            Maria.AddMySqlParameters("parType", globalVariables.DowntimeType)
-                            Maria.AddMySqlParameters("parNo", Nothing)
+                            Slipknot.addParameter("parType", globalVariables.DowntimeType)
+                            Slipknot.addParameter("parNo", Nothing)
                         Else
-                            Maria.AddMySqlParameters("parType", ddType.Text)
-                            Maria.AddMySqlParameters("parNo", ddWeldingNo.Text)
+                            Slipknot.addParameter("parType", ddType.Text)
+                            Slipknot.addParameter("parNo", ddWeldingNo.Text)
                         End If
-                        Maria.AddMySqlParameters("parMachNo", tbMachNo.Text)
-                        Maria.SPADE("SP_SRCDownTime_InsertDownTimeMain2")
+                        Slipknot.addParameter("parMachNo", tbMachNo.Text)
+                        Slipknot.dbAED("SP_SRCDownTime_InsertDownTimeMain2")
                         RadMessageBox.Show("Done")
                         ReloadGrid()
                     End If
 
                 Catch ex As Exception
                     RadMessageBox.Show(ex.Message)
-                    Maria.Connection.Close()
                 End Try
             End If
 
@@ -183,7 +182,7 @@ Public Class FldAssemblyDowntimeMain
         If result = DialogResult.No Then
         Else
             Dim DeleteID As Int32 = gvData.CurrentRow.Cells("fldID").Value
-            Maria.MyQuery("Delete From tblDailyReportDownMain where fldID=" & DeleteID & "")
+            Slipknot.dbSelectManual("Delete From tblDailyReportDownMain where fldID=" & DeleteID & "")
             ReloadGrid()
         End If
 
@@ -196,7 +195,7 @@ Public Class FldAssemblyDowntimeMain
     End Sub
 
     Private Sub ddType_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddType.SelectedIndexChanged
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportDownMain where fldType='" & ddType.Text & "' order by fldDate desc")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportDownMain where fldType='" & ddType.Text & "' order by fldDate desc")
     End Sub
 
     Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
@@ -205,7 +204,7 @@ Public Class FldAssemblyDowntimeMain
 
     Private Sub ddModel_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddModel.SelectedIndexChanged
         If ddType.Text = "TM" Then
-            Dim getWeldNo As DataTable = Maria.MyQuery("Select distinct fldMachNo FROM tblDailyReportATManpowerTemp where fldModel='" & ddModel.Text & "' and fldLine='" & ddLine.Text.Chars(1) & "'")
+            Dim getWeldNo As DataTable = Slipknot.dbSelectManual("Select distinct fldMachNo FROM tblDailyReportATManpowerTemp where fldModel='" & ddModel.Text & "' and fldLine='" & ddLine.Text.Chars(1) & "'")
             ddWeldingNo.DataSource = getWeldNo
             ddWeldingNo.DisplayMember = "fldMachNo"
             ddWeldingNo.ValueMember = "fldMachNo"
@@ -214,7 +213,7 @@ Public Class FldAssemblyDowntimeMain
             ddWeldingNo.AutoCompleteDisplayMember = "fldMachNo"
             ddWeldingNo.AutoCompleteValueMember = "fldMachNo"
         Else
-            Dim getWeldNo As DataTable = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & ddModel.Text & "' and fldType='" & ddType.Text & "'")
+            Dim getWeldNo As DataTable = Slipknot.dbSelectManual("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & ddModel.Text & "' and fldType='" & ddType.Text & "'")
             ddWeldingNo.DataSource = getWeldNo
             ddWeldingNo.DisplayMember = "fldPWFWNo"
             ddWeldingNo.ValueMember = "fldPWFWNo"

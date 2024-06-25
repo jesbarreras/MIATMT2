@@ -1,9 +1,7 @@
-﻿Imports FEAPNS.DataAccess
-
+﻿
 Public Class FrmProdOutputPass
     Dim Employee As DataTable
     Dim emp As DataRow
-    Dim ConnectionHRMS As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
     Dim Confirmation = ""
     Dim forMessage As MsgBoxInfo
 
@@ -18,7 +16,10 @@ Public Class FrmProdOutputPass
 
     Private Sub btnSubmit_Click(sender As Object, e As EventArgs) Handles btnSubmit.Click
 
-        Employee = ConnectionHRMS.MyQuery(String.Format("call SP_Andon_CheckVerifyEmp('{0}','{1}')", AndonGlobal.EmpNo, txtPassPermission.Text))
+        Slipknot.addParameter("parEmpNo", AndonGlobal.EmpNo)
+        Slipknot.addParameter("parEmpNoHash", txtPassPermission.Text)
+        Employee = Slipknot.dbSelectEmp_SP("SP_Andon_CheckVerifyEmp")
+
         If Employee.Rows(0).Item("countme").ToString = "1" Then
 
             addTimeVerify()

@@ -1,4 +1,4 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 
 Public Class frmRptModelCapacityTest
 
@@ -11,11 +11,11 @@ Public Class frmRptModelCapacityTest
 
         ' ---------- Report Server Connection ----------
 
-        Dim report As New Report(ReportServer.reportServerURI, ReportServer.reportServerUser, ReportServer.reportServerPwd, 10000)
-        Me.rvModelCapacityTest.ReportEngineConnection = report.Connection
-        report.AddReportParameters("parYear", Me.year)
-        report.AddReportParameters("parMonth", Me.month)
-        Me.rvModelCapacityTest.ReportSource = report.GenerateReport("MIA/rptModelCapacityTest3")
+        'Dim report As New Report(ReportServer.reportServerURI, ReportServer.reportServerUser, ReportServer.reportServerPwd, 10000)
+        'Me.rvModelCapacityTest.ReportEngineConnection = report.Connection
+        'report.AddReportParameters("parYear", Me.year)
+        'report.AddReportParameters("parMonth", Me.month)
+        'Me.rvModelCapacityTest.ReportSource = report.GenerateReport("MIA/rptModelCapacityTest3")
 
         ' ---------- End Report Server Connection ----------
 
@@ -29,11 +29,11 @@ Public Class frmRptModelCapacityTest
 
     Private Sub frmRptModelCapacityTest_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
 
-        Dim myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+        'Dim myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
 
-        myDB.AddMySqlParameters("_year", Me.year)
-        myDB.AddMySqlParameters("_month", Me.month)
-        myDB.SPADE("SP_P_DeleteCapacityPlanningTest")
+        Slipknot.addParameter("_year", Me.year)
+        Slipknot.addParameter("_month", Me.month)
+        Slipknot.dbAED("SP_P_DeleteCapacityPlanningTest")
 
     End Sub
 

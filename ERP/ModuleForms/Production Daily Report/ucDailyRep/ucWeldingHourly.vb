@@ -1,8 +1,8 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.UI
 
 Public Class ucWeldingHourly
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub ucWeldingHourly_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         lblType.Text = globalVariables.reportType & "-"
         RemoveHandler ddType.SelectedIndexChanged, AddressOf ddType_SelectedIndexChanged
@@ -62,7 +62,7 @@ Public Class ucWeldingHourly
     End Sub
     Private Sub ReloadWelding()
         'MessageBox.Show(globalVariables.ModelCode & " " & globalVariables.SRCReportType)
-        Dim DTModel As DataTable = Maria.MyQuery("Select fldPWFWNo from (SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "') as tblOwO group by fldPWFWNo")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("Select fldPWFWNo from (SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.ModelCode & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "') as tblOwO group by fldPWFWNo")
 
         ddType.DataSource = DTModel
         ddType.DisplayMember = "fldPWFWNo"
@@ -77,9 +77,9 @@ Public Class ucWeldingHourly
     Private Sub GetShiftTime()
         gvData.DataSource = Nothing
         gvData.MasterTemplate.Rows.Clear()
-        Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingHourlyProd where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
+        Dim CheckExist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingHourlyProd where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
 
-        Dim PlanPerShift As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingPlan where fldShift='" & globalVariables.DailyRepShift & "'")
+        Dim PlanPerShift As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingPlan where fldShift='" & globalVariables.DailyRepShift & "'")
 
         If CheckExist.Rows.Count >= 1 Then
             gvData.DataSource = CheckExist
@@ -193,21 +193,21 @@ Public Class ucWeldingHourly
 
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 
-        Maria.MyQuery("Delete From tblDailyReportWeldingHourlyProd where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
+        Slipknot.dbSelectManual("Delete From tblDailyReportWeldingHourlyProd where fldDRID=" & globalVariables.DailyRepID & " and fldType='" & globalVariables.reportType & "' and fldFWPWNo='" & ddType.Text & "'")
 
         For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
 
-            Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-            Maria.AddMySqlParameters("parType", globalVariables.reportType)
-            Maria.AddMySqlParameters("parFWPWNo", ddType.Text)
-            Maria.AddMySqlParameters("parHour", gvData.Rows(rowcounter).Cells("fldHour").Value)
-            Maria.AddMySqlParameters("parPlan", gvData.Rows(rowcounter).Cells("fldPlan").Value)
-            Maria.AddMySqlParameters("parActual", gvData.Rows(rowcounter).Cells("fldActual").Value)
-            Maria.AddMySqlParameters("parDeviation", gvData.Rows(rowcounter).Cells("fldDeviation").Value)
-            Maria.AddMySqlParameters("parCheckedBy", gvData.Rows(rowcounter).Cells("fldCheckedBy").Value)
-            Maria.AddMySqlParameters("parRemarks", gvData.Rows(rowcounter).Cells("fldRemarks").Value)
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRCDailyReport_InsertWeldingHourlyProd")
+            Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+            Slipknot.addParameter("parType", globalVariables.reportType)
+            Slipknot.addParameter("parFWPWNo", ddType.Text)
+            Slipknot.addParameter("parHour", gvData.Rows(rowcounter).Cells("fldHour").Value)
+            Slipknot.addParameter("parPlan", gvData.Rows(rowcounter).Cells("fldPlan").Value)
+            Slipknot.addParameter("parActual", gvData.Rows(rowcounter).Cells("fldActual").Value)
+            Slipknot.addParameter("parDeviation", gvData.Rows(rowcounter).Cells("fldDeviation").Value)
+            Slipknot.addParameter("parCheckedBy", gvData.Rows(rowcounter).Cells("fldCheckedBy").Value)
+            Slipknot.addParameter("parRemarks", gvData.Rows(rowcounter).Cells("fldRemarks").Value)
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingHourlyProd")
 
         Next
 

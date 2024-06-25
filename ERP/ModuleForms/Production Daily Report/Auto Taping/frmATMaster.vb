@@ -1,22 +1,22 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmATMaster
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim Kurumi As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
-    Dim Emp As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmp As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmp2 As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmp3 As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmpD As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmpN As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Kurumi As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
+    Dim Emp As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp2 As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp3 As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmpD As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmpN As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
 
-    Dim ProdEmpGV As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmp2GV As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmp3GV As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmpDGV As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
-    Dim ProdEmpNGV As DataTable = Kurumi.MyQuery("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmpGV As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp2GV As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp3GV As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmpDGV As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmpNGV As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
     Private Sub FrmATMaster_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Slipknot.changeTheme(Me)
         dpDate.Value = DateTime.Now
@@ -29,7 +29,7 @@ Public Class FrmATMaster
 
     Private Sub GetModels()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModel.DataSource = DTModel
         ddModel.DisplayMember = "fldModelName"
@@ -94,7 +94,7 @@ Public Class FrmATMaster
         ddEmpN.AutoCompleteValueMember = "fldEmpName"
         ddEmpN.Text = ""
 
-        Dim DTPartNames As DataTable = Maria.MyQuery("SELECT CONCAT(fldItemCode,' ',fldPartName) as fldPartName FROM tblItemMasterData")
+        Dim DTPartNames As DataTable = Slipknot.dbSelectManual("SELECT CONCAT(fldItemCode,' ',fldPartName) as fldPartName FROM tblItemMasterData")
 
         ddItemCode.DataSource = DTPartNames
         ddItemCode.DisplayMember = "fldPartName"
@@ -243,24 +243,24 @@ Public Class FrmATMaster
     End Sub
 
     Private Sub ReloadGrid()
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportATManpowerTemp where fldModel='" & ddModel.Text & "' and fldLine=" & spnLine.Value & "")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportATManpowerTemp where fldModel='" & ddModel.Text & "' and fldLine=" & spnLine.Value & "")
     End Sub
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
-        Maria.AddMySqlParameters("parCode", ddModel.Text)
-        Maria.AddMySqlParameters("parDate", DateTime.Now)
-        Maria.AddMySqlParameters("parProcName", tbProcName.Text)
-        Maria.AddMySqlParameters("parEmpName", ddEmp.Text)
-        Maria.AddMySqlParameters("parEmpName2", ddEmp2.Text)
-        Maria.AddMySqlParameters("parEmpName3", ddEmp3.Text)
-        Maria.AddMySqlParameters("parEmpNameD", ddEmpD.Text)
-        Maria.AddMySqlParameters("parEmpNameN", ddEmpN.Text)
-        Maria.AddMySqlParameters("parLine", spnLine.Value)
-        Maria.AddMySqlParameters("parMach", spnMach.Value)
-        Maria.AddMySqlParameters("parUser", globalVariables.currentUser(1))
+        Slipknot.addParameter("parCode", ddModel.Text)
+        Slipknot.addParameter("parDate", DateTime.Now)
+        Slipknot.addParameter("parProcName", tbProcName.Text)
+        Slipknot.addParameter("parEmpName", ddEmp.Text)
+        Slipknot.addParameter("parEmpName2", ddEmp2.Text)
+        Slipknot.addParameter("parEmpName3", ddEmp3.Text)
+        Slipknot.addParameter("parEmpNameD", ddEmpD.Text)
+        Slipknot.addParameter("parEmpNameN", ddEmpN.Text)
+        Slipknot.addParameter("parLine", spnLine.Value)
+        Slipknot.addParameter("parMach", spnMach.Value)
+        Slipknot.addParameter("parUser", globalVariables.currentUser(1))
 
-        Maria.SPADE("SP_SRC_InsertATManpowerTemplate")
+        Slipknot.dbAED("SP_SRC_InsertATManpowerTemplate")
         RadMessageBox.Show("Process name added")
         ReloadGrid()
 
@@ -272,12 +272,12 @@ Public Class FrmATMaster
 
     Private Sub cbbAddLot_Click(sender As Object, e As EventArgs) Handles cbbAddLot.Click
         Try
-            Maria.AddMySqlParameters("parModel", ddModelLot.Text)
-            Maria.AddMySqlParameters("parLine", spnLineLot.Value)
-            Maria.AddMySqlParameters("parLotGroup", tbGroup.Text)
-            Maria.AddMySqlParameters("parLotNo", ddItemCode.Text)
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRC_InsertATLotNoTemplate")
+            Slipknot.addParameter("parModel", ddModelLot.Text)
+            Slipknot.addParameter("parLine", spnLineLot.Value)
+            Slipknot.addParameter("parLotGroup", tbGroup.Text)
+            Slipknot.addParameter("parLotNo", ddItemCode.Text)
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRC_InsertATLotNoTemplate")
             RadMessageBox.Show("Saved")
         Catch ex As Exception
 
@@ -291,7 +291,7 @@ Public Class FrmATMaster
     End Sub
 
     Private Sub ReloadGridLot()
-        gvDataLot.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportATLotTemp where fldModel='" & ddModelLot.Text & "' and fldLine=" & spnLineLot.Value & "")
+        gvDataLot.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportATLotTemp where fldModel='" & ddModelLot.Text & "' and fldLine=" & spnLineLot.Value & "")
     End Sub
 
 End Class

@@ -1,4 +1,4 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Imports System.ComponentModel
@@ -6,7 +6,7 @@ Imports System.Text.RegularExpressions
 
 Public Class FrmEditBudget
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
     Private id As Integer = 0
 
@@ -16,8 +16,8 @@ Public Class FrmEditBudget
 
         Slipknot.changeTheme(Me)
 
-        myDB.AddMySqlParameters("id", id)
-        Dim myData As DataTable = myDB.SPSelect("SP_P_GetBudgetPerID")
+        Slipknot.addParameter("id", id)
+        Dim myData As DataTable = Slipknot.dbSelect("SP_P_GetBudgetPerID")
 
         If myData.Rows.Count > 0 Then
             Dim DR As DataRow = myData.Rows(0)
@@ -39,10 +39,11 @@ Public Class FrmEditBudget
 
             Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to update record/s?", "Updating Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
             If result = DialogResult.Yes Then
-                Me.myDB.AddMySqlParameters("id", Me.id)
-                Me.myDB.AddMySqlParameters("budget", seBudget.Value)
-                Me.myDB.AddMySqlParameters("addedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
-                Me.myDB.SPADE("SP_P_UpdateBudget")
+
+                Slipknot.addParameter("id", Me.id)
+                Slipknot.addParameter("budget", seBudget.Value)
+                Slipknot.addParameter("addedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
+                Slipknot.dbAED("SP_P_UpdateBudget")
                 Me.Close()
 
             End If

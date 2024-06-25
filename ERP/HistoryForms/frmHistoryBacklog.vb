@@ -1,9 +1,9 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 Public Class frmHistoryBacklog
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtBacklogHistory As DataTable
     Private id As Integer = 0
 
@@ -11,8 +11,8 @@ Public Class frmHistoryBacklog
         Slipknot.changeTheme(Me)
         Me.SetUpColumns(Me.gvData)
 
-        myDB.AddMySqlParameters("parID", id)
-        dtBacklogHistory = Me.myDB.SPSelect("SP_P_GetBacklogHistoryPerItem")
+        Slipknot.addParameter("parID", id)
+        dtBacklogHistory = Slipknot.dbSelect("SP_P_GetBacklogHistoryPerItem")
 
         gvData.DataSource = dtBacklogHistory
         gvData.BestFitColumns()

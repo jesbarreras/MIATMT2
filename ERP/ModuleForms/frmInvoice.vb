@@ -1,5 +1,5 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports System.ComponentModel
 Imports Telerik.WinControls
 Imports System.Text.RegularExpressions
@@ -7,8 +7,8 @@ Imports System.Data
 
 Public Class FrmInvoice
 
-    Private dbMIA As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
-    Private dbHRMSlive As New DB("192.168.191.252", "dbHRMSlive", My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private dbMIA As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private dbHRMSlive As New DB("192.168.191.252", "dbHRMSlive", My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtAllInvoice As DataTable = Nothing
     Private dtEmployee As DataTable = Nothing
 
@@ -92,10 +92,10 @@ Public Class FrmInvoice
 
     Private Function DTInvoice() As DataTable
 
-        dbMIA.AddMySqlParameters("parDateFrom", dtDateFrom.Value)
-        dbMIA.AddMySqlParameters("parDateTo", dtDateTo.Value)
-        dtAllInvoice = dbMIA.SPSelect("SP_P_SelectInvoiceByDate")
-        dtEmployee = dbHRMSlive.MyQuery("SELECT fldEmpNo, fldEmpLastName, fldEmpFirstName, fldEmpMiddleName, fldEmpSuffix FROM tblEmployee")
+        Slipknot.addParameter("parDateFrom", dtDateFrom.Value)
+        Slipknot.addParameter("parDateTo", dtDateTo.Value)
+        dtAllInvoice = Slipknot.dbSelect("SP_P_SelectInvoiceByDate")
+        dtEmployee = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo, fldEmpLastName, fldEmpFirstName, fldEmpMiddleName, fldEmpSuffix FROM tblEmployee")
 
         Dim dtMyInvoice = (
             From T0 In dtAllInvoice.AsEnumerable()
@@ -307,10 +307,12 @@ Public Class FrmInvoice
 
         Try
 
-            Dim invoiceID As Int64 = gvData.CurrentRow.Cells("fldID").Value
+            reportType = "INVOICE"
 
-            Dim reportViewer As New FrmRptSalesInvoice
-            reportViewer.Show(invoiceID)
+            publicText = gvData.CurrentRow.Cells("fldID").Value
+
+            Dim frm As New FrmReport
+            FrmReport.Show()
 
         Catch ex As Exception
 

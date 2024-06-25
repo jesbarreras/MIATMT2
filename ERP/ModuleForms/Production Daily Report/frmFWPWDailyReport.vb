@@ -1,5 +1,5 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports ClosedXML.Excel
 Imports System.ComponentModel
@@ -7,7 +7,7 @@ Imports System.Xml
 Imports DocumentFormat.OpenXml.Drawing.Diagrams
 
 Public Class FrmFWPWDailyReport
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim TempGroupDT As New DataTable
     Dim GetWeldingNo As New DataTable
     Dim LotNoTemplate As New DataTable
@@ -43,7 +43,7 @@ Public Class FrmFWPWDailyReport
     End Sub
     Private Sub GetModels()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT * FROM tblModelList")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
         ddModel.DataSource = DTModel
         ddModel.DisplayMember = "fldModelName"
@@ -56,7 +56,7 @@ Public Class FrmFWPWDailyReport
 
     End Sub
     Private Sub ReloadGrid()
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM tblDailyReportWelding where fldStatus='Active' and fldModel='" & ddModel.Text & "' and fldLine=" & spnLine.Value & " and fldType='" & ddType.Text & "' order by fldID desc")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWelding where fldStatus='Active' and fldModel='" & ddModel.Text & "' and fldLine=" & spnLine.Value & " and fldType='" & ddType.Text & "' order by fldID desc")
     End Sub
     Private Sub GridCol()
 
@@ -160,14 +160,14 @@ Public Class FrmFWPWDailyReport
     End Sub
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
-        Maria.AddMySqlParameters("parDate", dpDate.Value)
-        Maria.AddMySqlParameters("parLot", spnLotNo.Value)
-        Maria.AddMySqlParameters("parShift", ddShift.Text)
-        Maria.AddMySqlParameters("parModel", ddModel.Text)
-        Maria.AddMySqlParameters("parType", ddType.Text)
-        Maria.AddMySqlParameters("parLine", spnLine.Value)
-        Maria.AddMySqlParameters("parFWGroup", ddGroup.SelectedValue)
-        Dim checkexist As DataTable = Maria.SPSelect("SP_SRCDownTime_SelectCheckExistWelding3")
+        Slipknot.addParameter("parDate", dpDate.Value)
+        Slipknot.addParameter("parLot", spnLotNo.Value)
+        Slipknot.addParameter("parShift", ddShift.Text)
+        Slipknot.addParameter("parModel", ddModel.Text)
+        Slipknot.addParameter("parType", ddType.Text)
+        Slipknot.addParameter("parLine", spnLine.Value)
+        Slipknot.addParameter("parFWGroup", ddGroup.SelectedValue)
+        Dim checkexist As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectCheckExistWelding3")
 
         If checkexist.Rows.Count >= 1 Then
 
@@ -175,17 +175,17 @@ Public Class FrmFWPWDailyReport
 
         Else
 
-            Maria.AddMySqlParameters("parDate", dpDate.Value)
-            Maria.AddMySqlParameters("parLotNo", spnLotNo.Value)
-            Maria.AddMySqlParameters("parShift", ddShift.Text)
-            Maria.AddMySqlParameters("parGroup", spnGroup.Value)
-            Maria.AddMySqlParameters("parTL", tbTL.Text)
-            Maria.AddMySqlParameters("parModel", ddModel.Text)
-            Maria.AddMySqlParameters("parLine", spnLine.Value)
-            Maria.AddMySqlParameters("parType", ddType.Text)
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.AddMySqlParameters("parFWGroup", If(ddType.Text = "FW", ddGroup.SelectedValue, 0))
-            Maria.SPADE("SP_SRCDailyReport_InsertWelding2")
+            Slipknot.addParameter("parDate", dpDate.Value)
+            Slipknot.addParameter("parLotNo", spnLotNo.Value)
+            Slipknot.addParameter("parShift", ddShift.Text)
+            Slipknot.addParameter("parGroup", spnGroup.Value)
+            Slipknot.addParameter("parTL", tbTL.Text)
+            Slipknot.addParameter("parModel", ddModel.Text)
+            Slipknot.addParameter("parLine", spnLine.Value)
+            Slipknot.addParameter("parType", ddType.Text)
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.addParameter("parFWGroup", If(ddType.Text = "FW", ddGroup.SelectedValue, 0))
+            Slipknot.dbAED("SP_SRCDailyReport_InsertWelding2")
             MessageBox.Show("Item Added!")
             ReloadGrid()
 
@@ -202,11 +202,11 @@ Public Class FrmFWPWDailyReport
         If result = DialogResult.No Then
         Else
 
-            Maria.MyQuery("Update tblDailyReportWelding set fldStatus='Removed', fldRemovedBy='" & globalVariables.currentUser(1) & "' where fldID=" & gvData.CurrentRow.Cells("fldID").Value & "")
+            Slipknot.dbAED_SQL("Update tblDailyReportWelding set fldStatus='Removed', fldRemovedBy='" & globalVariables.currentUser(1) & "' where fldID=" & gvData.CurrentRow.Cells("fldID").Value & "")
             MessageBox.Show("Item Deleted!")
             ReloadGrid()
-            'Maria.AddMySqlParameters("parID", gvData.CurrentRow.Cells("fldID").Value)
-            'Maria.SPADE("SP_SRCDailyReportDeleteRecord")
+            'slipknot.addParameter("parID", gvData.CurrentRow.Cells("fldID").Value)
+            'slipknot.dbAED("SP_SRCDailyReportDeleteRecord")
             'RadMessageBox.Show("Item Deleted")
             'ReloadGrid()
 
@@ -249,7 +249,7 @@ Public Class FrmFWPWDailyReport
         globalVariables.parPartName1 = 0
         globalVariables.parPartName2 = 0
 
-        Dim DTGetReportDetais As DataTable = Maria.MyQuery("SELECT distinct fldFWPWNo FROM dbMIA.tblDailyReportWeldingManpowerEmp where fldDRID=" & parDRID & "")
+        Dim DTGetReportDetais As DataTable = Slipknot.dbSelectManual("SELECT distinct fldFWPWNo FROM dbMIA.tblDailyReportWeldingManpowerEmp where fldDRID=" & parDRID & "")
 
         If DTGetReportDetais.Rows.Count >= 2 Then
             globalVariables.parWeldingNo1 = DTGetReportDetais.Rows(0).Item("fldFWPWNo").ToString
@@ -262,7 +262,7 @@ Public Class FrmFWPWDailyReport
             globalVariables.parWeldingNo2 = 0
         End If
 
-        Dim DTGetLotNoCount As DataTable = Maria.MyQuery("SELECT distinct fldAssyNo FROM tblDailyReportWeldingLotNo where fldDRID=" & parDRID & "")
+        Dim DTGetLotNoCount As DataTable = Slipknot.dbSelectManual("SELECT distinct fldAssyNo FROM tblDailyReportWeldingLotNo where fldDRID=" & parDRID & "")
 
         If DTGetLotNoCount.Rows.Count = 5 Then
             globalVariables.parLot1 = DTGetLotNoCount.Rows(0).Item("fldAssyNo").ToString
@@ -302,8 +302,8 @@ Public Class FrmFWPWDailyReport
             globalVariables.parLot5 = 0
         End If
 
-        Dim CheckGoodQtyCount1 As DataTable = Maria.MyQuery("Select count(fldDRID) as fldCount From tblDailyReportWeldingManpowerGoodQty where fldDRID=" & gvData.CurrentRow.Cells("fldID").Value & " and fldType='" & gvData.CurrentRow.Cells("fldType").Value.ToString & "' and fldPWFWNo='" & globalVariables.parWeldingNo1 & "'")
-        Dim CheckGoodQtyCount2 As DataTable = Maria.MyQuery("Select count(fldDRID) as fldCount From tblDailyReportWeldingManpowerGoodQty where fldDRID=" & gvData.CurrentRow.Cells("fldID").Value & " and fldType='" & gvData.CurrentRow.Cells("fldType").Value.ToString & "' and fldPWFWNo='" & globalVariables.parWeldingNo2 & "'")
+        Dim CheckGoodQtyCount1 As DataTable = Slipknot.dbSelectManual("Select count(fldDRID) as fldCount From tblDailyReportWeldingManpowerGoodQty where fldDRID=" & gvData.CurrentRow.Cells("fldID").Value & " and fldType='" & gvData.CurrentRow.Cells("fldType").Value.ToString & "' and fldPWFWNo='" & globalVariables.parWeldingNo1 & "'")
+        Dim CheckGoodQtyCount2 As DataTable = Slipknot.dbSelectManual("Select count(fldDRID) as fldCount From tblDailyReportWeldingManpowerGoodQty where fldDRID=" & gvData.CurrentRow.Cells("fldID").Value & " and fldType='" & gvData.CurrentRow.Cells("fldType").Value.ToString & "' and fldPWFWNo='" & globalVariables.parWeldingNo2 & "'")
 
         globalVariables.parGoodQty1 = Convert.ToInt32(CheckGoodQtyCount1.Rows(0).Item("fldCount"))
         globalVariables.parGoodQty2 = Convert.ToInt32(CheckGoodQtyCount2.Rows(0).Item("fldCount"))
@@ -337,24 +337,24 @@ Public Class FrmFWPWDailyReport
 
                 If gvData.CurrentRow.Cells("fldFWGroup").Value.ToString = "1" Or gvData.CurrentRow.Cells("fldFWGroup").Value.ToString = "2" Then
 
-                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value & "")
-                    LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value & "")
+                    GetWeldingNo = Slipknot.dbSelectManual("Select distinct fldPWFWNo FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value & "")
+                    LotNoTemplate = Slipknot.dbSelectManual("SELECT distinct fldAssyNo FROM tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value & "")
 
                 ElseIf gvData.CurrentRow.Cells("fldFWGroup").Value.ToString = "3" Then
 
-                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
-                    LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                    GetWeldingNo = Slipknot.dbSelectManual("Select distinct fldPWFWNo FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                    LotNoTemplate = Slipknot.dbSelectManual("SELECT distinct fldAssyNo FROM tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
 
                 Else
 
-                    GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
-                    LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                    GetWeldingNo = Slipknot.dbSelectManual("Select distinct fldPWFWNo FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                    LotNoTemplate = Slipknot.dbSelectManual("SELECT distinct fldAssyNo FROM tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
 
                 End If
 
             Else
-                GetWeldingNo = Maria.MyQuery("Select distinct fldPWFWNo FROM dbMIA.tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
-                LotNoTemplate = Maria.MyQuery("SELECT distinct fldAssyNo FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                GetWeldingNo = Slipknot.dbSelectManual("Select distinct fldPWFWNo FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                LotNoTemplate = Slipknot.dbSelectManual("SELECT distinct fldAssyNo FROM tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
             End If
 
 
@@ -402,7 +402,7 @@ Public Class FrmFWPWDailyReport
         ManPowerDT.Columns.Add("Transferred")
         ManPowerDT.Columns.Add("TRAINEE")
 
-        Dim Adrestia As DataTable = Maria.MyQuery("Select fldProcessName,fldEmployee,fldEmployee2,fldEmployee3,fldEmployeeDay,fldEmployeeNight FROM tblDailyReportWeldingManpowerTemp where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldWeldNo='" & parNO & "'")
+        Dim Adrestia As DataTable = Slipknot.dbSelectManual("Select fldProcessName,fldEmployee,fldEmployee2,fldEmployee3,fldEmployeeDay,fldEmployeeNight FROM tblDailyReportWeldingManpowerTemp where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldWeldNo='" & parNO & "'")
         'MessageBox.Show(Adrestia.Rows.Count)
 
         For Each row As DataRow In Adrestia.Rows
@@ -425,7 +425,7 @@ Public Class FrmFWPWDailyReport
     End Function
 
     Private Function ExcelGoodQty(parNO As String) As DataTable
-        Dim Minerva As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldPWFWNo='" & parNO & "'")
+        Dim Minerva As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldPWFWNo='" & parNO & "'")
 
         Dim GoodQtyDT As New DataTable
         GoodQtyDT.Columns.Add("Welding No.")
@@ -446,7 +446,7 @@ Public Class FrmFWPWDailyReport
 
     Private Function ExcelHourly(parNo As String) As DataTable
 
-        Dim Akali As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingPlan where fldShift='" & globalVariables.DailyRepShift & "'")
+        Dim Akali As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingPlan where fldShift='" & globalVariables.DailyRepShift & "'")
 
         Dim HourlyDT As New DataTable
 
@@ -472,7 +472,7 @@ Public Class FrmFWPWDailyReport
         If globalVariables.reportType = "FW" Then
 
             If gvData.CurrentRow.Cells("fldFWGroup").Value.ToString = "1" Or gvData.CurrentRow.Cells("fldFWGroup").Value.ToString = "2" Then
-                DTWip = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value.ToString & "")
+                DTWip = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldGroup=" & gvData.CurrentRow.Cells("fldFWGroup").Value.ToString & "")
                 For Each row As DataRow In DTWip.Rows
                     DefectsDT.Columns.Add(row.Item("fldPartName").ToString)
                     DefectsDT.Columns.Add(row.Item("fldPartName").ToString & " ")
@@ -495,7 +495,7 @@ Public Class FrmFWPWDailyReport
 
                 DefectsDT.Rows.Add(SCArray)
             Else
-                DTWip = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+                DTWip = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
                 For Each row As DataRow In DTWip.Rows
                     DefectsDT.Columns.Add(row.Item("fldPartName").ToString)
                     DefectsDT.Columns.Add(row.Item("fldPartName").ToString & " ")
@@ -520,7 +520,7 @@ Public Class FrmFWPWDailyReport
             End If
 
         Else
-            DTWip = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
+            DTWip = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "'")
             For Each row As DataRow In DTWip.Rows
                 DefectsDT.Columns.Add(row.Item("fldPartName").ToString)
             Next
@@ -549,7 +549,7 @@ Public Class FrmFWPWDailyReport
     End Function
 
     Private Function ExcelLotNo(parNO As String) As DataTable
-        Dim DTWip As DataTable = Maria.MyQuery("SELECT fldPartName FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldAssyNo='" & parNO & "'")
+        Dim DTWip As DataTable = Slipknot.dbSelectManual("SELECT fldPartName FROM dbMIA.tblDailyReportWeldingTemplateLotNo where fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldType='" & globalVariables.reportType & "' and fldAssyNo='" & parNO & "'")
         Dim LotNoDT As New DataTable
         LotNoDT.Columns.Add("Lot No")
         LotNoDT.Columns.Add("Time")
@@ -710,8 +710,8 @@ Public Class FrmFWPWDailyReport
 
         If ddType.Text = "FW" Then
 
-            Dim GetWeldNo1 As DataTable = Maria.MyQuery("SET sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & ddModel.Text & "' and  fldType='" & ddType.Text & "' and fldGroup=1 group by fldPWFWNo")
-            Dim GetWeldNo2 As DataTable = Maria.MyQuery("SET sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & ddModel.Text & "' and  fldType='" & ddType.Text & "' and fldGroup=2 group by fldPWFWNo")
+            Dim GetWeldNo1 As DataTable = Slipknot.dbSelectManual("SET sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & ddModel.Text & "' and  fldType='" & ddType.Text & "' and fldGroup=1 group by fldPWFWNo")
+            Dim GetWeldNo2 As DataTable = Slipknot.dbSelectManual("SET sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));SELECT * FROM tblDailyReportWeldingTemplate where fldModel='" & ddModel.Text & "' and  fldType='" & ddType.Text & "' and fldGroup=2 group by fldPWFWNo")
 
             If GetWeldNo1 IsNot Nothing Then
                 Dim WeldStr1 As String = String.Empty

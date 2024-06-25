@@ -1,9 +1,7 @@
-﻿
-
-Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 
 Public Class FrmSyncSRC_vb
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim CurrStatus As String = "^w^/"
     Dim PlannedDT As Integer
     Dim UnplannedDT As Integer
@@ -22,18 +20,18 @@ Public Class FrmSyncSRC_vb
         Dim DTManpower As DataTable = Zeta.SelectSRCSyncManPower(SyncID)
         Dim ManpowerCounter = 0
 
-        Maria.MyQuery(" SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCManpower where fldDRID=" & globalVariables.SRCSyncID & ";SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL(" SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCManpower where fldDRID=" & globalVariables.SRCSyncID & ";SET SQL_SAFE_UPDATES = 1;")
 
         While ManpowerCounter <= DTManpower.Rows.Count - 1
 
-            Maria.AddMySqlParameters("parDRID", globalVariables.SRCSyncID)
-            Maria.AddMySqlParameters("parProcName", DTManpower.Rows(ManpowerCounter).Item("fldProcessName").ToString)
-            Maria.AddMySqlParameters("parEmp", DTManpower.Rows(ManpowerCounter).Item("fldEmployee").ToString)
-            Maria.AddMySqlParameters("parQualified", DTManpower.Rows(ManpowerCounter).Item("fldQualify"))
-            Maria.AddMySqlParameters("parTrans", DTManpower.Rows(ManpowerCounter).Item("fldTransfer"))
-            Maria.AddMySqlParameters("parTrain", DTManpower.Rows(ManpowerCounter).Item("fldTrainee"))
-            Maria.AddMySqlParameters("parUser", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRC_InsertManpowerData")
+            Slipknot.addParameter("parDRID", globalVariables.SRCSyncID)
+            Slipknot.addParameter("parProcName", DTManpower.Rows(ManpowerCounter).Item("fldProcessName").ToString)
+            Slipknot.addParameter("parEmp", DTManpower.Rows(ManpowerCounter).Item("fldEmployee").ToString)
+            Slipknot.addParameter("parQualified", DTManpower.Rows(ManpowerCounter).Item("fldQualify"))
+            Slipknot.addParameter("parTrans", DTManpower.Rows(ManpowerCounter).Item("fldTransfer"))
+            Slipknot.addParameter("parTrain", DTManpower.Rows(ManpowerCounter).Item("fldTrainee"))
+            Slipknot.addParameter("parUser", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRC_InsertManpowerData")
 
             Threading.Thread.Sleep(60)
             Dim RowCount As Integer = DTManpower.Rows.Count - 1
@@ -44,29 +42,29 @@ Public Class FrmSyncSRC_vb
 
         End While
 
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.SRCSyncID & "; SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCHourlyQuality where fldDRID=" & globalVariables.SRCSyncID & "; SET SQL_SAFE_UPDATES = 1;")
         Dim DTHourly As DataTable = Zeta.SelectSRCSyncHourly(SyncID)
         Dim HourlyCounter = 0
         While HourlyCounter <= DTHourly.Rows.Count - 1
 
-            Maria.AddMySqlParameters("parDRID", globalVariables.SRCSyncID)
-            Maria.AddMySqlParameters("parTime", DTHourly.Rows(HourlyCounter).Item("fldTime").ToString)
-            Maria.AddMySqlParameters("parCableG", DTHourly.Rows(HourlyCounter).Item("fldCableG"))
-            Maria.AddMySqlParameters("parStatorG", DTHourly.Rows(HourlyCounter).Item("fldStatorG"))
-            Maria.AddMySqlParameters("parFinalProdCheck", DTHourly.Rows(HourlyCounter).Item("fldFinalProdCheck"))
-            Maria.AddMySqlParameters("parRotator", DTHourly.Rows(HourlyCounter).Item("fldRotator"))
-            Maria.AddMySqlParameters("parStator", DTHourly.Rows(HourlyCounter).Item("fldStator"))
-            Maria.AddMySqlParameters("parSubStator", DTHourly.Rows(HourlyCounter).Item("fldSubStator"))
-            Maria.AddMySqlParameters("parSleeve", DTHourly.Rows(HourlyCounter).Item("fldSleeve"))
-            Maria.AddMySqlParameters("parBarcode", DTHourly.Rows(HourlyCounter).Item("fldBarcode").ToString)
-            Maria.AddMySqlParameters("parPlan", DTHourly.Rows(HourlyCounter).Item("fldPlan"))
-            Maria.AddMySqlParameters("parActual", DTHourly.Rows(HourlyCounter).Item("fldActual"))
-            Maria.AddMySqlParameters("parDeviation", DTHourly.Rows(HourlyCounter).Item("fldDeviation"))
-            Maria.AddMySqlParameters("parElectrical", DTHourly.Rows(HourlyCounter).Item("fldElectrical"))
-            Maria.AddMySqlParameters("parFunction", DTHourly.Rows(HourlyCounter).Item("fldFunction"))
-            Maria.AddMySqlParameters("parFinal", DTHourly.Rows(HourlyCounter).Item("fldFinal"))
-            Maria.AddMySqlParameters("parUser", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRC_InsertHourlyQuality")
+            Slipknot.addParameter("parDRID", globalVariables.SRCSyncID)
+            Slipknot.addParameter("parTime", DTHourly.Rows(HourlyCounter).Item("fldTime").ToString)
+            Slipknot.addParameter("parCableG", DTHourly.Rows(HourlyCounter).Item("fldCableG"))
+            Slipknot.addParameter("parStatorG", DTHourly.Rows(HourlyCounter).Item("fldStatorG"))
+            Slipknot.addParameter("parFinalProdCheck", DTHourly.Rows(HourlyCounter).Item("fldFinalProdCheck"))
+            Slipknot.addParameter("parRotator", DTHourly.Rows(HourlyCounter).Item("fldRotator"))
+            Slipknot.addParameter("parStator", DTHourly.Rows(HourlyCounter).Item("fldStator"))
+            Slipknot.addParameter("parSubStator", DTHourly.Rows(HourlyCounter).Item("fldSubStator"))
+            Slipknot.addParameter("parSleeve", DTHourly.Rows(HourlyCounter).Item("fldSleeve"))
+            Slipknot.addParameter("parBarcode", DTHourly.Rows(HourlyCounter).Item("fldBarcode").ToString)
+            Slipknot.addParameter("parPlan", DTHourly.Rows(HourlyCounter).Item("fldPlan"))
+            Slipknot.addParameter("parActual", DTHourly.Rows(HourlyCounter).Item("fldActual"))
+            Slipknot.addParameter("parDeviation", DTHourly.Rows(HourlyCounter).Item("fldDeviation"))
+            Slipknot.addParameter("parElectrical", DTHourly.Rows(HourlyCounter).Item("fldElectrical"))
+            Slipknot.addParameter("parFunction", DTHourly.Rows(HourlyCounter).Item("fldFunction"))
+            Slipknot.addParameter("parFinal", DTHourly.Rows(HourlyCounter).Item("fldFinal"))
+            Slipknot.addParameter("parUser", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRC_InsertHourlyQuality")
 
             Threading.Thread.Sleep(60)
             Dim RowCount As Integer = DTHourly.Rows.Count - 1
@@ -90,12 +88,12 @@ Public Class FrmSyncSRC_vb
             ShiftConv = "3rd Shift"
         End If
 
-        Maria.AddMySqlParameters("parModel", globalVariables.SRCSyncModel)
-        Maria.AddMySqlParameters("parShift", ShiftConv)
-        Maria.AddMySqlParameters("parDate", globalVariables.SRCSyncDate)
-        Maria.AddMySqlParameters("parPlan", 1)
-        Maria.AddMySqlParameters("parType", "ASSY")
-        Dim DTDownTimeCheckPlan As DataTable = Maria.SPSelect("SP_SRCDownTime_SelectByDailyReport")
+        Slipknot.addParameter("parModel", globalVariables.SRCSyncModel)
+        Slipknot.addParameter("parShift", ShiftConv)
+        Slipknot.addParameter("parDate", globalVariables.SRCSyncDate)
+        Slipknot.addParameter("parPlan", 1)
+        Slipknot.addParameter("parType", "ASSY")
+        Dim DTDownTimeCheckPlan As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectByDailyReport")
         If DTDownTimeCheckPlan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckPlan.Rows(0).Item("TotalDT")) Then
                 PlannedDT = 0
@@ -107,12 +105,12 @@ Public Class FrmSyncSRC_vb
         End If
 
 
-        Maria.AddMySqlParameters("parModel", globalVariables.SRCSyncModel)
-        Maria.AddMySqlParameters("parShift", ShiftConv)
-        Maria.AddMySqlParameters("parDate", globalVariables.SRCSyncDate)
-        Maria.AddMySqlParameters("parPlan", 0)
-        Maria.AddMySqlParameters("parType", "ASSY")
-        Dim DTDownTimeCheckUnplan As DataTable = Maria.SPSelect("SP_SRCDownTime_SelectByDailyReport2")
+        Slipknot.addParameter("parModel", globalVariables.SRCSyncModel)
+        Slipknot.addParameter("parShift", ShiftConv)
+        Slipknot.addParameter("parDate", globalVariables.SRCSyncDate)
+        Slipknot.addParameter("parPlan", 0)
+        Slipknot.addParameter("parType", "ASSY")
+        Dim DTDownTimeCheckUnplan As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectByDailyReport2")
         If DTDownTimeCheckUnplan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckUnplan.Rows(0).Item("TotalDT")) Then
                 UnplannedDT = 0
@@ -123,7 +121,7 @@ Public Class FrmSyncSRC_vb
             UnplannedDT = 0
         End If
 
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportAssyLineEff where fldDRID=" & globalVariables.SRCSyncID & "; SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportAssyLineEff where fldDRID=" & globalVariables.SRCSyncID & "; SET SQL_SAFE_UPDATES = 1;")
         Dim DTAssyLineEff As DataTable = Zeta.SelectSRCSyncAssyLineEff(SyncID)
         Dim AssyLineEffCounter = 0
         If DTAssyLineEff.Rows.Count <= 1 Then
@@ -136,24 +134,24 @@ Public Class FrmSyncSRC_vb
                 sum = sum + fldGoodQty
             Next
 
-            Maria.AddMySqlParameters("parDRID", globalVariables.SRCSyncID)
-            Maria.AddMySqlParameters("parTimePartition", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldTimePartition").ToString)
-            Maria.AddMySqlParameters("parOpTime", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldOpTime"))
-            Maria.AddMySqlParameters("parHotto", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldHotto"))
-            Maria.AddMySqlParameters("parPlanDownTime", PlannedDT)
-            Maria.AddMySqlParameters("parUnPlanDownTime", UnplannedDT)
-            Maria.AddMySqlParameters("parCycleTime", ComputeCycleTime(DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldHotto"), PlannedDT, UnplannedDT, DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldOpTime"), sum))
-            Maria.AddMySqlParameters("parCustomer", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldCustomer").ToString)
-            Maria.AddMySqlParameters("parFGNo", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldFGNo").ToString)
-            Maria.AddMySqlParameters("parModel", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldModel").ToString)
-            Maria.AddMySqlParameters("parModelCode", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldModelCode").ToString)
-            Maria.AddMySqlParameters("parLotNo", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldLotNo").ToString)
-            Maria.AddMySqlParameters("parGoodQty", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldGoodQty"))
-            Maria.AddMySqlParameters("parReplacement", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldReplacement"))
-            Maria.AddMySqlParameters("parAssyScrap", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldAssyScrap"))
-            Maria.AddMySqlParameters("parSample", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldSample"))
-            Maria.AddMySqlParameters("parUser", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRC_InsertAssyLineEff")
+            Slipknot.addParameter("parDRID", globalVariables.SRCSyncID)
+            Slipknot.addParameter("parTimePartition", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldTimePartition").ToString)
+            Slipknot.addParameter("parOpTime", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldOpTime"))
+            Slipknot.addParameter("parHotto", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldHotto"))
+            Slipknot.addParameter("parPlanDownTime", PlannedDT)
+            Slipknot.addParameter("parUnPlanDownTime", UnplannedDT)
+            Slipknot.addParameter("parCycleTime", ComputeCycleTime(DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldHotto"), PlannedDT, UnplannedDT, DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldOpTime"), sum))
+            Slipknot.addParameter("parCustomer", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldCustomer").ToString)
+            Slipknot.addParameter("parFGNo", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldFGNo").ToString)
+            Slipknot.addParameter("parModel", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldModel").ToString)
+            Slipknot.addParameter("parModelCode", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldModelCode").ToString)
+            Slipknot.addParameter("parLotNo", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldLotNo").ToString)
+            Slipknot.addParameter("parGoodQty", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldGoodQty"))
+            Slipknot.addParameter("parReplacement", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldReplacement"))
+            Slipknot.addParameter("parAssyScrap", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldAssyScrap"))
+            Slipknot.addParameter("parSample", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldSample"))
+            Slipknot.addParameter("parUser", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRC_InsertAssyLineEff")
             Threading.Thread.Sleep(60)
             CurrStatus = "Saving Assy Line Eff"
             BackgroundWorker1.ReportProgress(Convert.ToInt32(100))
@@ -167,24 +165,24 @@ Public Class FrmSyncSRC_vb
                     sum = sum + fldGoodQty
                 Next
 
-                Maria.AddMySqlParameters("parDRID", globalVariables.SRCSyncID)
-                Maria.AddMySqlParameters("parTimePartition", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldTimePartition").ToString)
-                Maria.AddMySqlParameters("parOpTime", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldOpTime"))
-                Maria.AddMySqlParameters("parHotto", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldHotto"))
-                Maria.AddMySqlParameters("parPlanDownTime", PlannedDT)
-                Maria.AddMySqlParameters("parUnPlanDownTime", UnplannedDT)
-                Maria.AddMySqlParameters("parCycleTime", ComputeCycleTime(DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldHotto"), PlannedDT, UnplannedDT, DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldOpTime"), sum))
-                Maria.AddMySqlParameters("parCustomer", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldCustomer").ToString)
-                Maria.AddMySqlParameters("parFGNo", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldFGNo").ToString)
-                Maria.AddMySqlParameters("parModel", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldModel").ToString)
-                Maria.AddMySqlParameters("parModelCode", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldModelCode").ToString)
-                Maria.AddMySqlParameters("parLotNo", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldLotNo").ToString)
-                Maria.AddMySqlParameters("parGoodQty", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldGoodQty"))
-                Maria.AddMySqlParameters("parReplacement", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldReplacement"))
-                Maria.AddMySqlParameters("parAssyScrap", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldAssyScrap"))
-                Maria.AddMySqlParameters("parSample", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldSample"))
-                Maria.AddMySqlParameters("parUser", globalVariables.currentUser(1))
-                Maria.SPADE("SP_SRC_InsertAssyLineEff")
+                Slipknot.addParameter("parDRID", globalVariables.SRCSyncID)
+                Slipknot.addParameter("parTimePartition", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldTimePartition").ToString)
+                Slipknot.addParameter("parOpTime", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldOpTime"))
+                Slipknot.addParameter("parHotto", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldHotto"))
+                Slipknot.addParameter("parPlanDownTime", PlannedDT)
+                Slipknot.addParameter("parUnPlanDownTime", UnplannedDT)
+                Slipknot.addParameter("parCycleTime", ComputeCycleTime(DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldHotto"), PlannedDT, UnplannedDT, DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldOpTime"), sum))
+                Slipknot.addParameter("parCustomer", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldCustomer").ToString)
+                Slipknot.addParameter("parFGNo", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldFGNo").ToString)
+                Slipknot.addParameter("parModel", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldModel").ToString)
+                Slipknot.addParameter("parModelCode", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldModelCode").ToString)
+                Slipknot.addParameter("parLotNo", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldLotNo").ToString)
+                Slipknot.addParameter("parGoodQty", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldGoodQty"))
+                Slipknot.addParameter("parReplacement", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldReplacement"))
+                Slipknot.addParameter("parAssyScrap", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldAssyScrap"))
+                Slipknot.addParameter("parSample", DTAssyLineEff.Rows(AssyLineEffCounter).Item("fldSample"))
+                Slipknot.addParameter("parUser", globalVariables.currentUser(1))
+                Slipknot.dbAED("SP_SRC_InsertAssyLineEff")
                 Threading.Thread.Sleep(60)
                 CurrStatus = "Saving Assy Line Eff"
                 BackgroundWorker1.ReportProgress(Convert.ToInt32(100))
@@ -193,21 +191,21 @@ Public Class FrmSyncSRC_vb
         End If
 
 
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCAssy where fldDRID=" & globalVariables.SRCSyncID & "; SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; Delete from tblDailyReportSRCAssy where fldDRID=" & globalVariables.SRCSyncID & "; SET SQL_SAFE_UPDATES = 1;")
         Dim DTAssy As DataTable = Zeta.SelectSRCSyncAssy(SyncID)
         Dim AssyCounter = 0
         While AssyCounter <= DTAssy.Rows.Count - 1
 
-            Maria.AddMySqlParameters("parDRID", globalVariables.SRCSyncID)
-            Maria.AddMySqlParameters("parPartNo", DTAssy.Rows(AssyCounter).Item("fldPartNo").ToString)
-            Maria.AddMySqlParameters("parPartName", DTAssy.Rows(AssyCounter).Item("fldPartName").ToString)
-            Maria.AddMySqlParameters("parLotNo", DTAssy.Rows(AssyCounter).Item("fldLotNo").ToString)
-            Maria.AddMySqlParameters("parScrapQty", DTAssy.Rows(AssyCounter).Item("fldScrapQty").ToString)
-            Maria.AddMySqlParameters("parPurgeQty", DTAssy.Rows(AssyCounter).Item("fldPurgeQty").ToString)
-            Maria.AddMySqlParameters("parQASample", DTAssy.Rows(AssyCounter).Item("fldQASample").ToString)
-            Maria.AddMySqlParameters("parEngSample", DTAssy.Rows(AssyCounter).Item("fldEngSample").ToString)
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRC_InsertSRCAssy")
+            Slipknot.addParameter("parDRID", globalVariables.SRCSyncID)
+            Slipknot.addParameter("parPartNo", DTAssy.Rows(AssyCounter).Item("fldPartNo").ToString)
+            Slipknot.addParameter("parPartName", DTAssy.Rows(AssyCounter).Item("fldPartName").ToString)
+            Slipknot.addParameter("parLotNo", DTAssy.Rows(AssyCounter).Item("fldLotNo").ToString)
+            Slipknot.addParameter("parScrapQty", DTAssy.Rows(AssyCounter).Item("fldScrapQty").ToString)
+            Slipknot.addParameter("parPurgeQty", DTAssy.Rows(AssyCounter).Item("fldPurgeQty").ToString)
+            Slipknot.addParameter("parQASample", DTAssy.Rows(AssyCounter).Item("fldQASample").ToString)
+            Slipknot.addParameter("parEngSample", DTAssy.Rows(AssyCounter).Item("fldEngSample").ToString)
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRC_InsertSRCAssy")
 
             Threading.Thread.Sleep(60)
             Dim RowCount As Integer = DTAssy.Rows.Count - 1
@@ -218,23 +216,23 @@ Public Class FrmSyncSRC_vb
 
         End While
 
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; Delete From tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.SRCSyncID & "; SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; Delete From tblDailyReportSRCInProcDefect where fldDRID=" & globalVariables.SRCSyncID & "; SET SQL_SAFE_UPDATES = 1;")
         Dim DTDefects As DataTable = Zeta.SelectSRCSyncDefects(SyncID)
         Dim DefectsCounter = 0
         While DefectsCounter <= DTDefects.Rows.Count - 1
 
-            Maria.AddMySqlParameters("parDRID", globalVariables.SRCSyncID)
-            Maria.AddMySqlParameters("parDefCode", DTDefects.Rows(DefectsCounter).Item("fldDefCode").ToString)
-            Maria.AddMySqlParameters("parPartName", DTDefects.Rows(DefectsCounter).Item("fldPartName").ToString)
-            Maria.AddMySqlParameters("parMan", DTDefects.Rows(DefectsCounter).Item("fldMan"))
-            Maria.AddMySqlParameters("parMachine", DTDefects.Rows(DefectsCounter).Item("fldMachine"))
-            Maria.AddMySqlParameters("parIM", DTDefects.Rows(DefectsCounter).Item("fldIM"))
-            Maria.AddMySqlParameters("parFFC", DTDefects.Rows(DefectsCounter).Item("fldFFC"))
-            Maria.AddMySqlParameters("parSubAssy", DTDefects.Rows(DefectsCounter).Item("fldSubAssy"))
-            Maria.AddMySqlParameters("parRM", DTDefects.Rows(DefectsCounter).Item("fldRM"))
-            Maria.AddMySqlParameters("parCateg", DTDefects.Rows(DefectsCounter).Item("fldCateg").ToString)
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRC_InsertSRCInProcDefect")
+            Slipknot.addParameter("parDRID", globalVariables.SRCSyncID)
+            Slipknot.addParameter("parDefCode", DTDefects.Rows(DefectsCounter).Item("fldDefCode").ToString)
+            Slipknot.addParameter("parPartName", DTDefects.Rows(DefectsCounter).Item("fldPartName").ToString)
+            Slipknot.addParameter("parMan", DTDefects.Rows(DefectsCounter).Item("fldMan"))
+            Slipknot.addParameter("parMachine", DTDefects.Rows(DefectsCounter).Item("fldMachine"))
+            Slipknot.addParameter("parIM", DTDefects.Rows(DefectsCounter).Item("fldIM"))
+            Slipknot.addParameter("parFFC", DTDefects.Rows(DefectsCounter).Item("fldFFC"))
+            Slipknot.addParameter("parSubAssy", DTDefects.Rows(DefectsCounter).Item("fldSubAssy"))
+            Slipknot.addParameter("parRM", DTDefects.Rows(DefectsCounter).Item("fldRM"))
+            Slipknot.addParameter("parCateg", DTDefects.Rows(DefectsCounter).Item("fldCateg").ToString)
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRC_InsertSRCInProcDefect")
 
             Threading.Thread.Sleep(60)
             Dim RowCount As Integer = DTDefects.Rows.Count - 1
@@ -246,34 +244,34 @@ Public Class FrmSyncSRC_vb
         End While
 
 
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; Delete From tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.SRCSyncID & "; SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; Delete From tblDailyReportSRCOtherDetails where fldDRID=" & globalVariables.SRCSyncID & "; SET SQL_SAFE_UPDATES = 1;")
         Dim DTOthers As DataTable = Zeta.SelectSRCSyncOther(SyncID)
 
-        Maria.AddMySqlParameters("parDRID", globalVariables.SRCSyncID)
-        Maria.AddMySqlParameters("parMoldParts", DTOthers.Rows(0).Item("fldMoldParts").ToString)
-        Maria.AddMySqlParameters("parInitProd", DTOthers.Rows(0).Item("fldInitProd").ToString)
-        Maria.AddMySqlParameters("parOthers", DTOthers.Rows(0).Item("fldOthers").ToString)
-        Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-        Maria.SPADE("SP_SRCDailyReport_InsertOtherDetails")
+        Slipknot.addParameter("parDRID", globalVariables.SRCSyncID)
+        Slipknot.addParameter("parMoldParts", DTOthers.Rows(0).Item("fldMoldParts").ToString)
+        Slipknot.addParameter("parInitProd", DTOthers.Rows(0).Item("fldInitProd").ToString)
+        Slipknot.addParameter("parOthers", DTOthers.Rows(0).Item("fldOthers").ToString)
+        Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+        Slipknot.dbAED("SP_SRCDailyReport_InsertOtherDetails")
 
         Threading.Thread.Sleep(60)
         CurrStatus = "Saving Others"
         BackgroundWorker1.ReportProgress(Convert.ToInt32(100))
 
 
-        Maria.MyQuery("SET SQL_SAFE_UPDATES = 0; DELETE FROM tblDailyReportSRCRMWIP where fldDRID=" & globalVariables.SRCSyncID & ";SET SQL_SAFE_UPDATES = 1;")
+        Slipknot.dbAED_SQL("SET SQL_SAFE_UPDATES = 0; DELETE FROM tblDailyReportSRCRMWIP where fldDRID=" & globalVariables.SRCSyncID & ";SET SQL_SAFE_UPDATES = 1;")
         Dim DTLotNo As DataTable = Zeta.SelectSRCSyncLotNo(SyncID)
         Dim LotNoCounter = 0
         While LotNoCounter <= DTLotNo.Rows.Count - 1
 
-            Maria.AddMySqlParameters("parDRID", globalVariables.SRCSyncID)
-            Maria.AddMySqlParameters("parTime", DTLotNo.Rows(LotNoCounter).Item("fldTime").ToString)
-            Maria.AddMySqlParameters("parBoxNo", DTLotNo.Rows(LotNoCounter).Item("fldBoxNo").ToString)
-            Maria.AddMySqlParameters("parPartName", DTLotNo.Rows(LotNoCounter).Item("fldPartName").ToString)
-            Maria.AddMySqlParameters("parLotNo", DTLotNo.Rows(LotNoCounter).Item("fldLotNo").ToString)
-            Maria.AddMySqlParameters("parCavNo", DTLotNo.Rows(LotNoCounter).Item("fldCavNo").ToString)
-            Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-            Maria.SPADE("SP_SRCDailyReport_InsertRMWIP")
+            Slipknot.addParameter("parDRID", globalVariables.SRCSyncID)
+            Slipknot.addParameter("parTime", DTLotNo.Rows(LotNoCounter).Item("fldTime").ToString)
+            Slipknot.addParameter("parBoxNo", DTLotNo.Rows(LotNoCounter).Item("fldBoxNo").ToString)
+            Slipknot.addParameter("parPartName", DTLotNo.Rows(LotNoCounter).Item("fldPartName").ToString)
+            Slipknot.addParameter("parLotNo", DTLotNo.Rows(LotNoCounter).Item("fldLotNo").ToString)
+            Slipknot.addParameter("parCavNo", DTLotNo.Rows(LotNoCounter).Item("fldCavNo").ToString)
+            Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+            Slipknot.dbAED("SP_SRCDailyReport_InsertRMWIP")
 
             Threading.Thread.Sleep(60)
             Dim RowCount As Integer = DTLotNo.Rows.Count - 1

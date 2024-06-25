@@ -1,8 +1,8 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.UI
 
 Public Class FrmWeldingPlan
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub FrmWeldingPlan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GridCol()
         ReloadGrid()
@@ -42,7 +42,7 @@ Public Class FrmWeldingPlan
         gvData.Columns.Add(fldPlan)
     End Sub
     Private Sub ReloadGrid()
-        gvData.DataSource = Maria.MyQuery("SELECT * FROM dbMIA.tblDailyReportWeldingPlan where fldShift='" & ddShift.Text & "'")
+        gvData.DataSource = slipknot.dbSelectManual("SELECT * FROM dbMIA.tblDailyReportWeldingPlan where fldShift='" & ddShift.Text & "'")
     End Sub
 
     Private Sub ReloadTime()
@@ -60,13 +60,14 @@ Public Class FrmWeldingPlan
                 Dim parId As Integer = gvData.Rows(i).Cells("fldID").Value
                 Dim parVal As Integer = gvData.Rows(i).Cells("fldPlan").Value
 
-                Maria.MyQuery("Update tblDailyReportWeldingPlan set fldPlan=" & parVal & " where fldID=" & parId & "")
+                KillSwitch.updateDailyReportWeldingPlan(parId, parVal)
+
+                'Slipknot.dbSelectManual("Update tblDailyReportWeldingPlan set fldPlan=" & parVal & " where fldID=" & parId & "")
 
             Next
             MessageBox.Show("Done!")
         Catch ex As Exception
             MessageBox.Show(ex.Message)
-            Maria.Connection.Close()
         End Try
 
     End Sub

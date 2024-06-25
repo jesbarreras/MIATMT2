@@ -1,9 +1,9 @@
 ﻿Imports System.ComponentModel
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls.UI
 
 Public Class ucWeldingRMWIP
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Private Sub ucWeldingRMWIP_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         RemoveHandler ddAssy.SelectedIndexChanged, AddressOf ddAssy_SelectedIndexChanged
         ReloadAssy()
@@ -11,7 +11,7 @@ Public Class ucWeldingRMWIP
     End Sub
     Private Sub ReloadAssy()
 
-        Dim DTModel As DataTable = Maria.MyQuery("SELECT distinct fldAssyNo FROM tblDailyReportWeldingTemplateLotNo where fldType='" & globalVariables.reportType & "' and fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & "")
+        Dim DTModel As DataTable = Slipknot.dbSelectManual("SELECT distinct fldAssyNo FROM tblDailyReportWeldingTemplateLotNo where fldType='" & globalVariables.reportType & "' and fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & "")
 
         ddAssy.DataSource = DTModel
         ddAssy.DisplayMember = "fldAssyNo"
@@ -32,7 +32,7 @@ Public Class ucWeldingRMWIP
         gvData.DataSource = Nothing
         gvData.MasterTemplate.Rows.Clear()
         gvData.MasterTemplate.Columns.Clear()
-        Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingLotNo where fldDRID=" & globalVariables.DailyRepID & " and fldAssyNo='" & ddAssy.Text & "'")
+        Dim CheckExist As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingLotNo where fldDRID=" & globalVariables.DailyRepID & " and fldAssyNo='" & ddAssy.Text & "'")
 
         If CheckExist.Rows.Count >= 1 Then
 
@@ -111,7 +111,7 @@ Public Class ucWeldingRMWIP
                 colcount = colcount + 1
             End While
 
-            'Dim CheckExist As DataTable = Maria.MyQuery("SELECT * FROM tblDailyReportWeldingLotNo where fldDRID=" & globalVariables.DailyRepID & " and fldAssyNo='" & ddAssy.Text & "'")
+            'Dim CheckExist As DataTable = slipknot.dbSelectManual("SELECT * FROM tblDailyReportWeldingLotNo where fldDRID=" & globalVariables.DailyRepID & " and fldAssyNo='" & ddAssy.Text & "'")
 
 
         Else
@@ -145,7 +145,7 @@ Public Class ucWeldingRMWIP
         fldBoxNo2.Width = 150
         gvData.Columns.Add(fldBoxNo2)
 
-        Dim DTAssy As DataTable = Maria.MyQuery("SELECT fldPartName FROM tblDailyReportWeldingTemplateLotNo where fldType='" & globalVariables.reportType & "' and fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldAssyNo='" & ddAssy.Text & "'")
+        Dim DTAssy As DataTable = Slipknot.dbSelectManual("SELECT fldPartName FROM tblDailyReportWeldingTemplateLotNo where fldType='" & globalVariables.reportType & "' and fldModel='" & globalVariables.DailyReportModel & "' and fldLine=" & globalVariables.ModelLineWelding & " and fldAssyNo='" & ddAssy.Text & "'")
         Dim CavCav As String = "Cav #"
         For Each row As DataRow In DTAssy.Rows
             Dim fldAssyNo As New GridViewTextBoxColumn
@@ -331,9 +331,9 @@ Public Class ucWeldingRMWIP
 
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 
-        Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-        Maria.AddMySqlParameters("parAssyNo", ddAssy.Text)
-        Maria.SPADE("SP_SRCDailyReport_DeleteWeldingLotNo")
+        Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+        Slipknot.addParameter("parAssyNo", ddAssy.Text)
+        Slipknot.dbAED("SP_SRCDailyReport_DeleteWeldingLotNo")
 
         For rowcounter As Integer = 0 To Me.gvData.Rows.Count - 1
 
@@ -343,30 +343,29 @@ Public Class ucWeldingRMWIP
 
                 For colcounter As Integer = 2 To Me.gvData.Columns.Count - 1
 
-                    Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-                    Maria.AddMySqlParameters("parType", globalVariables.reportType)
-                    Maria.AddMySqlParameters("parAssyNo", ddAssy.Text)
-                    Maria.AddMySqlParameters("parTime", parTime)
-                    Maria.AddMySqlParameters("parBoxNo", parBoxNo)
-                    Maria.AddMySqlParameters("parPartName", gvData.Columns(colcounter).FieldName)
-                    Maria.AddMySqlParameters("parLotNo", If(gvData.Rows(rowcounter).Cells(colcounter).Value = Nothing, "", gvData.Rows(rowcounter).Cells(colcounter).Value.ToString))
-                    Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
-                    Maria.SPADE("SP_SRCDailyReport_InsertWeldingLotNo")
+                    Slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+                    Slipknot.addParameter("parType", globalVariables.reportType)
+                    Slipknot.addParameter("parAssyNo", ddAssy.Text)
+                    Slipknot.addParameter("parTime", parTime)
+                    Slipknot.addParameter("parBoxNo", parBoxNo)
+                    Slipknot.addParameter("parPartName", gvData.Columns(colcounter).FieldName)
+                    Slipknot.addParameter("parLotNo", If(gvData.Rows(rowcounter).Cells(colcounter).Value = Nothing, "", gvData.Rows(rowcounter).Cells(colcounter).Value.ToString))
+                    Slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
+                    Slipknot.dbAED("SP_SRCDailyReport_InsertWeldingLotNo")
 
                 Next
             Catch ex As Exception
                 MessageBox.Show(ex.Message)
-                Maria.Connection.Close()
             End Try
 
         Next
         MessageBox.Show("Done!")
-        'Maria.AddMySqlParameters("parDRID", globalVariables.DailyRepID)
-        'Maria.AddMySqlParameters("parCompScrap", spnComponent.Value)
-        'Maria.AddMySqlParameters("parQANormal", spnNormal.Value)
-        'Maria.AddMySqlParameters("parQAAdd", spnAdditional.Value)
-        'Maria.AddMySqlParameters("parEng", spnEngExample.Value)
-        'Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser(1))
+        'slipknot.addParameter("parDRID", globalVariables.DailyRepID)
+        'slipknot.addParameter("parCompScrap", spnComponent.Value)
+        'slipknot.addParameter("parQANormal", spnNormal.Value)
+        'slipknot.addParameter("parQAAdd", spnAdditional.Value)
+        'slipknot.addParameter("parEng", spnEngExample.Value)
+        'slipknot.addParameter("parAddedBy", globalVariables.currentUser(1))
         'Maria.SPADE("SP_SRCDailyReport_InsertWeldingLotNoExt")
         'MessageBox.Show("Done!")
 

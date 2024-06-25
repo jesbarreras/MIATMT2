@@ -1,26 +1,23 @@
 ﻿Imports System.ComponentModel
-Imports FEAPNS.DataAccess
 
 Public Class LinqDataSource
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    Private tblBOMMaster As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblBOMMaster")
+    Private tblPartNoHistory As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPartNoHistory")
+    Private tblCustomer As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCustomer")
+    Private tblItemMasterData As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblItemMasterData")
+    Private tblItemProcess As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblItemProcess")
+    Private tblProcess As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblProcess")
+    Private tblItemPerModel As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblItemPerModel")
+    Private tblModelList As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblModelList")
 
-    Private tblBOMMaster As DataTable = myDB.MyQuery("SELECT * FROM tblBOMMaster")
-    Private tblPartNoHistory As DataTable = myDB.MyQuery("SELECT * FROM tblPartNoHistory")
-    Private tblCustomer As DataTable = myDB.MyQuery("SELECT * FROM tblCustomer")
-    Private tblItemMasterData As DataTable = myDB.MyQuery("SELECT * FROM tblItemMasterData")
-    Private tblItemProcess As DataTable = myDB.MyQuery("SELECT * FROM tblItemProcess")
-    Private tblProcess As DataTable = myDB.MyQuery("SELECT * FROM tblProcess")
-    Private tblItemPerModel As DataTable = myDB.MyQuery("SELECT * FROM tblItemPerModel")
-    Private tblModelList As DataTable = myDB.MyQuery("SELECT * FROM tblModelList")
-
-    Private tblWorkingDays As DataTable = myDB.SPSelect("SP_P_SelectWorkingDays")
-    Private tblModelCapacity As DataTable = myDB.MyQuery("SELECT * FROM tblModelCapacity")
-    Private tblCustomerDemand As DataTable = myDB.SPSelect("SP_SelectAllCustomerDemand")
-    Private tblFGModelCapacity As DataTable = myDB.SPSelect("SP_P_SelectModelCapacityByItem")
-    Private tblModelCavity As DataTable = myDB.SPSelect("SP_P_SelectAllIMModelCavity")
-    Private tblModelCycleTime As DataTable = myDB.SPSelect("SP_P_SelectAllIMModelCycleTime")
-    Private tblMachineList As DataTable = myDB.MyQuery("SELECT * FROM tblMachineList")
+    Private tblWorkingDays As DataTable = Slipknot.dbSelect("SP_P_SelectWorkingDays")
+    Private tblModelCapacity As DataTable = Slipknot.dbSelect("SELECT * FROM tblModelCapacity")
+    Private tblCustomerDemand As DataTable = Slipknot.dbSelect("SP_SelectAllCustomerDemand")
+    Private tblFGModelCapacity As DataTable = Slipknot.dbSelect("SP_P_SelectModelCapacityByItem")
+    Private tblModelCavity As DataTable = Slipknot.dbSelect("SP_P_SelectAllIMModelCavity")
+    Private tblModelCycleTime As DataTable = Slipknot.dbSelect("SP_P_SelectAllIMModelCycleTime")
+    Private tblMachineList As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblMachineList")
 
     Private Function GetIMPlan(_year As Integer, _month As Integer) As DataTable
 

@@ -3,11 +3,11 @@ Imports System.Globalization
 Imports System.Text.RegularExpressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 Public Class FrmCopyToLineGroup
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private dtLineGroup As DataTable
     Private linestat As String
     Private lineNo As Integer
@@ -32,7 +32,7 @@ Public Class FrmCopyToLineGroup
         If Not (Me.numYearFrom.Value = Me.numYearTo.Value AndAlso
             Me.drpMonthFrom.Text = Me.drpMonthTo.Text) Then
 
-            Me.dtLineGroup = Me.myDB.SPSelect("SP_P_SelectAllLineGroup")
+            Me.dtLineGroup = Slipknot.dbSelect("SP_P_SelectAllLineGroup")
             Dim modelGroupRows As DataRow() = Me.dtLineGroup.Select("fldYear = " & Me.numYearFrom.Value & " AND " &
                                                                  "fldMonth = " & Me.drpMonthFrom.SelectedIndex + 1)
 

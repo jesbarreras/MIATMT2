@@ -1,12 +1,12 @@
 ﻿Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports System.ComponentModel
 Imports Telerik.WinControls.Data
 
 Public Class ucWorkingDays
 
-    Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
+    'Private myDB As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     Private myData As DataTable
 
     Private Sub ucWorkingDays_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -23,7 +23,7 @@ Public Class ucWorkingDays
     End Sub
 
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
-        myData = Me.myDB.SPSelect("SP_P_SelectWorkingDays")
+        myData = Slipknot.dbSelect("SP_P_SelectWorkingDays")
     End Sub
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
@@ -84,11 +84,11 @@ Public Class ucWorkingDays
         Dim result As DialogResult = RadMessageBox.Show(Me, "Are you sure to save record/s?", "Saving Records", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
         If result = DialogResult.Yes Then
             For month As Integer = 1 To 12
-                Me.myDB.AddMySqlParameters("_year", year)
-                Me.myDB.AddMySqlParameters("_month", month)
-                Me.myDB.AddMySqlParameters("workingDays", monthWD(month - 1))
-                Me.myDB.AddMySqlParameters("addedBy", currentUser.Item("fldUsername"))
-                Me.myDB.SPADE("SP_P_InsertWorkingDays")
+                Slipknot.addParameter("_year", year)
+                Slipknot.addParameter("_month", month)
+                Slipknot.addParameter("workingDays", monthWD(month - 1))
+                Slipknot.addParameter("addedBy", currentUser.Item("fldUsername"))
+                Slipknot.dbAED("SP_P_InsertWorkingDays")
             Next
             RadMessageBox.Show(Me, "Monthly working days successfully added.", "Success", MessageBoxButtons.OK, RadMessageIcon.Info)
         End If
@@ -139,21 +139,21 @@ Public Class ucWorkingDays
 
     Private Sub GetWorkingDaysPerYear(year As Integer)
 
-        Me.myDB.AddMySqlParameters("_year", year)
-        Me.myDB.AddMySqlParameters("janWD", 0)
-        Me.myDB.AddMySqlParameters("febWD", 0)
-        Me.myDB.AddMySqlParameters("marWD", 0)
-        Me.myDB.AddMySqlParameters("aprWD", 0)
-        Me.myDB.AddMySqlParameters("mayWD", 0)
-        Me.myDB.AddMySqlParameters("junWD", 0)
-        Me.myDB.AddMySqlParameters("julWD", 0)
-        Me.myDB.AddMySqlParameters("augWD", 0)
-        Me.myDB.AddMySqlParameters("sepWD", 0)
-        Me.myDB.AddMySqlParameters("octWD", 0)
-        Me.myDB.AddMySqlParameters("novWD", 0)
-        Me.myDB.AddMySqlParameters("decWD", 0)
+        Slipknot.addParameter("_year", year)
+        Slipknot.addParameter("janWD", 0)
+        Slipknot.addParameter("febWD", 0)
+        Slipknot.addParameter("marWD", 0)
+        Slipknot.addParameter("aprWD", 0)
+        Slipknot.addParameter("mayWD", 0)
+        Slipknot.addParameter("junWD", 0)
+        Slipknot.addParameter("julWD", 0)
+        Slipknot.addParameter("augWD", 0)
+        Slipknot.addParameter("sepWD", 0)
+        Slipknot.addParameter("octWD", 0)
+        Slipknot.addParameter("novWD", 0)
+        Slipknot.addParameter("decWD", 0)
         Dim workingDays As IDictionary(Of String, Object) =
-            Me.myDB.SPOutput("SP_P_GetWorkingDaysPerYear",
+            Slipknot.SPOutput_MIA("SP_P_GetWorkingDaysPerYear",
                              "janWD", "febWD", "marWD", "aprWD", "mayWD", "junWD",
                              "julWD", "augWD", "sepWD", "octWD", "novWD", "decWD")
         Me.numJan.Value = CInt(workingDays("janWD"))

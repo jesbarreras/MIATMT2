@@ -3,10 +3,10 @@ Imports System.Globalization
 Imports System.Text.RegularExpressions
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
-Imports FEAPNS.DataAccess
+'Imports FEAPNS.DataAccess
 
 Public Class FrmImportBudget
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim uploadremarks As String = ""
     Dim uploadStatus As String = ""
     Dim RowIndex, ColIndex As Integer
@@ -72,7 +72,7 @@ Public Class FrmImportBudget
             Dim intJanuary As Integer = 6
             uploadremarks = ""
 
-            Dim dtCheckCustomer As DataTable = Maria.MyQuery("SELECT fldCustomerName,fldCustomerCode FROM tblCustomer where fldCustomerName='" & fldCustomer & "'")
+            Dim dtCheckCustomer As DataTable = Slipknot.dbSelect("SELECT fldCustomerName,fldCustomerCode FROM tblCustomer where fldCustomerName='" & fldCustomer & "'")
 
             If dtCheckCustomer.Rows.Count <= 0 Then
                 uploadremarks = "Customer do not exist"
@@ -80,7 +80,7 @@ Public Class FrmImportBudget
                 ErrorCount = ErrorCount + 1
             Else
 
-                Dim dtCheckItemNo As DataTable = Maria.MyQuery("SELECT fldItemCode FROM tblItemMasterData where fldItemCode='" & fldItemNo & "'")
+                Dim dtCheckItemNo As DataTable = Slipknot.dbSelect("SELECT fldItemCode FROM tblItemMasterData where fldItemCode='" & fldItemNo & "'")
 
                 If dtCheckItemNo.Rows.Count <= 0 Then
 
@@ -90,8 +90,8 @@ Public Class FrmImportBudget
 
                 Else
 
-                    Maria.AddMySqlParameters("parDesc", fldDescription)
-                    Dim dtDemandDesc As DataTable = Maria.SPSelect("SP_SelectDemandByDesc")
+                    Slipknot.addParameter("parDesc", fldDescription)
+                    Dim dtDemandDesc As DataTable = Slipknot.dbSelect("SP_SelectDemandByDesc")
 
                     If dtDemandDesc.Rows.Count <= 0 Then
 
@@ -152,22 +152,22 @@ Public Class FrmImportBudget
             Dim intJanuary As Integer = 7
             uploadremarks = ""
 
-            Dim dtCheckCustomer As DataTable = Maria.MyQuery("SELECT fldCustomerName,fldCustomerCode FROM tblCustomer where fldCustomerName='" & fldCustomer & "'")
+            Dim dtCheckCustomer As DataTable = Slipknot.dbSelect("SELECT fldCustomerName,fldCustomerCode FROM tblCustomer where fldCustomerName='" & fldCustomer & "'")
 
             While intJanuary <= 18
 
                 Dim Budget As Decimal = gvData.Rows(rowcounter).Cells(intJanuary).Value
 
-                Maria.AddMySqlParameters("parYear", fldYear)
-                Maria.AddMySqlParameters("parMonth", intJanuary - 6)
-                Maria.AddMySqlParameters("parCustomerID", dtCheckCustomer.Rows(0).Item("fldCustomerCode").ToString)
-                Maria.AddMySqlParameters("parItemNo", fldItemNo)
-                Maria.AddMySqlParameters("parDesc", fldDescription)
-                Maria.AddMySqlParameters("parModel", fldFGModel)
-                Maria.AddMySqlParameters("parCurrency", fldCurrency)
-                Maria.AddMySqlParameters("parBudget", Math.Round(Budget, 2))
-                Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser.Item("fldUsername"))
-                Maria.SPADE("SP_InsertBudgetAmount")
+                Slipknot.addParameter("parYear", fldYear)
+                Slipknot.addParameter("parMonth", intJanuary - 6)
+                Slipknot.addParameter("parCustomerID", dtCheckCustomer.Rows(0).Item("fldCustomerCode").ToString)
+                Slipknot.addParameter("parItemNo", fldItemNo)
+                Slipknot.addParameter("parDesc", fldDescription)
+                Slipknot.addParameter("parModel", fldFGModel)
+                Slipknot.addParameter("parCurrency", fldCurrency)
+                Slipknot.addParameter("parBudget", Math.Round(Budget, 2))
+                Slipknot.addParameter("parAddedBy", globalVariables.currentUser.Item("fldUsername"))
+                Slipknot.dbAED("SP_InsertBudgetAmount")
 
                 uploadremarks = ""
                 Dim RowCount As Integer = gvData.Rows.Count - 1

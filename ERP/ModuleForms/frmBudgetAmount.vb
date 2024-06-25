@@ -1,9 +1,9 @@
-﻿Imports FEAPNS.DataAccess
+﻿'Imports FEAPNS.DataAccess
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmBudgetAmount
-    Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim BudgetID As Integer = 0
     Private Sub FrmBudgetAmount_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ReloadCustomer()
@@ -77,7 +77,7 @@ Public Class FrmBudgetAmount
     End Sub
     Private Sub ReloadCustomer()
 
-        ddCustomer.DataSource = Maria.MyQuery("SELECT * FROM tblCustomer")
+        ddCustomer.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblCustomer")
         ddCustomer.DisplayMember = "fldCustomerName"
         ddCustomer.ValueMember = "fldCustomerCode"
 
@@ -85,7 +85,7 @@ Public Class FrmBudgetAmount
 
     Private Sub ReloadData()
 
-        gvData.DataSource = Maria.MyQuery("SELECT B.*,C.fldCustomerName FROM tblBudget B join tblCustomer C on B.fldCustomer=C.fldCustomerCode")
+        gvData.DataSource = Slipknot.dbSelectManual("SELECT B.*,C.fldCustomerName FROM tblBudget B join tblCustomer C on B.fldCustomer=C.fldCustomerCode")
 
     End Sub
 
@@ -98,25 +98,25 @@ Public Class FrmBudgetAmount
     Private Sub InsertData(ByVal parYear As Integer, ByVal parMonth As Integer, ByVal parCustomerID As Integer, ByVal parItemNo As String, ByVal parDesc As String, ByVal parModel As String, ByVal parCurrency As String, ByVal parBudget As Decimal)
         Try
 
-            Dim dtItemNo As DataTable = Maria.MyQuery("SELECT fldItemCode FROM tblItemMasterData where fldItemCode='" & parItemNo & "'")
+            Dim dtItemNo As DataTable = Slipknot.dbSelectManual("SELECT fldItemCode FROM tblItemMasterData where fldItemCode='" & parItemNo & "'")
 
             If dtItemNo.Rows.Count >= 1 Then
 
-                Maria.AddMySqlParameters("parDesc", parDesc)
-                Dim dtDemandDesc As DataTable = Maria.SPSelect("SP_SelectDemandByDesc")
+                Slipknot.addParameter("parDesc", parDesc)
+                Dim dtDemandDesc As DataTable = Slipknot.dbSelect("SP_SelectDemandByDesc")
 
                 If dtDemandDesc.Rows.Count >= 1 Then
 
-                    Maria.AddMySqlParameters("parYear", parYear)
-                    Maria.AddMySqlParameters("parMonth", parMonth)
-                    Maria.AddMySqlParameters("parCustomerID", parCustomerID)
-                    Maria.AddMySqlParameters("parItemNo", parItemNo)
-                    Maria.AddMySqlParameters("parDesc", parDesc)
-                    Maria.AddMySqlParameters("parModel", parModel)
-                    Maria.AddMySqlParameters("parCurrency", parCurrency)
-                    Maria.AddMySqlParameters("parBudget", parBudget)
-                    Maria.AddMySqlParameters("parAddedBy", globalVariables.currentUser.Item("fldUsername"))
-                    Maria.SPADE("SP_InsertBudgetAmount")
+                    Slipknot.addParameter("parYear", parYear)
+                    Slipknot.addParameter("parMonth", parMonth)
+                    Slipknot.addParameter("parCustomerID", parCustomerID)
+                    Slipknot.addParameter("parItemNo", parItemNo)
+                    Slipknot.addParameter("parDesc", parDesc)
+                    Slipknot.addParameter("parModel", parModel)
+                    Slipknot.addParameter("parCurrency", parCurrency)
+                    Slipknot.addParameter("parBudget", parBudget)
+                    Slipknot.addParameter("parAddedBy", globalVariables.currentUser.Item("fldUsername"))
+                    Slipknot.dbAED("SP_InsertBudgetAmount")
 
                     RadMessageBox.Show("Saved")
                     ReloadData()
@@ -155,25 +155,25 @@ Public Class FrmBudgetAmount
     End Sub
     Private Sub EditData(ByVal parID As Integer, ByVal parYear As Integer, ByVal parMonth As Integer, ByVal parCustomerID As Integer, ByVal parItemNo As String, ByVal parDesc As String, ByVal parModel As String, ByVal parCurrency As String, ByVal parBudget As Decimal)
         Try
-            Dim dtItemNo As DataTable = Maria.MyQuery("SELECT fldItemCode FROM tblItemMasterData where fldItemCode='" & parItemNo & "'")
+            Dim dtItemNo As DataTable = Slipknot.dbSelectManual("SELECT fldItemCode FROM tblItemMasterData where fldItemCode='" & parItemNo & "'")
 
             If dtItemNo.Rows.Count >= 1 Then
 
-                Maria.AddMySqlParameters("parDesc", parDesc)
-                Dim dtDemandDesc As DataTable = Maria.SPSelect("SP_SelectDemandByDesc")
+                Slipknot.addParameter("parDesc", parDesc)
+                Dim dtDemandDesc As DataTable = Slipknot.dbSelect("SP_SelectDemandByDesc")
 
                 If dtDemandDesc.Rows.Count >= 1 Then
 
-                    Maria.AddMySqlParameters("parID", parID)
-                    Maria.AddMySqlParameters("parYear", parYear)
-                    Maria.AddMySqlParameters("parMonth", parMonth)
-                    Maria.AddMySqlParameters("parCustomerID", parCustomerID)
-                    Maria.AddMySqlParameters("parItemNo", parItemNo)
-                    Maria.AddMySqlParameters("parDesc", parDesc)
-                    Maria.AddMySqlParameters("parModel", parModel)
-                    Maria.AddMySqlParameters("parCurrency", parCurrency)
-                    Maria.AddMySqlParameters("parBudget", parBudget)
-                    Maria.SPADE("SP_UpdateBudgetAmount")
+                    Slipknot.addParameter("parID", parID)
+                    Slipknot.addParameter("parYear", parYear)
+                    Slipknot.addParameter("parMonth", parMonth)
+                    Slipknot.addParameter("parCustomerID", parCustomerID)
+                    Slipknot.addParameter("parItemNo", parItemNo)
+                    Slipknot.addParameter("parDesc", parDesc)
+                    Slipknot.addParameter("parModel", parModel)
+                    Slipknot.addParameter("parCurrency", parCurrency)
+                    Slipknot.addParameter("parBudget", parBudget)
+                    Slipknot.dbAED("SP_UpdateBudgetAmount")
 
                     RadMessageBox.Show("Saved")
                     ReloadData()
@@ -202,7 +202,7 @@ Public Class FrmBudgetAmount
         If result = DialogResult.No Then
         Else
             For counter As Integer = 0 To Me.gvData.SelectedRows.Count - 1
-                Maria.MyQuery("Delete from tblBudget where fldID=" & Me.gvData.SelectedRows(counter).Cells("fldID").Value & "")
+                Slipknot.dbSelectManual("Delete from tblBudget where fldID=" & Me.gvData.SelectedRows(counter).Cells("fldID").Value & "")
             Next
             RadMessageBox.SetThemeName("CrystalDark")
             RadMessageBox.Show("Item/s Deleted")
