@@ -534,7 +534,6 @@ Public Class frmProdOutputGroup
         Dim DTIDList As DataTable = Slipknot.dbSelect("SP_SelectBSSPOSPIDbyID")
         drList = DTIDList.Rows(0)
 
-
         reportType = 16
         'MessageBox.Show(Convert.ToString(drList.Item("POSPIDBeforeOven").ToString()))
         'MessageBox.Show(Convert.ToString(drList.Item("POSPIDAfterOven").ToString()))

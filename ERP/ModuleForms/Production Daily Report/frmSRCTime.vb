@@ -3,8 +3,8 @@ Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmSRCTime
-    Dim Furina As New Kurumi.DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
-    Dim ManPowerTemplate As DataTable = Furina.MyQuery("SELECT * FROM tblDailyReportATManpowerTemp")
+    'Dim Furina As New Kurumi.DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    Dim ManPowerTemplate As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblDailyReportATManpowerTemp")
     Private Sub FrmSRCTime_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GridCol()
         ReloadGrid()

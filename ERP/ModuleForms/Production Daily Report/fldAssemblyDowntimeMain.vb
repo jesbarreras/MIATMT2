@@ -182,7 +182,7 @@ Public Class FldAssemblyDowntimeMain
         If result = DialogResult.No Then
         Else
             Dim DeleteID As Int32 = gvData.CurrentRow.Cells("fldID").Value
-            Slipknot.dbSelectManual("Delete From tblDailyReportDownMain where fldID=" & DeleteID & "")
+            Slipknot.dbAED_SQL("Delete From tblDailyReportDownMain where fldID=" & DeleteID & "")
             ReloadGrid()
         End If
 
@@ -222,9 +222,6 @@ Public Class FldAssemblyDowntimeMain
             ddWeldingNo.AutoCompleteDisplayMember = "fldPWFWNo"
             ddWeldingNo.AutoCompleteValueMember = "fldPWFWNo"
         End If
-
-
-
 
     End Sub
 

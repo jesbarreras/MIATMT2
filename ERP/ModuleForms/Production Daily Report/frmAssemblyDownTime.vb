@@ -360,7 +360,7 @@ Public Class FrmAssemblyDownTime
             Dim result As Integer = MessageBox.Show("Are you sure you want to delete?", "Yes or No?", MessageBoxButtons.YesNo)
             If result = DialogResult.No Then
             Else
-                Slipknot.dbSelectManual("Delete from tblDailyReportDownTime where fldID=" & gvData.CurrentRow.Cells("fldID").Value & "")
+                Slipknot.dbAED_SQL("Delete from tblDailyReportDownTime where fldID=" & gvData.CurrentRow.Cells("fldID").Value & "")
                 ReloadGrid()
             End If
 
