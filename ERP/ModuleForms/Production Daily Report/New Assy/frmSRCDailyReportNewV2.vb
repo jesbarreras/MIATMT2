@@ -3,7 +3,7 @@ Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 
 Public Class FrmSRCDailyReportNewV2
-    Dim Furina As New Kurumi.DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
+    'Dim Furina As New Kurumi.DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     Dim ProgressText As String = ""
     Private Sub FrmSRCDailyReportNewV2_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         GetProcessName()
@@ -43,12 +43,12 @@ Public Class FrmSRCDailyReportNewV2
             ShiftConv = "3rd Shift"
         End If
 
-        Furina.AddMySqlParameters("parModel", Mio.Model)
-        Furina.AddMySqlParameters("parShift", ShiftConv)
-        Furina.AddMySqlParameters("parDate", Mio.DRDate)
-        Furina.AddMySqlParameters("parPlan", 1)
-        Furina.AddMySqlParameters("parType", "ASSY")
-        Dim DTDownTimeCheckPlan As DataTable = Furina.SPSelect("SP_SRCDownTime_SelectByDailyReport")
+        Slipknot.addParameter("parModel", Mio.Model)
+        Slipknot.addParameter("parShift", ShiftConv)
+        Slipknot.addParameter("parDate", Mio.DRDate)
+        Slipknot.addParameter("parPlan", 1)
+        Slipknot.addParameter("parType", "ASSY")
+        Dim DTDownTimeCheckPlan As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectByDailyReport")
         If DTDownTimeCheckPlan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckPlan.Rows(0).Item("TotalDT")) Then
                 tbPlanned.Text = 0
@@ -60,12 +60,12 @@ Public Class FrmSRCDailyReportNewV2
         End If
 
 
-        Furina.AddMySqlParameters("parModel", Mio.Model)
-        Furina.AddMySqlParameters("parShift", ShiftConv)
-        Furina.AddMySqlParameters("parDate", Mio.DRDate)
-        Furina.AddMySqlParameters("parPlan", 0)
-        Furina.AddMySqlParameters("parType", "ASSY")
-        Dim DTDownTimeCheckUnplan As DataTable = Furina.SPSelect("SP_SRCDownTime_SelectByDailyReport2")
+        Slipknot.addParameter("parModel", Mio.Model)
+        Slipknot.addParameter("parShift", ShiftConv)
+        Slipknot.addParameter("parDate", Mio.DRDate)
+        Slipknot.addParameter("parPlan", 0)
+        Slipknot.addParameter("parType", "ASSY")
+        Dim DTDownTimeCheckUnplan As DataTable = Slipknot.dbSelect("SP_SRCDownTime_SelectByDailyReport2")
         If DTDownTimeCheckUnplan.Rows.Count >= 1 Then
             If IsDBNull(DTDownTimeCheckUnplan.Rows(0).Item("TotalDT")) Then
                 tbUnplanned.Text = 0
@@ -282,7 +282,7 @@ Public Class FrmSRCDailyReportNewV2
 
         ddHQTime.Items.Clear()
 
-        Dim DTTimeRange As DataTable = Furina.MyQuery("SELECT * FROM dbMIA.tblDailyReportSRC where fldID='" & Mio.DRID & "'")
+        Dim DTTimeRange As DataTable = Slipknot.dbSelectManual("SELECT * FROM dbMIA.tblDailyReportSRC where fldID='" & Mio.DRID & "'")
         Dim TimeRow As New DataTable
         TimeRow.Columns.Add("Time")
 
@@ -647,7 +647,7 @@ Public Class FrmSRCDailyReportNewV2
             tbALETime.Text = Timeline
             tbALEOpTime.Text = TimeLineMin
 
-        ElseIf globalVariables.Shift = "6AM-6PM" Then
+        ElseIf globalVariables.shift = "6AM-6PM" Then
 
             Dim Timeline As String = "06:00-18:00"
             Dim TimeLineMin As Integer = 720
@@ -655,7 +655,7 @@ Public Class FrmSRCDailyReportNewV2
             tbALETime.Text = Timeline
             tbALEOpTime.Text = TimeLineMin
 
-        ElseIf globalVariables.Shift = "2PM-10PM(2nd Shift)" Then
+        ElseIf globalVariables.shift = "2PM-10PM(2nd Shift)" Then
 
             Dim Timeline As String = "14:00-22:00"
             Dim TimeLineMin As Integer = 480
@@ -663,7 +663,7 @@ Public Class FrmSRCDailyReportNewV2
             tbALETime.Text = Timeline
             tbALEOpTime.Text = TimeLineMin
 
-        ElseIf globalVariables.Shift = "6PM-6AM" Then
+        ElseIf globalVariables.shift = "6PM-6AM" Then
 
             Dim Timeline As String = "18:00-06:00"
             Dim TimeLineMin As Integer = 720
@@ -671,7 +671,7 @@ Public Class FrmSRCDailyReportNewV2
             tbALETime.Text = Timeline
             tbALEOpTime.Text = TimeLineMin
 
-        ElseIf globalVariables.Shift = "10PM-6AM(3rd Shift)" Then
+        ElseIf globalVariables.shift = "10PM-6AM(3rd Shift)" Then
 
             Dim Timeline As String = "22:00-06:00"
             Dim TimeLineMin As Integer = 480
@@ -1108,7 +1108,7 @@ Public Class FrmSRCDailyReportNewV2
 
         ddLotTime.Items.Clear()
 
-        Dim DTTimeRange As DataTable = Furina.MyQuery("SELECT * FROM dbMIA.tblDailyReportSRC where fldID='" & Mio.DRID & "'")
+        Dim DTTimeRange As DataTable = Slipknot.dbSelectManual("SELECT * FROM dbMIA.tblDailyReportSRC where fldID='" & Mio.DRID & "'")
         Dim TimeRow As New DataTable
         TimeRow.Columns.Add("Time")
 
@@ -1559,7 +1559,7 @@ Public Class FrmSRCDailyReportNewV2
             RadMessageBox.Show("Operation Cancelled!")
         Else
 
-            Dim DTTimeRange As DataTable = Furina.MyQuery("SELECT * FROM dbMIA.tblDailyReportSRC where fldID='" & Mio.DRID & "'")
+            Dim DTTimeRange As DataTable = Slipknot.dbSelectManual("SELECT * FROM dbMIA.tblDailyReportSRC where fldID='" & Mio.DRID & "'")
             Dim TimeRow As New DataTable
             Dim AllTIme As New DataTable
             TimeRow.Columns.Add("Time")
@@ -1600,7 +1600,7 @@ Public Class FrmSRCDailyReportNewV2
             AllTIme.Rows.Add("QA (QC) Sample")
             AllTIme.Rows.Add("Eng'g Sample")
 
-            Dim SavedLot As DataTable = Furina.MyQuery("SELECT fldTime FROM tblDailyReportSRCRMWIP where fldDRID='" & Mio.DRID & "' group by fldTime")
+            Dim SavedLot As DataTable = Slipknot.dbSelectManual("SELECT fldTime FROM tblDailyReportSRCRMWIP where fldDRID='" & Mio.DRID & "' group by fldTime")
 
 
             Dim TimeWithAdjust As String = ""
@@ -1646,17 +1646,17 @@ Public Class FrmSRCDailyReportNewV2
             If TimeForDelete.Rows.Count >= 1 Then
                 For Each rowEtime As DataRow In TimeForDelete.Rows
                     'RadMessageBox.Show(rowEtime.Item("Time"))
-                    Furina.AddMySqlParameters("parID", Mio.DRID)
-                    Furina.AddMySqlParameters("parTime", rowEtime.Item("Time"))
-                    Furina.SPADE("SP_SRC_DeleteSRCLotByTime")
+                    Slipknot.addParameter("parID", Mio.DRID)
+                    Slipknot.addParameter("parTime", rowEtime.Item("Time"))
+                    Slipknot.dbAED("SP_SRC_DeleteSRCLotByTime")
 
                 Next
             End If
             If TimeWithAdjust <> "" Then
-                Furina.AddMySqlParameters("parID", Mio.DRID)
-                Furina.AddMySqlParameters("parTimeOld", TimeWithAdjust)
-                Furina.AddMySqlParameters("parTimeNew", TimeAdjustVal)
-                Furina.SPADE("SP_SRC_EditSRCLotByTime")
+                Slipknot.addParameter("parID", Mio.DRID)
+                Slipknot.addParameter("parTimeOld", TimeWithAdjust)
+                Slipknot.addParameter("parTimeNew", TimeAdjustVal)
+                Slipknot.dbAED("SP_SRC_EditSRCLotByTime")
             End If
             RadMessageBox.Show("Done")
         End If
