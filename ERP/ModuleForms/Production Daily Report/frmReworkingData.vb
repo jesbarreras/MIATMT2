@@ -5,7 +5,7 @@ Imports Telerik.WinControls.UI
 Public Class FrmReworkingData
     'Dim Maria As New DB("192.168.191.22", "dbMIA", "feap", "45|iF$")
     'Dim Catherine As New DB("192.168.191.252", "dbHRMSlive", "feap", "45|iF$")
-    Dim ProdEmp As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM dbHRMSlive.tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
+    Dim ProdEmp As DataTable = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo,fldEmpName FROM tblEmployee where fldEmpDepartment='PROD' and fldEmpSection='ASSY' and fldEmpStatus='ACTIVE' order by fldEmpName asc")
     Private Sub FrmReworkingData_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ReloadCol()
         ReloadGrid()
