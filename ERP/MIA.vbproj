@@ -1679,18 +1679,6 @@
     <Compile Include="ModuleForms\Invoice\frmViewInvoiceItem.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Invoice\Report\frmRptSalesInvoice.designer.vb">
-      <DependentUpon>frmRptSalesInvoice.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\Invoice\Report\frmRptSalesInvoice.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModuleForms\Invoice\Report\frmRptSalesInvoiceSummary.designer.vb">
-      <DependentUpon>frmRptSalesInvoiceSummary.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ModuleForms\Invoice\Report\frmRptSalesInvoiceSummary.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="ModuleForms\Invoice\Report\frmSalesInvoiceReportSelector.designer.vb">
       <DependentUpon>frmSalesInvoiceReportSelector.vb</DependentUpon>
     </Compile>
@@ -3132,12 +3120,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Invoice\frmViewInvoiceItem.resx">
       <DependentUpon>frmViewInvoiceItem.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\Invoice\Report\frmRptSalesInvoice.resx">
-      <DependentUpon>frmRptSalesInvoice.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\Invoice\Report\frmRptSalesInvoiceSummary.resx">
-      <DependentUpon>frmRptSalesInvoiceSummary.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Invoice\Report\frmSalesInvoiceReportSelector.resx">
       <DependentUpon>frmSalesInvoiceReportSelector.vb</DependentUpon>

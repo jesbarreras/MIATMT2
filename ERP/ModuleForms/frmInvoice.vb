@@ -366,10 +366,12 @@ Public Class FrmInvoice
 
             If gvData.CurrentCell.ColumnInfo.FieldName = "fldInvoice" Then
 
-                Dim invoiceID As Int64 = gvData.CurrentRow.Cells("fldID").Value
+                reportType = "INVOICE"
 
-                Dim reportViewer As New FrmRptSalesInvoice
-                reportViewer.Show(invoiceID)
+                publicText = gvData.CurrentRow.Cells("fldID").Value
+
+                Dim frm As New FrmReport
+                frm.Show()
 
             ElseIf gvData.CurrentCell.ColumnInfo.FieldName = "fldItems" Then
 
