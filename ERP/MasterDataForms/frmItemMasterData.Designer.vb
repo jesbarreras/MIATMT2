@@ -205,7 +205,6 @@ Partial Class FrmItemMasterData
         '
         'ddCategory
         '
-        Me.ddCategory.DropDownAnimationEnabled = True
         Me.ddCategory.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddCategory.Location = New System.Drawing.Point(148, 90)
         Me.ddCategory.Name = "ddCategory"
@@ -351,7 +350,6 @@ Partial Class FrmItemMasterData
         '
         'ddUOM
         '
-        Me.ddUOM.DropDownAnimationEnabled = True
         Me.ddUOM.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddUOM.Location = New System.Drawing.Point(548, 38)
         Me.ddUOM.Name = "ddUOM"
@@ -386,7 +384,6 @@ Partial Class FrmItemMasterData
         '
         'ddSubCategory
         '
-        Me.ddSubCategory.DropDownAnimationEnabled = True
         Me.ddSubCategory.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddSubCategory.Location = New System.Drawing.Point(548, 13)
         Me.ddSubCategory.Name = "ddSubCategory"
