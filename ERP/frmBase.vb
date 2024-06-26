@@ -1271,6 +1271,8 @@ Public Class frmBase
                 openCostTable()
             Case "nodeActualGroupAssignment"
                 openActualGroupAssignment()
+            Case "nodePO"
+                openPO()
             Case "nodeLCSProducer"
                 openLCSCreator()
             Case "nodeCustomTuning"
@@ -1961,4 +1963,28 @@ Public Class frmBase
         End If
 
     End Sub
+
+    Private Sub openPO()
+
+        If Slipknot.IsFormOpen(FrmPO) Then
+            FrmPO.Focus()
+        Else
+
+            FrmPO.MdiParent = Me
+            'FrmPackingList.lePermission.Text = check
+            FrmPO.Show()
+
+            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemMasterData")
+
+            'If check <> "NA" Then
+            '    FrmItemMasterData.MdiParent = Me
+            '    FrmItemMasterData.lePermission.Text = check
+            '    FrmItemMasterData.Show()
+            'Else
+            '    Slapshock.NoAccessToMasterMessage()
+            'End If
+        End If
+
+    End Sub
+
 End Class
