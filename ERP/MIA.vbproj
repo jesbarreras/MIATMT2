@@ -1227,6 +1227,12 @@
     <Compile Include="ModuleForms\frmLineInitialSetup.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ModuleForms\frmPO.Designer.vb">
+      <DependentUpon>frmPO.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ModuleForms\frmPO.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ModuleForms\frmShiftReqEditor.Designer.vb">
       <DependentUpon>frmShiftReqEditor.vb</DependentUpon>
     </Compile>
@@ -2480,6 +2486,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\frmLineInitialSetup.resx">
       <DependentUpon>frmLineInitialSetup.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModuleForms\frmPO.resx">
+      <DependentUpon>frmPO.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\frmShiftReqEditor.resx">
       <DependentUpon>frmShiftReqEditor.vb</DependentUpon>
