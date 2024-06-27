@@ -265,10 +265,10 @@ Public Class frmAddPO
 
         Next
 
-        If errorCount > 0 Then
-            cbbUpload.Enabled = False
-        Else
+        If errorCount < 1 And gvData.Rows.Count > 0 Then
             cbbUpload.Enabled = True
+        Else
+            cbbUpload.Enabled = False
         End If
 
     End Sub
