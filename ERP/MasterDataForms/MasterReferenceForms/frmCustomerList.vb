@@ -79,6 +79,36 @@ Public Class FrmCustomerList
         fldDestination.Width = 150
         gvData.Columns.Add(fldDestination)
 
+        Dim fldAddress As New GridViewTextBoxColumn("Address")
+        fldAddress.FieldName = "fldAddress"
+        fldAddress.Width = 200
+        gvData.Columns.Add(fldAddress)
+
+        Dim fldTelNo As New GridViewTextBoxColumn("Tel No.")
+        fldTelNo.FieldName = "fldTelNo"
+        fldTelNo.Width = 100
+        gvData.Columns.Add(fldTelNo)
+
+        Dim fldFaxNo As New GridViewTextBoxColumn("FAX No.")
+        fldFaxNo.FieldName = "fldFaxNo"
+        fldFaxNo.Width = 100
+        gvData.Columns.Add(fldFaxNo)
+
+        Dim fldBusinessType As New GridViewTextBoxColumn("Business Type")
+        fldBusinessType.FieldName = "fldBusinessType"
+        fldBusinessType.Width = 150
+        gvData.Columns.Add(fldBusinessType)
+
+        Dim fldCountry As New GridViewTextBoxColumn("Country")
+        fldCountry.FieldName = "fldCountry"
+        fldCountry.Width = 100
+        gvData.Columns.Add(fldCountry)
+
+        Dim fldContactPerson As New GridViewTextBoxColumn("Contact Person")
+        fldContactPerson.FieldName = "fldContactPerson"
+        fldContactPerson.Width = 200
+        gvData.Columns.Add(fldContactPerson)
+
         Dim fldDateAdded As New GridViewDateTimeColumn("Date Added")
         fldDateAdded.FieldName = "fldDateAdded"
         fldDateAdded.ReadOnly = True

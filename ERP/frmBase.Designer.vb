@@ -284,7 +284,7 @@ Partial Class frmBase
         RadTreeNode16.Name = "nodePO"
         RadTreeNode16.Text = "Purchase Order (PO)"
         RadTreeNode12.Nodes.AddRange(New Telerik.WinControls.UI.RadTreeNode() {RadTreeNode13, RadTreeNode14, RadTreeNode15, RadTreeNode16})
-        RadTreeNode12.Text = "Planning and Procurements"
+        RadTreeNode12.Text = "Production Control"
         RadTreeNode17.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold)
         RadTreeNode17.Name = "nodeCapacityPlanning"
         RadTreeNode18.Name = "nodeActualGroupAssignment"

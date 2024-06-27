@@ -53,6 +53,7 @@ Partial Class FrmCustomerList
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
@@ -176,14 +177,14 @@ Partial Class FrmCustomerList
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
         Me.gvData.Font = New System.Drawing.Font("Arial", 8.0!)
-        Me.gvData.Location = New System.Drawing.Point(0, 161)
+        Me.gvData.Location = New System.Drawing.Point(0, 136)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
         Me.gvData.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
-        Me.gvData.Size = New System.Drawing.Size(858, 422)
+        Me.gvData.Size = New System.Drawing.Size(858, 447)
         Me.gvData.TabIndex = 2
         '
         'bwLoadData
@@ -199,7 +200,7 @@ Partial Class FrmCustomerList
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 78)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(858, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(858, 58)
         Me.RadCommandBar1.TabIndex = 3
         '
         'CommandBarRowElement1
@@ -211,7 +212,7 @@ Partial Class FrmCustomerList
         'CommandBarStripElement1
         '
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddRecord, Me.cbbDeleteRecord, Me.CommandBarSeparator2, Me.cbbExportData, Me.CommandBarSeparator3, Me.cbddOptions})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddRecord, Me.cbbEdit, Me.cbbDeleteRecord, Me.CommandBarSeparator2, Me.cbbExportData, Me.CommandBarSeparator3, Me.cbddOptions})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         '
@@ -246,7 +247,7 @@ Partial Class FrmCustomerList
         'cbbDeleteRecord
         '
         Me.cbbDeleteRecord.AutoSize = False
-        Me.cbbDeleteRecord.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbDeleteRecord.Bounds = New System.Drawing.Rectangle(0, 0, 82, 52)
         Me.cbbDeleteRecord.DisplayName = "Delete Record"
         Me.cbbDeleteRecord.DrawText = True
         Me.cbbDeleteRecord.Image = CType(resources.GetObject("cbbDeleteRecord.Image"), System.Drawing.Image)
@@ -300,6 +301,15 @@ Partial Class FrmCustomerList
         Me.miEnableGrouping.CheckOnClick = True
         Me.miEnableGrouping.Name = "miEnableGrouping"
         Me.miEnableGrouping.Text = "Enable Grouping"
+        '
+        'cbbEdit
+        '
+        Me.cbbEdit.DisplayName = "Edit Record"
+        Me.cbbEdit.DrawText = True
+        Me.cbbEdit.Image = CType(resources.GetObject("cbbEdit.Image"), System.Drawing.Image)
+        Me.cbbEdit.Name = "cbbEdit"
+        Me.cbbEdit.Text = "Edit Record"
+        Me.cbbEdit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'FrmCustomerList
         '
@@ -360,5 +370,6 @@ Partial Class FrmCustomerList
     Friend WithEvents RadLabelElement2 As Telerik.WinControls.UI.RadLabelElement
     Friend WithEvents lePermission As Telerik.WinControls.UI.RadLabelElement
     Friend WithEvents CommandBarSeparator4 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents cbbEdit As Telerik.WinControls.UI.CommandBarButton
 End Class
 
