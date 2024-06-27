@@ -117,7 +117,7 @@
       <HintPath>..\packages\BouncyCastle.1.8.5\lib\BouncyCastle.Crypto.dll</HintPath>
     </Reference>
     <Reference Include="ClosedXML">
-      <HintPath>..\..\..\Jax System\MIA LATEST\ERP\bin\Debug\ClosedXML.dll</HintPath>
+      <HintPath>..\..\..\..\Desktop\DLL\ClosedXML.dll</HintPath>
     </Reference>
     <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Gma.QrCodeNet.0.4.1.2\lib\net40\Gma.QrCodeNet.Encoding.dll</HintPath>
@@ -135,10 +135,10 @@
       <HintPath>..\packages\K4os.Hash.xxHash.1.0.6\lib\net45\K4os.Hash.xxHash.dll</HintPath>
     </Reference>
     <Reference Include="MIA-Linq">
-      <HintPath>..\..\MIA References\ERP\bin\Release\MIA-Linq.dll</HintPath>
+      <HintPath>..\..\..\..\Desktop\DLL\MIA-Linq.dll</HintPath>
     </Reference>
     <Reference Include="MIA-Report">
-      <HintPath>..\..\MIA References\ERP\bin\Release\MIA-Report.dll</HintPath>
+      <HintPath>..\..\..\..\Desktop\DLL\MIA-Report.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AnalysisServices.AdomdClient, Version=10.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
     <Reference Include="Microsoft.CSharp">
@@ -149,6 +149,7 @@
     </Reference>
     <Reference Include="MySql.Data">
       <HintPath>..\..\MIA References\ERP\bin\Release\MySql.Data.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
