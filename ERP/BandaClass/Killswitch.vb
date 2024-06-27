@@ -3364,34 +3364,51 @@ Public Class KillSwitch
         Return success
     End Function
 
-    'Shared Function addPOHeader(ByVal as) As Boolean
-    '    Dim success As Boolean = True
-    '    Dim myCmd As New MySqlCommand
-    '    Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+    Shared Function addPOHeader(ByVal fldPONo As String, ByVal fldCustomer As String, ByVal fldIssuedDate As Date, ByVal fldDestination As String, ByVal fldETA As Date, ByVal fldVendorPIC As String, ByVal fldTradeTerms As String, ByVal fldPaymentTerms As String, ByVal fldVendorCurrency As String, ByVal fldNote As String, ByVal fldCompName1 As String, ByVal fldPIC1 As String, ByVal fldDept1 As String, ByVal fldAddress1 As String, ByVal fldTelNo1 As String, ByVal fldFaxNo1 As String, ByVal fldCompName2 As String, ByVal fldPIC2 As String, ByVal fldDept2 As String, ByVal fldAddress2 As String, ByVal fldTelNo2 As String, ByVal fldFaxNo2 As String, ByVal fldCheckCurrency As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
 
-    '    Try
-    '        conn.Open()
-    '        myCmd.Connection = conn
+        Try
+            conn.Open()
+            myCmd.Connection = conn
 
-    '        myCmd.CommandText = "UPDATE tblCustomer SET fldDescription = @fldDescription, fldLocation = @fldLocation, fldAddress = @fldAddress, fldTelNo = @fldTelNo, fldFaxNo = @fldFaxNo, fldBusinessType = @fldBusinessType, fldContactPerson = @fldContactPerson WHERE fldId = @fldId "
-    '        myCmd.Parameters.AddWithValue("@fldId", id)
-    '        myCmd.Parameters.AddWithValue("@fldDescription", desc.TrimStart.TrimEnd)
-    '        myCmd.Parameters.AddWithValue("@fldLocation", location.TrimStart.TrimEnd)
-    '        myCmd.Parameters.AddWithValue("@fldAddress", address.TrimStart.TrimEnd)
-    '        myCmd.Parameters.AddWithValue("@fldTelNo", telNo.TrimStart.TrimEnd)
-    '        myCmd.Parameters.AddWithValue("@fldFaxNo", faxNo.TrimStart.TrimEnd)
-    '        myCmd.Parameters.AddWithValue("@fldBusinessType", businessType.TrimStart.TrimEnd)
-    '        myCmd.Parameters.AddWithValue("@fldContactPerson", contactPerson.TrimStart.TrimEnd)
+            myCmd.CommandText = "INSERT tblPOH (fldPONo, fldCustomer, fldIssuedDate, fldDestination, fldETA, fldVendorPIC, fldTradeTerms, fldPaymentTerms, fldVendorCurrency, fldNote, fldCompName1, fldPIC1, fldDept1, fldAddress1, fldTelNo1, fldFaxNo1, fldCompName2, fldPIC2, fldDept2, fldAddress2, fldTelNo2, fldFaxNo2, fldCheckCurrency, fldAddedBy, fldDateAdded) VALUES (@fldPONo, @fldCustomer, @fldIssuedDate, @fldDestination, @fldETA, @fldVendorPIC, @fldTradeTerms, @fldPaymentTerms, @fldVendorCurrency, @fldNote, @fldCompName1, @fldPIC1, @fldDept1, @fldAddress1, @fldTelNo1, @fldFaxNo1, @fldCompName2, @fldPIC2, @fldDept2, @fldAddress2, @fldTelNo2, @fldFaxNo2, @fldCheckCurrency, @fldAddedBy, @fldDateAdded)"
+            myCmd.Parameters.AddWithValue("@fldPONo", fldPONo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCustomer", fldCustomer.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldIssuedDate", fldIssuedDate)
+            myCmd.Parameters.AddWithValue("@fldDestination", fldDestination.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldETA", fldETA)
+            myCmd.Parameters.AddWithValue("@fldVendorPIC", fldVendorPIC.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTradeTerms", fldTradeTerms.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPaymentTerms", fldPaymentTerms.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldVendorCurrency", fldVendorCurrency.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldNote", fldNote.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCompName1", fldCompName1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPIC1", fldPIC1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDept1", fldDept1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldAddress1", fldAddress1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTelNo1", fldTelNo1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldFaxNo1", fldFaxNo1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCompName2", fldCompName2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPIC2", fldPIC2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDept2", fldDept2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldAddress2", fldAddress2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTelNo2", fldTelNo2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldFaxNo2", fldFaxNo2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCheckCurrency", fldCheckCurrency.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", currentUser.Item("fldUsername"))
 
-    '        myCmd.ExecuteNonQuery()
+            myCmd.ExecuteNonQuery()
 
-    '        conn.Close()
-    '    Catch ex As Exception
-    '        success = False
-    '        RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
-    '    End Try
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
 
-    '    Return success
-    'End Function
+        Return success
+    End Function
 
 End Class

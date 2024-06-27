@@ -237,8 +237,11 @@ Public Class frmAddPO
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbUpload.Click
 
         If bwSave.IsBusy = False Then
-            If RadMessageBox.Show("Are you sure want to upload the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-                bwSave.RunWorkerAsync()
+            If KillSwitch.addPOHeader(txtPONo.Text, mcbCustomer.SelectedValue, dtpIssuedDate.Value, txtDestination.Text, dtpETA.Value, txtVendor.Text, txtTradeTerms.Text, txtPaymentTerms.Text, ddCurrency.Text, txtNote.Text, txtCompName1.Text, mcbPIC1.SelectedValue, txtDept1.Text, txtAddress1.Text, txtTelNo1.Text, txtFaxNo1.Text, txtCompName2.Text, mcbPIC2.SelectedValue, txtDept2.Text, txtAddress2.Text, txtTelNo2.Text, txtFaxNo2.Text, ddCurrencyChecking.Text) Then
+
+                If RadMessageBox.Show("Are you sure want to upload the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+                    bwSave.RunWorkerAsync()
+                End If
             End If
         End If
 

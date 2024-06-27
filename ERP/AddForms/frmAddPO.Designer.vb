@@ -22,24 +22,24 @@ Partial Class frmAddPO
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition7 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmAddPO))
-        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition8 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
         Me.RadGroupBox3 = New Telerik.WinControls.UI.RadGroupBox()
         Me.RadLabel24 = New Telerik.WinControls.UI.RadLabel()
         Me.ddCurrencyChecking = New Telerik.WinControls.UI.RadDropDownList()
         Me.RadLabel23 = New Telerik.WinControls.UI.RadLabel()
         Me.RadGroupBox2 = New Telerik.WinControls.UI.RadGroupBox()
-        Me.RadTextBox11 = New Telerik.WinControls.UI.RadTextBox()
+        Me.txtFaxNo2 = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel17 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadTextBox12 = New Telerik.WinControls.UI.RadTextBox()
+        Me.txtTelNo2 = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel18 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadTextBox13 = New Telerik.WinControls.UI.RadTextBox()
+        Me.txtAddress2 = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel19 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadTextBox14 = New Telerik.WinControls.UI.RadTextBox()
+        Me.txtDept2 = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel20 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel21 = New Telerik.WinControls.UI.RadLabel()
         Me.mcbPIC2 = New Telerik.WinControls.UI.RadMultiColumnComboBox()
@@ -102,13 +102,13 @@ Partial Class frmAddPO
         CType(Me.RadLabel23, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadGroupBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadGroupBox2.SuspendLayout()
-        CType(Me.RadTextBox11, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtFaxNo2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel17, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadTextBox12, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtTelNo2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel18, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadTextBox13, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtAddress2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel19, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadTextBox14, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtDept2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel20, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel21, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbPIC2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -246,13 +246,13 @@ Partial Class frmAddPO
         'RadGroupBox2
         '
         Me.RadGroupBox2.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
-        Me.RadGroupBox2.Controls.Add(Me.RadTextBox11)
+        Me.RadGroupBox2.Controls.Add(Me.txtFaxNo2)
         Me.RadGroupBox2.Controls.Add(Me.RadLabel17)
-        Me.RadGroupBox2.Controls.Add(Me.RadTextBox12)
+        Me.RadGroupBox2.Controls.Add(Me.txtTelNo2)
         Me.RadGroupBox2.Controls.Add(Me.RadLabel18)
-        Me.RadGroupBox2.Controls.Add(Me.RadTextBox13)
+        Me.RadGroupBox2.Controls.Add(Me.txtAddress2)
         Me.RadGroupBox2.Controls.Add(Me.RadLabel19)
-        Me.RadGroupBox2.Controls.Add(Me.RadTextBox14)
+        Me.RadGroupBox2.Controls.Add(Me.txtDept2)
         Me.RadGroupBox2.Controls.Add(Me.RadLabel20)
         Me.RadGroupBox2.Controls.Add(Me.RadLabel21)
         Me.RadGroupBox2.Controls.Add(Me.mcbPIC2)
@@ -266,12 +266,12 @@ Partial Class frmAddPO
         Me.RadGroupBox2.TabIndex = 11
         Me.RadGroupBox2.Text = "BUYER:"
         '
-        'RadTextBox11
+        'txtFaxNo2
         '
-        Me.RadTextBox11.Location = New System.Drawing.Point(105, 171)
-        Me.RadTextBox11.Name = "RadTextBox11"
-        Me.RadTextBox11.Size = New System.Drawing.Size(241, 24)
-        Me.RadTextBox11.TabIndex = 5
+        Me.txtFaxNo2.Location = New System.Drawing.Point(105, 171)
+        Me.txtFaxNo2.Name = "txtFaxNo2"
+        Me.txtFaxNo2.Size = New System.Drawing.Size(241, 24)
+        Me.txtFaxNo2.TabIndex = 5
         '
         'RadLabel17
         '
@@ -282,12 +282,12 @@ Partial Class frmAddPO
         Me.RadLabel17.TabIndex = 19
         Me.RadLabel17.Text = "Fax No.:"
         '
-        'RadTextBox12
+        'txtTelNo2
         '
-        Me.RadTextBox12.Location = New System.Drawing.Point(105, 141)
-        Me.RadTextBox12.Name = "RadTextBox12"
-        Me.RadTextBox12.Size = New System.Drawing.Size(241, 24)
-        Me.RadTextBox12.TabIndex = 4
+        Me.txtTelNo2.Location = New System.Drawing.Point(105, 141)
+        Me.txtTelNo2.Name = "txtTelNo2"
+        Me.txtTelNo2.Size = New System.Drawing.Size(241, 24)
+        Me.txtTelNo2.TabIndex = 4
         '
         'RadLabel18
         '
@@ -298,12 +298,12 @@ Partial Class frmAddPO
         Me.RadLabel18.TabIndex = 17
         Me.RadLabel18.Text = "Tel No.:"
         '
-        'RadTextBox13
+        'txtAddress2
         '
-        Me.RadTextBox13.Location = New System.Drawing.Point(105, 111)
-        Me.RadTextBox13.Name = "RadTextBox13"
-        Me.RadTextBox13.Size = New System.Drawing.Size(241, 24)
-        Me.RadTextBox13.TabIndex = 3
+        Me.txtAddress2.Location = New System.Drawing.Point(105, 111)
+        Me.txtAddress2.Name = "txtAddress2"
+        Me.txtAddress2.Size = New System.Drawing.Size(241, 24)
+        Me.txtAddress2.TabIndex = 3
         '
         'RadLabel19
         '
@@ -314,12 +314,12 @@ Partial Class frmAddPO
         Me.RadLabel19.TabIndex = 15
         Me.RadLabel19.Text = "Address:"
         '
-        'RadTextBox14
+        'txtDept2
         '
-        Me.RadTextBox14.Location = New System.Drawing.Point(105, 81)
-        Me.RadTextBox14.Name = "RadTextBox14"
-        Me.RadTextBox14.Size = New System.Drawing.Size(241, 24)
-        Me.RadTextBox14.TabIndex = 2
+        Me.txtDept2.Location = New System.Drawing.Point(105, 81)
+        Me.txtDept2.Name = "txtDept2"
+        Me.txtDept2.Size = New System.Drawing.Size(241, 24)
+        Me.txtDept2.TabIndex = 2
         '
         'RadLabel20
         '
@@ -356,7 +356,7 @@ Partial Class frmAddPO
         Me.mcbPIC2.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPIC2.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPIC2.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPIC2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.mcbPIC2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition5
         Me.mcbPIC2.EditorControl.Name = "NestedRadGridView"
         Me.mcbPIC2.EditorControl.ReadOnly = True
         Me.mcbPIC2.EditorControl.ShowGroupPanel = False
@@ -504,7 +504,7 @@ Partial Class frmAddPO
         Me.mcbPIC1.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPIC1.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPIC1.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPIC1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.mcbPIC1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition6
         Me.mcbPIC1.EditorControl.Name = "NestedRadGridView"
         Me.mcbPIC1.EditorControl.ReadOnly = True
         Me.mcbPIC1.EditorControl.ShowGroupPanel = False
@@ -558,7 +558,7 @@ Partial Class frmAddPO
         Me.mcbCustomer.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbCustomer.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbCustomer.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCustomer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition3
+        Me.mcbCustomer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition7
         Me.mcbCustomer.EditorControl.Name = "NestedRadGridView"
         Me.mcbCustomer.EditorControl.ReadOnly = True
         Me.mcbCustomer.EditorControl.ShowGroupPanel = False
@@ -721,7 +721,7 @@ Partial Class frmAddPO
         Me.RadCommandBar1.Location = New System.Drawing.Point(414, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(821, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(821, 58)
         Me.RadCommandBar1.TabIndex = 31
         '
         'CommandBarRowElement1
@@ -830,13 +830,13 @@ Partial Class frmAddPO
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(414, 83)
+        Me.gvData.Location = New System.Drawing.Point(414, 58)
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition4
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition8
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(821, 727)
+        Me.gvData.Size = New System.Drawing.Size(821, 752)
         Me.gvData.TabIndex = 33
         '
         'cbbUpload
@@ -875,13 +875,13 @@ Partial Class frmAddPO
         CType(Me.RadGroupBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadGroupBox2.ResumeLayout(False)
         Me.RadGroupBox2.PerformLayout()
-        CType(Me.RadTextBox11, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtFaxNo2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel17, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadTextBox12, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtTelNo2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel18, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadTextBox13, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtAddress2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel19, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadTextBox14, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtDept2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel20, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel21, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbPIC2.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
@@ -943,13 +943,13 @@ Partial Class frmAddPO
     Friend WithEvents ddCurrencyChecking As Telerik.WinControls.UI.RadDropDownList
     Friend WithEvents RadLabel23 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadGroupBox2 As Telerik.WinControls.UI.RadGroupBox
-    Friend WithEvents RadTextBox11 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtFaxNo2 As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel17 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents RadTextBox12 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtTelNo2 As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel18 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents RadTextBox13 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtAddress2 As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel19 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents RadTextBox14 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtDept2 As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel20 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadLabel21 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents mcbPIC2 As Telerik.WinControls.UI.RadMultiColumnComboBox
