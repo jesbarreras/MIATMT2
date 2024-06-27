@@ -58,21 +58,21 @@ Partial Class FrmItemMasterData
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbAddRecord = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbEditRecord = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDeleteRecord = New Telerik.WinControls.UI.CommandBarButton()
-        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbddImport = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miItemCode = New Telerik.WinControls.UI.RadMenuItem()
         Me.miItemSpecs = New Telerik.WinControls.UI.RadMenuItem()
         Me.cbbExport = New Telerik.WinControls.UI.CommandBarButton()
-        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
-        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -412,6 +412,24 @@ Partial Class FrmItemMasterData
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         '
+        'CommandBarSeparator1
+        '
+        Me.CommandBarSeparator1.DisplayName = "Separator 1"
+        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
+        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
+        '
+        'CommandBarSeparator2
+        '
+        Me.CommandBarSeparator2.DisplayName = "Separator 2"
+        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
+        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'CommandBarSeparator3
+        '
+        Me.CommandBarSeparator3.DisplayName = "Separator 3"
+        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
+        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
+        '
         'cbbRefresh
         '
         Me.cbbRefresh.AutoSize = False
@@ -422,12 +440,6 @@ Partial Class FrmItemMasterData
         Me.cbbRefresh.Name = "cbbRefresh"
         Me.cbbRefresh.Text = "Refresh"
         Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'CommandBarSeparator1
-        '
-        Me.CommandBarSeparator1.DisplayName = "Separator 1"
-        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
-        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
         'cbbAddRecord
         '
@@ -462,12 +474,6 @@ Partial Class FrmItemMasterData
         Me.cbbDeleteRecord.Text = "Delete Record"
         Me.cbbDeleteRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
-        'CommandBarSeparator2
-        '
-        Me.CommandBarSeparator2.DisplayName = "Separator 2"
-        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
-        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
-        '
         'cbddImport
         '
         Me.cbddImport.DisplayName = "Import"
@@ -496,12 +502,6 @@ Partial Class FrmItemMasterData
         Me.cbbExport.Name = "cbbExport"
         Me.cbbExport.Text = "Export Data"
         Me.cbbExport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'CommandBarSeparator3
-        '
-        Me.CommandBarSeparator3.DisplayName = "Separator 3"
-        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
-        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
         '
         'cbddOptions
         '

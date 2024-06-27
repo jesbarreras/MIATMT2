@@ -3364,4 +3364,34 @@ Public Class KillSwitch
         Return success
     End Function
 
+    'Shared Function addPOHeader(ByVal as) As Boolean
+    '    Dim success As Boolean = True
+    '    Dim myCmd As New MySqlCommand
+    '    Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+    '    Try
+    '        conn.Open()
+    '        myCmd.Connection = conn
+
+    '        myCmd.CommandText = "UPDATE tblCustomer SET fldDescription = @fldDescription, fldLocation = @fldLocation, fldAddress = @fldAddress, fldTelNo = @fldTelNo, fldFaxNo = @fldFaxNo, fldBusinessType = @fldBusinessType, fldContactPerson = @fldContactPerson WHERE fldId = @fldId "
+    '        myCmd.Parameters.AddWithValue("@fldId", id)
+    '        myCmd.Parameters.AddWithValue("@fldDescription", desc.TrimStart.TrimEnd)
+    '        myCmd.Parameters.AddWithValue("@fldLocation", location.TrimStart.TrimEnd)
+    '        myCmd.Parameters.AddWithValue("@fldAddress", address.TrimStart.TrimEnd)
+    '        myCmd.Parameters.AddWithValue("@fldTelNo", telNo.TrimStart.TrimEnd)
+    '        myCmd.Parameters.AddWithValue("@fldFaxNo", faxNo.TrimStart.TrimEnd)
+    '        myCmd.Parameters.AddWithValue("@fldBusinessType", businessType.TrimStart.TrimEnd)
+    '        myCmd.Parameters.AddWithValue("@fldContactPerson", contactPerson.TrimStart.TrimEnd)
+
+    '        myCmd.ExecuteNonQuery()
+
+    '        conn.Close()
+    '    Catch ex As Exception
+    '        success = False
+    '        RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+    '    End Try
+
+    '    Return success
+    'End Function
+
 End Class

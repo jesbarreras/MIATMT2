@@ -51,7 +51,7 @@ Partial Class FrmImportActual
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(877, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(877, 83)
         Me.RadCommandBar1.TabIndex = 0
         '
         'CommandBarRowElement1
@@ -178,7 +178,7 @@ Partial Class FrmImportActual
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 58)
+        Me.gvData.Location = New System.Drawing.Point(0, 83)
         '
         '
         '
@@ -186,7 +186,7 @@ Partial Class FrmImportActual
         Me.gvData.Name = "gvData"
         Me.gvData.ReadOnly = True
         Me.gvData.ShowGroupPanel = False
-        Me.gvData.Size = New System.Drawing.Size(877, 370)
+        Me.gvData.Size = New System.Drawing.Size(877, 345)
         Me.gvData.TabIndex = 1
         '
         'bwUpload

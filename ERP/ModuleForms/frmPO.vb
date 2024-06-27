@@ -1,100 +1,262 @@
-﻿Imports Telerik.WinControls
+﻿Imports System.ComponentModel
+Imports MySql.Data.Types
+Imports Org.BouncyCastle.Ocsp
+Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.UI
 Public Class FrmPO
+
+    Private myData As DataTable
     Private Sub FrmPO_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
 
-        dtpIssuedDate.Format = DateTimePickerFormat.Custom
-        dtpIssuedDate.CustomFormat = "MMM dd, yyyy"
-        dtpIssuedDate.Value = Today
-
-        dtpETA.Format = DateTimePickerFormat.Custom
-        dtpETA.CustomFormat = "MMM dd, yyyy"
-        dtpETA.Value = Today
-
-        loadCustomer()
+        readyGrid()
     End Sub
 
-    Private Sub loadCustomer()
+    Private Sub readyGrid()
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCustomer")
+        Dim fldId As New GridViewDecimalColumn("ID")
+        fldId.FieldName = "fldId"
+        fldId.IsVisible = False
+        gvData.Columns.Add(fldId)
 
-        Dim fldCustomerCode As New GridViewTextBoxColumn("Code")
-        fldCustomerCode.IsVisible = False
-        fldCustomerCode.FieldName = "fldCustomerCode"
-        fldCustomerCode.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldCustomerCode)
+        Dim fldPONo As New GridViewTextBoxColumn("PO Number")
+        fldPONo.FieldName = "fldPONo"
+        fldPONo.Width = 110
+        gvData.Columns.Add(fldPONo)
 
-        Dim fldDescription As New GridViewTextBoxColumn("Description")
-        fldDescription.IsVisible = False
-        fldDescription.FieldName = "fldDescription"
-        fldDescription.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldDescription)
+        Dim customer As New GridViewTextBoxColumn("Customer")
+        customer.FieldName = "customer"
+        customer.Width = 100
+        gvData.Columns.Add(customer)
 
-        Dim fldLocation As New GridViewTextBoxColumn("Location")
-        fldLocation.IsVisible = False
-        fldLocation.FieldName = "fldLocation"
-        fldLocation.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldLocation)
+        Dim fldIssuedDate As New GridViewDateTimeColumn("Issued Date")
+        fldIssuedDate.FieldName = "fldIssuedDate"
+        fldIssuedDate.Width = 150
+        fldIssuedDate.Format = DateTimePickerFormat.Custom
+        fldIssuedDate.CustomFormat = "MMM dd, yyyy"
+        gvData.Columns.Add(fldIssuedDate)
+        gvData.Columns("fldIssuedDate").FormatString = "{0:MMM dd, yyyy}"
 
-        Dim fldAddress As New GridViewTextBoxColumn("Address")
-        fldAddress.IsVisible = False
-        fldAddress.FieldName = "fldAddress"
-        fldAddress.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldAddress)
+        Dim fldDestination As New GridViewTextBoxColumn("Destination")
+        fldDestination.FieldName = "fldDestination"
+        fldDestination.Width = 150
+        gvData.Columns.Add(fldDestination)
 
-        Dim fldTelNo As New GridViewTextBoxColumn("Tel No.")
-        fldTelNo.IsVisible = False
-        fldTelNo.FieldName = "fldTelNo"
-        fldTelNo.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldTelNo)
+        Dim fldETA As New GridViewDateTimeColumn("ETA")
+        fldETA.FieldName = "fldETA"
+        fldETA.Width = 150
+        fldETA.Format = DateTimePickerFormat.Custom
+        fldETA.CustomFormat = "MMM dd, yyyy"
+        gvData.Columns.Add(fldETA)
+        gvData.Columns("fldETA").FormatString = "{0:MMM dd, yyyy}"
 
-        Dim fldFaxNo As New GridViewTextBoxColumn("FAX No.")
-        fldFaxNo.IsVisible = False
-        fldFaxNo.FieldName = "fldFaxNo"
-        fldFaxNo.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldFaxNo)
+        Dim fldVendorPIC As New GridViewTextBoxColumn("Vendor PIC")
+        fldVendorPIC.FieldName = "fldVendorPIC"
+        fldVendorPIC.Width = 150
+        gvData.Columns.Add(fldVendorPIC)
 
-        Dim fldBusinessType As New GridViewTextBoxColumn("Business Type")
-        fldBusinessType.IsVisible = False
-        fldBusinessType.FieldName = "fldBusinessType"
-        fldBusinessType.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldBusinessType)
+        Dim fldTradeTerms As New GridViewTextBoxColumn("Trade Terms")
+        fldTradeTerms.FieldName = "fldTradeTerms"
+        fldTradeTerms.Width = 200
+        gvData.Columns.Add(fldTradeTerms)
 
-        Dim fldContactPerson As New GridViewTextBoxColumn("Contact Person")
-        fldContactPerson.IsVisible = False
-        fldContactPerson.FieldName = "fldContactPerson"
-        fldContactPerson.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldContactPerson)
+        Dim fldVendorCurrency As New GridViewTextBoxColumn("Vendor Currency")
+        fldVendorCurrency.FieldName = "fldVendorCurrency"
+        fldVendorCurrency.Width = 150
+        gvData.Columns.Add(fldVendorCurrency)
 
-        Dim fldCustomerName As New GridViewTextBoxColumn("Customer")
-        fldCustomerName.FieldName = "fldCustomerName"
-        fldCustomerName.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldCustomerName)
+        Dim fldNote As New GridViewTextBoxColumn("Note")
+        fldNote.FieldName = "fldNote"
+        fldNote.Width = 200
+        gvData.Columns.Add(fldNote)
 
-        mcbCustomer.DataSource = dt
-        mcbCustomer.DisplayMember = "fldCustomerName"
-        mcbCustomer.ValueMember = "fldCustomerCode"
-        mcbCustomer.MultiColumnComboBoxElement.DropDownWidth = 300
+        Dim fldCompName1 As New GridViewTextBoxColumn("Company Name")
+        fldCompName1.FieldName = "fldCompName1"
+        fldCompName1.Width = 200
+        gvData.Columns.Add(fldCompName1)
 
-        mcbCustomer.AutoFilter = True
-        mcbCustomer.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        Dim fldPIC1 As New GridViewTextBoxColumn("PIC")
+        fldPIC1.FieldName = "fldPIC1"
+        fldPIC1.Width = 200
+        gvData.Columns.Add(fldPIC1)
 
-        Dim filterName As New FilterDescriptor()
-        filterName.PropertyName = "fldCustomerName"
-        filterName.Operator = FilterOperator.Contains
-        mcbCustomer.EditorControl.MasterTemplate.FilterDescriptors.Add(filterName)
+        Dim fldDept1 As New GridViewTextBoxColumn("Department")
+        fldDept1.FieldName = "fldDept1"
+        fldDept1.Width = 120
+        gvData.Columns.Add(fldDept1)
+
+        Dim fldAddress1 As New GridViewTextBoxColumn("Address")
+        fldAddress1.FieldName = "fldAddress1"
+        fldAddress1.Width = 200
+        gvData.Columns.Add(fldAddress1)
+
+        Dim fldTelNo1 As New GridViewTextBoxColumn("Tel No.")
+        fldTelNo1.FieldName = "fldTelNo1"
+        fldTelNo1.Width = 100
+        gvData.Columns.Add(fldTelNo1)
+
+        Dim fldFaxNo1 As New GridViewTextBoxColumn("Fax No.")
+        fldFaxNo1.FieldName = "fldFaxNo1"
+        fldFaxNo1.Width = 100
+        gvData.Columns.Add(fldFaxNo1)
+
+        Dim fldCompName2 As New GridViewTextBoxColumn("Company Name")
+        fldCompName2.FieldName = "fldCompName2"
+        fldCompName2.Width = 200
+        gvData.Columns.Add(fldCompName2)
+
+        Dim fldPIC2 As New GridViewTextBoxColumn("PIC")
+        fldPIC2.FieldName = "fldPIC2"
+        fldPIC2.Width = 200
+        gvData.Columns.Add(fldPIC2)
+
+        Dim fldDept2 As New GridViewTextBoxColumn("Department")
+        fldDept2.FieldName = "fldDept2"
+        fldDept2.Width = 120
+        gvData.Columns.Add(fldDept2)
+
+        Dim fldAddress2 As New GridViewTextBoxColumn("Address")
+        fldAddress2.FieldName = "fldAddress2"
+        fldAddress2.Width = 200
+        gvData.Columns.Add(fldAddress2)
+
+        Dim fldTelNo2 As New GridViewTextBoxColumn("Tel No.")
+        fldTelNo2.FieldName = "fldTelNo2"
+        fldTelNo2.Width = 100
+        gvData.Columns.Add(fldTelNo2)
+
+        Dim fldFaxNo2 As New GridViewTextBoxColumn("Fax No.")
+        fldFaxNo2.FieldName = "fldFaxNo2"
+        fldFaxNo2.Width = 100
+        gvData.Columns.Add(fldFaxNo2)
+
+        Dim fldCheckCurrency As New GridViewTextBoxColumn("Checking Currency")
+        fldCheckCurrency.FieldName = "fldCheckCurrency"
+        fldCheckCurrency.Width = 150
+        gvData.Columns.Add(fldCheckCurrency)
+
+        Dim fldDateAdded As New GridViewDateTimeColumn("Date Added")
+        fldDateAdded.FieldName = "fldDateAdded"
+        fldDateAdded.Width = 150
+        fldDateAdded.Format = DateTimePickerFormat.Custom
+        fldDateAdded.CustomFormat = "MMM dd, yyyy HH:mm"
+        gvData.Columns.Add(fldDateAdded)
+        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy HH:mm}"
+
+        Dim fldAddedBy As New GridViewTextBoxColumn("Added By")
+        fldAddedBy.FieldName = "fldAddedBy"
+        fldAddedBy.Width = 100
+        gvData.Columns.Add(fldAddedBy)
+
+        gvData.ReadOnly = True
+        gvData.AllowAddNewRow = False
+        gvData.AllowDeleteRow = False
+        gvData.EnableFiltering = True
+        gvData.ShowFilteringRow = False
+        gvData.ShowGroupPanel = False
+        gvData.MultiSelect = True
+
+        gvData.TableElement.RowHeight = 25
+
+        Dim view As New ColumnGroupsViewDefinition()
+
+        view.ColumnGroups.Add(New GridViewColumnGroup(""))
+        view.ColumnGroups(0).Rows.Add(New GridViewColumnGroupRow())
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldId")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldPONo")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("customer")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldIssuedDate")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldDestination")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldETA")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldVendorPIC")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldTradeTerms")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldVendorCurrency")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldNote")
+
+        view.ColumnGroups.Add(New GridViewColumnGroup("SHIP TO"))
+        view.ColumnGroups(1).Rows.Add(New GridViewColumnGroupRow())
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldCompName1")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldPIC1")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldDept1")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldAddress1")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldTelNo1")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldFaxNo1")
+
+        view.ColumnGroups.Add(New GridViewColumnGroup("BUYER"))
+        view.ColumnGroups(2).Rows.Add(New GridViewColumnGroupRow())
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldCompName2")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldPIC2")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldDept2")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldAddress2")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldTelNo2")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldFaxNo2")
+
+        view.ColumnGroups.Add(New GridViewColumnGroup(""))
+        view.ColumnGroups(3).Rows.Add(New GridViewColumnGroupRow())
+        view.ColumnGroups(3).Rows(0).ColumnNames.Add("fldCheckCurrency")
+        view.ColumnGroups(3).Rows(0).ColumnNames.Add("fldDateAdded")
+        view.ColumnGroups(3).Rows(0).ColumnNames.Add("fldAddedBy")
+
+        gvData.ViewDefinition = view
 
     End Sub
 
-    Private Sub mcbCustomer_SelectedIndexChanged(sender As Object, e As EventArgs) Handles mcbCustomer.SelectedIndexChanged
+    Private Sub bwLoadData_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadData.DoWork
 
-        If mcbCustomer.SelectedIndex < 0 Then
+        myData = Slipknot.dbSelectManual("SELECT * FROM tblPOH")
 
+    End Sub
+
+    Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
+        gvData.DataSource = myData
+    End Sub
+
+    Private Sub FrmPO_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        bwLoadData.RunWorkerAsync()
+    End Sub
+
+    Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
+
+        If bwLoadData.IsBusy = False Then
+
+            bwLoadData.RunWorkerAsync()
+
+        End If
+
+    End Sub
+
+    Private Sub miEnableFiltering_Click(sender As Object, e As EventArgs) Handles miEnableFiltering.Click
+        If miEnableFiltering.IsChecked Then
+            gvData.ShowFilteringRow = True
         Else
+            gvData.ShowFilteringRow = False
+        End If
+    End Sub
 
+    Private Sub miEnableGrouping_Click(sender As Object, e As EventArgs) Handles miEnableGrouping.Click
+        If miEnableGrouping.IsChecked Then
+            gvData.ShowGroupPanel = True
+        Else
+            gvData.ShowGroupPanel = False
+        End If
+    End Sub
+
+    Private Sub gvData_RowsChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.RowsChanged
+        leCountRec.Text = gvData.ChildRows.Count.ToString
+    End Sub
+
+    Private Sub gvData_FilterChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.FilterChanged
+        leCountRec.Text = gvData.ChildRows.Count.ToString
+    End Sub
+
+    Private Sub cbbAddRecord_Click(sender As Object, e As EventArgs) Handles cbbAddRecord.Click
+
+        If Slipknot.IsFormOpen(frmAddPO) Then
+            frmAddPO.Focus()
+        Else
+            frmAddPO.Show(Me)
         End If
 
     End Sub

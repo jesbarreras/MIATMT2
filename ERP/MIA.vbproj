@@ -932,6 +932,12 @@
     <Compile Include="frmReportGen.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="AddForms\frmAddPO.Designer.vb">
+      <DependentUpon>frmAddPO.vb</DependentUpon>
+    </Compile>
+    <Compile Include="AddForms\frmAddPO.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ImportForms\frmImportAdditionalInfo.Designer.vb">
       <DependentUpon>frmImportAdditionalInfo.vb</DependentUpon>
     </Compile>
@@ -2345,6 +2351,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmReportGen.resx">
       <DependentUpon>frmReportGen.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddForms\frmAddPO.resx">
+      <DependentUpon>frmAddPO.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ImportForms\frmImportAdditionalInfo.resx">
       <DependentUpon>frmImportAdditionalInfo.vb</DependentUpon>
