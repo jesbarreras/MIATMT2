@@ -22,11 +22,11 @@ Partial Class frmAddPO
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition7 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmAddPO))
-        Dim TableViewDefinition8 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
         Me.RadGroupBox3 = New Telerik.WinControls.UI.RadGroupBox()
         Me.RadLabel24 = New Telerik.WinControls.UI.RadLabel()
@@ -85,12 +85,13 @@ Partial Class frmAddPO
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbPaste = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDeleteRow = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbUpload = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
         Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
-        Me.cbbUpload = New Telerik.WinControls.UI.CommandBarButton()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
@@ -356,7 +357,7 @@ Partial Class frmAddPO
         Me.mcbPIC2.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPIC2.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPIC2.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPIC2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition5
+        Me.mcbPIC2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.mcbPIC2.EditorControl.Name = "NestedRadGridView"
         Me.mcbPIC2.EditorControl.ReadOnly = True
         Me.mcbPIC2.EditorControl.ShowGroupPanel = False
@@ -504,7 +505,7 @@ Partial Class frmAddPO
         Me.mcbPIC1.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPIC1.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPIC1.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPIC1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition6
+        Me.mcbPIC1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.mcbPIC1.EditorControl.Name = "NestedRadGridView"
         Me.mcbPIC1.EditorControl.ReadOnly = True
         Me.mcbPIC1.EditorControl.ShowGroupPanel = False
@@ -558,7 +559,7 @@ Partial Class frmAddPO
         Me.mcbCustomer.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbCustomer.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbCustomer.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCustomer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition7
+        Me.mcbCustomer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.mcbCustomer.EditorControl.Name = "NestedRadGridView"
         Me.mcbCustomer.EditorControl.ReadOnly = True
         Me.mcbCustomer.EditorControl.ShowGroupPanel = False
@@ -794,9 +795,19 @@ Partial Class frmAddPO
         Me.cbbDeleteRow.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbDeleteRow.UseCompatibleTextRendering = False
         '
+        'cbbUpload
+        '
+        Me.cbbUpload.DisplayName = "Submit"
+        Me.cbbUpload.DrawText = True
+        Me.cbbUpload.Enabled = False
+        Me.cbbUpload.Image = CType(resources.GetObject("cbbUpload.Image"), System.Drawing.Image)
+        Me.cbbUpload.Name = "cbbUpload"
+        Me.cbbUpload.Text = "Submit"
+        Me.cbbUpload.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'RadStatusStrip1
         '
-        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.CommandBarSeparator4})
+        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
         Me.RadStatusStrip1.Location = New System.Drawing.Point(414, 810)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
         Me.RadStatusStrip1.Size = New System.Drawing.Size(821, 24)
@@ -827,6 +838,24 @@ Partial Class frmAddPO
         Me.CommandBarSeparator4.UseCompatibleTextRendering = False
         Me.CommandBarSeparator4.VisibleInOverflowMenu = False
         '
+        'RadProgressBarElement1
+        '
+        Me.RadProgressBarElement1.AutoSize = False
+        Me.RadProgressBarElement1.Bounds = New System.Drawing.Rectangle(0, 0, 100, 18)
+        Me.RadProgressBarElement1.Name = "RadProgressBarElement1"
+        Me.RadProgressBarElement1.SeparatorColor1 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor2 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor3 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor4 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorGradientAngle = 0
+        Me.RadProgressBarElement1.SeparatorGradientPercentage1 = 0.4!
+        Me.RadProgressBarElement1.SeparatorGradientPercentage2 = 0.6!
+        Me.RadProgressBarElement1.SeparatorNumberOfColors = 2
+        Me.RadStatusStrip1.SetSpring(Me.RadProgressBarElement1, False)
+        Me.RadProgressBarElement1.StepWidth = 14
+        Me.RadProgressBarElement1.SweepAngle = 90
+        Me.RadProgressBarElement1.Text = ""
+        '
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
@@ -834,20 +863,13 @@ Partial Class frmAddPO
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition8
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition4
         Me.gvData.Name = "gvData"
         Me.gvData.Size = New System.Drawing.Size(821, 752)
         Me.gvData.TabIndex = 33
         '
-        'cbbUpload
+        'bwSave
         '
-        Me.cbbUpload.DisplayName = "Submit"
-        Me.cbbUpload.DrawText = True
-        Me.cbbUpload.Enabled = False
-        Me.cbbUpload.Image = CType(resources.GetObject("cbbUpload.Image"), System.Drawing.Image)
-        Me.cbbUpload.Name = "cbbUpload"
-        Me.cbbUpload.Text = "Submit"
-        Me.cbbUpload.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'frmAddPO
         '
@@ -1002,5 +1024,6 @@ Partial Class frmAddPO
     Friend WithEvents gvData As Telerik.WinControls.UI.RadGridView
     Friend WithEvents cbbUpload As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents bwSave As System.ComponentModel.BackgroundWorker
+    Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
 End Class
 

@@ -3411,4 +3411,34 @@ Public Class KillSwitch
         Return success
     End Function
 
+    Shared Function addPOItem(ByVal fldPONo As String, ByVal fldItemNo As Integer, ByVal fldCustomerPartNo As String, ByVal fldUnitPrice1 As Decimal, ByVal fldUnitPrice2 As Decimal, ByVal fldStdLot As Decimal, ByVal fldQty As Decimal, ByVal fldRemarks As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT tblPOD (fldPONo, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks) VALUES (@fldPONo, @fldItemNo, @fldCustomerPartNo, @fldUnitPrice1, @fldUnitPrice2, @fldStdLot, @fldQty, @fldRemarks) "
+            myCmd.Parameters.AddWithValue("@fldPONo", fldPONo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldItemNo", fldItemNo)
+            myCmd.Parameters.AddWithValue("@fldCustomerPartNo", fldCustomerPartNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldUnitPrice1", fldUnitPrice1)
+            myCmd.Parameters.AddWithValue("@fldUnitPrice2", fldUnitPrice2)
+            myCmd.Parameters.AddWithValue("@fldStdLot", fldStdLot)
+            myCmd.Parameters.AddWithValue("@fldQty", fldQty)
+            myCmd.Parameters.AddWithValue("@fldRemarks", fldRemarks.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
 End Class
