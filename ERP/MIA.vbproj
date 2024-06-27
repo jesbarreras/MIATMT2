@@ -847,6 +847,12 @@
     <Compile Include="EditForms\frmEditBudget.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="EditForms\frmEditCustomer.Designer.vb">
+      <DependentUpon>frmEditCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="EditForms\frmEditCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="EditForms\frmEditCustomerReference.designer.vb">
       <DependentUpon>frmEditCustomerReference.vb</DependentUpon>
     </Compile>
@@ -2296,6 +2302,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="EditForms\frmEditBudget.resx">
       <DependentUpon>frmEditBudget.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditForms\frmEditCustomer.resx">
+      <DependentUpon>frmEditCustomer.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="EditForms\frmEditCustomerReference.resx">
       <DependentUpon>frmEditCustomerReference.vb</DependentUpon>

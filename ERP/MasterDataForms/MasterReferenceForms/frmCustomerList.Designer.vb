@@ -42,18 +42,18 @@ Partial Class FrmCustomerList
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbAddRecord = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbDeleteRecord = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbAddRecord = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbDeleteRecord = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
-        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
@@ -216,6 +216,24 @@ Partial Class FrmCustomerList
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         '
+        'CommandBarSeparator1
+        '
+        Me.CommandBarSeparator1.DisplayName = "Separator 1"
+        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
+        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
+        '
+        'CommandBarSeparator2
+        '
+        Me.CommandBarSeparator2.DisplayName = "Separator 2"
+        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
+        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'CommandBarSeparator3
+        '
+        Me.CommandBarSeparator3.DisplayName = "Separator 3"
+        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
+        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
+        '
         'cbbRefresh
         '
         Me.cbbRefresh.AutoSize = False
@@ -226,12 +244,6 @@ Partial Class FrmCustomerList
         Me.cbbRefresh.Name = "cbbRefresh"
         Me.cbbRefresh.Text = "Refresh"
         Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'CommandBarSeparator1
-        '
-        Me.CommandBarSeparator1.DisplayName = "Separator 1"
-        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
-        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
         'cbbAddRecord
         '
@@ -244,6 +256,15 @@ Partial Class FrmCustomerList
         Me.cbbAddRecord.Text = "Add Record"
         Me.cbbAddRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
+        'cbbEdit
+        '
+        Me.cbbEdit.DisplayName = "Edit Record"
+        Me.cbbEdit.DrawText = True
+        Me.cbbEdit.Image = CType(resources.GetObject("cbbEdit.Image"), System.Drawing.Image)
+        Me.cbbEdit.Name = "cbbEdit"
+        Me.cbbEdit.Text = "Edit Record"
+        Me.cbbEdit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'cbbDeleteRecord
         '
         Me.cbbDeleteRecord.AutoSize = False
@@ -255,12 +276,6 @@ Partial Class FrmCustomerList
         Me.cbbDeleteRecord.Text = "Delete Record"
         Me.cbbDeleteRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
-        'CommandBarSeparator2
-        '
-        Me.CommandBarSeparator2.DisplayName = "Separator 2"
-        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
-        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
-        '
         'cbbExportData
         '
         Me.cbbExportData.AutoSize = False
@@ -271,12 +286,6 @@ Partial Class FrmCustomerList
         Me.cbbExportData.Name = "cbbExportData"
         Me.cbbExportData.Text = "Export Data"
         Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'CommandBarSeparator3
-        '
-        Me.CommandBarSeparator3.DisplayName = "Separator 3"
-        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
-        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
         '
         'cbddOptions
         '
@@ -301,15 +310,6 @@ Partial Class FrmCustomerList
         Me.miEnableGrouping.CheckOnClick = True
         Me.miEnableGrouping.Name = "miEnableGrouping"
         Me.miEnableGrouping.Text = "Enable Grouping"
-        '
-        'cbbEdit
-        '
-        Me.cbbEdit.DisplayName = "Edit Record"
-        Me.cbbEdit.DrawText = True
-        Me.cbbEdit.Image = CType(resources.GetObject("cbbEdit.Image"), System.Drawing.Image)
-        Me.cbbEdit.Name = "cbbEdit"
-        Me.cbbEdit.Text = "Edit Record"
-        Me.cbbEdit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'FrmCustomerList
         '

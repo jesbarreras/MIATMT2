@@ -332,4 +332,29 @@ Public Class FrmCustomerList
         e.CellElement.RowInfo.Cells("totalLeadtime").Value = Convert.ToDecimal(e.CellElement.RowInfo.Cells("fldETD2").Value) + Convert.ToDecimal(e.CellElement.RowInfo.Cells("fldETA").Value)
 
     End Sub
+
+    Private Sub cbbEdit_Click(sender As Object, e As EventArgs) Handles cbbEdit.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            Dim check As String = Slipknot.checkPermission(currentUser.Item("fldUsername"), "fldMRCustomerList")
+
+            If check = "RW" Then
+
+                Dim id As String = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+
+                If Slipknot.IsFormOpen(FrmEditCustomer) Then
+                    FrmEditCustomer.Focus()
+                Else
+                    FrmEditCustomer.txtId.Text = id
+                    FrmEditCustomer.Show(Me)
+                End If
+
+            Else
+                Slapshock.NoAccessToFunctionMessage()
+            End If
+
+        End If
+
+    End Sub
 End Class
