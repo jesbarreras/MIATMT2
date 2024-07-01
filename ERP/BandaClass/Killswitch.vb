@@ -3478,7 +3478,7 @@ Public Class KillSwitch
 
             myCmd.CommandText = "INSERT tblContactPersons (fldCustCode, fldFirstName, fldMiddleName, fldLastName, fldAddress, fldDepartment, fldTelNo, fldFaxNo, fldEmailAddress, fldDesignation) VALUES (@fldCustCode, @fldFirstName, @fldMiddleName, @fldLastName, @fldAddress, @fldDepartment, @fldTelNo, @fldFaxNo, @fldEmailAddress, @fldDesignation) "
             myCmd.Parameters.AddWithValue("@fldCustCode", custCode)
-            myCmd.Parameters.AddWithValue("@fldFirstName", lastName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldFirstName", firstName.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldMiddleName", middleName.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldLastName", lastName.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldAddress", address.TrimStart.TrimEnd)

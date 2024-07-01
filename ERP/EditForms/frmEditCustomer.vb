@@ -176,6 +176,18 @@ Public Class FrmEditCustomer
 
             End If
 
+            txtFirstName.Clear()
+            txtMiddleName.Clear()
+            txtLastName.Clear()
+            txtDept.Clear()
+            txtDesignation.Clear()
+            txtAddress.Clear()
+            txtTelNo.Clear()
+            txtFaxNo.Clear()
+            txtEmail.Clear()
+
+            txtFirstName.Focus()
+
         End If
 
     End Sub

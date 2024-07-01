@@ -22,7 +22,7 @@ Partial Class FrmEditCustomer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.txtId = New Telerik.WinControls.UI.RadTextBox()
         Me.txtCode = New Telerik.WinControls.UI.RadTextBox()
         Me.txtName = New Telerik.WinControls.UI.RadTextBox()
@@ -183,8 +183,8 @@ Partial Class FrmEditCustomer
         Me.RadPageView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPageView1.Location = New System.Drawing.Point(0, 0)
         Me.RadPageView1.Name = "RadPageView1"
-        Me.RadPageView1.SelectedPage = Me.RadPageViewPage1
-        Me.RadPageView1.Size = New System.Drawing.Size(950, 568)
+        Me.RadPageView1.SelectedPage = Me.RadPageViewPage2
+        Me.RadPageView1.Size = New System.Drawing.Size(950, 482)
         Me.RadPageView1.TabIndex = 19
         CType(Me.RadPageView1.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).StripButtons = Telerik.WinControls.UI.StripViewButtons.None
         '
@@ -206,7 +206,7 @@ Partial Class FrmEditCustomer
         Me.RadPageViewPage1.ItemSize = New System.Drawing.SizeF(81.0!, 29.0!)
         Me.RadPageViewPage1.Location = New System.Drawing.Point(6, 35)
         Me.RadPageViewPage1.Name = "RadPageViewPage1"
-        Me.RadPageViewPage1.Size = New System.Drawing.Size(938, 527)
+        Me.RadPageViewPage1.Size = New System.Drawing.Size(938, 441)
         Me.RadPageViewPage1.Text = "General Info"
         '
         'btnSaveGeneral
@@ -240,7 +240,7 @@ Partial Class FrmEditCustomer
         Me.RadPageViewPage2.ItemSize = New System.Drawing.SizeF(103.0!, 29.0!)
         Me.RadPageViewPage2.Location = New System.Drawing.Point(6, 35)
         Me.RadPageViewPage2.Name = "RadPageViewPage2"
-        Me.RadPageViewPage2.Size = New System.Drawing.Size(938, 527)
+        Me.RadPageViewPage2.Size = New System.Drawing.Size(938, 441)
         Me.RadPageViewPage2.Text = "Contact Persons"
         '
         'gvData
@@ -250,15 +250,15 @@ Partial Class FrmEditCustomer
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(938, 310)
+        Me.gvData.Size = New System.Drawing.Size(938, 224)
         Me.gvData.TabIndex = 10
         '
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 503)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 417)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
         Me.RadStatusStrip1.Size = New System.Drawing.Size(938, 24)
         Me.RadStatusStrip1.TabIndex = 30
@@ -457,7 +457,7 @@ Partial Class FrmEditCustomer
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.Silver
-        Me.ClientSize = New System.Drawing.Size(950, 568)
+        Me.ClientSize = New System.Drawing.Size(950, 482)
         Me.Controls.Add(Me.RadPageView1)
         Me.Name = "FrmEditCustomer"
         Me.ShowIcon = False
