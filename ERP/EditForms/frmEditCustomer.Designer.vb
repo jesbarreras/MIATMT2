@@ -22,7 +22,7 @@ Partial Class FrmEditCustomer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.txtId = New Telerik.WinControls.UI.RadTextBox()
         Me.txtCode = New Telerik.WinControls.UI.RadTextBox()
         Me.txtName = New Telerik.WinControls.UI.RadTextBox()
@@ -183,7 +183,7 @@ Partial Class FrmEditCustomer
         Me.RadPageView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPageView1.Location = New System.Drawing.Point(0, 0)
         Me.RadPageView1.Name = "RadPageView1"
-        Me.RadPageView1.SelectedPage = Me.RadPageViewPage2
+        Me.RadPageView1.SelectedPage = Me.RadPageViewPage1
         Me.RadPageView1.Size = New System.Drawing.Size(950, 568)
         Me.RadPageView1.TabIndex = 19
         CType(Me.RadPageView1.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).StripButtons = Telerik.WinControls.UI.StripViewButtons.None
@@ -250,7 +250,7 @@ Partial Class FrmEditCustomer
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvData.Name = "gvData"
         Me.gvData.Size = New System.Drawing.Size(938, 310)
         Me.gvData.TabIndex = 10
