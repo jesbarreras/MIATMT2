@@ -1,12 +1,19 @@
-﻿Imports Telerik.WinControls
+﻿Imports System.ComponentModel
+Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Public Class FrmEditCustomer
+
+    Private myData As DataTable
     Private Sub FrmEditCustomer_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
 
         loadCustomer()
+
+        readyGrid()
     End Sub
+
+
 
     Private Sub loadCustomer()
 
@@ -18,27 +25,168 @@ Public Class FrmEditCustomer
             txtName.Text = Convert.ToString(row.Item("fldCustomerName"))
             txtCompanyName.Text = Convert.ToString(row.Item("fldDescription"))
             txtLocation.Text = Convert.ToString(row.Item("fldLocation"))
-            txtAddress.Text = Convert.ToString(row.Item("fldAddress"))
-            txtTelNo.Text = Convert.ToString(row.Item("fldTelNo"))
-            txtFaxNo.Text = Convert.ToString(row.Item("fldFaxNo"))
             txtBusinessType.Text = Convert.ToString(row.Item("fldBusinessType"))
-            txtContactPerson.Text = Convert.ToString(row.Item("fldContactPerson"))
 
         End If
 
     End Sub
 
-    Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+    Private Sub readyGrid()
 
-        If KillSwitch.editCustomer(txtId.Text, txtCompanyName.Text, txtLocation.Text, txtAddress.Text, txtTelNo.Text, txtFaxNo.Text, txtBusinessType.Text, txtContactPerson.Text) Then
-            RadMessageBox.Show("Record added successfully", "Info", MessageBoxButtons.OK, RadMessageIcon.Info)
+        Dim fldId As New GridViewDecimalColumn("ID")
+        fldId.FieldName = "fldId"
+        fldId.IsVisible = False
+        gvData.Columns.Add(fldId)
 
-            If FrmCustomerList.bwLoadData.IsBusy = False Then
-                FrmCustomerList.bwLoadData.RunWorkerAsync()
+        Dim fldFirstName As New GridViewTextBoxColumn("First Name")
+        fldFirstName.FieldName = "fldFirstName"
+        fldFirstName.Width = 100
+        gvData.Columns.Add(fldFirstName)
+
+        Dim fldMiddleName As New GridViewTextBoxColumn("Middle Name")
+        fldMiddleName.FieldName = "fldMiddleName"
+        fldMiddleName.Width = 100
+        gvData.Columns.Add(fldMiddleName)
+
+        Dim fldLastName As New GridViewTextBoxColumn("Last Name")
+        fldLastName.FieldName = "fldLastName"
+        fldLastName.Width = 100
+        gvData.Columns.Add(fldLastName)
+
+        Dim fldAddress As New GridViewTextBoxColumn("Address")
+        fldAddress.FieldName = "fldAddress"
+        fldAddress.Width = 200
+        gvData.Columns.Add(fldAddress)
+
+        Dim fldDepartment As New GridViewTextBoxColumn("Department")
+        fldDepartment.FieldName = "fldDepartment"
+        fldDepartment.Width = 150
+        gvData.Columns.Add(fldDepartment)
+
+        Dim fldDesignation As New GridViewTextBoxColumn("Designation")
+        fldDesignation.FieldName = "fldDesignation"
+        fldDesignation.Width = 150
+        gvData.Columns.Add(fldDesignation)
+
+        Dim fldTelNo As New GridViewTextBoxColumn("Tel No.")
+        fldTelNo.FieldName = "fldTelNo"
+        fldTelNo.Width = 100
+        gvData.Columns.Add(fldTelNo)
+
+        Dim fldFaxNo As New GridViewTextBoxColumn("Fax No.")
+        fldFaxNo.FieldName = "fldFaxNo"
+        fldFaxNo.Width = 100
+        gvData.Columns.Add(fldFaxNo)
+
+        Dim fldEmailAddress As New GridViewTextBoxColumn("Fax No.")
+        fldEmailAddress.FieldName = "fldEmailAddress"
+        fldEmailAddress.Width = 100
+        gvData.Columns.Add(fldEmailAddress)
+
+        Dim delete As New GridViewCommandColumn("")
+        delete.HeaderText = ""
+        delete.FieldName = "delete"
+        delete.Width = 100
+        delete.DefaultText = "Delete"
+        delete.UseDefaultText = True
+        delete.TextAlignment = ContentAlignment.MiddleCenter
+        gvData.Columns.Add(delete)
+
+        gvData.ReadOnly = True
+        gvData.AllowAddNewRow = False
+        gvData.AllowDeleteRow = False
+        gvData.EnableFiltering = True
+        gvData.ShowFilteringRow = False
+        gvData.ShowGroupPanel = False
+        gvData.MultiSelect = True
+
+        gvData.TableElement.RowHeight = 25
+
+    End Sub
+
+    Private Sub deleteContact()
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            If RadMessageBox.Show("Are you sure you want to delete the selected record?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+
+                Dim id As String = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+
+                If KillSwitch.deleteContactPerson(id) Then
+
+                    If bwLoadData.IsBusy = False Then
+
+                        bwLoadData.RunWorkerAsync()
+
+                    End If
+
+                End If
+
             End If
+
+        End If
+
+    End Sub
+
+    Private Sub btnSaveGeneral_Click(sender As Object, e As EventArgs) Handles btnSaveGeneral.Click
+
+        If KillSwitch.editCustomer(txtId.Text, txtCompanyName.Text, txtLocation.Text, txtBusinessType.Text) Then
+
+            RadMessageBox.Show("Record updated successfully", "Error", MessageBoxButtons.OK, RadMessageIcon.Info)
+
+        End If
+
+    End Sub
+
+    Private Sub bwLoadData_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadData.DoWork
+
+        myData = Slipknot.dbSelectManual("SELECT * FROM tblContactPersons WHERE fldCustCode = '" & txtCode.Text & "' ")
+
+    End Sub
+
+    Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
+
+        gvData.DataSource = myData
+
+    End Sub
+
+    Private Sub FrmEditCustomer_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        bwLoadData.RunWorkerAsync()
+    End Sub
+
+    Private Sub btnAddContactPerson_Click(sender As Object, e As EventArgs) Handles btnAddContactPerson.Click
+
+        If txtFirstName.Text = String.Empty Then
+            RadMessageBox.Show("Invalid first name", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
 
             Exit Sub
         End If
+
+        If txtLastName.Text = String.Empty Then
+            RadMessageBox.Show("Invalid last name", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+
+            Exit Sub
+        End If
+
+        If KillSwitch.addContactPerson(txtCode.Text, txtFirstName.Text, txtMiddleName.Text, txtLastName.Text, txtAddress.Text, txtDept.Text, txtTelNo.Text, txtFaxNo.Text, txtEmail.Text, txtDesignation.Text) Then
+
+            If bwLoadData.IsBusy = False Then
+
+                bwLoadData.RunWorkerAsync()
+
+            End If
+
+        End If
+
+    End Sub
+
+    Private Sub gvData_RowsChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.RowsChanged
+        leCountRec.Text = gvData.ChildRows.Count.ToString
+    End Sub
+
+    Private Sub gvData_CommandCellClick(sender As Object, e As GridViewCellEventArgs) Handles gvData.CommandCellClick
+
+        deleteContact()
 
     End Sub
 End Class

@@ -3441,4 +3441,85 @@ Public Class KillSwitch
         Return success
     End Function
 
+    Shared Function editCustomer(ByVal id As String, ByVal companyName As String, ByVal location As String, ByVal businessType As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblCustomer SET fldDescription = @fldDescription, fldLocation = @fldLocation, fldBusinessType = @fldBusinessType WHERE fldId = @fldId "
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldDescription", companyName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldLocation", location.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldBusinessType", businessType.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addContactPerson(ByVal custCode As String, ByVal firstName As String, ByVal middleName As String, ByVal lastName As String, ByVal address As String, ByVal dept As String, ByVal telNo As String, ByVal faxNo As String, ByVal email As String, ByVal designation As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT tblContactPersons (fldCustCode, fldFirstName, fldMiddleName, fldLastName, fldAddress, fldDepartment, fldTelNo, fldFaxNo, fldEmailAddress, fldDesignation) VALUES (@fldCustCode, @fldFirstName, @fldMiddleName, @fldLastName, @fldAddress, @fldDepartment, @fldTelNo, @fldFaxNo, @fldEmailAddress, @fldDesignation) "
+            myCmd.Parameters.AddWithValue("@fldCustCode", custCode)
+            myCmd.Parameters.AddWithValue("@fldFirstName", lastName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMiddleName", middleName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldLastName", lastName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldAddress", address.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDepartment", dept.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTelNo", telNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldFaxNo", faxNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldEmailAddress", email.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDesignation", designation.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteContactPerson(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblContactPersons WHERE fldId = @fldId "
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
 End Class

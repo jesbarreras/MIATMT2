@@ -229,6 +229,7 @@ Partial Class frmAddPO
         '
         'ddCurrencyChecking
         '
+        Me.ddCurrencyChecking.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddCurrencyChecking.Location = New System.Drawing.Point(105, 25)
         Me.ddCurrencyChecking.Name = "ddCurrencyChecking"
         Me.ddCurrencyChecking.Size = New System.Drawing.Size(241, 24)
@@ -627,6 +628,7 @@ Partial Class frmAddPO
         '
         'ddCurrency
         '
+        Me.ddCurrency.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddCurrency.Location = New System.Drawing.Point(116, 259)
         Me.ddCurrency.Name = "ddCurrency"
         Me.ddCurrency.Size = New System.Drawing.Size(241, 24)

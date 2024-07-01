@@ -17,6 +17,8 @@ Public Class frmAddPO
         dtpETA.Value = Today
 
         loadCustomer()
+        loadCurrency()
+        loadCheckingCurrency()
 
         readyGrid()
 
@@ -243,7 +245,7 @@ Public Class frmAddPO
 
                 If KillSwitch.addPOHeader(txtPONo.Text, mcbCustomer.SelectedValue, dtpIssuedDate.Value, txtDestination.Text, dtpETA.Value, txtVendor.Text, txtTradeTerms.Text, txtPaymentTerms.Text, ddCurrency.Text, txtNote.Text, txtCompName1.Text, mcbPIC1.SelectedValue, txtDept1.Text, txtAddress1.Text, txtTelNo1.Text, txtFaxNo1.Text, txtCompName2.Text, mcbPIC2.SelectedValue, txtDept2.Text, txtAddress2.Text, txtTelNo2.Text, txtFaxNo2.Text, ddCurrencyChecking.Text) Then
 
-                    'bwSave.RunWorkerAsync()
+                    bwSave.RunWorkerAsync()
 
                 End If
 
@@ -344,5 +346,64 @@ Public Class frmAddPO
         RadProgressBarElement1.Text = "Done"
 
         countGridError()
+    End Sub
+
+    Private Sub loadCurrency()
+
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCurrency")
+
+        ddCurrency.DataSource = dt
+
+        ddCurrency.DisplayMember = "fldCurrency"
+        ddCurrency.ValueMember = "fldCurrency"
+
+    End Sub
+
+    Private Sub loadCheckingCurrency()
+
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCurrency")
+
+        ddCurrencyChecking.DataSource = dt
+
+        ddCurrencyChecking.DisplayMember = "fldCurrency"
+        ddCurrencyChecking.ValueMember = "fldCurrency"
+
+    End Sub
+
+    Private Sub mcbCustomer_SelectedIndexChanged(sender As Object, e As EventArgs) Handles mcbCustomer.SelectedIndexChanged
+
+        If mcbCustomer.SelectedIndex <> -1 Then
+
+            Dim row As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblCustomer WHERE fldCustomerCode = '" & mcbCustomer.SelectedValue & "'")
+
+            If row IsNot Nothing Then
+
+                txtDestination.Text = Convert.ToString(row.Item("fldDestination"))
+                txtCompName1.Text = Convert.ToString(row.Item("fldDescription"))
+                txtAddress1.Text = Convert.ToString(row.Item("fldAddress"))
+                txtTelNo1.Text = Convert.ToString(row.Item("fldTelNo"))
+                txtFaxNo1.Text = Convert.ToString(row.Item("fldFaxNo"))
+
+
+            Else
+
+                txtDestination.Clear()
+                txtCompName1.Clear()
+                txtAddress1.Clear()
+                txtTelNo1.Clear()
+                txtFaxNo1.Clear()
+
+            End If
+
+        Else
+
+            txtDestination.Clear()
+            txtCompName1.Clear()
+            txtAddress1.Clear()
+            txtTelNo1.Clear()
+            txtFaxNo1.Clear()
+
+        End If
+
     End Sub
 End Class
