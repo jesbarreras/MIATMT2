@@ -25,6 +25,8 @@ Public Class FrmEditCustomer
             txtName.Text = Convert.ToString(row.Item("fldCustomerName"))
             txtCompanyName.Text = Convert.ToString(row.Item("fldDescription"))
             txtLocation.Text = Convert.ToString(row.Item("fldLocation"))
+            txtTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
+            txtPaymentTerms.Text = Convert.ToString(row.Item("fldPaymentTerms"))
             txtBusinessType.Text = Convert.ToString(row.Item("fldBusinessType"))
 
         End If
@@ -130,7 +132,7 @@ Public Class FrmEditCustomer
 
     Private Sub btnSaveGeneral_Click(sender As Object, e As EventArgs) Handles btnSaveGeneral.Click
 
-        If KillSwitch.editCustomer(txtId.Text, txtCompanyName.Text, txtLocation.Text, txtBusinessType.Text) Then
+        If KillSwitch.editCustomer(txtId.Text, txtCompanyName.Text, txtLocation.Text, txtTradeTerms.Text, txtPaymentTerms.Text, txtBusinessType.Text) Then
 
             RadMessageBox.Show("Record updated successfully", "Error", MessageBoxButtons.OK, RadMessageIcon.Info)
 

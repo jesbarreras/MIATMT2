@@ -79,20 +79,15 @@ Public Class FrmCustomerList
         fldDestination.Width = 150
         gvData.Columns.Add(fldDestination)
 
-        Dim fldAddress As New GridViewTextBoxColumn("Address")
-        fldAddress.FieldName = "fldAddress"
-        fldAddress.Width = 200
-        gvData.Columns.Add(fldAddress)
+        Dim fldTradeTerms As New GridViewTextBoxColumn("Trade Terms")
+        fldTradeTerms.FieldName = "fldTradeTerms"
+        fldTradeTerms.Width = 100
+        gvData.Columns.Add(fldTradeTerms)
 
-        Dim fldTelNo As New GridViewTextBoxColumn("Tel No.")
-        fldTelNo.FieldName = "fldTelNo"
-        fldTelNo.Width = 100
-        gvData.Columns.Add(fldTelNo)
-
-        Dim fldFaxNo As New GridViewTextBoxColumn("FAX No.")
-        fldFaxNo.FieldName = "fldFaxNo"
-        fldFaxNo.Width = 100
-        gvData.Columns.Add(fldFaxNo)
+        Dim fldPaymentTerms As New GridViewTextBoxColumn("Payment Terms")
+        fldPaymentTerms.FieldName = "fldPaymentTerms"
+        fldPaymentTerms.Width = 120
+        gvData.Columns.Add(fldPaymentTerms)
 
         Dim fldBusinessType As New GridViewTextBoxColumn("Business Type")
         fldBusinessType.FieldName = "fldBusinessType"

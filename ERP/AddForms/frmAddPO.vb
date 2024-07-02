@@ -17,6 +17,7 @@ Public Class frmAddPO
         dtpETA.Value = Today
 
         loadCustomer()
+        loadBuyer()
         loadCurrency()
         loadCheckingCurrency()
 
@@ -26,7 +27,7 @@ Public Class frmAddPO
 
     Private Sub loadCustomer()
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCustomer")
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCustomer ORDER BY fldCustomerName")
 
         Dim fldCustomerCode As New GridViewTextBoxColumn("Code")
         fldCustomerCode.IsVisible = False
@@ -34,11 +35,22 @@ Public Class frmAddPO
         fldCustomerCode.Width = 100
         mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldCustomerCode)
 
+        Dim fldCustomerName As New GridViewTextBoxColumn("Customer")
+        fldCustomerName.FieldName = "fldCustomerName"
+        fldCustomerName.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldCustomerName)
+
         Dim fldDescription As New GridViewTextBoxColumn("Description")
         fldDescription.IsVisible = False
         fldDescription.FieldName = "fldDescription"
         fldDescription.Width = 100
         mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldDescription)
+
+        Dim fldDestination As New GridViewTextBoxColumn("Destination")
+        fldDestination.IsVisible = False
+        fldDestination.FieldName = "fldDestination"
+        fldDestination.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldDestination)
 
         Dim fldLocation As New GridViewTextBoxColumn("Location")
         fldLocation.IsVisible = False
@@ -52,34 +64,23 @@ Public Class frmAddPO
         fldAddress.Width = 100
         mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldAddress)
 
-        Dim fldTelNo As New GridViewTextBoxColumn("Tel No.")
-        fldTelNo.IsVisible = False
-        fldTelNo.FieldName = "fldTelNo"
-        fldTelNo.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldTelNo)
+        Dim fldTradeTerms As New GridViewTextBoxColumn("Trade Terms")
+        fldTradeTerms.IsVisible = False
+        fldTradeTerms.FieldName = "fldTradeTerms"
+        fldTradeTerms.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldTradeTerms)
 
-        Dim fldFaxNo As New GridViewTextBoxColumn("FAX No.")
-        fldFaxNo.IsVisible = False
-        fldFaxNo.FieldName = "fldFaxNo"
-        fldFaxNo.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldFaxNo)
+        Dim fldPaymentTerms As New GridViewTextBoxColumn("Payment Terms")
+        fldPaymentTerms.IsVisible = False
+        fldPaymentTerms.FieldName = "fldPaymentTerms"
+        fldPaymentTerms.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldPaymentTerms)
 
         Dim fldBusinessType As New GridViewTextBoxColumn("Business Type")
         fldBusinessType.IsVisible = False
         fldBusinessType.FieldName = "fldBusinessType"
         fldBusinessType.Width = 100
         mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldBusinessType)
-
-        Dim fldContactPerson As New GridViewTextBoxColumn("Contact Person")
-        fldContactPerson.IsVisible = False
-        fldContactPerson.FieldName = "fldContactPerson"
-        fldContactPerson.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldContactPerson)
-
-        Dim fldCustomerName As New GridViewTextBoxColumn("Customer")
-        fldCustomerName.FieldName = "fldCustomerName"
-        fldCustomerName.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldCustomerName)
 
         mcbCustomer.DataSource = dt
         mcbCustomer.DisplayMember = "fldCustomerName"
@@ -93,6 +94,176 @@ Public Class frmAddPO
         filterName.PropertyName = "fldCustomerName"
         filterName.Operator = FilterOperator.Contains
         mcbCustomer.EditorControl.MasterTemplate.FilterDescriptors.Add(filterName)
+
+    End Sub
+
+    Private Sub loadPIC1()
+
+        mcbPIC1.Columns.Clear()
+
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldDepartment, fldAddress, fldTelNo, fldFaxNo, CONCAT(fldFirstName, ' ', fldLastName) AS contactPerson FROM tblContactPersons WHERE fldCustCode = '" & mcbCustomer.SelectedValue & "' ")
+
+        Dim contactPerson As New GridViewTextBoxColumn("Contacr Person")
+        contactPerson.FieldName = "contactPerson"
+        contactPerson.Width = 200
+        mcbPIC1.MultiColumnComboBoxElement.Columns.Add(contactPerson)
+
+        Dim fldDepartment As New GridViewTextBoxColumn("Department")
+        fldDepartment.FieldName = "fldDepartment"
+        fldDepartment.Width = 150
+        mcbPIC1.MultiColumnComboBoxElement.Columns.Add(fldDepartment)
+
+        Dim fldAddress As New GridViewTextBoxColumn("Address")
+        fldAddress.FieldName = "fldAddress"
+        fldAddress.Width = 200
+        mcbPIC1.MultiColumnComboBoxElement.Columns.Add(fldAddress)
+
+        Dim fldTelNo As New GridViewTextBoxColumn("Tel No.")
+        fldTelNo.FieldName = "fldTelNo"
+        fldTelNo.Width = 100
+        mcbPIC1.MultiColumnComboBoxElement.Columns.Add(fldTelNo)
+
+        Dim fldFaxNo As New GridViewTextBoxColumn("Fax No.")
+        fldFaxNo.FieldName = "fldFaxNo"
+        fldFaxNo.Width = 100
+        mcbPIC1.MultiColumnComboBoxElement.Columns.Add(fldFaxNo)
+
+        mcbPIC1.DataSource = dt
+        mcbPIC1.DisplayMember = "contactPerson"
+        mcbPIC1.ValueMember = "contactPerson"
+        'mcbPIC1.MultiColumnComboBoxElement.DropDownWidth = 500
+        mcbPIC1.AutoSizeDropDownToBestFit = True
+        mcbPIC1.AutoSizeDropDownColumnMode = BestFitColumnMode.AllCells
+        mcbPIC1.AutoSizeDropDownHeight = True
+
+        mcbPIC1.AutoFilter = True
+        mcbPIC1.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+
+        Dim filterName As New FilterDescriptor()
+        filterName.PropertyName = "contactPerson"
+        filterName.Operator = FilterOperator.Contains
+        mcbPIC1.EditorControl.MasterTemplate.FilterDescriptors.Add(filterName)
+
+    End Sub
+
+    Private Sub loadPIC2()
+
+        mcbPIC2.Columns.Clear()
+
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldDepartment, fldAddress, fldTelNo, fldFaxNo, CONCAT(fldFirstName, ' ', fldLastName) AS contactPerson FROM tblContactPersons WHERE fldCustCode = '" & mcbBuyer.SelectedValue & "' ")
+
+        Dim contactPerson As New GridViewTextBoxColumn("Contacr Person")
+        contactPerson.FieldName = "contactPerson"
+        contactPerson.Width = 200
+        mcbPIC2.MultiColumnComboBoxElement.Columns.Add(contactPerson)
+
+        Dim fldDepartment As New GridViewTextBoxColumn("Department")
+        fldDepartment.FieldName = "fldDepartment"
+        fldDepartment.Width = 150
+        mcbPIC2.MultiColumnComboBoxElement.Columns.Add(fldDepartment)
+
+        Dim fldAddress As New GridViewTextBoxColumn("Address")
+        fldAddress.FieldName = "fldAddress"
+        fldAddress.Width = 200
+        mcbPIC2.MultiColumnComboBoxElement.Columns.Add(fldAddress)
+
+        Dim fldTelNo As New GridViewTextBoxColumn("Tel No.")
+        fldTelNo.FieldName = "fldTelNo"
+        fldTelNo.Width = 100
+        mcbPIC2.MultiColumnComboBoxElement.Columns.Add(fldTelNo)
+
+        Dim fldFaxNo As New GridViewTextBoxColumn("Fax No.")
+        fldFaxNo.FieldName = "fldFaxNo"
+        fldFaxNo.Width = 100
+        mcbPIC2.MultiColumnComboBoxElement.Columns.Add(fldFaxNo)
+
+        mcbPIC2.DataSource = dt
+        mcbPIC2.DisplayMember = "contactPerson"
+        mcbPIC2.ValueMember = "contactPerson"
+        'mcbPIC1.MultiColumnComboBoxElement.DropDownWidth = 500
+        mcbPIC2.AutoSizeDropDownToBestFit = True
+        mcbPIC2.AutoSizeDropDownColumnMode = BestFitColumnMode.AllCells
+        mcbPIC2.AutoSizeDropDownHeight = True
+
+        mcbPIC2.AutoFilter = True
+        mcbPIC2.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+
+        Dim filterName As New FilterDescriptor()
+        filterName.PropertyName = "contactPerson"
+        filterName.Operator = FilterOperator.Contains
+        mcbPIC2.EditorControl.MasterTemplate.FilterDescriptors.Add(filterName)
+
+    End Sub
+
+    Private Sub loadBuyer()
+
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCustomer ORDER BY fldCustomerName")
+
+        Dim fldCustomerCode As New GridViewTextBoxColumn("Code")
+        fldCustomerCode.IsVisible = False
+        fldCustomerCode.FieldName = "fldCustomerCode"
+        fldCustomerCode.Width = 100
+        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldCustomerCode)
+
+        Dim fldDescription As New GridViewTextBoxColumn("Description")
+        fldDescription.IsVisible = False
+        fldDescription.FieldName = "fldDescription"
+        fldDescription.Width = 100
+        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldDescription)
+
+        Dim fldLocation As New GridViewTextBoxColumn("Location")
+        fldLocation.IsVisible = False
+        fldLocation.FieldName = "fldLocation"
+        fldLocation.Width = 100
+        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldLocation)
+
+        Dim fldAddress As New GridViewTextBoxColumn("Address")
+        fldAddress.IsVisible = False
+        fldAddress.FieldName = "fldAddress"
+        fldAddress.Width = 100
+        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldAddress)
+
+        Dim fldTelNo As New GridViewTextBoxColumn("Tel No.")
+        fldTelNo.IsVisible = False
+        fldTelNo.FieldName = "fldTelNo"
+        fldTelNo.Width = 100
+        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldTelNo)
+
+        Dim fldFaxNo As New GridViewTextBoxColumn("FAX No.")
+        fldFaxNo.IsVisible = False
+        fldFaxNo.FieldName = "fldFaxNo"
+        fldFaxNo.Width = 100
+        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldFaxNo)
+
+        Dim fldBusinessType As New GridViewTextBoxColumn("Business Type")
+        fldBusinessType.IsVisible = False
+        fldBusinessType.FieldName = "fldBusinessType"
+        fldBusinessType.Width = 100
+        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldBusinessType)
+
+        Dim fldContactPerson As New GridViewTextBoxColumn("Contact Person")
+        fldContactPerson.IsVisible = False
+        fldContactPerson.FieldName = "fldContactPerson"
+        fldContactPerson.Width = 100
+        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldContactPerson)
+
+        Dim fldCustomerName As New GridViewTextBoxColumn("Customer")
+        fldCustomerName.FieldName = "fldCustomerName"
+        fldCustomerName.Width = 100
+        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldCustomerName)
+
+        mcbBuyer.DataSource = dt
+        mcbBuyer.DisplayMember = "fldCustomerName"
+        mcbBuyer.ValueMember = "fldCustomerCode"
+        mcbBuyer.MultiColumnComboBoxElement.DropDownWidth = 300
+
+        mcbBuyer.AutoFilter = True
+        mcbBuyer.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+
+        Dim filterName As New FilterDescriptor()
+        filterName.PropertyName = "fldCustomerName"
+        filterName.Operator = FilterOperator.Contains
+        mcbBuyer.EditorControl.MasterTemplate.FilterDescriptors.Add(filterName)
 
     End Sub
 
@@ -374,34 +545,81 @@ Public Class frmAddPO
 
         If mcbCustomer.SelectedIndex <> -1 Then
 
-            Dim row As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblCustomer WHERE fldCustomerCode = '" & mcbCustomer.SelectedValue & "'")
+            txtDestination.Text = Convert.ToString(mcbCustomer.EditorControl.CurrentRow.Cells("fldDestination").Value)
+            txtTradeTerms.Text = Convert.ToString(mcbCustomer.EditorControl.CurrentRow.Cells("fldTradeTerms").Value)
+            txtPaymentTerms.Text = Convert.ToString(mcbCustomer.EditorControl.CurrentRow.Cells("fldPaymentTerms").Value)
+            txtCompName1.Text = Convert.ToString(mcbCustomer.EditorControl.CurrentRow.Cells("fldDescription").Value)
 
-            If row IsNot Nothing Then
-
-                txtDestination.Text = Convert.ToString(row.Item("fldDestination"))
-                txtCompName1.Text = Convert.ToString(row.Item("fldDescription"))
-                txtAddress1.Text = Convert.ToString(row.Item("fldAddress"))
-                txtTelNo1.Text = Convert.ToString(row.Item("fldTelNo"))
-                txtFaxNo1.Text = Convert.ToString(row.Item("fldFaxNo"))
-
-
-            Else
-
-                txtDestination.Clear()
-                txtCompName1.Clear()
-                txtAddress1.Clear()
-                txtTelNo1.Clear()
-                txtFaxNo1.Clear()
-
-            End If
+            loadPIC1()
 
         Else
 
             txtDestination.Clear()
+            txtTradeTerms.Clear()
+            txtPaymentTerms.Clear()
             txtCompName1.Clear()
+
+            mcbPIC1.Columns.Clear()
+            mcbPIC1.DataSource = Nothing
+
+        End If
+
+    End Sub
+
+    Private Sub mcbPIC1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles mcbPIC1.SelectedIndexChanged
+
+        If mcbPIC1.SelectedIndex <> -1 Then
+
+            txtDept1.Text = Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldDepartment").Value)
+            txtAddress1.Text = Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldAddress").Value)
+            txtTelNo1.Text = Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldTelNo").Value)
+            txtFaxNo1.Text = Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldFaxNo").Value)
+
+        Else
+
+            txtDept1.Clear()
             txtAddress1.Clear()
             txtTelNo1.Clear()
             txtFaxNo1.Clear()
+
+        End If
+
+    End Sub
+
+    Private Sub mcbBuyer_SelectedIndexChanged(sender As Object, e As EventArgs) Handles mcbBuyer.SelectedIndexChanged
+
+        If mcbBuyer.SelectedIndex <> -1 Then
+
+            txtCompName2.Text = Convert.ToString(mcbBuyer.EditorControl.CurrentRow.Cells("fldDescription").Value)
+
+            loadPIC2()
+
+        Else
+
+            txtCompName2.Clear()
+
+            mcbPIC2.Columns.Clear()
+            mcbPIC2.DataSource = Nothing
+
+        End If
+
+    End Sub
+
+    Private Sub mcbPIC2_SelectedIndexChanged(sender As Object, e As EventArgs) Handles mcbPIC2.SelectedIndexChanged
+
+        If mcbPIC2.SelectedIndex <> -1 Then
+
+            txtDept2.Text = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDepartment").Value)
+            txtAddress2.Text = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldAddress").Value)
+            txtTelNo2.Text = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldTelNo").Value)
+            txtFaxNo2.Text = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldFaxNo").Value)
+
+        Else
+
+            txtDept2.Clear()
+            txtAddress2.Clear()
+            txtTelNo2.Clear()
+            txtFaxNo2.Clear()
 
         End If
 
