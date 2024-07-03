@@ -260,4 +260,25 @@ Public Class FrmPO
         End If
 
     End Sub
+
+    Private Sub cbbDeleteRecord_Click(sender As Object, e As EventArgs) Handles cbbDeleteRecord.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            If RadMessageBox.Show("Are you sure want to delete the selected PO?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+
+                If KillSwitch.deletePO(Convert.ToString(gvData.CurrentRow.Cells("fldPO").Value)) Then
+
+                    If bwLoadData.IsBusy = False Then
+                        bwLoadData.RunWorkerAsync()
+                    End If
+
+                End If
+
+            End If
+
+        End If
+
+    End Sub
+
 End Class

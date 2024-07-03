@@ -3524,4 +3524,34 @@ Public Class KillSwitch
         Return success
     End Function
 
+    Shared Function deletePO(ByVal PONo As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM tblPOH WHERE fldPONo = @fldPONo "
+            myCmd.Parameters.AddWithValue("@fldPONo", PONo)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            myCmd.CommandText = "DELETE FROM tblPOD WHERE fldPONo = @fldPONo "
+            myCmd.Parameters.AddWithValue("@fldPONo", PONo)
+
+            myCmd.ExecuteNonQuery()
+            myCmd.Parameters.Clear()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
 End Class

@@ -119,6 +119,7 @@ Public Class FrmCustomerList
         fldAddedBy.Width = 100
         gvData.Columns.Add(fldAddedBy)
 
+        gvData.ReadOnly = True
         gvData.AllowAddNewRow = False
         gvData.AllowDeleteRow = False
         gvData.EnableFiltering = True

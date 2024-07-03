@@ -22,18 +22,20 @@ Partial Class frmAddPO
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmAddPO))
         Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
         Me.RadGroupBox3 = New Telerik.WinControls.UI.RadGroupBox()
         Me.RadLabel24 = New Telerik.WinControls.UI.RadLabel()
         Me.ddCurrencyChecking = New Telerik.WinControls.UI.RadDropDownList()
         Me.RadLabel23 = New Telerik.WinControls.UI.RadLabel()
         Me.RadGroupBox2 = New Telerik.WinControls.UI.RadGroupBox()
+        Me.mcbBuyer = New Telerik.WinControls.UI.RadMultiColumnComboBox()
+        Me.RadLabel25 = New Telerik.WinControls.UI.RadLabel()
         Me.txtFaxNo2 = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel17 = New Telerik.WinControls.UI.RadLabel()
         Me.txtTelNo2 = New Telerik.WinControls.UI.RadTextBox()
@@ -94,8 +96,6 @@ Partial Class frmAddPO
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
-        Me.mcbBuyer = New Telerik.WinControls.UI.RadMultiColumnComboBox()
-        Me.RadLabel25 = New Telerik.WinControls.UI.RadLabel()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -106,6 +106,10 @@ Partial Class frmAddPO
         CType(Me.RadLabel23, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadGroupBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadGroupBox2.SuspendLayout()
+        CType(Me.mcbBuyer, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbBuyer.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbBuyer.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel25, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtFaxNo2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel17, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtTelNo2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -162,10 +166,6 @@ Partial Class frmAddPO
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.mcbBuyer, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.mcbBuyer.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.mcbBuyer.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel25, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -276,6 +276,44 @@ Partial Class frmAddPO
         Me.RadGroupBox2.Size = New System.Drawing.Size(358, 238)
         Me.RadGroupBox2.TabIndex = 11
         Me.RadGroupBox2.Text = "BUYER:"
+        '
+        'mcbBuyer
+        '
+        '
+        'mcbBuyer.NestedRadGridView
+        '
+        Me.mcbBuyer.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.mcbBuyer.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.mcbBuyer.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.mcbBuyer.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.mcbBuyer.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.mcbBuyer.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.mcbBuyer.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.mcbBuyer.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.mcbBuyer.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.mcbBuyer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.mcbBuyer.EditorControl.Name = "NestedRadGridView"
+        Me.mcbBuyer.EditorControl.ReadOnly = True
+        Me.mcbBuyer.EditorControl.ShowGroupPanel = False
+        Me.mcbBuyer.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.mcbBuyer.EditorControl.TabIndex = 0
+        Me.mcbBuyer.Location = New System.Drawing.Point(106, 24)
+        Me.mcbBuyer.Name = "mcbBuyer"
+        Me.mcbBuyer.Size = New System.Drawing.Size(241, 24)
+        Me.mcbBuyer.TabIndex = 0
+        Me.mcbBuyer.TabStop = False
+        '
+        'RadLabel25
+        '
+        Me.RadLabel25.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel25.Location = New System.Drawing.Point(43, 30)
+        Me.RadLabel25.Name = "RadLabel25"
+        Me.RadLabel25.Size = New System.Drawing.Size(57, 18)
+        Me.RadLabel25.TabIndex = 21
+        Me.RadLabel25.Text = "Customer:"
         '
         'txtFaxNo2
         '
@@ -890,44 +928,7 @@ Partial Class frmAddPO
         '
         'bwSave
         '
-        '
-        'mcbBuyer
-        '
-        '
-        'mcbBuyer.NestedRadGridView
-        '
-        Me.mcbBuyer.EditorControl.BackColor = System.Drawing.SystemColors.Window
-        Me.mcbBuyer.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.mcbBuyer.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.mcbBuyer.EditorControl.Location = New System.Drawing.Point(0, 0)
-        '
-        '
-        '
-        Me.mcbBuyer.EditorControl.MasterTemplate.AllowAddNewRow = False
-        Me.mcbBuyer.EditorControl.MasterTemplate.AllowCellContextMenu = False
-        Me.mcbBuyer.EditorControl.MasterTemplate.AllowColumnChooser = False
-        Me.mcbBuyer.EditorControl.MasterTemplate.EnableGrouping = False
-        Me.mcbBuyer.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbBuyer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
-        Me.mcbBuyer.EditorControl.Name = "NestedRadGridView"
-        Me.mcbBuyer.EditorControl.ReadOnly = True
-        Me.mcbBuyer.EditorControl.ShowGroupPanel = False
-        Me.mcbBuyer.EditorControl.Size = New System.Drawing.Size(240, 150)
-        Me.mcbBuyer.EditorControl.TabIndex = 0
-        Me.mcbBuyer.Location = New System.Drawing.Point(106, 24)
-        Me.mcbBuyer.Name = "mcbBuyer"
-        Me.mcbBuyer.Size = New System.Drawing.Size(241, 24)
-        Me.mcbBuyer.TabIndex = 0
-        Me.mcbBuyer.TabStop = False
-        '
-        'RadLabel25
-        '
-        Me.RadLabel25.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel25.Location = New System.Drawing.Point(43, 30)
-        Me.RadLabel25.Name = "RadLabel25"
-        Me.RadLabel25.Size = New System.Drawing.Size(57, 18)
-        Me.RadLabel25.TabIndex = 21
-        Me.RadLabel25.Text = "Customer:"
+        Me.bwSave.WorkerReportsProgress = True
         '
         'frmAddPO
         '
@@ -955,6 +956,10 @@ Partial Class frmAddPO
         CType(Me.RadGroupBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadGroupBox2.ResumeLayout(False)
         Me.RadGroupBox2.PerformLayout()
+        CType(Me.mcbBuyer.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbBuyer.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbBuyer, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel25, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtFaxNo2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel17, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtTelNo2, System.ComponentModel.ISupportInitialize).EndInit()
@@ -1012,10 +1017,6 @@ Partial Class frmAddPO
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.mcbBuyer.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.mcbBuyer.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.mcbBuyer, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel25, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

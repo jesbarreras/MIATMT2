@@ -393,12 +393,11 @@ Public Class frmAddPO
 
         Dim row As DataRow = Nothing
 
-        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = '" & customerPartNo & "'")
+        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = '" & customerPartNo & "' AND fldCustomerCode = '" & mcbCustomer.SelectedValue & "' ")
 
         If row Is Nothing Then
 
             validateItem = "Customer Part No. not found in Masterlist"
-
 
             Return validateItem
             Exit Function
@@ -409,6 +408,13 @@ Public Class frmAddPO
     End Function
 
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbUpload.Click
+
+        If txtPONo.Text.TrimStart.TrimEnd = String.Empty Then
+
+            txtPONo.Focus()
+            RadMessageBox.Show("Invalid PO number", "Warning", MessageBoxButtons.YesNo, RadMessageIcon.Question)
+            Exit Sub
+        End If
 
         If bwSave.IsBusy = False Then
 
@@ -448,17 +454,20 @@ Public Class frmAddPO
 
     Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click
 
-        If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-            Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
-            Me.gvData.SelectedRows.CopyTo(rows, 0)
+        If gvData.SelectedRows.Count > 0 Then
 
-            For i As Integer = 0 To rows.Length - 1
-                Me.gvData.Rows.Remove(rows(i))
-            Next
+            If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+                Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
+                Me.gvData.SelectedRows.CopyTo(rows, 0)
 
-            countGridError()
+                For i As Integer = 0 To rows.Length - 1
+                    Me.gvData.Rows.Remove(rows(i))
+                Next
+
+                countGridError()
+            End If
+
         End If
-
 
     End Sub
 
@@ -545,6 +554,8 @@ Public Class frmAddPO
 
         If mcbCustomer.SelectedIndex <> -1 Then
 
+            cbbPaste.Enabled = True
+
             txtDestination.Text = Convert.ToString(mcbCustomer.EditorControl.CurrentRow.Cells("fldDestination").Value)
             txtTradeTerms.Text = Convert.ToString(mcbCustomer.EditorControl.CurrentRow.Cells("fldTradeTerms").Value)
             txtPaymentTerms.Text = Convert.ToString(mcbCustomer.EditorControl.CurrentRow.Cells("fldPaymentTerms").Value)
@@ -552,7 +563,15 @@ Public Class frmAddPO
 
             loadPIC1()
 
+            For Each row As GridViewRowInfo In gvData.Rows
+
+                validateItem(Convert.ToString(row.Cells("fldCustomerPartNo").Value))
+
+            Next
+
         Else
+
+            cbbPaste.Enabled = False
 
             txtDestination.Clear()
             txtTradeTerms.Clear()
@@ -624,4 +643,6 @@ Public Class frmAddPO
         End If
 
     End Sub
+
+
 End Class
