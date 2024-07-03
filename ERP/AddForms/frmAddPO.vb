@@ -25,6 +25,8 @@ Public Class frmAddPO
 
         If txtID.Text <> String.Empty Then
 
+            cbbUpload.Text = "Edit"
+
             loadData()
 
         End If
@@ -675,7 +677,7 @@ Public Class frmAddPO
         If row IsNot Nothing Then
 
             txtPONo.Text = Convert.ToString(row.Item("fldPONo"))
-
+            mcbCustomer.SelectedValue = Convert.ToString(row.Item("fldCustomer"))
             dtpIssuedDate.Value = Convert.ToDateTime(row.Item("fldIssuedDate"))
             txtDestination.Text = Convert.ToString(row.Item("fldDestination"))
             dtpETA.Value = Convert.ToDateTime(row.Item("fldETA"))
