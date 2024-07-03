@@ -23,6 +23,12 @@ Public Class frmAddPO
 
         readyGrid()
 
+        If txtID.Text <> String.Empty Then
+
+            loadData()
+
+        End If
+
     End Sub
 
     Private Sub loadCustomer()
@@ -657,6 +663,40 @@ Public Class frmAddPO
             txtAddress2.Clear()
             txtTelNo2.Clear()
             txtFaxNo2.Clear()
+
+        End If
+
+    End Sub
+
+    Private Sub loadData()
+
+        Dim row As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblPOH WHERE fldId = '" & txtID.Text & "' ")
+
+        If row IsNot Nothing Then
+
+            txtPONo.Text = Convert.ToString(row.Item("fldPONo"))
+
+            dtpIssuedDate.Value = Convert.ToDateTime(row.Item("fldIssuedDate"))
+            txtDestination.Text = Convert.ToString(row.Item("fldDestination"))
+            dtpETA.Value = Convert.ToDateTime(row.Item("fldETA"))
+            txtVendor.Text = Convert.ToString(row.Item("fldVendorPIC"))
+            txtTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
+            txtPaymentTerms.Text = Convert.ToString(row.Item("fldPaymentTerms"))
+            ddCurrency.Text = Convert.ToString(row.Item("fldVendorCurrency"))
+            txtNote.Text = Convert.ToString(row.Item("fldNote"))
+            txtCompName1.Text = Convert.ToString(row.Item("fldCompName1"))
+            mcbPIC1.SelectedValue = Convert.ToString(row.Item("fldPIC1"))
+            txtDept1.Text = Convert.ToString(row.Item("fldDept1"))
+            txtAddress1.Text = Convert.ToString(row.Item("fldAddress1"))
+            txtTelNo1.Text = Convert.ToString(row.Item("fldTelNo1"))
+            txtFaxNo1.Text = Convert.ToString(row.Item("fldFaxNo1"))
+            txtCompName2.Text = Convert.ToString(row.Item("fldCompName2"))
+            mcbPIC2.SelectedValue = Convert.ToString(row.Item("fldPIC2"))
+            txtDept2.Text = Convert.ToString(row.Item("fldDept2"))
+            txtAddress2.Text = Convert.ToString(row.Item("fldAddress2"))
+            txtTelNo2.Text = Convert.ToString(row.Item("fldTelNo2"))
+            txtFaxNo2.Text = Convert.ToString(row.Item("fldFaxNo2"))
+            ddCurrencyChecking.Text = Convert.ToString(row.Item("fldCheckCurrency"))
 
         End If
 
