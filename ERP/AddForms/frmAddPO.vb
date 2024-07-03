@@ -25,7 +25,10 @@ Public Class frmAddPO
 
         If txtID.Text <> String.Empty Then
 
-            cbbUpload.Text = "Edit"
+            cbbUpload.Text = "Edit Header"
+
+            txtPONo.Enabled = False
+            mcbCustomer.Enabled = False
 
             loadData()
 
