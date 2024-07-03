@@ -205,7 +205,10 @@ Public Class FrmPO
 
     Private Sub bwLoadData_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadData.DoWork
 
-        myData = Slipknot.dbSelectManual("SELECT * FROM tblPOH")
+        myData = Slipknot.dbSelectManual("SELECT 
+                                          *,
+                                          (SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = tblPOH.fldCustomer) AS customer
+                                          FROM tblPOH")
 
     End Sub
 
@@ -281,4 +284,18 @@ Public Class FrmPO
 
     End Sub
 
+    Private Sub cbbEditRecord_Click(sender As Object, e As EventArgs) Handles cbbEditRecord.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            If Slipknot.IsFormOpen(frmAddPO) Then
+                frmAddPO.Focus()
+            Else
+                frmAddPO.txtID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+                frmAddPO.Show(Me)
+            End If
+
+        End If
+
+    End Sub
 End Class

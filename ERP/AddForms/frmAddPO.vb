@@ -349,7 +349,7 @@ Public Class frmAddPO
                                                .fldStdLot = T0.Item(4),
                                                .fldQty = T0.Item(5),
                                                .fldRemarks = T0.Item(6),
-                                               .fldWarning = validateItem(.fldCustomerPartNo),
+                                               .fldWarning = validateItemOnPaste(.fldCustomerPartNo),
                                                .Status = If(.fldWarning = String.Empty, String.Empty, "NG")
                                              }).ToList
 
@@ -387,9 +387,9 @@ Public Class frmAddPO
         countGridError()
     End Sub
 
-    Private Function validateItem(ByVal customerPartNo As String) As String
+    Private Function validateItemOnPaste(ByVal customerPartNo As String) As String
 
-        validateItem = Nothing
+        validateItemOnPaste = Nothing
 
         Dim row As DataRow = Nothing
 
@@ -397,22 +397,40 @@ Public Class frmAddPO
 
         If row Is Nothing Then
 
-            validateItem = "Customer Part No. not found in Masterlist"
+            validateItemOnPaste = "Customer Part No. not found in Masterlist"
 
-            Return validateItem
+            Return validateItemOnPaste
             Exit Function
 
         End If
 
-        Return validateItem
+        Return validateItemOnPaste
     End Function
+
+    Private Sub validateItemOnCustomerChange(ByVal customerPartNo As String, ByVal r As GridViewRowInfo)
+
+        r.Cells("Status").Value = ""
+        r.Cells("fldWarning").Value = ""
+
+        Dim row As DataRow = Nothing
+
+        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = '" & customerPartNo & "' AND fldCustomerCode = '" & mcbCustomer.SelectedValue & "' ")
+
+        If row Is Nothing Then
+
+            r.Cells("Status").Value = "NG"
+            r.Cells("fldWarning").Value = "Customer Part No. not found in Masterlist"
+
+        End If
+
+    End Sub
 
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbUpload.Click
 
         If txtPONo.Text.TrimStart.TrimEnd = String.Empty Then
 
             txtPONo.Focus()
-            RadMessageBox.Show("Invalid PO number", "Warning", MessageBoxButtons.YesNo, RadMessageIcon.Question)
+            RadMessageBox.Show("Invalid PO number", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
             Exit Sub
         End If
 
@@ -565,7 +583,7 @@ Public Class frmAddPO
 
             For Each row As GridViewRowInfo In gvData.Rows
 
-                validateItem(Convert.ToString(row.Cells("fldCustomerPartNo").Value))
+                validateItemOnCustomerChange(Convert.ToString(row.Cells("fldCustomerPartNo").Value), row)
 
             Next
 

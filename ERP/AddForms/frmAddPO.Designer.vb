@@ -96,6 +96,7 @@ Partial Class frmAddPO
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
+        Me.txtID = New Telerik.WinControls.UI.RadTextBox()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -166,6 +167,8 @@ Partial Class frmAddPO
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.gvData.SuspendLayout()
+        CType(Me.txtID, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -916,6 +919,7 @@ Partial Class frmAddPO
         '
         'gvData
         '
+        Me.gvData.Controls.Add(Me.txtID)
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
         Me.gvData.Location = New System.Drawing.Point(414, 58)
         '
@@ -929,6 +933,14 @@ Partial Class frmAddPO
         'bwSave
         '
         Me.bwSave.WorkerReportsProgress = True
+        '
+        'txtID
+        '
+        Me.txtID.Location = New System.Drawing.Point(110, 64)
+        Me.txtID.Name = "txtID"
+        Me.txtID.Size = New System.Drawing.Size(74, 24)
+        Me.txtID.TabIndex = 0
+        Me.txtID.Visible = False
         '
         'frmAddPO
         '
@@ -1017,6 +1029,9 @@ Partial Class frmAddPO
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.gvData.ResumeLayout(False)
+        Me.gvData.PerformLayout()
+        CType(Me.txtID, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -1090,5 +1105,6 @@ Partial Class frmAddPO
     Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
     Friend WithEvents mcbBuyer As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents RadLabel25 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents txtID As Telerik.WinControls.UI.RadTextBox
 End Class
 
