@@ -3411,6 +3411,76 @@ Public Class KillSwitch
         Return success
     End Function
 
+    Shared Function editPOHeader(ByVal id As String, ByVal fldIssuedDate As Date, ByVal fldDestination As String, ByVal fldETA As Date, ByVal fldVendorPIC As String, ByVal fldTradeTerms As String, ByVal fldPaymentTerms As String, ByVal fldVendorCurrency As String, ByVal fldNote As String, ByVal fldCompName1 As String, ByVal fldPIC1 As String, ByVal fldDept1 As String, ByVal fldAddress1 As String, ByVal fldTelNo1 As String, ByVal fldFaxNo1 As String, ByVal fldCompName2 As String, ByVal fldPIC2 As String, ByVal fldDept2 As String, ByVal fldAddress2 As String, ByVal fldTelNo2 As String, ByVal fldFaxNo2 As String, ByVal fldCheckCurrency As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE 
+                                 tblPOH 
+                                 SET
+                                 fldIssuedDate = @fldIssuedDate, 
+                                 fldDestination = @fldDestination, 
+                                 fldETA = @fldETA, 
+                                 fldVendorPIC = @fldVendorPIC, 
+                                 fldTradeTerms = @fldTradeTerms, 
+                                 fldPaymentTerms = @fldPaymentTerms, 
+                                 fldVendorCurrency = @fldVendorCurrency, 
+                                 fldNote = @fldNote, 
+                                 fldCompName1 = @fldCompName1, 
+                                 fldPIC1 = @fldPIC1, 
+                                 fldDept1 = @fldDept1, 
+                                 fldAddress1 = @fldAddress1, 
+                                 fldTelNo1 = @fldTelNo1, 
+                                 fldFaxNo1 = @fldFaxNo1, 
+                                 fldCompName2 = @fldCompName2, 
+                                 fldPIC2 = @fldPIC2, 
+                                 fldDept2 = @fldDept2, 
+                                 fldAddress2 = @fldAddress2, 
+                                 fldTelNo2 = @fldTelNo2, 
+                                 fldFaxNo2 = @fldFaxNo2,  
+                                 fldCheckCurrency = @fldCheckCurrency
+                                 WHERE
+                                 fldId = @fldId"
+
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldIssuedDate", fldIssuedDate)
+            myCmd.Parameters.AddWithValue("@fldDestination", fldDestination.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldETA", fldETA)
+            myCmd.Parameters.AddWithValue("@fldVendorPIC", fldVendorPIC.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTradeTerms", fldTradeTerms.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPaymentTerms", fldPaymentTerms.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldVendorCurrency", fldVendorCurrency.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldNote", fldNote.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCompName1", fldCompName1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPIC1", fldPIC1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDept1", fldDept1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldAddress1", fldAddress1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTelNo1", fldTelNo1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldFaxNo1", fldFaxNo1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCompName2", fldCompName2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPIC2", fldPIC2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDept2", fldDept2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldAddress2", fldAddress2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTelNo2", fldTelNo2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldFaxNo2", fldFaxNo2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCheckCurrency", fldCheckCurrency.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
     Shared Function addPOItem(ByVal fldPONo As String, ByVal fldItemNo As Integer, ByVal fldCustomerPartNo As String, ByVal fldUnitPrice1 As Decimal, ByVal fldUnitPrice2 As Decimal, ByVal fldStdLot As Decimal, ByVal fldQty As Decimal, ByVal fldRemarks As String) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand

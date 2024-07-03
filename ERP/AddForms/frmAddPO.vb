@@ -26,11 +26,19 @@ Public Class frmAddPO
         If txtID.Text <> String.Empty Then
 
             cbbUpload.Text = "Edit Header"
+            cbbUpload.Enabled = True
+
+            cbbPaste.Text = "Add Items"
 
             txtPONo.Enabled = False
             mcbCustomer.Enabled = False
 
             loadData()
+
+        Else
+
+            CommandBarStripElement1.Items.RemoveAt(0)
+            CommandBarStripElement1.Items.RemoveAt(0)
 
         End If
 
@@ -204,6 +212,13 @@ Public Class frmAddPO
         filterName.Operator = FilterOperator.Contains
         mcbPIC2.EditorControl.MasterTemplate.FilterDescriptors.Add(filterName)
 
+        If dt.Rows.Count < 1 Then
+            txtDept2.Clear()
+            txtAddress2.Clear()
+            txtTelNo2.Clear()
+            txtFaxNo2.Clear()
+        End If
+
     End Sub
 
     Private Sub loadBuyer()
@@ -344,49 +359,65 @@ Public Class frmAddPO
 
     Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbPaste.Click
 
-        Try
+        If txtID.Text = String.Empty Then
 
-            gvData.DataSource = Nothing
+            Try
 
-            Dim table As DataTable = Slipknot.getClipboard
+                gvData.DataSource = Nothing
 
-            Dim joinResult As IEnumerable = (From T0 In table.AsEnumerable()
-                                             Select New With
-                                             {
-                                               .fldItemNo = T0.Item(0),
-                                               .fldCustomerPartNo = T0.Item(1),
-                                               .fldUnitPrice1 = T0.Item(2),
-                                               .fldUnitPrice2 = T0.Item(3),
-                                               .fldStdLot = T0.Item(4),
-                                               .fldQty = T0.Item(5),
-                                               .fldRemarks = T0.Item(6),
-                                               .fldWarning = validateItemOnPaste(.fldCustomerPartNo),
-                                               .Status = If(.fldWarning = String.Empty, String.Empty, "NG")
-                                             }).ToList
+                Dim table As DataTable = Slipknot.getClipboard
 
-            gvData.DataSource = joinResult
+                Dim joinResult As IEnumerable = (From T0 In table.AsEnumerable()
+                                                 Select New With
+                                                 {
+                                                   .fldItemNo = T0.Item(0),
+                                                   .fldCustomerPartNo = T0.Item(1),
+                                                   .fldUnitPrice1 = T0.Item(2),
+                                                   .fldUnitPrice2 = T0.Item(3),
+                                                   .fldStdLot = T0.Item(4),
+                                                   .fldQty = T0.Item(5),
+                                                   .fldRemarks = T0.Item(6),
+                                                   .fldWarning = validateItemOnPaste(.fldCustomerPartNo),
+                                                   .Status = If(.fldWarning = String.Empty, String.Empty, "NG")
+                                                 }).ToList
 
-        Catch ex As Exception
-            RadMessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
-        End Try
+                gvData.DataSource = joinResult
+
+            Catch ex As Exception
+                RadMessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            End Try
+
+        Else
+
+            If Slipknot.IsFormOpen(frmImportItemPO) Then
+                frmImportItemPO.Focus()
+            Else
+                frmImportItemPO.Show(Me)
+            End If
+
+        End If
 
     End Sub
 
     Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvData.CellFormatting
 
-        If (e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "OK") Then
-            e.CellElement.DrawFill = True
-            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
-            e.CellElement.BackColor = Color.LimeGreen
-            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
-        ElseIf e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "NG" Then
-            e.CellElement.DrawFill = True
-            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
-            e.CellElement.BackColor = Color.Red
-            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
-        Else
-            e.CellElement.DrawFill = False
-            e.CellElement.BackColor = DefaultBackColor
+        If txtID.Text = String.Empty Then
+
+            If (e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "OK") Then
+                e.CellElement.DrawFill = True
+                e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+                e.CellElement.BackColor = Color.LimeGreen
+                e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+            ElseIf e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "NG" Then
+                e.CellElement.DrawFill = True
+                e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+                e.CellElement.BackColor = Color.Red
+                e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+            Else
+                e.CellElement.DrawFill = False
+                e.CellElement.BackColor = DefaultBackColor
+
+            End If
 
         End If
 
@@ -395,7 +426,10 @@ Public Class frmAddPO
     Private Sub gvData_RowsChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.RowsChanged
         leCountRec.Text = gvData.ChildRows.Count.ToString
 
-        countGridError()
+        If txtID.Text = String.Empty Then
+            countGridError()
+        End If
+
     End Sub
 
     Private Function validateItemOnPaste(ByVal customerPartNo As String) As String
@@ -445,15 +479,56 @@ Public Class frmAddPO
             Exit Sub
         End If
 
-        If bwSave.IsBusy = False Then
+        If mcbCustomer.SelectedIndex = -1 Then
 
-            If RadMessageBox.Show("Are you sure want to upload the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+            mcbCustomer.Select()
+            RadMessageBox.Show("Invalid Customer", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            Exit Sub
+        End If
 
-                If KillSwitch.addPOHeader(txtPONo.Text, mcbCustomer.SelectedValue, dtpIssuedDate.Value, txtDestination.Text, dtpETA.Value, txtVendor.Text, txtTradeTerms.Text, txtPaymentTerms.Text, ddCurrency.Text, txtNote.Text, txtCompName1.Text, mcbPIC1.SelectedValue, txtDept1.Text, txtAddress1.Text, txtTelNo1.Text, txtFaxNo1.Text, txtCompName2.Text, mcbPIC2.SelectedValue, txtDept2.Text, txtAddress2.Text, txtTelNo2.Text, txtFaxNo2.Text, ddCurrencyChecking.Text) Then
+        If mcbPIC1.SelectedIndex = -1 Then
 
-                    bwSave.RunWorkerAsync()
+            mcbPIC1.Select()
+            RadMessageBox.Show("Invalid ship to person in charge", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            Exit Sub
+        End If
+
+
+        If mcbBuyer.SelectedIndex = -1 Then
+
+            mcbBuyer.Select()
+            RadMessageBox.Show("Invalid Buyer", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            Exit Sub
+        End If
+
+        If mcbPIC2.SelectedIndex = -1 Then
+
+            mcbPIC2.Select()
+            RadMessageBox.Show("Invalid buyer person in charge", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            Exit Sub
+        End If
+
+        If txtID.Text = String.Empty Then
+
+            If bwSave.IsBusy = False Then
+
+                If RadMessageBox.Show("Are you sure want to upload the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+
+                    If KillSwitch.addPOHeader(txtPONo.Text, mcbCustomer.SelectedValue, dtpIssuedDate.Value, txtDestination.Text, dtpETA.Value, txtVendor.Text, txtTradeTerms.Text, txtPaymentTerms.Text, ddCurrency.Text, txtNote.Text, txtCompName1.Text, mcbPIC1.SelectedValue, txtDept1.Text, txtAddress1.Text, txtTelNo1.Text, txtFaxNo1.Text, txtCompName2.Text, mcbPIC2.SelectedValue, txtDept2.Text, txtAddress2.Text, txtTelNo2.Text, txtFaxNo2.Text, ddCurrencyChecking.Text) Then
+
+                        bwSave.RunWorkerAsync()
+
+                    End If
 
                 End If
+
+            End If
+
+        Else
+
+            If KillSwitch.editPOHeader(txtID.Text, dtpIssuedDate.Value, txtDestination.Text, dtpETA.Value, txtVendor.Text, txtTradeTerms.Text, txtPaymentTerms.Text, ddCurrency.Text, txtNote.Text, txtCompName1.Text, mcbPIC1.SelectedValue, txtDept1.Text, txtAddress1.Text, txtTelNo1.Text, txtFaxNo1.Text, txtCompName2.Text, mcbPIC2.SelectedValue, txtDept2.Text, txtAddress2.Text, txtTelNo2.Text, txtFaxNo2.Text, ddCurrencyChecking.Text) Then
+
+                RadMessageBox.Show("Date updated successfully", "Info", MessageBoxButtons.OK, RadMessageIcon.Info)
 
             End If
 
@@ -644,10 +719,16 @@ Public Class frmAddPO
 
         Else
 
+            mcbPIC2.DataSource = Nothing
+
             txtCompName2.Clear()
 
             mcbPIC2.Columns.Clear()
-            mcbPIC2.DataSource = Nothing
+
+            txtAddress2.Clear()
+            txtDept2.Clear()
+            txtTelNo2.Clear()
+            txtFaxNo2.Clear()
 
         End If
 
@@ -679,6 +760,9 @@ Public Class frmAddPO
 
         If row IsNot Nothing Then
 
+            gvData.Columns.Remove("Status")
+            gvData.Columns.Remove("fldWarning")
+
             txtPONo.Text = Convert.ToString(row.Item("fldPONo"))
             mcbCustomer.SelectedValue = Convert.ToString(row.Item("fldCustomer"))
             dtpIssuedDate.Value = Convert.ToDateTime(row.Item("fldIssuedDate"))
@@ -703,9 +787,12 @@ Public Class frmAddPO
             txtFaxNo2.Text = Convert.ToString(row.Item("fldFaxNo2"))
             ddCurrencyChecking.Text = Convert.ToString(row.Item("fldCheckCurrency"))
 
+            Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ")
+
+            gvData.DataSource = dt
+
         End If
 
     End Sub
-
 
 End Class
