@@ -84,12 +84,6 @@ Public Class frmAddPO
         fldLocation.Width = 100
         mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldLocation)
 
-        Dim fldAddress As New GridViewTextBoxColumn("Address")
-        fldAddress.IsVisible = False
-        fldAddress.FieldName = "fldAddress"
-        fldAddress.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldAddress)
-
         Dim fldTradeTerms As New GridViewTextBoxColumn("Trade Terms")
         fldTradeTerms.IsVisible = False
         fldTradeTerms.FieldName = "fldTradeTerms"
@@ -127,7 +121,7 @@ Public Class frmAddPO
 
         mcbPIC1.Columns.Clear()
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldDepartment, fldAddress, fldTelNo, fldFaxNo, CONCAT(fldFirstName, ' ', fldLastName) AS contactPerson FROM tblContactPersons WHERE fldCustCode = '" & mcbCustomer.SelectedValue & "' ")
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldDepartment, fldGroup, fldAddress, fldTelNo, fldFaxNo, CONCAT(fldFirstName, ' ', fldLastName) AS contactPerson FROM tblContactPersons WHERE fldCustCode = '" & mcbCustomer.SelectedValue & "' ")
 
         Dim contactPerson As New GridViewTextBoxColumn("Contacr Person")
         contactPerson.FieldName = "contactPerson"
@@ -138,6 +132,11 @@ Public Class frmAddPO
         fldDepartment.FieldName = "fldDepartment"
         fldDepartment.Width = 150
         mcbPIC1.MultiColumnComboBoxElement.Columns.Add(fldDepartment)
+
+        Dim fldGroup As New GridViewTextBoxColumn("Group")
+        fldGroup.FieldName = "fldGroup"
+        fldGroup.Width = 150
+        mcbPIC1.MultiColumnComboBoxElement.Columns.Add(fldGroup)
 
         Dim fldAddress As New GridViewTextBoxColumn("Address")
         fldAddress.FieldName = "fldAddress"
@@ -176,7 +175,7 @@ Public Class frmAddPO
 
         mcbPIC2.Columns.Clear()
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldDepartment, fldAddress, fldTelNo, fldFaxNo, CONCAT(fldFirstName, ' ', fldLastName) AS contactPerson FROM tblContactPersons WHERE fldCustCode = '" & mcbBuyer.SelectedValue & "' ")
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldDepartment, fldGroup, fldAddress, fldTelNo, fldFaxNo, CONCAT(fldFirstName, ' ', fldLastName) AS contactPerson FROM tblContactPersons WHERE fldCustCode = '" & mcbBuyer.SelectedValue & "' ")
 
         Dim contactPerson As New GridViewTextBoxColumn("Contacr Person")
         contactPerson.FieldName = "contactPerson"
@@ -187,6 +186,11 @@ Public Class frmAddPO
         fldDepartment.FieldName = "fldDepartment"
         fldDepartment.Width = 150
         mcbPIC2.MultiColumnComboBoxElement.Columns.Add(fldDepartment)
+
+        Dim fldGroup As New GridViewTextBoxColumn("Department")
+        fldGroup.FieldName = "fldGroup"
+        fldGroup.Width = 150
+        mcbPIC2.MultiColumnComboBoxElement.Columns.Add(fldGroup)
 
         Dim fldAddress As New GridViewTextBoxColumn("Address")
         fldAddress.FieldName = "fldAddress"
@@ -250,35 +254,11 @@ Public Class frmAddPO
         fldLocation.Width = 100
         mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldLocation)
 
-        Dim fldAddress As New GridViewTextBoxColumn("Address")
-        fldAddress.IsVisible = False
-        fldAddress.FieldName = "fldAddress"
-        fldAddress.Width = 100
-        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldAddress)
-
-        Dim fldTelNo As New GridViewTextBoxColumn("Tel No.")
-        fldTelNo.IsVisible = False
-        fldTelNo.FieldName = "fldTelNo"
-        fldTelNo.Width = 100
-        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldTelNo)
-
-        Dim fldFaxNo As New GridViewTextBoxColumn("FAX No.")
-        fldFaxNo.IsVisible = False
-        fldFaxNo.FieldName = "fldFaxNo"
-        fldFaxNo.Width = 100
-        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldFaxNo)
-
         Dim fldBusinessType As New GridViewTextBoxColumn("Business Type")
         fldBusinessType.IsVisible = False
         fldBusinessType.FieldName = "fldBusinessType"
         fldBusinessType.Width = 100
         mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldBusinessType)
-
-        Dim fldContactPerson As New GridViewTextBoxColumn("Contact Person")
-        fldContactPerson.IsVisible = False
-        fldContactPerson.FieldName = "fldContactPerson"
-        fldContactPerson.Width = 100
-        mcbBuyer.MultiColumnComboBoxElement.Columns.Add(fldContactPerson)
 
         Dim fldCustomerName As New GridViewTextBoxColumn("Customer")
         fldCustomerName.FieldName = "fldCustomerName"
@@ -522,13 +502,40 @@ Public Class frmAddPO
             Exit Sub
         End If
 
+
         If txtID.Text = String.Empty Then
 
             If bwSave.IsBusy = False Then
 
                 If RadMessageBox.Show("Are you sure want to upload the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 
-                    If KillSwitch.addPOHeader(txtPONo.Text, mcbCustomer.SelectedValue, dtpIssuedDate.Value, txtDestination.Text, dtpETA.Value, txtVendor.Text, txtTradeTerms.Text, txtPaymentTerms.Text, ddCurrency.Text, txtNote.Text, txtCompName1.Text, mcbPIC1.SelectedValue, txtDept1.Text, txtAddress1.Text, txtTelNo1.Text, txtFaxNo1.Text, txtCompName2.Text, mcbPIC2.SelectedValue, txtDept2.Text, txtAddress2.Text, txtTelNo2.Text, txtFaxNo2.Text, ddCurrencyChecking.Text) Then
+                    If KillSwitch.addPOHeader(txtPONo.Text,
+                                              mcbCustomer.SelectedValue,
+                                              dtpIssuedDate.Value,
+                                              txtDestination.Text,
+                                              dtpETA.Value,
+                                              txtVendor.Text,
+                                              txtTradeTerms.Text,
+                                              txtPaymentTerms.Text,
+                                              ddCurrency.Text,
+                                              txtNote.Text,
+                                              Convert.ToString(mcbCustomer.SelectedValue),
+                                              txtCompName1.Text,
+                                              mcbPIC1.SelectedValue,
+                                              txtDept1.Text,
+                                              Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldGroup").Value),
+                                              txtAddress1.Text,
+                                              txtTelNo1.Text,
+                                              txtFaxNo1.Text,
+                                              Convert.ToString(mcbBuyer.SelectedValue),
+                                              txtCompName2.Text,
+                                              mcbPIC2.SelectedValue,
+                                              txtDept2.Text,
+                                              Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldGroup").Value),
+                                              txtAddress2.Text,
+                                              txtTelNo2.Text,
+                                              txtFaxNo2.Text,
+                                              ddCurrencyChecking.Text) Then
 
                         cbbUpload.Enabled = False
                         cbbDeleteRow.Enabled = False

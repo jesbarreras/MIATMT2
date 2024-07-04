@@ -1,4 +1,5 @@
 ﻿Imports System.ComponentModel
+Imports System.Runtime.Remoting
 Imports MySql.Data.Types
 Imports Org.BouncyCastle.Ocsp
 Imports Telerik.WinControls
@@ -72,6 +73,11 @@ Public Class FrmPO
         fldNote.Width = 200
         gvData.Columns.Add(fldNote)
 
+        Dim fldCompCode1 As New GridViewTextBoxColumn("Company Code")
+        fldCompCode1.FieldName = "fldCompCode1"
+        fldCompCode1.Width = 100
+        gvData.Columns.Add(fldCompCode1)
+
         Dim fldCompName1 As New GridViewTextBoxColumn("Company Name")
         fldCompName1.FieldName = "fldCompName1"
         fldCompName1.Width = 200
@@ -86,6 +92,11 @@ Public Class FrmPO
         fldDept1.FieldName = "fldDept1"
         fldDept1.Width = 120
         gvData.Columns.Add(fldDept1)
+
+        Dim fldGroup1 As New GridViewTextBoxColumn("Group")
+        fldGroup1.FieldName = "fldGroup1"
+        fldGroup1.Width = 150
+        gvData.Columns.Add(fldGroup1)
 
         Dim fldAddress1 As New GridViewTextBoxColumn("Address")
         fldAddress1.FieldName = "fldAddress1"
@@ -102,6 +113,11 @@ Public Class FrmPO
         fldFaxNo1.Width = 100
         gvData.Columns.Add(fldFaxNo1)
 
+        Dim fldCompCode2 As New GridViewTextBoxColumn("Company Code")
+        fldCompCode2.FieldName = "fldCompCode2"
+        fldCompCode2.Width = 100
+        gvData.Columns.Add(fldCompCode2)
+
         Dim fldCompName2 As New GridViewTextBoxColumn("Company Name")
         fldCompName2.FieldName = "fldCompName2"
         fldCompName2.Width = 200
@@ -116,6 +132,11 @@ Public Class FrmPO
         fldDept2.FieldName = "fldDept2"
         fldDept2.Width = 120
         gvData.Columns.Add(fldDept2)
+
+        Dim fldGroup2 As New GridViewTextBoxColumn("Group")
+        fldGroup2.FieldName = "fldGroup2"
+        fldGroup2.Width = 150
+        gvData.Columns.Add(fldGroup2)
 
         Dim fldAddress2 As New GridViewTextBoxColumn("Address")
         fldAddress2.FieldName = "fldAddress2"
@@ -177,18 +198,22 @@ Public Class FrmPO
 
         view.ColumnGroups.Add(New GridViewColumnGroup("SHIP TO"))
         view.ColumnGroups(1).Rows.Add(New GridViewColumnGroupRow())
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldCompCode1")
         view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldCompName1")
         view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldPIC1")
         view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldDept1")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldGroup1")
         view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldAddress1")
         view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldTelNo1")
         view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldFaxNo1")
 
         view.ColumnGroups.Add(New GridViewColumnGroup("BUYER"))
         view.ColumnGroups(2).Rows.Add(New GridViewColumnGroupRow())
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldCompCode2")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldCompName2")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldPIC2")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldDept2")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldGroup2")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldAddress2")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldTelNo2")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldFaxNo2")
