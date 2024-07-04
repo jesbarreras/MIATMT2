@@ -926,6 +926,12 @@
     <Compile Include="frmAssignPalletNo.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmContactSignature.Designer.vb">
+      <DependentUpon>frmContactSignature.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmContactSignature.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReportGen.Designer.vb">
       <DependentUpon>frmReportGen.vb</DependentUpon>
     </Compile>
@@ -2354,6 +2360,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmAssignPalletNo.resx">
       <DependentUpon>frmAssignPalletNo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmContactSignature.resx">
+      <DependentUpon>frmContactSignature.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReportGen.resx">
       <DependentUpon>frmReportGen.vb</DependentUpon>

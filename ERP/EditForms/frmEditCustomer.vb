@@ -88,6 +88,15 @@ Public Class FrmEditCustomer
         fldEmailAddress.Width = 100
         gvData.Columns.Add(fldEmailAddress)
 
+        Dim updatePic As New GridViewCommandColumn("")
+        updatePic.HeaderText = ""
+        updatePic.FieldName = "updatePic"
+        updatePic.Width = 150
+        updatePic.DefaultText = "Update Signature"
+        updatePic.UseDefaultText = True
+        updatePic.TextAlignment = ContentAlignment.MiddleCenter
+        gvData.Columns.Add(updatePic)
+
         Dim delete As New GridViewCommandColumn("")
         delete.HeaderText = ""
         delete.FieldName = "delete"
@@ -204,7 +213,17 @@ Public Class FrmEditCustomer
 
     Private Sub gvData_CommandCellClick(sender As Object, e As GridViewCellEventArgs) Handles gvData.CommandCellClick
 
-        deleteContact()
+        If gvData.CurrentColumn.FieldName = "delete" Then
+            deleteContact()
+        Else
+            If Slipknot.IsFormOpen(FrmContactSignature) Then
+                FrmContactSignature.Focus()
+            Else
+                FrmContactSignature.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+                FrmContactSignature.Show(Me)
+            End If
+
+        End If
 
     End Sub
 End Class

@@ -121,7 +121,7 @@ Public Class frmAddPO
 
         mcbPIC1.Columns.Clear()
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldDepartment, fldGroup, fldAddress, fldTelNo, fldFaxNo, CONCAT(fldFirstName, ' ', fldLastName) AS contactPerson FROM tblContactPersons WHERE fldCustCode = '" & mcbCustomer.SelectedValue & "' ")
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldDesignation, fldDepartment, fldGroup, fldAddress, fldTelNo, fldFaxNo, CONCAT(fldFirstName, ' ', fldLastName) AS contactPerson FROM tblContactPersons WHERE fldCustCode = '" & mcbCustomer.SelectedValue & "' ")
 
         Dim contactPerson As New GridViewTextBoxColumn("Contacr Person")
         contactPerson.FieldName = "contactPerson"
@@ -132,6 +132,11 @@ Public Class frmAddPO
         fldDepartment.FieldName = "fldDepartment"
         fldDepartment.Width = 150
         mcbPIC1.MultiColumnComboBoxElement.Columns.Add(fldDepartment)
+
+        Dim fldDesignation As New GridViewTextBoxColumn("Designation")
+        fldDesignation.FieldName = "fldDesignation"
+        fldDesignation.Width = 150
+        mcbPIC1.MultiColumnComboBoxElement.Columns.Add(fldDesignation)
 
         Dim fldGroup As New GridViewTextBoxColumn("Group")
         fldGroup.FieldName = "fldGroup"
@@ -175,7 +180,7 @@ Public Class frmAddPO
 
         mcbPIC2.Columns.Clear()
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldDepartment, fldGroup, fldAddress, fldTelNo, fldFaxNo, CONCAT(fldFirstName, ' ', fldLastName) AS contactPerson FROM tblContactPersons WHERE fldCustCode = '" & mcbBuyer.SelectedValue & "' ")
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldDesignation, fldDepartment, fldGroup, fldAddress, fldTelNo, fldFaxNo, CONCAT(fldFirstName, ' ', fldLastName) AS contactPerson FROM tblContactPersons WHERE fldCustCode = '" & mcbBuyer.SelectedValue & "' ")
 
         Dim contactPerson As New GridViewTextBoxColumn("Contacr Person")
         contactPerson.FieldName = "contactPerson"
@@ -187,7 +192,12 @@ Public Class frmAddPO
         fldDepartment.Width = 150
         mcbPIC2.MultiColumnComboBoxElement.Columns.Add(fldDepartment)
 
-        Dim fldGroup As New GridViewTextBoxColumn("Department")
+        Dim fldDesignation As New GridViewTextBoxColumn("Designation")
+        fldDesignation.FieldName = "fldDesignation"
+        fldDesignation.Width = 150
+        mcbPIC2.MultiColumnComboBoxElement.Columns.Add(fldDesignation)
+
+        Dim fldGroup As New GridViewTextBoxColumn("Group")
         fldGroup.FieldName = "fldGroup"
         fldGroup.Width = 150
         mcbPIC2.MultiColumnComboBoxElement.Columns.Add(fldGroup)
@@ -522,6 +532,7 @@ Public Class frmAddPO
                                               Convert.ToString(mcbCustomer.SelectedValue),
                                               txtCompName1.Text,
                                               mcbPIC1.SelectedValue,
+                                              Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldDesignation").Value),
                                               txtDept1.Text,
                                               Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldGroup").Value),
                                               txtAddress1.Text,
@@ -530,6 +541,7 @@ Public Class frmAddPO
                                               Convert.ToString(mcbBuyer.SelectedValue),
                                               txtCompName2.Text,
                                               mcbPIC2.SelectedValue,
+                                              Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value),
                                               txtDept2.Text,
                                               Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldGroup").Value),
                                               txtAddress2.Text,
@@ -551,7 +563,34 @@ Public Class frmAddPO
 
         Else
 
-            If KillSwitch.editPOHeader(txtID.Text, dtpIssuedDate.Value, txtDestination.Text, dtpETA.Value, txtVendor.Text, txtTradeTerms.Text, txtPaymentTerms.Text, ddCurrency.Text, txtNote.Text, txtCompName1.Text, mcbPIC1.SelectedValue, txtDept1.Text, txtAddress1.Text, txtTelNo1.Text, txtFaxNo1.Text, txtCompName2.Text, mcbPIC2.SelectedValue, txtDept2.Text, txtAddress2.Text, txtTelNo2.Text, txtFaxNo2.Text, ddCurrencyChecking.Text) Then
+            If KillSwitch.editPOHeader(txtID.Text,
+                                       dtpIssuedDate.Value,
+                                       txtDestination.Text,
+                                       dtpETA.Value,
+                                       txtVendor.Text,
+                                       txtTradeTerms.Text,
+                                       txtPaymentTerms.Text,
+                                       ddCurrency.Text,
+                                       txtNote.Text,
+                                       mcbCustomer.SelectedValue,
+                                       txtCompName1.Text,
+                                       mcbPIC1.SelectedValue,
+                                       Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldDesignation").Value),
+                                       txtDept1.Text,
+                                       Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldGroup").Value),
+                                       txtAddress1.Text,
+                                       txtTelNo1.Text,
+                                       txtFaxNo1.Text,
+                                       mcbBuyer.SelectedValue,
+                                       txtCompName2.Text,
+                                       mcbPIC2.SelectedValue,
+                                       Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value),
+                                       txtDept2.Text,
+                                       Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldGroup").Value),
+                                       txtAddress2.Text,
+                                       txtTelNo2.Text,
+                                       txtFaxNo2.Text,
+                                       ddCurrencyChecking.Text) Then
 
                 Dim id As String
                 Dim unitPrice1 As Decimal
@@ -854,6 +893,7 @@ Public Class frmAddPO
             txtAddress1.Text = Convert.ToString(row.Item("fldAddress1"))
             txtTelNo1.Text = Convert.ToString(row.Item("fldTelNo1"))
             txtFaxNo1.Text = Convert.ToString(row.Item("fldFaxNo1"))
+            mcbBuyer.SelectedValue = Convert.ToString(row.Item("fldCompCode2"))
             txtCompName2.Text = Convert.ToString(row.Item("fldCompName2"))
             mcbPIC2.SelectedValue = Convert.ToString(row.Item("fldPIC2"))
             txtDept2.Text = Convert.ToString(row.Item("fldDept2"))

@@ -1,10 +1,12 @@
 ﻿Imports System.ComponentModel
 Imports System.Runtime.Remoting
+Imports MySql.Data.MySqlClient
 Imports MySql.Data.Types
 Imports Org.BouncyCastle.Ocsp
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.UI
+Imports Telerik.Windows.Documents.Spreadsheet.FormatProviders.TextBased
 Public Class FrmPO
 
     Private myData As DataTable
@@ -62,6 +64,11 @@ Public Class FrmPO
         fldTradeTerms.FieldName = "fldTradeTerms"
         fldTradeTerms.Width = 200
         gvData.Columns.Add(fldTradeTerms)
+
+        Dim fldPaymentTerms As New GridViewTextBoxColumn("Payment Terms")
+        fldPaymentTerms.FieldName = "fldPaymentTerms"
+        fldPaymentTerms.Width = 200
+        gvData.Columns.Add(fldPaymentTerms)
 
         Dim fldVendorCurrency As New GridViewTextBoxColumn("Vendor Currency")
         fldVendorCurrency.FieldName = "fldVendorCurrency"
@@ -193,6 +200,7 @@ Public Class FrmPO
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldETA")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldVendorPIC")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldTradeTerms")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldPaymentTerms")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldVendorCurrency")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldNote")
 
@@ -323,4 +331,5 @@ Public Class FrmPO
         End If
 
     End Sub
+
 End Class

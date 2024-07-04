@@ -22,7 +22,7 @@ Partial Class FrmEditCustomer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.txtId = New Telerik.WinControls.UI.RadTextBox()
         Me.txtCode = New Telerik.WinControls.UI.RadTextBox()
         Me.txtName = New Telerik.WinControls.UI.RadTextBox()
@@ -47,6 +47,8 @@ Partial Class FrmEditCustomer
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
+        Me.RadLabel17 = New Telerik.WinControls.UI.RadLabel()
+        Me.txtGroup = New Telerik.WinControls.UI.RadTextBox()
         Me.btnAddContactPerson = New Telerik.WinControls.UI.RadButton()
         Me.txtEmail = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel14 = New Telerik.WinControls.UI.RadLabel()
@@ -67,8 +69,6 @@ Partial Class FrmEditCustomer
         Me.txtFaxNo = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel7 = New Telerik.WinControls.UI.RadLabel()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
-        Me.RadLabel17 = New Telerik.WinControls.UI.RadLabel()
-        Me.txtGroup = New Telerik.WinControls.UI.RadTextBox()
         CType(Me.txtId, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtCode, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtName, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -94,6 +94,8 @@ Partial Class FrmEditCustomer
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
+        CType(Me.RadLabel17, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtGroup, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnAddContactPerson, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtEmail, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel14, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -113,8 +115,6 @@ Partial Class FrmEditCustomer
         CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtFaxNo, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel7, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel17, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtGroup, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -196,7 +196,7 @@ Partial Class FrmEditCustomer
         Me.RadPageView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPageView1.Location = New System.Drawing.Point(0, 0)
         Me.RadPageView1.Name = "RadPageView1"
-        Me.RadPageView1.SelectedPage = Me.RadPageViewPage1
+        Me.RadPageView1.SelectedPage = Me.RadPageViewPage2
         Me.RadPageView1.Size = New System.Drawing.Size(950, 482)
         Me.RadPageView1.TabIndex = 19
         CType(Me.RadPageView1.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).StripButtons = Telerik.WinControls.UI.StripViewButtons.None
@@ -297,7 +297,7 @@ Partial Class FrmEditCustomer
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition3
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
         Me.gvData.Size = New System.Drawing.Size(938, 204)
         Me.gvData.TabIndex = 10
@@ -354,6 +354,21 @@ Partial Class FrmEditCustomer
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(938, 213)
         Me.RadPanel1.TabIndex = 29
+        '
+        'RadLabel17
+        '
+        Me.RadLabel17.Location = New System.Drawing.Point(420, 21)
+        Me.RadLabel17.Name = "RadLabel17"
+        Me.RadLabel17.Size = New System.Drawing.Size(40, 18)
+        Me.RadLabel17.TabIndex = 40
+        Me.RadLabel17.Text = "Group:"
+        '
+        'txtGroup
+        '
+        Me.txtGroup.Location = New System.Drawing.Point(463, 17)
+        Me.txtGroup.Name = "txtGroup"
+        Me.txtGroup.Size = New System.Drawing.Size(276, 24)
+        Me.txtGroup.TabIndex = 5
         '
         'btnAddContactPerson
         '
@@ -501,21 +516,6 @@ Partial Class FrmEditCustomer
         'bwLoadData
         '
         '
-        'RadLabel17
-        '
-        Me.RadLabel17.Location = New System.Drawing.Point(420, 21)
-        Me.RadLabel17.Name = "RadLabel17"
-        Me.RadLabel17.Size = New System.Drawing.Size(40, 18)
-        Me.RadLabel17.TabIndex = 40
-        Me.RadLabel17.Text = "Group:"
-        '
-        'txtGroup
-        '
-        Me.txtGroup.Location = New System.Drawing.Point(463, 17)
-        Me.txtGroup.Name = "txtGroup"
-        Me.txtGroup.Size = New System.Drawing.Size(276, 24)
-        Me.txtGroup.TabIndex = 5
-        '
         'FrmEditCustomer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -555,6 +555,8 @@ Partial Class FrmEditCustomer
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadPanel1.ResumeLayout(False)
         Me.RadPanel1.PerformLayout()
+        CType(Me.RadLabel17, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtGroup, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnAddContactPerson, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtEmail, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel14, System.ComponentModel.ISupportInitialize).EndInit()
@@ -574,8 +576,6 @@ Partial Class FrmEditCustomer
         CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtFaxNo, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel7, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel17, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtGroup, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
