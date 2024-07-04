@@ -45,6 +45,8 @@ Partial Class FrmPO
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
+        Me.cbbViewPO = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -75,7 +77,7 @@ Partial Class FrmPO
         '
         Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddRecord, Me.cbbEditRecord, Me.cbbDeleteRecord, Me.CommandBarSeparator2, Me.cbddOptions})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddRecord, Me.cbbEditRecord, Me.cbbDeleteRecord, Me.CommandBarSeparator2, Me.cbbViewPO, Me.CommandBarSeparator3, Me.cbddOptions})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
@@ -262,6 +264,22 @@ Partial Class FrmPO
         'bwLoadData
         '
         '
+        'cbbViewPO
+        '
+        Me.cbbViewPO.DisplayName = "View PO"
+        Me.cbbViewPO.DrawText = True
+        Me.cbbViewPO.Image = CType(resources.GetObject("cbbViewPO.Image"), System.Drawing.Image)
+        Me.cbbViewPO.Name = "cbbViewPO"
+        Me.cbbViewPO.Text = "View PO"
+        Me.cbbViewPO.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'CommandBarSeparator3
+        '
+        Me.CommandBarSeparator3.DisplayName = "Separator 3"
+        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
+        Me.CommandBarSeparator3.Text = ""
+        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
+        '
         'FrmPO
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -303,5 +321,7 @@ Partial Class FrmPO
     Friend WithEvents miEnableGrouping As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miEnableFiltering As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents cbbAddRecord As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents cbbViewPO As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents CommandBarSeparator3 As Telerik.WinControls.UI.CommandBarSeparator
 End Class
 

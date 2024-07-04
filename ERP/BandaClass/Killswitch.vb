@@ -3796,4 +3796,30 @@ Public Class KillSwitch
         Return success
     End Function
 
+    '//
+
+    Shared Function updateTemp(ByVal itemCode As String, ByVal desc As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblItemMasterData SET fldDescription = @fldDescription WHERE fldItemCode = @fldItemCode "
+            myCmd.Parameters.AddWithValue("@fldItemCode", itemCode)
+            myCmd.Parameters.AddWithValue("@fldDescription", desc.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
 End Class

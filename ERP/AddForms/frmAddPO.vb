@@ -303,11 +303,13 @@ Public Class frmAddPO
 
         Dim fldItemNo As New GridViewDecimalColumn("Item No.")
         fldItemNo.FieldName = "fldItemNo"
+        fldItemNo.ReadOnly = True
         fldItemNo.Width = 100
         gvData.Columns.Add(fldItemNo)
 
         Dim fldCustomerPartNo As New GridViewTextBoxColumn("Customer Part No.")
         fldCustomerPartNo.FieldName = "fldCustomerPartNo"
+        fldCustomerPartNo.ReadOnly = True
         fldCustomerPartNo.Width = 170
         gvData.Columns.Add(fldCustomerPartNo)
 
@@ -333,7 +335,6 @@ Public Class frmAddPO
         fldQty.FieldName = "fldQty"
         fldQty.ReadOnly = True
         fldQty.Width = 100
-        fldQty.ReadOnly = True
         gvData.Columns.Add(fldQty)
 
         Dim fldRemarks As New GridViewTextBoxColumn("Remarks")

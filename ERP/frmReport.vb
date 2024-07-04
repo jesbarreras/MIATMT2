@@ -567,6 +567,11 @@ Public Class FrmReport
 
                     ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
+                Case "PO_MIA"
+
+                    uriReportSource.Uri = "MIA/rptPO_MIA"
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
             End Select
 
             If reportType = "PCB" Then
@@ -581,6 +586,7 @@ Public Class FrmReport
 
 
             End If
+
             If reportType = "Daily Report" Then
                 Dim ModelName As DataTable = Slipknot.dbSelectManual("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
 

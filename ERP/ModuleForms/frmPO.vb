@@ -332,4 +332,18 @@ Public Class FrmPO
 
     End Sub
 
+    Private Sub cbbViewPO_Click(sender As Object, e As EventArgs) Handles cbbViewPO.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            Slipknot.addReportParameter("parPONo", Convert.ToString(gvData.CurrentRow.Cells("fldPONo").Value))
+
+            reportType = "PO_MIA"
+
+            Dim frm As New FrmReport
+            frm.Show()
+
+        End If
+
+    End Sub
 End Class
