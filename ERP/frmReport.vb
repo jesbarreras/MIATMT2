@@ -429,7 +429,7 @@ Public Class FrmReport
                                 ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.Interactive
 
                             ElseIf globalVariables.SRCReportSeparate = "DEFECTS" Then
-                              
+
                                 Slipknot.addReportParameter("parID", GetIDArray)
                                 Slipknot.addReportParameter("parModel", globalVariables.DailyReportModelZwei)
                                 Slipknot.addReportParameter("parDate", globalVariables.DailyReportDateZwei)
@@ -568,6 +568,104 @@ Public Class FrmReport
                     ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
             End Select
+
+            If reportType = "PCB" Then
+
+                Slipknot.addReportParameter("parID", ProdOutputId)
+                Slipknot.addReportParameter("parHourlyType", HourlyStatType)
+                uriReportSource.Uri = "MIA/rptProdNewLinePCB"
+                Me.Text = "PCB PREPERATION REPORT"
+
+                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+                ReportViewer1.RefreshReport()
+
+
+            End If
+            If reportType = "Daily Report" Then
+                Dim ModelName As DataTable = Slipknot.dbSelectManual("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
+
+                If ModelName.Rows.Count >= 1 Then
+                    Slipknot.addReportParameter("parID", globalVariables.DailyRepID)
+                    Slipknot.addReportParameter("parModel", ModelName.Rows(0).Item("fldModelName").ToString)
+                    uriReportSource.Uri = "MIA/rptSRCDailyReport"
+
+                    ReportViewer1.RefreshReport()
+                Else
+                    RadMessageBox.Show("Model does not exist.")
+                End If
+
+            ElseIf reportType = "Down Time" Then
+                Slipknot.addReportParameter("parID", globalVariables.AssyDownTimeID)
+                uriReportSource.Uri = "MIA/PCBSRCDowntimeReport"
+
+
+                ReportViewer1.RefreshReport()
+
+
+
+            ElseIf reportType = "PCB" Then
+
+                Slipknot.addReportParameter("parID", ProdOutputId)
+                Slipknot.addReportParameter("parHourlyType", HourlyStatType)
+                uriReportSource.Uri = "MIA/rptProdNewLinePCB"
+                Me.Text = "PCB PREPERATION REPORT"
+
+                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+                ReportViewer1.RefreshReport()
+
+            ElseIf reportType = "UrethaneOvenCuring" Then
+
+                Slipknot.addReportParameter("parID", ProdOutputId)
+                Slipknot.addReportParameter("parHourlyType", HourlyStatType)
+                uriReportSource.Uri = "MIA/rptProdNewLineUrethaneOvenNew"
+                Me.Text = "URETHANE/OVEN CURING REPORT"
+
+                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+                ReportViewer1.RefreshReport()
+
+            ElseIf reportType = "Urethane Line 3" Then
+
+                Slipknot.addReportParameter("parID", ProdOutputId)
+                Slipknot.addReportParameter("parHourlyType", HourlyStatType)
+                uriReportSource.Uri = "MIA/rptProdNewLineUrethaneLine3"
+                Me.Text = "URETHANE REPORT"
+
+                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+                ReportViewer1.RefreshReport()
+
+            ElseIf reportType = "MiddlePost" Then
+
+                Slipknot.addReportParameter("parID", ProdOutputId)
+                Slipknot.addReportParameter("parHourlyType", HourlyStatType)
+                uriReportSource.Uri = "MIA/rptProdNewLineMiddlePostNewWithLine3"
+                Me.Text = "MIDDLE PROCESS/POST PROCESS REPORT"
+
+                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+                ReportViewer1.RefreshReport()
+
+            ElseIf reportType = "XRAY" Then
+
+                Slipknot.addReportParameter("parID", ProdOutputId)
+                Slipknot.addReportParameter("parHourlyType", HourlyStatType)
+                uriReportSource.Uri = "MIA/rptProdNewLineXRay"
+                Me.Text = "XRAY REPORT"
+
+                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+                ReportViewer1.RefreshReport()
+
+            ElseIf reportType = "MorningReportBSS" Then
+
+                Slipknot.addReportParameter("parDefectIDs", idReports)
+                Slipknot.addReportParameter("parFg", flditemCode)
+                Slipknot.addReportParameter("parDate", formattedDate)
+                Slipknot.addReportParameter("parLine", line)
+                uriReportSource.Uri = "MIA/rptBSSDailyMorningReport2"
+                Me.Text = "BSS MORNING REPORT"
+
+                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+                ReportViewer1.RefreshReport()
+            End If
+
 
             myReportParam.ForEach(Function(p) uriReportSource.Parameters.Add(p))
             ReportViewer1.ReportSource = uriReportSource
