@@ -520,6 +520,10 @@ Public Class frmAddPO
 
                     If KillSwitch.addPOHeader(txtPONo.Text, mcbCustomer.SelectedValue, dtpIssuedDate.Value, txtDestination.Text, dtpETA.Value, txtVendor.Text, txtTradeTerms.Text, txtPaymentTerms.Text, ddCurrency.Text, txtNote.Text, txtCompName1.Text, mcbPIC1.SelectedValue, txtDept1.Text, txtAddress1.Text, txtTelNo1.Text, txtFaxNo1.Text, txtCompName2.Text, mcbPIC2.SelectedValue, txtDept2.Text, txtAddress2.Text, txtTelNo2.Text, txtFaxNo2.Text, ddCurrencyChecking.Text) Then
 
+                        cbbUpload.Enabled = False
+                        cbbDeleteRow.Enabled = False
+                        cbbPaste.Enabled = False
+
                         bwSave.RunWorkerAsync()
 
                     End If
@@ -791,7 +795,7 @@ Public Class frmAddPO
             txtFaxNo2.Text = Convert.ToString(row.Item("fldFaxNo2"))
             ddCurrencyChecking.Text = Convert.ToString(row.Item("fldCheckCurrency"))
 
-            Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ")
+            Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ORDER BY fldItemNo ")
 
             gvData.DataSource = dt
 
@@ -799,4 +803,11 @@ Public Class frmAddPO
 
     End Sub
 
+    Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
+
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ")
+
+        gvData.DataSource = dt
+
+    End Sub
 End Class

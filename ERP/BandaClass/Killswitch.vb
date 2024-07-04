@@ -3505,7 +3505,13 @@ Public Class KillSwitch
             conn.Close()
         Catch ex As Exception
             success = False
-            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            Else
+                errorMessage = ex.Message
+            End If
+
         End Try
 
         Return success
