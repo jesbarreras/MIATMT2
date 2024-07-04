@@ -944,6 +944,12 @@
     <Compile Include="ImportForms\frmImportAdditionalInfo.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ImportForms\frmImportItemPO.Designer.vb">
+      <DependentUpon>frmImportItemPO.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImportForms\frmImportItemPO.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Label Maker\frmAddFGKanbanRecord.designer.vb">
       <DependentUpon>frmAddFGKanbanRecord.vb</DependentUpon>
     </Compile>
@@ -2357,6 +2363,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ImportForms\frmImportAdditionalInfo.resx">
       <DependentUpon>frmImportAdditionalInfo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImportForms\frmImportItemPO.resx">
+      <DependentUpon>frmImportItemPO.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Label Maker\frmAddFGKanbanRecord.resx">
       <DependentUpon>frmAddFGKanbanRecord.vb</DependentUpon>

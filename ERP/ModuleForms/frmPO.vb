@@ -205,7 +205,10 @@ Public Class FrmPO
 
     Private Sub bwLoadData_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadData.DoWork
 
-        myData = Slipknot.dbSelectManual("SELECT * FROM tblPOH")
+        myData = Slipknot.dbSelectManual("SELECT 
+                                          *,
+                                          (SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = tblPOH.fldCustomer) AS customer
+                                          FROM tblPOH")
 
     End Sub
 
@@ -257,6 +260,41 @@ Public Class FrmPO
             frmAddPO.Focus()
         Else
             frmAddPO.Show(Me)
+        End If
+
+    End Sub
+
+    Private Sub cbbDeleteRecord_Click(sender As Object, e As EventArgs) Handles cbbDeleteRecord.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            If RadMessageBox.Show("Are you sure want to delete the selected PO?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+
+                If KillSwitch.deletePO(Convert.ToString(gvData.CurrentRow.Cells("fldPO").Value)) Then
+
+                    If bwLoadData.IsBusy = False Then
+                        bwLoadData.RunWorkerAsync()
+                    End If
+
+                End If
+
+            End If
+
+        End If
+
+    End Sub
+
+    Private Sub cbbEditRecord_Click(sender As Object, e As EventArgs) Handles cbbEditRecord.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            If Slipknot.IsFormOpen(frmAddPO) Then
+                frmAddPO.Focus()
+            Else
+                frmAddPO.txtID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+                frmAddPO.Show(Me)
+            End If
+
         End If
 
     End Sub
