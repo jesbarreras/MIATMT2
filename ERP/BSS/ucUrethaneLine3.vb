@@ -160,7 +160,7 @@
     End Sub
 
     Private Sub btnReport_Click(sender As Object, e As EventArgs) Handles btnReport.Click
-        globalVariables.reportType = "Urethane"
+        globalVariables.reportType = "Urethane Line 3"
         HourlyStatType = "URETHANE"
         Dim frm As New FrmReport
         frm.Show()
