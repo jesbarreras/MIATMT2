@@ -27,8 +27,10 @@ Public Class frmAddPO
 
             cbbUpload.Text = "Edit Header"
             cbbUpload.Enabled = True
+            cbbUpload.Image = My.Resources.sketch
 
             cbbPaste.Text = "Add Items"
+            cbbPaste.Image = My.Resources._001_add
 
             txtPONo.Enabled = False
             mcbCustomer.Enabled = False
@@ -392,6 +394,8 @@ Public Class frmAddPO
             If Slipknot.IsFormOpen(frmImportItemPO) Then
                 frmImportItemPO.Focus()
             Else
+                frmImportItemPO.txtCustomer.Text = mcbCustomer.SelectedValue
+                frmImportItemPO.txtPONo.Text = txtPONo.Text
                 frmImportItemPO.Show(Me)
             End If
 

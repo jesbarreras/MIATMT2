@@ -144,6 +144,8 @@ Public Class frmImportItemPO
 
     Private Sub gvData_RowsChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.RowsChanged
         leCountRec.Text = gvData.ChildRows.Count.ToString
+
+        countGridError()
     End Sub
 
     Private Sub cbbDeleteSelected_Click(sender As Object, e As EventArgs) Handles cbbDeleteSelected.Click
@@ -190,50 +192,32 @@ Public Class frmImportItemPO
     Private lineNo As Integer
     Private lineStat As String
     Private Sub bwSave_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwSave.DoWork
+
         aedType = 1
 
-        Dim itemCode As String
-        Dim cav As Decimal
-        Dim partWeight As Decimal
-        Dim runnerWeight As Decimal
-        Dim loss As Decimal
-        Dim collection As Decimal
-        Dim cycleTime As Decimal
-        Dim effectivityDate As Date
+        Dim fldItemNo As Integer
+        Dim fldCustomerPartNo As String
+        Dim fldUnitPrice1 As Decimal
+        Dim fldUnitPrice2 As Decimal
+        Dim fldStdLot As Decimal
+        Dim fldQty As Decimal
+        Dim fldRemarks As String
 
-        For counter As Integer = 0 To gvData.Rows.Count
+        For counter As Integer = 0 To gvData.Rows.Count - 1
 
-            errorMessage = Nothing
+            fldItemNo = Convert.ToInt32(gvData.Rows(counter).Cells("fldItemNo").Value)
+            fldCustomerPartNo = Convert.ToString(gvData.Rows(counter).Cells("fldCustomerPartNo").Value)
+            fldUnitPrice1 = Convert.ToDecimal(gvData.Rows(counter).Cells("fldUnitPrice1").Value)
+            fldUnitPrice2 = Convert.ToDecimal(gvData.Rows(counter).Cells("fldUnitPrice2").Value)
+            fldStdLot = Convert.ToDecimal(gvData.Rows(counter).Cells("fldStdLot").Value)
+            fldQty = Convert.ToDecimal(gvData.Rows(counter).Cells("fldStdLot").Value)
+            fldRemarks = Convert.ToString(gvData.Rows(counter).Cells("fldRemarks").Value)
 
-            If Convert.ToString(gvData.Rows(counter).Cells("STATUS").Value) <> "NG" Then
-
-                itemCode = Convert.ToString(gvData.Rows(counter).Cells("fldItemCode").Value)
-                cav = Convert.ToDecimal(gvData.Rows(counter).Cells("fldCav").Value)
-                partWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("fldPartWeight").Value)
-                runnerWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("fldRunnerWeight").Value)
-                loss = Convert.ToDecimal(gvData.Rows(counter).Cells("fldLoss").Value)
-                collection = Convert.ToDecimal(gvData.Rows(counter).Cells("fldCollection").Value)
-                cycleTime = Convert.ToDecimal(gvData.Rows(counter).Cells("fldCycleTime").Value)
-                effectivityDate = Convert.ToDateTime(gvData.Rows(counter).Cells("fldEffectivityDate").Value)
-
-                Slipknot.addParameter("parItemCode", itemCode)
-                Slipknot.addParameter("parCav", cav)
-                Slipknot.addParameter("parPartWeight", partWeight)
-                Slipknot.addParameter("parRunnerWeight", runnerWeight)
-                Slipknot.addParameter("parLoss", loss)
-                Slipknot.addParameter("parCollection", collection)
-                Slipknot.addParameter("parCycleTime", cycleTime)
-                Slipknot.addParameter("parEffectivityDate", effectivityDate)
-                Slipknot.addParameter("parAddedBy", currentUser.Item("fldUsername"))
-
-                If Slipknot.dbAED("SP_InsertItemSpecs") Then
-                    lineStat = "OK"
-                Else
-                    lineStat = "NG"
-                End If
-
+            If KillSwitch.addPOItem(txtPONo.Text, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks) Then
+                lineStat = "OK"
             Else
                 lineStat = "NG"
+
             End If
 
             Dim percent As Double = counter / gvData.Rows.Count * 100
@@ -259,8 +243,6 @@ Public Class frmImportItemPO
         RadProgressBarElement1.Text = "Done"
 
     End Sub
-
-
 
     Private Sub cbbStartImport_Click(sender As Object, e As EventArgs) Handles cbbStartImport.Click
         If bwSave.IsBusy = False Then
@@ -289,4 +271,24 @@ Public Class frmImportItemPO
 
         Return validateItemOnPaste
     End Function
+
+    Private Sub countGridError()
+
+        Dim errorCount As Integer = 0
+
+        For Each row As GridViewRowInfo In gvData.Rows
+
+            If row.Cells("Status").Value <> String.Empty Then
+                errorCount = errorCount + 1
+            End If
+
+        Next
+
+        If errorCount < 1 And gvData.Rows.Count > 0 Then
+            cbbStartImport.Enabled = True
+        Else
+            cbbStartImport.Enabled = False
+        End If
+
+    End Sub
 End Class
