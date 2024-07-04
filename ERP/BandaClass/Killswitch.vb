@@ -3517,6 +3517,84 @@ Public Class KillSwitch
         Return success
     End Function
 
+    Shared Function editPOItem(ByVal id As String, ByVal fldUnitPrice1 As Decimal, ByVal fldUnitPrice2 As Decimal, ByVal fldStdLot As Decimal, ByVal fldQty As Decimal, ByVal fldRemarks As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE 
+                                 tblPOD 
+                                 SET
+                                 fldUnitPrice1 = @fldUnitPrice1, 
+                                 fldUnitPrice2 = @fldUnitPrice2, 
+                                 fldStdLot = @fldStdLot,  
+                                 fldQty = @fldQty, 
+                                 fldRemarks = @fldRemarks
+                                 WHERE
+                                 fldId = @fldId"
+
+            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldUnitPrice1", fldUnitPrice1)
+            myCmd.Parameters.AddWithValue("@fldUnitPrice2", fldUnitPrice2)
+            myCmd.Parameters.AddWithValue("@fldStdLot", fldStdLot)
+            myCmd.Parameters.AddWithValue("@fldQty", fldQty)
+            myCmd.Parameters.AddWithValue("@fldRemarks", fldRemarks.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            Else
+                errorMessage = ex.Message
+            End If
+
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deletePOItem(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE
+                                 FROM
+                                 tblPOD                                  
+                                 WHERE
+                                 fldId = @fldId"
+
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            Else
+                errorMessage = ex.Message
+            End If
+
+        End Try
+
+        Return success
+    End Function
+
     Shared Function editCustomer(ByVal id As String, ByVal companyName As String, ByVal location As String, ByVal tradeTerms As String, ByVal paymentTerms As String, ByVal businessType As String) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
@@ -3545,7 +3623,7 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function addContactPerson(ByVal custCode As String, ByVal firstName As String, ByVal middleName As String, ByVal lastName As String, ByVal address As String, ByVal dept As String, ByVal telNo As String, ByVal faxNo As String, ByVal email As String, ByVal designation As String) As Boolean
+    Shared Function addContactPerson(ByVal custCode As String, ByVal firstName As String, ByVal middleName As String, ByVal lastName As String, ByVal address As String, ByVal dept As String, ByVal group As String, ByVal telNo As String, ByVal faxNo As String, ByVal email As String, ByVal designation As String) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -3554,13 +3632,14 @@ Public Class KillSwitch
             conn.Open()
             myCmd.Connection = conn
 
-            myCmd.CommandText = "INSERT tblContactPersons (fldCustCode, fldFirstName, fldMiddleName, fldLastName, fldAddress, fldDepartment, fldTelNo, fldFaxNo, fldEmailAddress, fldDesignation) VALUES (@fldCustCode, @fldFirstName, @fldMiddleName, @fldLastName, @fldAddress, @fldDepartment, @fldTelNo, @fldFaxNo, @fldEmailAddress, @fldDesignation) "
+            myCmd.CommandText = "INSERT tblContactPersons (fldCustCode, fldFirstName, fldMiddleName, fldLastName, fldAddress, fldDepartment, fldGroup, fldTelNo, fldFaxNo, fldEmailAddress, fldDesignation) VALUES (@fldCustCode, @fldFirstName, @fldMiddleName, @fldLastName, @fldAddress, @fldDepartment, @fldGroup, @fldTelNo, @fldFaxNo, @fldEmailAddress, @fldDesignation) "
             myCmd.Parameters.AddWithValue("@fldCustCode", custCode)
             myCmd.Parameters.AddWithValue("@fldFirstName", firstName.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldMiddleName", middleName.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldLastName", lastName.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldAddress", address.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldDepartment", dept.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldGroup", group.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldTelNo", telNo.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldFaxNo", faxNo.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldEmailAddress", email.TrimStart.TrimEnd)

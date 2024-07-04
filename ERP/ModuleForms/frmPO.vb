@@ -270,7 +270,7 @@ Public Class FrmPO
 
             If RadMessageBox.Show("Are you sure want to delete the selected PO?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 
-                If KillSwitch.deletePO(Convert.ToString(gvData.CurrentRow.Cells("fldPO").Value)) Then
+                If KillSwitch.deletePO(Convert.ToString(gvData.CurrentRow.Cells("fldPONo").Value)) Then
 
                     If bwLoadData.IsBusy = False Then
                         bwLoadData.RunWorkerAsync()

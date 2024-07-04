@@ -13,8 +13,6 @@ Public Class FrmEditCustomer
         readyGrid()
     End Sub
 
-
-
     Private Sub loadCustomer()
 
         Dim row As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblCustomer WHERE fldId = '" & txtId.Text & "'")
@@ -64,6 +62,11 @@ Public Class FrmEditCustomer
         fldDepartment.FieldName = "fldDepartment"
         fldDepartment.Width = 150
         gvData.Columns.Add(fldDepartment)
+
+        Dim fldGroup As New GridViewTextBoxColumn("Group")
+        fldGroup.FieldName = "fldGroup"
+        fldGroup.Width = 150
+        gvData.Columns.Add(fldGroup)
 
         Dim fldDesignation As New GridViewTextBoxColumn("Designation")
         fldDesignation.FieldName = "fldDesignation"
@@ -170,7 +173,7 @@ Public Class FrmEditCustomer
             Exit Sub
         End If
 
-        If KillSwitch.addContactPerson(txtCode.Text, txtFirstName.Text, txtMiddleName.Text, txtLastName.Text, txtAddress.Text, txtDept.Text, txtTelNo.Text, txtFaxNo.Text, txtEmail.Text, txtDesignation.Text) Then
+        If KillSwitch.addContactPerson(txtCode.Text, txtFirstName.Text, txtMiddleName.Text, txtLastName.Text, txtAddress.Text, txtDept.Text, txtGroup.Text, txtTelNo.Text, txtFaxNo.Text, txtEmail.Text, txtDesignation.Text) Then
 
             If bwLoadData.IsBusy = False Then
 
@@ -182,6 +185,7 @@ Public Class FrmEditCustomer
             txtMiddleName.Clear()
             txtLastName.Clear()
             txtDept.Clear()
+            txtGroup.Clear()
             txtDesignation.Clear()
             txtAddress.Clear()
             txtTelNo.Clear()

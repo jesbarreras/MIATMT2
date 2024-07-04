@@ -25,7 +25,12 @@ Public Class frmAddPO
 
         If txtID.Text <> String.Empty Then
 
-            cbbUpload.Text = "Edit Header"
+            Dim fldId As New GridViewDecimalColumn("ID")
+            fldId.FieldName = "fldId"
+            fldId.IsVisible = False
+            gvData.Columns.Add(fldId)
+
+            cbbUpload.Text = "Edit"
             cbbUpload.Enabled = True
             cbbUpload.Image = My.Resources.sketch
 
@@ -319,26 +324,32 @@ Public Class frmAddPO
         Dim fldUnitPrice1 As New GridViewDecimalColumn("Unit Price (User to FAS)")
         fldUnitPrice1.FieldName = "fldUnitPrice1"
         fldUnitPrice1.Width = 200
+        fldUnitPrice1.ReadOnly = True
         gvData.Columns.Add(fldUnitPrice1)
 
         Dim fldUnitPrice2 As New GridViewDecimalColumn("Unit Price (FAS to FEAP)")
         fldUnitPrice2.FieldName = "fldUnitPrice2"
         fldUnitPrice2.Width = 200
+        fldUnitPrice2.ReadOnly = True
         gvData.Columns.Add(fldUnitPrice2)
 
         Dim fldStdLot As New GridViewDecimalColumn("Std Lot")
         fldStdLot.FieldName = "fldStdLot"
         fldStdLot.Width = 110
+        fldStdLot.ReadOnly = True
         gvData.Columns.Add(fldStdLot)
 
         Dim fldQty As New GridViewDecimalColumn("Quantity")
         fldQty.FieldName = "fldQty"
+        fldQty.ReadOnly = True
         fldQty.Width = 100
+        fldQty.ReadOnly = True
         gvData.Columns.Add(fldQty)
 
-        Dim fldRemarks As New GridViewDecimalColumn("Remarks")
+        Dim fldRemarks As New GridViewTextBoxColumn("Remarks")
         fldRemarks.FieldName = "fldRemarks"
         fldRemarks.Width = 200
+        fldRemarks.ReadOnly = True
         gvData.Columns.Add(fldRemarks)
 
         Dim fldWarningColumn As New GridViewTextBoxColumn("Warning")
@@ -347,7 +358,6 @@ Public Class frmAddPO
         fldWarningColumn.ReadOnly = True
         gvData.Columns.Add(fldWarningColumn)
 
-        gvData.ReadOnly = True
         gvData.AllowAddNewRow = False
         gvData.AllowDeleteRow = False
         gvData.EnableFiltering = True
@@ -536,6 +546,26 @@ Public Class frmAddPO
 
             If KillSwitch.editPOHeader(txtID.Text, dtpIssuedDate.Value, txtDestination.Text, dtpETA.Value, txtVendor.Text, txtTradeTerms.Text, txtPaymentTerms.Text, ddCurrency.Text, txtNote.Text, txtCompName1.Text, mcbPIC1.SelectedValue, txtDept1.Text, txtAddress1.Text, txtTelNo1.Text, txtFaxNo1.Text, txtCompName2.Text, mcbPIC2.SelectedValue, txtDept2.Text, txtAddress2.Text, txtTelNo2.Text, txtFaxNo2.Text, ddCurrencyChecking.Text) Then
 
+                Dim id As String
+                Dim unitPrice1 As Decimal
+                Dim unitPrice2 As Decimal
+                Dim stdLot As Decimal
+                Dim qty As Decimal
+                Dim remarks As String
+
+                For Each row As GridViewRowInfo In gvData.Rows
+
+                    id = Convert.ToString(row.Cells("fldId").Value)
+                    unitPrice1 = Convert.ToDecimal(row.Cells("fldUnitPrice1").Value)
+                    unitPrice2 = Convert.ToDecimal(row.Cells("fldUnitPrice2").Value)
+                    stdLot = Convert.ToDecimal(row.Cells("fldStdLot").Value)
+                    qty = Convert.ToDecimal(row.Cells("fldQty").Value)
+                    remarks = Convert.ToString(row.Cells("fldRemarks").Value)
+
+                    KillSwitch.editPOItem(id, unitPrice1, unitPrice2, stdLot, qty, remarks)
+
+                Next
+
                 RadMessageBox.Show("Date updated successfully", "Info", MessageBoxButtons.OK, RadMessageIcon.Info)
 
             End If
@@ -568,15 +598,39 @@ Public Class frmAddPO
 
         If gvData.SelectedRows.Count > 0 Then
 
-            If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-                Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
-                Me.gvData.SelectedRows.CopyTo(rows, 0)
+            If txtID.Text = String.Empty Then
 
-                For i As Integer = 0 To rows.Length - 1
-                    Me.gvData.Rows.Remove(rows(i))
-                Next
+                If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+                    Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
+                    Me.gvData.SelectedRows.CopyTo(rows, 0)
 
-                countGridError()
+                    For i As Integer = 0 To rows.Length - 1
+                        Me.gvData.Rows.Remove(rows(i))
+                    Next
+
+                    countGridError()
+                End If
+
+            Else
+
+                If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+                    Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
+                    Me.gvData.SelectedRows.CopyTo(rows, 0)
+
+                    Dim id As String
+
+                    For i As Integer = 0 To rows.Length - 1
+
+                        id = Convert.ToString(rows(i).Cells("fldId").Value)
+
+                        KillSwitch.deletePOItem(id)
+
+                    Next
+
+                    loadItems()
+
+                End If
+
             End If
 
         End If
@@ -771,6 +825,12 @@ Public Class frmAddPO
             gvData.Columns.Remove("Status")
             gvData.Columns.Remove("fldWarning")
 
+            gvData.Columns("fldUnitPrice1").ReadOnly = False
+            gvData.Columns("fldUnitPrice2").ReadOnly = False
+            gvData.Columns("fldStdLot").ReadOnly = False
+            gvData.Columns("fldQty").ReadOnly = False
+            gvData.Columns("fldRemarks").ReadOnly = False
+
             txtPONo.Text = Convert.ToString(row.Item("fldPONo"))
             mcbCustomer.SelectedValue = Convert.ToString(row.Item("fldCustomer"))
             dtpIssuedDate.Value = Convert.ToDateTime(row.Item("fldIssuedDate"))
@@ -804,6 +864,12 @@ Public Class frmAddPO
     End Sub
 
     Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
+
+        loadItems()
+
+    End Sub
+
+    Private Sub loadItems()
 
         Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ")
 
