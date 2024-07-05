@@ -32,7 +32,7 @@ Partial Class frmAddPO
         Me.RadGroupBox3 = New Telerik.WinControls.UI.RadGroupBox()
         Me.RadLabel24 = New Telerik.WinControls.UI.RadLabel()
         Me.ddCurrencyChecking = New Telerik.WinControls.UI.RadDropDownList()
-        Me.RadLabel23 = New Telerik.WinControls.UI.RadLabel()
+        Me.lblLabel = New Telerik.WinControls.UI.RadLabel()
         Me.RadGroupBox2 = New Telerik.WinControls.UI.RadGroupBox()
         Me.mcbBuyer = New Telerik.WinControls.UI.RadMultiColumnComboBox()
         Me.RadLabel25 = New Telerik.WinControls.UI.RadLabel()
@@ -104,7 +104,7 @@ Partial Class frmAddPO
         Me.RadGroupBox3.SuspendLayout()
         CType(Me.RadLabel24, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ddCurrencyChecking, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel23, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.lblLabel, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadGroupBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadGroupBox2.SuspendLayout()
         CType(Me.mcbBuyer, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -188,7 +188,7 @@ Partial Class frmAddPO
         '
         Me.RadCollapsiblePanel1.PanelContainer.BackColor = System.Drawing.Color.WhiteSmoke
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadGroupBox3)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel23)
+        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblLabel)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadGroupBox2)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtPONo)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadGroupBox1)
@@ -245,15 +245,15 @@ Partial Class frmAddPO
         Me.ddCurrencyChecking.Size = New System.Drawing.Size(241, 24)
         Me.ddCurrencyChecking.TabIndex = 0
         '
-        'RadLabel23
+        'lblLabel
         '
-        Me.RadLabel23.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel23.Font = New System.Drawing.Font("Segoe UI", 16.0!, System.Drawing.FontStyle.Bold)
-        Me.RadLabel23.Location = New System.Drawing.Point(3, 4)
-        Me.RadLabel23.Name = "RadLabel23"
-        Me.RadLabel23.Size = New System.Drawing.Size(94, 33)
-        Me.RadLabel23.TabIndex = 29
-        Me.RadLabel23.Text = "Add PO:"
+        Me.lblLabel.BackColor = System.Drawing.Color.Transparent
+        Me.lblLabel.Font = New System.Drawing.Font("Segoe UI", 16.0!, System.Drawing.FontStyle.Bold)
+        Me.lblLabel.Location = New System.Drawing.Point(3, 4)
+        Me.lblLabel.Name = "lblLabel"
+        Me.lblLabel.Size = New System.Drawing.Size(94, 33)
+        Me.lblLabel.TabIndex = 29
+        Me.lblLabel.Text = "Add PO:"
         '
         'RadGroupBox2
         '
@@ -964,7 +964,7 @@ Partial Class frmAddPO
         Me.RadGroupBox3.PerformLayout()
         CType(Me.RadLabel24, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ddCurrencyChecking, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel23, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.lblLabel, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadGroupBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadGroupBox2.ResumeLayout(False)
         Me.RadGroupBox2.PerformLayout()
@@ -1041,7 +1041,7 @@ Partial Class frmAddPO
     Friend WithEvents RadGroupBox3 As Telerik.WinControls.UI.RadGroupBox
     Friend WithEvents RadLabel24 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents ddCurrencyChecking As Telerik.WinControls.UI.RadDropDownList
-    Friend WithEvents RadLabel23 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents lblLabel As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadGroupBox2 As Telerik.WinControls.UI.RadGroupBox
     Friend WithEvents txtFaxNo2 As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel17 As Telerik.WinControls.UI.RadLabel

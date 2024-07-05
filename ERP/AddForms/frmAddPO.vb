@@ -25,6 +25,8 @@ Public Class frmAddPO
 
         If txtID.Text <> String.Empty Then
 
+            lblLabel.Text = "Edit PO"
+
             Dim fldId As New GridViewDecimalColumn("ID")
             fldId.FieldName = "fldId"
             fldId.IsVisible = False

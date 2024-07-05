@@ -449,6 +449,12 @@
     <Compile Include="AddForms\frmAddItemSpecs.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="AddForms\frmAddPackingList.Designer.vb">
+      <DependentUpon>frmAddPackingList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="AddForms\frmAddPackingList.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="AddForms\frmDRAddDefects.Designer.vb">
       <DependentUpon>frmDRAddDefects.vb</DependentUpon>
     </Compile>
@@ -2132,6 +2138,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="AddForms\frmAddItemSpecs.resx">
       <DependentUpon>frmAddItemSpecs.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddForms\frmAddPackingList.resx">
+      <DependentUpon>frmAddPackingList.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AddForms\frmDRAddDefects.resx">
       <DependentUpon>frmDRAddDefects.vb</DependentUpon>

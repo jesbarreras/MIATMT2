@@ -308,24 +308,28 @@ Public Class FrmCustomerList
         RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
 
-    Private Sub gvData_CellEndEdit(sender As Object, e As GridViewCellEventArgs) Handles gvData.CellEndEdit
+    'Private Sub gvData_CellEndEdit(sender As Object, e As GridViewCellEventArgs) Handles gvData.CellEndEdit
 
-        Dim id As String = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
-        Dim desc As String = Convert.ToString(gvData.CurrentRow.Cells("fldDescription").Value)
-        Dim location As String = Convert.ToString(gvData.CurrentRow.Cells("fldLocation").Value)
-        Dim etdFEAP As String = Convert.ToString(gvData.CurrentRow.Cells("fldETD1").Value)
-        Dim sched As String = Convert.ToString(gvData.CurrentRow.Cells("fldSched").Value)
-        Dim etdManila As Integer = Convert.ToInt32(gvData.CurrentRow.Cells("fldETD2").Value)
-        Dim eta As Integer = Convert.ToInt32(gvData.CurrentRow.Cells("fldETA").Value)
-        Dim destination As String = Convert.ToString(gvData.CurrentRow.Cells("fldDestination").Value)
+    '    Dim id As String = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+    '    Dim desc As String = Convert.ToString(gvData.CurrentRow.Cells("fldDescription").Value)
+    '    Dim location As String = Convert.ToString(gvData.CurrentRow.Cells("fldLocation").Value)
+    '    Dim etdFEAP As String = Convert.ToString(gvData.CurrentRow.Cells("fldETD1").Value)
+    '    Dim sched As String = Convert.ToString(gvData.CurrentRow.Cells("fldSched").Value)
+    '    Dim etdManila As Integer = Convert.ToInt32(gvData.CurrentRow.Cells("fldETD2").Value)
+    '    Dim eta As Integer = Convert.ToInt32(gvData.CurrentRow.Cells("fldETA").Value)
+    '    Dim destination As String = Convert.ToString(gvData.CurrentRow.Cells("fldDestination").Value)
 
-        KillSwitch.updateCustomer(id, desc, location, etdFEAP, sched, etdManila, eta, destination)
+    '    KillSwitch.updateCustomer(id, desc, location, etdFEAP, sched, etdManila, eta, destination)
 
-    End Sub
+    'End Sub
 
     Private Sub gvData_CellFormatting(sender As Object, e As UI.CellFormattingEventArgs) Handles gvData.CellFormatting
 
-        e.CellElement.RowInfo.Cells("totalLeadtime").Value = Convert.ToDecimal(e.CellElement.RowInfo.Cells("fldETD2").Value) + Convert.ToDecimal(e.CellElement.RowInfo.Cells("fldETA").Value)
+        Try
+            e.CellElement.RowInfo.Cells("totalLeadtime").Value = Convert.ToDecimal(e.CellElement.RowInfo.Cells("fldETD2").Value) + Convert.ToDecimal(e.CellElement.RowInfo.Cells("fldETA").Value)
+        Catch ex As Exception
+
+        End Try
 
     End Sub
 
