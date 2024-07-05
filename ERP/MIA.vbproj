@@ -1662,10 +1662,10 @@
     <Compile Include="ModuleForms\frmPackingListD.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\frmPackingListH.Designer.vb">
-      <DependentUpon>frmPackingListH.vb</DependentUpon>
+    <Compile Include="ModuleForms\frmPL.Designer.vb">
+      <DependentUpon>frmPL.vb</DependentUpon>
     </Compile>
-    <Compile Include="ModuleForms\frmPackingListH.vb">
+    <Compile Include="ModuleForms\frmPL.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ModuleForms\frmPriceSource.Designer.vb">
@@ -3143,8 +3143,8 @@
     <EmbeddedResource Include="ModuleForms\frmPackingListD.resx">
       <DependentUpon>frmPackingListD.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\frmPackingListH.resx">
-      <DependentUpon>frmPackingListH.vb</DependentUpon>
+    <EmbeddedResource Include="ModuleForms\frmPL.resx">
+      <DependentUpon>frmPL.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\frmPriceSource.resx">
       <DependentUpon>frmPriceSource.vb</DependentUpon>

@@ -7,7 +7,7 @@ Imports Telerik.WinControls.UI
 Imports Telerik.Windows.Documents.Fixed.Model.Navigation
 Imports Telerik.Windows.Documents.Spreadsheet.FormatProviders.TextBased
 
-Public Class frmPackingListH
+Public Class frmPL
 
     Private myData As DataTable
     Private rowIndex As Integer

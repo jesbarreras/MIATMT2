@@ -44,6 +44,12 @@ Public Class frmAddPO
 
         Else
 
+            Dim vendorContact As DataRow = Slipknot.rowSelectManual("SELECT fldVendorContact FROM tblSettings LIMIT 1")
+
+            If vendorContact IsNot Nothing Then
+                txtVendor.Text = Convert.ToString(vendorContact.Item("fldVendorContact"))
+            End If
+
             CommandBarStripElement1.Items.RemoveAt(0)
             CommandBarStripElement1.Items.RemoveAt(0)
 

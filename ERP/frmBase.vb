@@ -1923,29 +1923,6 @@ Public Class frmBase
 
     End Sub
 
-    Private Sub openPL()
-
-        If Slipknot.IsFormOpen(frmPackingListH) Then
-            frmPackingListH.Focus()
-        Else
-
-            frmPackingListH.MdiParent = Me
-            'FrmPackingList.lePermission.Text = check
-            frmPackingListH.Show()
-
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemMasterData")
-
-            'If check <> "NA" Then
-            '    FrmItemMasterData.MdiParent = Me
-            '    FrmItemMasterData.lePermission.Text = check
-            '    FrmItemMasterData.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-        End If
-
-    End Sub
-
     Private Sub openProductionOutputGroupNewLine()
 
         If Slipknot.IsFormOpen(FrmProdOutputGroupNewLine) Then
@@ -1973,6 +1950,29 @@ Public Class frmBase
             FrmPO.MdiParent = Me
             'FrmPackingList.lePermission.Text = check
             FrmPO.Show()
+
+            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemMasterData")
+
+            'If check <> "NA" Then
+            '    FrmItemMasterData.MdiParent = Me
+            '    FrmItemMasterData.lePermission.Text = check
+            '    FrmItemMasterData.Show()
+            'Else
+            '    Slapshock.NoAccessToMasterMessage()
+            'End If
+        End If
+
+    End Sub
+
+    Private Sub openPL()
+
+        If Slipknot.IsFormOpen(frmPL) Then
+            frmPL.Focus()
+        Else
+
+            frmPL.MdiParent = Me
+            'FrmPackingList.lePermission.Text = check
+            frmPL.Show()
 
             'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemMasterData")
 

@@ -146,29 +146,29 @@ Partial Class frmBase
         Me.CommandBarLabel1 = New Telerik.WinControls.UI.CommandBarLabel()
         Me.bwFormOpener = New System.ComponentModel.BackgroundWorker()
         Me.miFile = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miChangePassword = New Telerik.WinControls.UI.RadMenuItem()
         Me.RadMenuSeparatorItem1 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
-        Me.miLogOut = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miExit = New Telerik.WinControls.UI.RadMenuItem()
         Me.miView = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miCascade = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miTileHorizontal = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miTileVertical = New Telerik.WinControls.UI.RadMenuItem()
         Me.RadMenuItem2 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miViewHelp = New Telerik.WinControls.UI.RadMenuItem()
         Me.RadMenuSeparatorItem2 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
-        Me.miAboutMIA = New Telerik.WinControls.UI.RadMenuItem()
         Me.RadMenu2 = New Telerik.WinControls.UI.RadMenu()
         Me.RadMenuItem1 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miChangePassword2 = New Telerik.WinControls.UI.RadMenuItem()
         Me.RadMenuSeparatorItem3 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
+        Me.RadMenuItem3 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenuItem4 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miChangePassword2 = New Telerik.WinControls.UI.RadMenuItem()
         Me.miLogout2 = New Telerik.WinControls.UI.RadMenuItem()
         Me.miQuit = New Telerik.WinControls.UI.RadMenuItem()
-        Me.RadMenuItem3 = New Telerik.WinControls.UI.RadMenuItem()
         Me.miCascade2 = New Telerik.WinControls.UI.RadMenuItem()
         Me.miTileVertical2 = New Telerik.WinControls.UI.RadMenuItem()
         Me.miTileHorizontal2 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.RadMenuItem4 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miChangePassword = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miLogOut = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miExit = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miCascade = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miTileHorizontal = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miTileVertical = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miViewHelp = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miAboutMIA = New Telerik.WinControls.UI.RadMenuItem()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -200,7 +200,7 @@ Partial Class frmBase
         '
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadPageView1)
         Me.RadCollapsiblePanel1.PanelContainer.Margin = New System.Windows.Forms.Padding(30)
-        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(203, 565)
+        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(201, 563)
         Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(228, 567)
         Me.RadCollapsiblePanel1.TabIndex = 2
         Me.RadCollapsiblePanel1.ThemeName = "Crystal"
@@ -216,7 +216,7 @@ Partial Class frmBase
         Me.RadPageView1.Margin = New System.Windows.Forms.Padding(5)
         Me.RadPageView1.Name = "RadPageView1"
         Me.RadPageView1.SelectedPage = Me.RadPageViewPage1
-        Me.RadPageView1.Size = New System.Drawing.Size(203, 565)
+        Me.RadPageView1.Size = New System.Drawing.Size(201, 563)
         Me.RadPageView1.TabIndex = 1
         Me.RadPageView1.ThemeName = "Breeze"
         CType(Me.RadPageView1.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).StripButtons = Telerik.WinControls.UI.StripViewButtons.None
@@ -225,11 +225,11 @@ Partial Class frmBase
         'RadPageViewPage1
         '
         Me.RadPageViewPage1.Controls.Add(Me.treeModules)
-        Me.RadPageViewPage1.ItemSize = New System.Drawing.SizeF(86.0!, 28.0!)
-        Me.RadPageViewPage1.Location = New System.Drawing.Point(10, 37)
+        Me.RadPageViewPage1.ItemSize = New System.Drawing.SizeF(85.0!, 24.0!)
+        Me.RadPageViewPage1.Location = New System.Drawing.Point(10, 33)
         Me.RadPageViewPage1.Margin = New System.Windows.Forms.Padding(48)
         Me.RadPageViewPage1.Name = "RadPageViewPage1"
-        Me.RadPageViewPage1.Size = New System.Drawing.Size(182, 517)
+        Me.RadPageViewPage1.Size = New System.Drawing.Size(180, 519)
         Me.RadPageViewPage1.Text = "Modules"
         Me.RadPageViewPage1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter
         '
@@ -282,7 +282,7 @@ Partial Class frmBase
         RadTreeNode15.Name = "nodeShiftRequirements"
         RadTreeNode15.Text = "Shift Requirements"
         RadTreeNode16.Name = "nodePO"
-        RadTreeNode16.Text = "Purchase Order (PO)"
+        RadTreeNode16.Text = "Purchase Order"
         RadTreeNode12.Nodes.AddRange(New Telerik.WinControls.UI.RadTreeNode() {RadTreeNode13, RadTreeNode14, RadTreeNode15, RadTreeNode16})
         RadTreeNode12.Text = "Production Control"
         RadTreeNode17.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold)
@@ -386,7 +386,7 @@ Partial Class frmBase
         RadTreeNode43.Text = "Labels"
         Me.treeModules.Nodes.AddRange(New Telerik.WinControls.UI.RadTreeNode() {RadTreeNode1, RadTreeNode5, RadTreeNode9, RadTreeNode12, RadTreeNode17, RadTreeNode24, RadTreeNode36, RadTreeNode39, RadTreeNode43})
         Me.treeModules.RightToLeft = System.Windows.Forms.RightToLeft.No
-        Me.treeModules.Size = New System.Drawing.Size(182, 517)
+        Me.treeModules.Size = New System.Drawing.Size(180, 519)
         Me.treeModules.SpacingBetweenNodes = -1
         Me.treeModules.TabIndex = 0
         Me.treeModules.ThemeName = "VisualStudio2012Dark"
@@ -406,7 +406,7 @@ Partial Class frmBase
         'RadPageViewPage2
         '
         Me.RadPageViewPage2.Controls.Add(Me.tvMasterData)
-        Me.RadPageViewPage2.ItemSize = New System.Drawing.SizeF(103.0!, 28.0!)
+        Me.RadPageViewPage2.ItemSize = New System.Drawing.SizeF(102.0!, 24.0!)
         Me.RadPageViewPage2.Location = New System.Drawing.Point(10, 33)
         Me.RadPageViewPage2.Margin = New System.Windows.Forms.Padding(48)
         Me.RadPageViewPage2.Name = "RadPageViewPage2"
@@ -693,29 +693,11 @@ Partial Class frmBase
         Me.miFile.Name = "miFile"
         Me.miFile.Text = "File"
         '
-        'miChangePassword
-        '
-        Me.miChangePassword.Image = CType(resources.GetObject("miChangePassword.Image"), System.Drawing.Image)
-        Me.miChangePassword.Name = "miChangePassword"
-        Me.miChangePassword.Text = "Change Password"
-        '
         'RadMenuSeparatorItem1
         '
         Me.RadMenuSeparatorItem1.Name = "RadMenuSeparatorItem1"
         Me.RadMenuSeparatorItem1.Text = "RadMenuSeparatorItem1"
         Me.RadMenuSeparatorItem1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'miLogOut
-        '
-        Me.miLogOut.Image = CType(resources.GetObject("miLogOut.Image"), System.Drawing.Image)
-        Me.miLogOut.Name = "miLogOut"
-        Me.miLogOut.Text = "Log Out"
-        '
-        'miExit
-        '
-        Me.miExit.Image = CType(resources.GetObject("miExit.Image"), System.Drawing.Image)
-        Me.miExit.Name = "miExit"
-        Me.miExit.Text = "Exit"
         '
         'miView
         '
@@ -723,47 +705,17 @@ Partial Class frmBase
         Me.miView.Name = "miView"
         Me.miView.Text = "View"
         '
-        'miCascade
-        '
-        Me.miCascade.Image = CType(resources.GetObject("miCascade.Image"), System.Drawing.Image)
-        Me.miCascade.Name = "miCascade"
-        Me.miCascade.Text = "Cascade"
-        '
-        'miTileHorizontal
-        '
-        Me.miTileHorizontal.Image = CType(resources.GetObject("miTileHorizontal.Image"), System.Drawing.Image)
-        Me.miTileHorizontal.Name = "miTileHorizontal"
-        Me.miTileHorizontal.Text = "Tile Horizontal"
-        '
-        'miTileVertical
-        '
-        Me.miTileVertical.Image = CType(resources.GetObject("miTileVertical.Image"), System.Drawing.Image)
-        Me.miTileVertical.Name = "miTileVertical"
-        Me.miTileVertical.Text = "Tile Vertical"
-        '
         'RadMenuItem2
         '
         Me.RadMenuItem2.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miViewHelp, Me.RadMenuSeparatorItem2, Me.miAboutMIA})
         Me.RadMenuItem2.Name = "RadMenuItem2"
         Me.RadMenuItem2.Text = "Help"
         '
-        'miViewHelp
-        '
-        Me.miViewHelp.Image = CType(resources.GetObject("miViewHelp.Image"), System.Drawing.Image)
-        Me.miViewHelp.Name = "miViewHelp"
-        Me.miViewHelp.Text = "View Help"
-        '
         'RadMenuSeparatorItem2
         '
         Me.RadMenuSeparatorItem2.Name = "RadMenuSeparatorItem2"
         Me.RadMenuSeparatorItem2.Text = "RadMenuSeparatorItem2"
         Me.RadMenuSeparatorItem2.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'miAboutMIA
-        '
-        Me.miAboutMIA.Image = CType(resources.GetObject("miAboutMIA.Image"), System.Drawing.Image)
-        Me.miAboutMIA.Name = "miAboutMIA"
-        Me.miAboutMIA.Text = "About MIA"
         '
         'RadMenu2
         '
@@ -781,17 +733,28 @@ Partial Class frmBase
         Me.RadMenuItem1.Name = "RadMenuItem1"
         Me.RadMenuItem1.Text = "File"
         '
-        'miChangePassword2
-        '
-        Me.miChangePassword2.Image = CType(resources.GetObject("miChangePassword2.Image"), System.Drawing.Image)
-        Me.miChangePassword2.Name = "miChangePassword2"
-        Me.miChangePassword2.Text = "Change Password"
-        '
         'RadMenuSeparatorItem3
         '
         Me.RadMenuSeparatorItem3.Name = "RadMenuSeparatorItem3"
         Me.RadMenuSeparatorItem3.Text = "RadMenuSeparatorItem3"
         Me.RadMenuSeparatorItem3.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'RadMenuItem3
+        '
+        Me.RadMenuItem3.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miCascade2, Me.miTileVertical2, Me.miTileHorizontal2})
+        Me.RadMenuItem3.Name = "RadMenuItem3"
+        Me.RadMenuItem3.Text = "View"
+        '
+        'RadMenuItem4
+        '
+        Me.RadMenuItem4.Name = "RadMenuItem4"
+        Me.RadMenuItem4.Text = "Help"
+        '
+        'miChangePassword2
+        '
+        Me.miChangePassword2.Image = CType(resources.GetObject("miChangePassword2.Image"), System.Drawing.Image)
+        Me.miChangePassword2.Name = "miChangePassword2"
+        Me.miChangePassword2.Text = "Change Password"
         '
         'miLogout2
         '
@@ -804,12 +767,6 @@ Partial Class frmBase
         Me.miQuit.Image = CType(resources.GetObject("miQuit.Image"), System.Drawing.Image)
         Me.miQuit.Name = "miQuit"
         Me.miQuit.Text = "Quit"
-        '
-        'RadMenuItem3
-        '
-        Me.RadMenuItem3.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miCascade2, Me.miTileVertical2, Me.miTileHorizontal2})
-        Me.RadMenuItem3.Name = "RadMenuItem3"
-        Me.RadMenuItem3.Text = "View"
         '
         'miCascade2
         '
@@ -829,10 +786,53 @@ Partial Class frmBase
         Me.miTileHorizontal2.Name = "miTileHorizontal2"
         Me.miTileHorizontal2.Text = "Tile Horizontal"
         '
-        'RadMenuItem4
+        'miChangePassword
         '
-        Me.RadMenuItem4.Name = "RadMenuItem4"
-        Me.RadMenuItem4.Text = "Help"
+        Me.miChangePassword.Image = CType(resources.GetObject("miChangePassword.Image"), System.Drawing.Image)
+        Me.miChangePassword.Name = "miChangePassword"
+        Me.miChangePassword.Text = "Change Password"
+        '
+        'miLogOut
+        '
+        Me.miLogOut.Image = CType(resources.GetObject("miLogOut.Image"), System.Drawing.Image)
+        Me.miLogOut.Name = "miLogOut"
+        Me.miLogOut.Text = "Log Out"
+        '
+        'miExit
+        '
+        Me.miExit.Image = CType(resources.GetObject("miExit.Image"), System.Drawing.Image)
+        Me.miExit.Name = "miExit"
+        Me.miExit.Text = "Exit"
+        '
+        'miCascade
+        '
+        Me.miCascade.Image = CType(resources.GetObject("miCascade.Image"), System.Drawing.Image)
+        Me.miCascade.Name = "miCascade"
+        Me.miCascade.Text = "Cascade"
+        '
+        'miTileHorizontal
+        '
+        Me.miTileHorizontal.Image = CType(resources.GetObject("miTileHorizontal.Image"), System.Drawing.Image)
+        Me.miTileHorizontal.Name = "miTileHorizontal"
+        Me.miTileHorizontal.Text = "Tile Horizontal"
+        '
+        'miTileVertical
+        '
+        Me.miTileVertical.Image = CType(resources.GetObject("miTileVertical.Image"), System.Drawing.Image)
+        Me.miTileVertical.Name = "miTileVertical"
+        Me.miTileVertical.Text = "Tile Vertical"
+        '
+        'miViewHelp
+        '
+        Me.miViewHelp.Image = CType(resources.GetObject("miViewHelp.Image"), System.Drawing.Image)
+        Me.miViewHelp.Name = "miViewHelp"
+        Me.miViewHelp.Text = "View Help"
+        '
+        'miAboutMIA
+        '
+        Me.miAboutMIA.Image = CType(resources.GetObject("miAboutMIA.Image"), System.Drawing.Image)
+        Me.miAboutMIA.Name = "miAboutMIA"
+        Me.miAboutMIA.Text = "About MIA"
         '
         'frmBase
         '
