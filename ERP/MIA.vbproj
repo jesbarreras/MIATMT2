@@ -1686,10 +1686,10 @@
     <Compile Include="ModuleForms\frmShipmentCalendar.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ModuleForms\Invoice\frmAddPL.Designer.vb">
-      <DependentUpon>frmAddPL.vb</DependentUpon>
+    <Compile Include="ModuleForms\Invoice\frmAddPLtoInv.Designer.vb">
+      <DependentUpon>frmAddPLtoInv.vb</DependentUpon>
     </Compile>
-    <Compile Include="ModuleForms\Invoice\frmAddPL.vb">
+    <Compile Include="ModuleForms\Invoice\frmAddPLtoInv.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ModuleForms\Invoice\frmCreateInvoice.designer.vb">
@@ -3155,8 +3155,8 @@
     <EmbeddedResource Include="ModuleForms\frmShipmentCalendar.resx">
       <DependentUpon>frmShipmentCalendar.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ModuleForms\Invoice\frmAddPL.resx">
-      <DependentUpon>frmAddPL.vb</DependentUpon>
+    <EmbeddedResource Include="ModuleForms\Invoice\frmAddPLtoInv.resx">
+      <DependentUpon>frmAddPLtoInv.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ModuleForms\Invoice\frmCreateInvoice.resx">
       <DependentUpon>frmCreateInvoice.vb</DependentUpon>

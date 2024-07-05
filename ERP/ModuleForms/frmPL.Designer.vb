@@ -236,7 +236,6 @@ Partial Class frmPL
         '
         'drpShippedVia
         '
-        Me.drpShippedVia.DropDownAnimationEnabled = True
         Me.drpShippedVia.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem1.Text = "SEA"
         RadListDataItem2.Text = "AIR"
@@ -267,7 +266,7 @@ Partial Class frmPL
         Me.dtETD.Size = New System.Drawing.Size(122, 24)
         Me.dtETD.TabIndex = 6
         Me.dtETD.TabStop = False
-        Me.dtETD.Text = "May 3, 2023"
+        Me.dtETD.Text = "Wednesday, May 3, 2023"
         Me.dtETD.Value = New Date(2023, 5, 3, 13, 44, 33, 961)
         '
         'txtInvoiceNo
@@ -285,7 +284,7 @@ Partial Class frmPL
         Me.dtDate.Size = New System.Drawing.Size(122, 24)
         Me.dtDate.TabIndex = 4
         Me.dtDate.TabStop = False
-        Me.dtDate.Text = "May 3, 2023"
+        Me.dtDate.Text = "Wednesday, May 3, 2023"
         Me.dtDate.Value = New Date(2023, 5, 3, 13, 44, 33, 961)
         '
         'txtContainerNo
@@ -401,13 +400,13 @@ Partial Class frmPL
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 213)
+        Me.gvData.Location = New System.Drawing.Point(0, 188)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(948, 297)
+        Me.gvData.Size = New System.Drawing.Size(948, 322)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
@@ -416,7 +415,7 @@ Partial Class frmPL
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 134)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(948, 79)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(948, 54)
         Me.RadCommandBar1.TabIndex = 3
         '
         'CommandBarRowElement1
@@ -553,7 +552,7 @@ Partial Class frmPL
         '
         Me.bwLoadData.WorkerReportsProgress = True
         '
-        'frmPackingListH
+        'frmPL
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
@@ -562,7 +561,7 @@ Partial Class frmPL
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.RadStatusStrip1)
         Me.Controls.Add(Me.RadPanel1)
-        Me.Name = "frmPackingListH"
+        Me.Name = "frmPL"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Packing List Header"
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()

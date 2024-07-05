@@ -217,7 +217,6 @@ Public Class frmImportItemPO
                 lineStat = "OK"
             Else
                 lineStat = "NG"
-
             End If
 
             Dim percent As Double = counter / gvData.Rows.Count * 100
@@ -258,7 +257,7 @@ Public Class frmImportItemPO
 
         Dim row As DataRow = Nothing
 
-        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = '" & customerPartNo & "' AND fldCustomerCode = '" & txtCustomer.Text & "' ")
+        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' AND fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & txtCustomer.Text & "' ")
 
         If row Is Nothing Then
 

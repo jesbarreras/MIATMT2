@@ -449,7 +449,7 @@ Public Class frmAddPO
 
         Dim row As DataRow = Nothing
 
-        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = '" & customerPartNo & "' AND fldCustomerCode = '" & mcbCustomer.SelectedValue & "' ")
+        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' OR fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & mcbCustomer.SelectedValue & "' ")
 
         If row Is Nothing Then
 
@@ -470,7 +470,7 @@ Public Class frmAddPO
 
         Dim row As DataRow = Nothing
 
-        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = '" & customerPartNo & "' AND fldCustomerCode = '" & mcbCustomer.SelectedValue & "' ")
+        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' OR fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & mcbCustomer.SelectedValue & "' ")
 
         If row Is Nothing Then
 

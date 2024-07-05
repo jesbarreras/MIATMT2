@@ -10,7 +10,7 @@ Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.SyntaxEditor.UI
 Imports Telerik.WinControls.UI
-Public Class FrmAddPL
+Public Class frmAddPLtoInv
 
     Private tempTable As New DataTable
     Private idForDelete As Integer
