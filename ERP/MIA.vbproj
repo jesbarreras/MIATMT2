@@ -938,6 +938,12 @@
     <Compile Include="frmContactSignature.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmCSVPathSettings.designer.vb">
+      <DependentUpon>frmCSVPathSettings.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCSVPathSettings.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReportGen.Designer.vb">
       <DependentUpon>frmReportGen.vb</DependentUpon>
     </Compile>
@@ -2372,6 +2378,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmContactSignature.resx">
       <DependentUpon>frmContactSignature.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCSVPathSettings.resx">
+      <DependentUpon>frmCSVPathSettings.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReportGen.resx">
       <DependentUpon>frmReportGen.vb</DependentUpon>

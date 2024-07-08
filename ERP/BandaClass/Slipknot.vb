@@ -286,6 +286,39 @@ Public Class Slipknot
         Return rowSelectManual
     End Function
 
+    Shared Function rowSelectManual_LCS(ByVal SQLcommand As String) As DataRow
+
+        rowSelectManual_LCS = Nothing
+
+        Dim myData As New DataTable
+        Dim myCmd As New MySqlCommand
+        Dim myAdapter As New MySql.Data.MySqlClient.MySqlDataAdapter
+
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnStringLCS)
+
+        Try
+            conn.Open()
+            myCmd.CommandText = SQLcommand
+            myCmd.Connection = conn
+
+            myAdapter.SelectCommand = myCmd
+            myCmd.CommandTimeout = 0
+            myAdapter.Fill(myData)
+            If myData.Rows.Count > 0 Then
+                rowSelectManual_LCS = myData.Rows(0)
+            Else
+                rowSelectManual_LCS = Nothing
+            End If
+        Catch ex As Exception
+            RadMessageBox.Show(ex.Message, "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+        End Try
+
+        conn.Close()
+        conn = Nothing
+
+        Return rowSelectManual_LCS
+    End Function
+
     Shared Function dbSelectManualMH(ByVal mySQLcommand As String) As DataTable
         Dim myData As New DataTable
         Dim myCmd As New MySqlCommand

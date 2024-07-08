@@ -389,6 +389,42 @@ Namespace My
                 Me("setSRCLine") = value
             End Set
         End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property setCSVSourcePath() As String
+            Get
+                Return CType(Me("setCSVSourcePath"),String)
+            End Get
+            Set
+                Me("setCSVSourcePath") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property setOldCSVPath() As String
+            Get
+                Return CType(Me("setOldCSVPath"),String)
+            End Get
+            Set
+                Me("setOldCSVPath") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("48")>  _
+        Public Property setMaxBoxPerPallet() As String
+            Get
+                Return CType(Me("setMaxBoxPerPallet"),String)
+            End Get
+            Set
+                Me("setMaxBoxPerPallet") = value
+            End Set
+        End Property
     End Class
 End Namespace
 

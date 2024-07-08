@@ -1,25 +1,17 @@
 ﻿Imports System.ComponentModel
+Imports System.IO
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.UI
 Public Class frmAddPackingList
 
+    Private LotNo As String = Nothing
+    Private Note As String = Nothing
+    Private UOM As String = Nothing
+    Private fileToCopy As String
     Private Sub FrmEditPO_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
-
-        'dtpIssuedDate.Format = DateTimePickerFormat.Custom
-        'dtpIssuedDate.CustomFormat = "MMM dd, yyyy"
-        'dtpIssuedDate.Value = Today
-
-        dtpDate.Format = DateTimePickerFormat.Custom
-        dtpDate.CustomFormat = "MMM dd, yyyy"
-        dtpDate.Value = Today
-
-        loadCustomer()
-        'loadBuyer()
-        loadCurrency()
-        loadCheckingCurrency()
 
         readyGrid()
 
@@ -34,94 +26,16 @@ Public Class frmAddPackingList
             cbbUpload.Enabled = True
             cbbUpload.Image = My.Resources.sketch
 
-            cbbPaste.Text = "Add Items"
-            cbbPaste.Image = My.Resources._001_add
-
-            txtPLName.Enabled = False
-            mcbCustomer.Enabled = False
+            cbbLoad.Text = "Add Items"
+            cbbLoad.Image = My.Resources._001_add
 
             loadData()
-
-        Else
-
-            Dim vendorContact As DataRow = Slipknot.rowSelectManual("SELECT fldVendorContact FROM tblSettings LIMIT 1")
-
-            If vendorContact IsNot Nothing Then
-                txtVendor.Text = Convert.ToString(vendorContact.Item("fldVendorContact"))
-            End If
-
-            CommandBarStripElement1.Items.RemoveAt(0)
-            CommandBarStripElement1.Items.RemoveAt(0)
 
         End If
 
     End Sub
 
-    Private Sub loadCustomer()
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCustomer ORDER BY fldCustomerName")
-
-        Dim fldCustomerCode As New GridViewTextBoxColumn("Code")
-        fldCustomerCode.IsVisible = False
-        fldCustomerCode.FieldName = "fldCustomerCode"
-        fldCustomerCode.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldCustomerCode)
-
-        Dim fldCustomerName As New GridViewTextBoxColumn("Customer")
-        fldCustomerName.FieldName = "fldCustomerName"
-        fldCustomerName.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldCustomerName)
-
-        Dim fldDescription As New GridViewTextBoxColumn("Description")
-        fldDescription.IsVisible = False
-        fldDescription.FieldName = "fldDescription"
-        fldDescription.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldDescription)
-
-        Dim fldDestination As New GridViewTextBoxColumn("Destination")
-        fldDestination.IsVisible = False
-        fldDestination.FieldName = "fldDestination"
-        fldDestination.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldDestination)
-
-        Dim fldLocation As New GridViewTextBoxColumn("Location")
-        fldLocation.IsVisible = False
-        fldLocation.FieldName = "fldLocation"
-        fldLocation.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldLocation)
-
-        Dim fldTradeTerms As New GridViewTextBoxColumn("Trade Terms")
-        fldTradeTerms.IsVisible = False
-        fldTradeTerms.FieldName = "fldTradeTerms"
-        fldTradeTerms.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldTradeTerms)
-
-        Dim fldPaymentTerms As New GridViewTextBoxColumn("Payment Terms")
-        fldPaymentTerms.IsVisible = False
-        fldPaymentTerms.FieldName = "fldPaymentTerms"
-        fldPaymentTerms.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldPaymentTerms)
-
-        Dim fldBusinessType As New GridViewTextBoxColumn("Business Type")
-        fldBusinessType.IsVisible = False
-        fldBusinessType.FieldName = "fldBusinessType"
-        fldBusinessType.Width = 100
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldBusinessType)
-
-        mcbCustomer.DataSource = dt
-        mcbCustomer.DisplayMember = "fldCustomerName"
-        mcbCustomer.ValueMember = "fldCustomerCode"
-        mcbCustomer.MultiColumnComboBoxElement.DropDownWidth = 300
-
-        mcbCustomer.AutoFilter = True
-        mcbCustomer.AutoCompleteMode = AutoCompleteMode.SuggestAppend
-
-        Dim filterName As New FilterDescriptor()
-        filterName.PropertyName = "fldCustomerName"
-        filterName.Operator = FilterOperator.Contains
-        mcbCustomer.EditorControl.MasterTemplate.FilterDescriptors.Add(filterName)
-
-    End Sub
 
     'Private Sub loadPIC1()
 
@@ -307,46 +221,145 @@ Public Class frmAddPackingList
         fldStatColumn.PinPosition = PinnedColumnPosition.Left
         gvData.Columns.Add(fldStatColumn)
 
-        Dim fldItemNo As New GridViewDecimalColumn("Item No.")
-        fldItemNo.FieldName = "fldItemNo"
-        fldItemNo.ReadOnly = True
-        fldItemNo.Width = 100
-        gvData.Columns.Add(fldItemNo)
+        Dim PONumber As New GridViewTextBoxColumn("PO Number")
+        PONumber.FieldName = "PONumber"
+        PONumber.Width = 120
+        PONumber.ReadOnly = True
+        gvData.Columns.Add(PONumber)
 
-        Dim fldCustomerPartNo As New GridViewTextBoxColumn("Customer Part No.")
-        fldCustomerPartNo.FieldName = "fldCustomerPartNo"
-        fldCustomerPartNo.ReadOnly = True
-        fldCustomerPartNo.Width = 170
-        gvData.Columns.Add(fldCustomerPartNo)
+        Dim category As New GridViewComboBoxColumn("Activity")
+        category.FieldName = "activity"
+        category.Width = 100
+        category.DataSource = New [String]() {"RM", "WP", "NCV", "For Repair", "For Return", "Replacement", "Others"}
+        gvData.Columns.Add(category)
 
-        Dim fldUnitPrice1 As New GridViewDecimalColumn("Unit Price (User to FAS)")
-        fldUnitPrice1.FieldName = "fldUnitPrice1"
-        fldUnitPrice1.Width = 200
-        fldUnitPrice1.ReadOnly = True
-        gvData.Columns.Add(fldUnitPrice1)
+        Dim customer As New GridViewTextBoxColumn("Customer")
+        customer.FieldName = "customer"
+        customer.Width = 100
+        customer.IsVisible = False
+        customer.ReadOnly = True
+        gvData.Columns.Add(customer)
 
-        Dim fldUnitPrice2 As New GridViewDecimalColumn("Unit Price (FAS to FEAP)")
-        fldUnitPrice2.FieldName = "fldUnitPrice2"
-        fldUnitPrice2.Width = 200
-        fldUnitPrice2.ReadOnly = True
-        gvData.Columns.Add(fldUnitPrice2)
+        Dim partNo As New GridViewTextBoxColumn("Customer Part No.")
+        partNo.FieldName = "partNo"
+        partNo.Width = 140
+        partNo.ReadOnly = True
+        gvData.Columns.Add(partNo)
 
-        Dim fldStdLot As New GridViewDecimalColumn("Std Lot")
-        fldStdLot.FieldName = "fldStdLot"
-        fldStdLot.Width = 110
-        fldStdLot.ReadOnly = True
-        gvData.Columns.Add(fldStdLot)
+        Dim partName As New GridViewTextBoxColumn("Part Name")
+        partName.FieldName = "partName"
+        partName.Width = 200
+        partName.ReadOnly = True
+        gvData.Columns.Add(partName)
 
-        Dim fldQty As New GridViewDecimalColumn("Quantity")
-        fldQty.FieldName = "fldQty"
-        fldQty.ReadOnly = True
-        fldQty.Width = 100
-        gvData.Columns.Add(fldQty)
+        Dim note As New GridViewTextBoxColumn("Note")
+        note.FieldName = "note"
+        note.Width = 80
+        note.ReadOnly = True
+        gvData.Columns.Add(note)
+
+        Dim lotNo As New GridViewTextBoxColumn("Lot No.")
+        lotNo.FieldName = "lotNo"
+        lotNo.Width = 120
+        lotNo.ReadOnly = True
+        gvData.Columns.Add(lotNo)
+
+        Dim recordID As New GridViewTextBoxColumn("Record ID")
+        recordID.FieldName = "recordId"
+        recordID.Width = 160
+        recordID.ReadOnly = True
+        gvData.Columns.Add(recordID)
+
+        Dim quantity As New GridViewDecimalColumn("Quantity")
+        quantity.FieldName = "quantity"
+        quantity.Width = 80
+        quantity.ReadOnly = True
+        quantity.TextAlignment = ContentAlignment.MiddleCenter
+        gvData.Columns.Add(quantity)
+
+        Dim fldCSVFileName As New GridViewTextBoxColumn("CSV File Name")
+        fldCSVFileName.FieldName = "CSVFileName"
+        fldCSVFileName.Width = 160
+        fldCSVFileName.ReadOnly = True
+        gvData.Columns.Add(fldCSVFileName)
+
+        Dim dateUploaded As New GridViewDateTimeColumn("Date Uploaded")
+        dateUploaded.FieldName = "dateUploaded"
+        dateUploaded.Width = 140
+        dateUploaded.ReadOnly = True
+        dateUploaded.Format = DateTimePickerFormat.Custom
+        dateUploaded.CustomFormat = "MM/dd/yyyy HH:mm:ss"
+        gvData.Columns.Add(dateUploaded)
+        gvData.Columns("dateUploaded").FormatString = "{0:MM/dd/yyyy HH:mm:ss}"
+
+        Dim fldUOM As New GridViewTextBoxColumn("UOM")
+        fldUOM.FieldName = "uom"
+        fldUOM.Width = 70
+        fldUOM.ReadOnly = True
+        gvData.Columns.Add(fldUOM)
+
+        Dim fldBoxType As New GridViewTextBoxColumn("Box Type")
+        fldBoxType.FieldName = "boxType"
+        fldBoxType.Width = 70
+        fldBoxType.IsVisible = False
+        fldBoxType.ReadOnly = True
+        gvData.Columns.Add(fldBoxType)
+
+        Dim fldNetWeight As New GridViewDecimalColumn("Net Weight")
+        fldNetWeight.FieldName = "netWeight"
+        fldNetWeight.Width = 90
+        fldNetWeight.ReadOnly = True
+        gvData.Columns.Add(fldNetWeight)
+
+        Dim fldGrossWeight As New GridViewDecimalColumn("Gross Weight")
+        fldGrossWeight.FieldName = "grossWeight"
+        fldGrossWeight.Width = 100
+        fldGrossWeight.ReadOnly = True
+        gvData.Columns.Add(fldGrossWeight)
+
+        Dim fldM3 As New GridViewDecimalColumn("M3")
+        fldM3.FieldName = "M3"
+        fldM3.Width = 70
+        fldM3.ReadOnly = True
+        gvData.Columns.Add(fldM3)
+
+        Dim fldL As New GridViewDecimalColumn("L")
+        fldL.FieldName = "L"
+        fldL.Width = 70
+        fldL.ReadOnly = True
+        gvData.Columns.Add(fldL)
+
+        Dim fldW As New GridViewDecimalColumn("W")
+        fldW.FieldName = "W"
+        fldW.Width = 70
+        fldW.ReadOnly = True
+        gvData.Columns.Add(fldW)
+
+        Dim fldH As New GridViewDecimalColumn("H")
+        fldH.FieldName = "H"
+        fldH.Width = 70
+        fldH.ReadOnly = True
+        gvData.Columns.Add(fldH)
+
+        Dim fldNoOfInitialDelivery As New GridViewComboBoxColumn("No. of Initial Delivery")
+        fldNoOfInitialDelivery.FieldName = "noOfInitialDelivery"
+        fldNoOfInitialDelivery.Width = 180
+        fldNoOfInitialDelivery.DataSource = New String() {"INITIAL", "2ND", "3RD"}
+        gvData.Columns.Add(fldNoOfInitialDelivery)
+
+        Dim fldECINo As New GridViewTextBoxColumn("ECI No.")
+        fldECINo.FieldName = "eciNo"
+        fldECINo.Width = 80
+        gvData.Columns.Add(fldECINo)
+
+        Dim fldECIDescription As New GridViewTextBoxColumn("ECI Description")
+        fldECIDescription.FieldName = "eciDescription"
+        fldECIDescription.Width = 180
+        gvData.Columns.Add(fldECIDescription)
 
         Dim fldRemarks As New GridViewTextBoxColumn("Remarks")
-        fldRemarks.FieldName = "fldRemarks"
-        fldRemarks.Width = 200
-        fldRemarks.ReadOnly = True
+        fldRemarks.FieldName = "remarks"
+        fldRemarks.Width = 180
         gvData.Columns.Add(fldRemarks)
 
         Dim fldWarningColumn As New GridViewTextBoxColumn("Warning")
@@ -355,6 +368,7 @@ Public Class frmAddPackingList
         fldWarningColumn.ReadOnly = True
         gvData.Columns.Add(fldWarningColumn)
 
+        gvData.ReadOnly = True
         gvData.AllowAddNewRow = False
         gvData.AllowDeleteRow = False
         gvData.EnableFiltering = True
@@ -366,49 +380,253 @@ Public Class frmAddPackingList
 
     End Sub
 
-    Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbPaste.Click
+    Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbLoad.Click
 
-        If txtID.Text = String.Empty Then
 
-            Try
+        If checkPathIfExists(My.Settings.setCSVSourcePath) = False Then
+            RadMessageBox.Show("Source CSV path doesn't exists", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
-                gvData.DataSource = Nothing
+            Exit Sub
+        End If
 
-                Dim table As DataTable = Slipknot.getClipboard
+        If checkPathIfExists(My.Settings.setOldCSVPath) = False Then
+            RadMessageBox.Show("Where to copy path doesn't exists", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
-                Dim joinResult As IEnumerable = (From T0 In table.AsEnumerable()
-                                                 Select New With
-                                                 {
-                                                   .fldItemNo = T0.Item(0),
-                                                   .fldCustomerPartNo = T0.Item(1),
-                                                   .fldUnitPrice1 = T0.Item(2),
-                                                   .fldUnitPrice2 = T0.Item(3),
-                                                   .fldStdLot = T0.Item(4),
-                                                   .fldQty = T0.Item(5),
-                                                   .fldRemarks = T0.Item(6),
-                                                   .fldWarning = validateItemOnPaste(.fldCustomerPartNo),
-                                                   .Status = If(.fldWarning = String.Empty, String.Empty, "NG")
-                                                 }).ToList
+            Exit Sub
+        End If
 
-                gvData.DataSource = joinResult
+        If panelPath.Visible = False Then
 
-            Catch ex As Exception
-                RadMessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
-            End Try
+            If countCSVFiles(My.Settings.setCSVSourcePath) > 1 Then
+                panelPath.Visible = True
+
+                RadMessageBox.Show("There are more than 1 CSV files in source directory, please browse the specific file that you want to upload", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                Exit Sub
+            ElseIf countCSVFiles(My.Settings.setCSVSourcePath) = 0 Then
+                RadMessageBox.Show("There is no CSV file in source directory, please make sure the data is transferred from handy to PC in source computer", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                Exit Sub
+            End If
+
+            If loadCSVFile(My.Settings.setCSVSourcePath & "\" & getCSVFileName(My.Settings.setCSVSourcePath)) Then
+                fileToCopy = My.Settings.setCSVSourcePath & "\" & getCSVFileName(My.Settings.setCSVSourcePath)
+            End If
 
         Else
 
-            If Slipknot.IsFormOpen(frmImportItemPO) Then
-                frmImportItemPO.Focus()
-            Else
-                frmImportItemPO.txtCustomer.Text = mcbCustomer.SelectedValue
-                frmImportItemPO.txtPONo.Text = txtPLName.Text
-                frmImportItemPO.Show(Me)
+            If loadCSVFile(bePath.Value) Then
+                fileToCopy = bePath.Value
             End If
 
         End If
 
+
+        'Try
+
+        '    If OpenFileDialog1.ShowDialog() = System.Windows.Forms.DialogResult.OK Then
+
+        '        txtPath.Text = OpenFileDialog1.FileName
+
+
+
+
+
+
+        '    End If
+        'Catch ex As Exception
+        '    RadMessageBox.Show(ex.Message)
+        'End Try
+
+        'If txtID.Text = String.Empty Then
+
+        '    Try
+
+        '        gvData.DataSource = Nothing
+
+        '        Dim table As DataTable = Slipknot.getClipboard
+
+        '        Dim joinResult As IEnumerable = (From T0 In table.AsEnumerable()
+        '                                         Select New With
+        '                                         {
+        '                                           .fldItemNo = T0.Item(0),
+        '                                           .fldCustomerPartNo = T0.Item(1),
+        '                                           .fldUnitPrice1 = T0.Item(2),
+        '                                           .fldUnitPrice2 = T0.Item(3),
+        '                                           .fldStdLot = T0.Item(4),
+        '                                           .fldQty = T0.Item(5),
+        '                                           .fldRemarks = T0.Item(6),
+        '                                           .fldWarning = validateItemOnPaste(.fldCustomerPartNo),
+        '                                           .Status = If(.fldWarning = String.Empty, String.Empty, "NG")
+        '                                         }).ToList
+
+        '        gvData.DataSource = joinResult
+
+        '    Catch ex As Exception
+        '        RadMessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        '    End Try
+
+        'Else
+
+        '    If Slipknot.IsFormOpen(frmImportItemPO) Then
+        '        frmImportItemPO.Focus()
+        '    Else
+        '        frmImportItemPO.txtCustomer.Text = mcbCustomer.SelectedValue
+        '        frmImportItemPO.txtPONo.Text = txtPLName.Text
+        '        frmImportItemPO.Show(Me)
+        '    End If
+
+        'End If
+
     End Sub
+
+    Function countCSVFiles(ByVal path As String) As Integer
+
+        Dim fileCount As Integer = IO.Directory.GetFiles(path, "*SHNSYK*.CSV").Length
+
+        Return fileCount
+    End Function
+
+    Function getCSVFileName(ByVal path As String) As String
+
+        Dim fileName As String = String.Empty
+
+        Dim Folder As New IO.DirectoryInfo(path)
+
+        For Each File As IO.FileInfo In Folder.GetFiles("*.CSV", IO.SearchOption.AllDirectories)
+            fileName = File.Name
+        Next
+
+        Return fileName
+    End Function
+
+    Function loadCSVFile(ByVal filePath As String) As Boolean
+
+        Try
+
+            Dim fileInfo As New FileInfo(filePath)
+            Dim fileName As String = fileInfo.Name
+
+            Dim items = (From line In IO.File.ReadAllLines(filePath)
+                         Select Array.ConvertAll(line.Split(","c), Function(v) _
+                         v.ToString.TrimStart(""" ".ToCharArray).TrimEnd(""" ".ToCharArray))).ToArray
+
+            Dim Your_DT As New DataTable
+            For x As Integer = 0 To items(0).GetUpperBound(0)
+                Your_DT.Columns.Add()
+            Next
+
+            For Each a In items
+                Dim dr As DataRow = Your_DT.NewRow
+                dr.ItemArray = a
+                Your_DT.Rows.Add(dr)
+            Next
+
+            'Dim result = (From T0 In Your_DT.AsEnumerable()
+            '              Select New With
+            '                  {
+            '                  .customer = T0("Column1"),
+            '                  .partNo = T0("Column2"),
+            '                  .recordId = T0("Column3"),
+            '                  .quantity = T0("Column5"),
+            '                  .dateUploaded = T0("Column6"),
+            '                  .partName = GetPartName(.recordId),
+            '                  .lotNo = LotNo,
+            '                  .note = Note,
+            '                  .activity = GetActivity(.partNo),
+            '                  .uom = UOM,
+            '                  .CSVFileName = fileName,
+            '                  .boxType = ddBoxType.Text,
+            '                  .netWeight = computeNetWeight(.boxType),
+            '                  .grossWeight = computeGrossWeight(.boxType),
+            '                  .warning = makeCustomerWarning(.customer),
+            '                  .status = setStatus(.warning)
+            '}).ToList
+
+            Dim result = (From T0 In Your_DT.AsEnumerable()
+                          Select New With
+                              {
+                              .customer = T0("Column1"),
+                              .partNo = T0("Column2"),
+                              .recordId = T0("Column3"),
+                              .quantity = T0("Column5"),
+                              .dateUploaded = T0("Column6"),
+                              .partName = GetPartName(.recordId),
+                              .lotNo = LotNo,
+                              .note = Note,
+                              .activity = GetActivity(.partNo),
+                              .uom = UOM,
+                              .CSVFileName = fileName
+            }).ToList
+
+            Dim dt As DataTable = Slipknot.convertToDatatable(result)
+
+            'If dt.Rows.Count > My.Settings.setMaxBoxPerPallet Then
+            '    RadMessageBox.Show("CSV file contains records that is more than the maximum boxes per pallet threshold which is " & My.Settings.setMaxBoxPerPallet & " ", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+
+            '    Return False
+            '    Exit Function
+            'End If
+
+            gvData.DataSource = result
+
+        Catch ex As Exception
+
+            RadMessageBox.Show(ex.Message, "ERROR", MessageBoxButtons.OK, RadMessageIcon.Error)
+
+            Return False
+            Exit Function
+        End Try
+
+        Return True
+    End Function
+
+    Function checkPathIfExists(ByVal path As String) As Boolean
+
+        Dim result As Boolean = True
+
+        If (Not System.IO.Directory.Exists(path)) Then
+            result = False
+        End If
+
+        Return result
+    End Function
+
+    Private Function GetPartName(ByVal id As String) As String
+
+        GetPartName = Nothing
+        LotNo = Nothing
+        Note = Nothing
+
+        id = Convert.ToInt32(id.Replace("XAA3", ""))
+
+        Dim row As DataRow = Slipknot.rowSelectManual_LCS("SELECT fldPartname, fldNote, fldLotNo FROM tblLotContainerFSIB WHERE fldId = '" & id & "' LIMIT 1")
+
+        If row IsNot Nothing Then
+            GetPartName = Convert.ToString(row.Item("fldPartname"))
+            Note = Convert.ToString(row.Item("fldNote"))
+            LotNo = Convert.ToString(row.Item("fldLotNo"))
+        End If
+
+        Return GetPartName
+    End Function
+
+    Private Function GetActivity(ByVal customerPartNo As String) As String
+
+        GetActivity = Nothing
+        UOM = Nothing
+
+        Dim row As DataRow = Slipknot.rowSelectManual("SELECT 
+                                                       (SELECT fldCategory FROM tblItemMasterData WHERE fldItemCode = T0.fldItemCode LIMIT 1) AS category,
+                                                       (SELECT fldUOM FROM tblItemMasterData WHERE fldItemCode = T0.fldItemCode LIMIT 1) AS uom
+                                                       FROM 
+                                                       tblItemMasterPerCustomer T0 WHERE (T0.fldCustomerPartNo = '" & customerPartNo & "' OR T0.fldPartLevel = '" & customerPartNo & "' ) LIMIT 1")
+
+        If row IsNot Nothing Then
+            GetActivity = Convert.ToString(row.Item("category"))
+            UOM = Convert.ToString(row.Item("uom"))
+        End If
+
+        Return GetActivity
+    End Function
 
     Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvData.CellFormatting
 
@@ -445,60 +663,43 @@ Public Class frmAddPackingList
 
     Private Function validateItemOnPaste(ByVal customerPartNo As String) As String
 
-        validateItemOnPaste = Nothing
+        'validateItemOnPaste = Nothing
 
-        Dim row As DataRow = Nothing
+        'Dim row As DataRow = Nothing
 
-        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' OR fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & mcbCustomer.SelectedValue & "' ")
+        'row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' OR fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & mcbCustomer.SelectedValue & "' ")
 
-        If row Is Nothing Then
+        'If row Is Nothing Then
 
-            validateItemOnPaste = "Customer Part No. not found in Masterlist"
+        '    validateItemOnPaste = "Customer Part No. not found in Masterlist"
 
-            Return validateItemOnPaste
-            Exit Function
+        '    Return validateItemOnPaste
+        '    Exit Function
 
-        End If
+        'End If
 
         Return validateItemOnPaste
     End Function
 
     Private Sub validateItemOnCustomerChange(ByVal customerPartNo As String, ByVal r As GridViewRowInfo)
 
-        r.Cells("Status").Value = ""
-        r.Cells("fldWarning").Value = ""
+        'r.Cells("Status").Value = ""
+        'r.Cells("fldWarning").Value = ""
 
-        Dim row As DataRow = Nothing
+        'Dim row As DataRow = Nothing
 
-        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' OR fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & mcbCustomer.SelectedValue & "' ")
+        'row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' OR fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & mcbCustomer.SelectedValue & "' ")
 
-        If row Is Nothing Then
+        'If row Is Nothing Then
 
-            r.Cells("Status").Value = "NG"
-            r.Cells("fldWarning").Value = "Customer Part No. not found in Masterlist"
+        '    r.Cells("Status").Value = "NG"
+        '    r.Cells("fldWarning").Value = "Customer Part No. not found in Masterlist"
 
-        End If
+        'End If
 
     End Sub
 
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbUpload.Click
-
-        If txtPLName.Text.TrimStart.TrimEnd = String.Empty Then
-
-            txtPLName.Focus()
-            RadMessageBox.Show("Invalid PO number", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            Exit Sub
-        End If
-
-        If mcbCustomer.SelectedIndex = -1 Then
-
-            mcbCustomer.Select()
-            RadMessageBox.Show("Invalid Customer", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            Exit Sub
-        End If
-
-
-
 
         'If txtID.Text = String.Empty Then
 
@@ -694,12 +895,12 @@ Public Class frmAddPackingList
             fldQty = Convert.ToDecimal(gvData.Rows(counter).Cells("fldStdLot").Value)
             fldRemarks = Convert.ToString(gvData.Rows(counter).Cells("fldRemarks").Value)
 
-            If KillSwitch.addPOItem(txtPLName.Text, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks) Then
-                lineStat = "OK"
-            Else
-                lineStat = "NG"
+            'If KillSwitch.addPOItem(txtPLName.Text, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks) Then
+            '    lineStat = "OK"
+            'Else
+            '    lineStat = "NG"
 
-            End If
+            'End If
 
             Dim percent As Double = counter / gvData.Rows.Count * 100
             lineNo = counter
@@ -727,29 +928,8 @@ Public Class frmAddPackingList
         countGridError()
     End Sub
 
-    Private Sub loadCurrency()
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCurrency")
-
-        ddShippedVia.DataSource = dt
-
-        ddShippedVia.DisplayMember = "fldCurrency"
-        ddShippedVia.ValueMember = "fldCurrency"
-
-    End Sub
-
-    Private Sub loadCheckingCurrency()
-
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCurrency")
-
-        'ddCurrencyChecking.DataSource = dt
-
-        'ddCurrencyChecking.DisplayMember = "fldCurrency"
-        'ddCurrencyChecking.ValueMember = "fldCurrency"
-
-    End Sub
-
-    Private Sub mcbCustomer_SelectedIndexChanged(sender As Object, e As EventArgs) Handles mcbCustomer.SelectedIndexChanged
+    Private Sub mcbCustomer_SelectedIndexChanged(sender As Object, e As EventArgs)
 
         'If mcbCustomer.SelectedIndex <> -1 Then
 
@@ -905,9 +1085,27 @@ Public Class frmAddPackingList
 
     Private Sub loadItems()
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPOD WHERE fldPONo = '" & txtPLName.Text & "' ")
+        'Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPOD WHERE fldPONo = '" & txtPLName.Text & "' ")
 
-        gvData.DataSource = dt
+        'gvData.DataSource = dt
+
+    End Sub
+
+    Private Sub chkEnablePalletNo_Click(sender As Object, e As EventArgs) Handles chkEnablePalletNo.Click
+
+        If chkEnablePalletNo.Checked Then
+
+            mcbPalletNo.Enabled = False
+            ddBoxType.Enabled = False
+            ddPalletType.Enabled = False
+
+        Else
+
+            mcbPalletNo.Enabled = True
+            ddBoxType.Enabled = True
+            ddPalletType.Enabled = True
+
+        End If
 
     End Sub
 End Class

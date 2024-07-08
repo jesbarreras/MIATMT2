@@ -210,7 +210,7 @@ Public Class frmImportItemPO
             fldUnitPrice1 = Convert.ToDecimal(gvData.Rows(counter).Cells("fldUnitPrice1").Value)
             fldUnitPrice2 = Convert.ToDecimal(gvData.Rows(counter).Cells("fldUnitPrice2").Value)
             fldStdLot = Convert.ToDecimal(gvData.Rows(counter).Cells("fldStdLot").Value)
-            fldQty = Convert.ToDecimal(gvData.Rows(counter).Cells("fldStdLot").Value)
+            fldQty = Convert.ToDecimal(gvData.Rows(counter).Cells("fldQty").Value)
             fldRemarks = Convert.ToString(gvData.Rows(counter).Cells("fldRemarks").Value)
 
             If KillSwitch.addPOItem(txtPONo.Text, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks) Then
@@ -257,7 +257,7 @@ Public Class frmImportItemPO
 
         Dim row As DataRow = Nothing
 
-        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' AND fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & txtCustomer.Text & "' ")
+        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' OR fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & txtCustomer.Text & "' ")
 
         If row Is Nothing Then
 

@@ -200,8 +200,8 @@ Partial Class frmBase
         '
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadPageView1)
         Me.RadCollapsiblePanel1.PanelContainer.Margin = New System.Windows.Forms.Padding(30)
-        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(201, 563)
-        Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(228, 567)
+        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(200, 567)
+        Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(228, 569)
         Me.RadCollapsiblePanel1.TabIndex = 2
         Me.RadCollapsiblePanel1.ThemeName = "Crystal"
         Me.RadCollapsiblePanel1.Visible = False
@@ -216,7 +216,7 @@ Partial Class frmBase
         Me.RadPageView1.Margin = New System.Windows.Forms.Padding(5)
         Me.RadPageView1.Name = "RadPageView1"
         Me.RadPageView1.SelectedPage = Me.RadPageViewPage1
-        Me.RadPageView1.Size = New System.Drawing.Size(201, 563)
+        Me.RadPageView1.Size = New System.Drawing.Size(200, 567)
         Me.RadPageView1.TabIndex = 1
         Me.RadPageView1.ThemeName = "Breeze"
         CType(Me.RadPageView1.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).StripButtons = Telerik.WinControls.UI.StripViewButtons.None
@@ -229,7 +229,7 @@ Partial Class frmBase
         Me.RadPageViewPage1.Location = New System.Drawing.Point(10, 33)
         Me.RadPageViewPage1.Margin = New System.Windows.Forms.Padding(48)
         Me.RadPageViewPage1.Name = "RadPageViewPage1"
-        Me.RadPageViewPage1.Size = New System.Drawing.Size(180, 519)
+        Me.RadPageViewPage1.Size = New System.Drawing.Size(179, 523)
         Me.RadPageViewPage1.Text = "Modules"
         Me.RadPageViewPage1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter
         '
@@ -386,7 +386,7 @@ Partial Class frmBase
         RadTreeNode43.Text = "Labels"
         Me.treeModules.Nodes.AddRange(New Telerik.WinControls.UI.RadTreeNode() {RadTreeNode1, RadTreeNode5, RadTreeNode9, RadTreeNode12, RadTreeNode17, RadTreeNode24, RadTreeNode36, RadTreeNode39, RadTreeNode43})
         Me.treeModules.RightToLeft = System.Windows.Forms.RightToLeft.No
-        Me.treeModules.Size = New System.Drawing.Size(180, 519)
+        Me.treeModules.Size = New System.Drawing.Size(179, 523)
         Me.treeModules.SpacingBetweenNodes = -1
         Me.treeModules.TabIndex = 0
         Me.treeModules.ThemeName = "VisualStudio2012Dark"
@@ -539,10 +539,10 @@ Partial Class frmBase
         '
         Me.RadStatusStrip1.ForeColor = System.Drawing.Color.Black
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leUsername, Me.CommandBarSeparator1, Me.RadLabelElement3, Me.leUserType, Me.CommandBarSeparator2, Me.RadLabelElement5, Me.leDatabase})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 631)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 633)
         Me.RadStatusStrip1.Margin = New System.Windows.Forms.Padding(5)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(1075, 26)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(1075, 24)
         Me.RadStatusStrip1.TabIndex = 3
         Me.RadStatusStrip1.ThemeName = "Crystal"
         Me.RadStatusStrip1.Visible = False

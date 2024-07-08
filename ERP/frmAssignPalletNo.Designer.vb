@@ -82,6 +82,7 @@ Partial Class FrmAssignPalletNo
         '
         'RadPanel1
         '
+        Me.RadPanel1.BackColor = System.Drawing.Color.Silver
         Me.RadPanel1.Controls.Add(Me.RadLabel4)
         Me.RadPanel1.Controls.Add(Me.sePalletNoTo)
         Me.RadPanel1.Controls.Add(Me.txtId)
@@ -202,7 +203,7 @@ Partial Class FrmAssignPalletNo
         Me.dtpYear.Size = New System.Drawing.Size(100, 27)
         Me.dtpYear.TabIndex = 3
         Me.dtpYear.TabStop = False
-        Me.dtpYear.Text = "July 11, 2019"
+        Me.dtpYear.Text = "Thursday, July 11, 2019"
         Me.dtpYear.ThemeName = "Office2013Light"
         Me.dtpYear.Value = New Date(2019, 7, 11, 8, 15, 6, 618)
         '

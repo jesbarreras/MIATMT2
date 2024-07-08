@@ -357,6 +357,7 @@ Public Class frmAddPO
         fldWarningColumn.ReadOnly = True
         gvData.Columns.Add(fldWarningColumn)
 
+        gvData.ReadOnly = True
         gvData.AllowAddNewRow = False
         gvData.AllowDeleteRow = False
         gvData.EnableFiltering = True
@@ -713,7 +714,7 @@ Public Class frmAddPO
             fldUnitPrice1 = Convert.ToDecimal(gvData.Rows(counter).Cells("fldUnitPrice1").Value)
             fldUnitPrice2 = Convert.ToDecimal(gvData.Rows(counter).Cells("fldUnitPrice2").Value)
             fldStdLot = Convert.ToDecimal(gvData.Rows(counter).Cells("fldStdLot").Value)
-            fldQty = Convert.ToDecimal(gvData.Rows(counter).Cells("fldStdLot").Value)
+            fldQty = Convert.ToDecimal(gvData.Rows(counter).Cells("fldQty").Value)
             fldRemarks = Convert.ToString(gvData.Rows(counter).Cells("fldRemarks").Value)
 
             If KillSwitch.addPOItem(txtPONo.Text, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks) Then

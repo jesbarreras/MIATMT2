@@ -1,5 +1,4 @@
 ﻿Imports System.ComponentModel
-Imports FEAPNS.MRPI
 Imports Telerik.Pivot.Core.Fields
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
@@ -15,56 +14,82 @@ Public Class frmPL
 
         Slipknot.changeTheme(Me)
 
-        dtDate.Format = DateTimePickerFormat.Custom
-        dtDate.CustomFormat = "MMM dd, yyyy"
-        dtDate.Value = Today
+        dtpDate.Format = DateTimePickerFormat.Custom
+        dtpDate.CustomFormat = "MMM dd, yyyy"
+        dtpDate.Value = Today
 
-        dtETD.Format = DateTimePickerFormat.Custom
-        dtETD.CustomFormat = "MMM dd, yyyy"
-        dtETD.Value = Today
+        dtpETD.Format = DateTimePickerFormat.Custom
+        dtpETD.CustomFormat = "MMM dd, yyyy"
+        dtpETD.Value = Today
 
         loadCustomer()
-
         readyGrid()
 
     End Sub
 
     Private Sub loadCustomer()
 
-        Dim fldId As New GridViewTextBoxColumn("ID")
-        fldId.FieldName = "fldId"
-        fldId.IsVisible = False
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldId)
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCustomer ORDER BY fldCustomerName")
 
-        Dim fldCode As New GridViewTextBoxColumn("Code")
-        fldCode.FieldName = "fldCustomerCode"
-        fldCode.Width = 80
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldCode)
+        Dim fldCustomerCode As New GridViewTextBoxColumn("Code")
+        fldCustomerCode.IsVisible = False
+        fldCustomerCode.FieldName = "fldCustomerCode"
+        fldCustomerCode.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldCustomerCode)
 
-        Dim fldName As New GridViewTextBoxColumn("Name")
-        fldName.FieldName = "fldCustomerName"
-        fldName.Width = 350
-        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldName)
+        Dim fldCustomerName As New GridViewTextBoxColumn("Customer")
+        fldCustomerName.FieldName = "fldCustomerName"
+        fldCustomerName.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldCustomerName)
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblCustomer")  'PalletRelated.CallSP("SP_SelectCustomer")
+        Dim fldDescription As New GridViewTextBoxColumn("Description")
+        fldDescription.IsVisible = False
+        fldDescription.FieldName = "fldDescription"
+        fldDescription.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldDescription)
+
+        Dim fldDestination As New GridViewTextBoxColumn("Destination")
+        fldDestination.IsVisible = False
+        fldDestination.FieldName = "fldDestination"
+        fldDestination.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldDestination)
+
+        Dim fldLocation As New GridViewTextBoxColumn("Location")
+        fldLocation.IsVisible = False
+        fldLocation.FieldName = "fldLocation"
+        fldLocation.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldLocation)
+
+        Dim fldTradeTerms As New GridViewTextBoxColumn("Trade Terms")
+        fldTradeTerms.IsVisible = False
+        fldTradeTerms.FieldName = "fldTradeTerms"
+        fldTradeTerms.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldTradeTerms)
+
+        Dim fldPaymentTerms As New GridViewTextBoxColumn("Payment Terms")
+        fldPaymentTerms.IsVisible = False
+        fldPaymentTerms.FieldName = "fldPaymentTerms"
+        fldPaymentTerms.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldPaymentTerms)
+
+        Dim fldBusinessType As New GridViewTextBoxColumn("Business Type")
+        fldBusinessType.IsVisible = False
+        fldBusinessType.FieldName = "fldBusinessType"
+        fldBusinessType.Width = 100
+        mcbCustomer.MultiColumnComboBoxElement.Columns.Add(fldBusinessType)
 
         mcbCustomer.DataSource = dt
-        mcbCustomer.ValueMember = "fldCustomerCode"
         mcbCustomer.DisplayMember = "fldCustomerName"
-        mcbCustomer.MultiColumnComboBoxElement.DropDownWidth = 500
+        mcbCustomer.ValueMember = "fldCustomerCode"
+        mcbCustomer.MultiColumnComboBoxElement.DropDownWidth = 300
 
         mcbCustomer.AutoFilter = True
         mcbCustomer.AutoCompleteMode = AutoCompleteMode.SuggestAppend
 
-        Dim compositeFilter As New CompositeFilterDescriptor
-        Dim code As New FilterDescriptor("fldCustomerCode", FilterOperator.Contains, "")
-        Dim name As New FilterDescriptor("fldCustomerName", FilterOperator.Contains, "")
-
-        compositeFilter.FilterDescriptors.Add(code)
-        compositeFilter.FilterDescriptors.Add(name)
-
-        compositeFilter.LogicalOperator = FilterLogicalOperator.Or
-        mcbCustomer.EditorControl.FilterDescriptors.Add(compositeFilter)
+        Dim filterName As New FilterDescriptor()
+        filterName.PropertyName = "fldCustomerName"
+        filterName.Operator = FilterOperator.Contains
+        mcbCustomer.EditorControl.MasterTemplate.FilterDescriptors.Add(filterName)
 
     End Sub
 
@@ -77,22 +102,18 @@ Public Class frmPL
         id.ReadOnly = True
         gvData.Columns.Add(id)
 
-        Dim fldStatus As New GridViewComboBoxColumn("Status")
-        fldStatus.FieldName = "fldStatus"
-        fldStatus.MinWidth = 70
-        fldStatus.TextAlignment = ContentAlignment.MiddleCenter
-        fldStatus.DataSource = New String() {"CLOSED", "OPEN"}
-        gvData.Columns.Add(fldStatus)
+        Dim status As New GridViewTextBoxColumn("Status")
+        status.FieldName = "status"
+        status.MinWidth = 70
+        status.TextAlignment = ContentAlignment.MiddleCenter
+        gvData.Columns.Add(status)
 
-        Dim poNo As New GridViewComboBoxColumn("PL ID")
-        poNo.FieldName = "fldPLID"
-        poNo.MinWidth = 150
-        poNo.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDown
-        'poNo.DataSource = Me.loadHeaderPL("SP_SelectHeaderPLMaster")
-        'poNo.ValueMember = "fldID"
-        'poNo.DisplayMember = "fldPONumber"
-        poNo.ReadOnly = True
-        gvData.Columns.Add(poNo)
+        Dim fldName As New GridViewComboBoxColumn("Name")
+        fldName.FieldName = "fldName"
+        fldName.MinWidth = 200
+        fldName.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDown
+        fldName.ReadOnly = True
+        gvData.Columns.Add(fldName)
 
         Dim customer As New GridViewTextBoxColumn("Customer")
         customer.FieldName = "customer"
@@ -110,38 +131,34 @@ Public Class frmPL
         containerNo.MinWidth = 150
         gvData.Columns.Add(containerNo)
 
-        Dim _date As New GridViewDateTimeColumn("Date")
-        _date.FieldName = "fldDate"
-        _date.MinWidth = 150
-        _date.FormatString = "{0:MM/dd/yy}"
-        gvData.Columns.Add(_date)
+        Dim fldDate As New GridViewDateTimeColumn("Date")
+        fldDate.FieldName = "fldDate"
+        fldDate.MinWidth = 100
+        fldDate.Format = DateTimePickerFormat.Custom
+        gvData.Columns.Add(fldDate)
+        gvData.Columns("fldDate").FormatString = "{0:MMM dd, yyyy}"
 
-        Dim invoiceNo As New GridViewTextBoxColumn("Invoice No")
-        invoiceNo.FieldName = "fldInvoiceNumber"
-        invoiceNo.MinWidth = 150
-        gvData.Columns.Add(invoiceNo)
-
-        Dim etd As New GridViewDateTimeColumn("ETD")
-        etd.FieldName = "fldETD"
-        etd.MinWidth = 150
-        etd.FormatString = "{0:MM/dd/yy}"
-        gvData.Columns.Add(etd)
+        Dim fldETD As New GridViewDateTimeColumn("ETD")
+        fldETD.FieldName = "fldETD"
+        fldETD.MinWidth = 100
+        fldETD.Format = DateTimePickerFormat.Custom
+        gvData.Columns.Add(fldETD)
+        gvData.Columns("fldETD").FormatString = "{0:MMM dd, yyyy}"
 
         Dim etaDestination As New GridViewTextBoxColumn("ETA Destination")
         etaDestination.FieldName = "fldETADestination"
         etaDestination.MinWidth = 150
         gvData.Columns.Add(etaDestination)
 
-        Dim shippedVia As New GridViewComboBoxColumn("Shipped Via")
+        Dim shippedVia As New GridViewTextBoxColumn("Shipped Via")
         shippedVia.FieldName = "fldShippedVia"
         shippedVia.MinWidth = 150
-        shippedVia.DataSource = New String() {"SEA", "AIR", "FEDEX", "DHL"}
         gvData.Columns.Add(shippedVia)
 
-        Dim qcInspector As New GridViewTextBoxColumn("QC Inspector")
-        qcInspector.FieldName = "fldQCInspector"
-        qcInspector.MinWidth = 150
-        gvData.Columns.Add(qcInspector)
+        Dim fldInspector As New GridViewTextBoxColumn("Inspector")
+        fldInspector.FieldName = "fldInspector"
+        fldInspector.MinWidth = 150
+        gvData.Columns.Add(fldInspector)
 
         Dim empAdded As New GridViewTextBoxColumn("Emp. Added")
         empAdded.FieldName = "fldEmpAdded"
@@ -166,131 +183,84 @@ Public Class frmPL
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
-        If txtPackingListName.Text.TrimStart.TrimEnd = String.Empty Then
-            RadMessageBox.Show("Invalid packing list name", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            txtPackingListName.Focus()
+        If txtPLName.Text.TrimStart.TrimEnd = String.Empty Then
 
+            txtPLName.Focus()
+            RadMessageBox.Show("Invalid PO number", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
             Exit Sub
         End If
 
-        If mcbCustomer.SelectedValue Is Nothing Then
-            RadMessageBox.Show("Please select customer properly", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+        If mcbCustomer.SelectedIndex = -1 Then
+
             mcbCustomer.Select()
-
+            RadMessageBox.Show("Invalid Customer", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
             Exit Sub
         End If
 
-        If dtDate.Value = Nothing Then
-            RadMessageBox.Show("Please put date", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            dtDate.Focus()
+        'If cbbAdd.Text = "Add" Then
 
-            Exit Sub
-        End If
+        '    Slipknot.addParameter("plID", txtPackingListName.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("customerID", mcbCustomer.SelectedValue)
+        '    Slipknot.addParameter("destination", txtDestination.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("containerNo", txtContainerNo.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("_date", dtDate.Value)
+        '    Slipknot.addParameter("invoiceNo", txtInvoiceNo.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("etd", ETD)
+        '    Slipknot.addParameter("etaDestination", txtETADestination.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("shippedVia", drpShippedVia.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("qcInspector", txtQCInspector.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("empAdded", currentUser.Item("fldUsername"))
+        '    Slipknot.addParameter("dateAdded", Now)
 
-        'If dtETD.Value = Nothing Then
-        '    RadMessageBox.Show("Please put ETD Date", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-        '    dtETD.Focus()
+        '    If Slipknot.dbAED("SP_InsertHeaderPL") Then
 
-        '    Exit Sub
+        '        If bwLoadData.IsBusy = False Then
+
+        '            clearFields()
+
+        '            bwLoadData.RunWorkerAsync()
+        '        End If
+
+        '    End If
+
+        'Else
+
+        '    Slipknot.addParameter("parID", txtId.Text)
+        '    Slipknot.addParameter("parPLID", txtPackingListName.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("parCustomerID", mcbCustomer.SelectedValue)
+        '    Slipknot.addParameter("parDestination", txtDestination.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("parContainerNumber", txtContainerNo.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("parDate", dtDate.Value)
+        '    Slipknot.addParameter("parInvoiceNumber", txtInvoiceNo.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("parETD", ETD)
+        '    Slipknot.addParameter("parETADestination", txtETADestination.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("parShippedVia", drpShippedVia.Text.TrimStart.TrimEnd)
+        '    Slipknot.addParameter("parQCInspector", txtQCInspector.Text.TrimStart.TrimEnd)
+
+        '    If Slipknot.dbAED("SP_UpdatePakingList") Then
+
+        '    End If
+
         'End If
 
-
-        If drpShippedVia.Text = String.Empty Then
-            RadMessageBox.Show("Please select shipped via properly", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            drpShippedVia.Focus()
-            Exit Sub
-        End If
-
-        Dim ETD As Nullable(Of Date)
-
-        If dtETD.Checked Then
-            ETD = dtETD.Value
-        Else
-            ETD = Nothing
-        End If
-
-        If cbbAdd.Text = "Add" Then
-
-            Slipknot.addParameter("plID", txtPackingListName.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("customerID", mcbCustomer.SelectedValue)
-            Slipknot.addParameter("destination", txtDestination.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("containerNo", txtContainerNo.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("_date", dtDate.Value)
-            Slipknot.addParameter("invoiceNo", txtInvoiceNo.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("etd", ETD)
-            Slipknot.addParameter("etaDestination", txtETADestination.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("shippedVia", drpShippedVia.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("qcInspector", txtQCInspector.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("empAdded", currentUser.Item("fldUsername"))
-            Slipknot.addParameter("dateAdded", Now)
-
-            If Slipknot.dbAED("SP_InsertHeaderPL") Then
-
-                If bwLoadData.IsBusy = False Then
-
-                    clearFields()
-
-                    bwLoadData.RunWorkerAsync()
-                End If
-
-            End If
-
-        Else
-
-            Slipknot.addParameter("parID", txtId.Text)
-            Slipknot.addParameter("parPLID", txtPackingListName.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("parCustomerID", mcbCustomer.SelectedValue)
-            Slipknot.addParameter("parDestination", txtDestination.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("parContainerNumber", txtContainerNo.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("parDate", dtDate.Value)
-            Slipknot.addParameter("parInvoiceNumber", txtInvoiceNo.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("parETD", ETD)
-            Slipknot.addParameter("parETADestination", txtETADestination.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("parShippedVia", drpShippedVia.Text.TrimStart.TrimEnd)
-            Slipknot.addParameter("parQCInspector", txtQCInspector.Text.TrimStart.TrimEnd)
-
-            If Slipknot.dbAED("SP_UpdatePakingList") Then
-
-            End If
-
-        End If
-
-    End Sub
-
-    Private Sub clearFields()
-
-        txtPackingListName.Clear()
-        mcbCustomer.SelectedIndex = -1
-        txtDestination.Clear()
-        txtContainerNo.Clear()
-        dtDate.SetToNullValue()
-        txtInvoiceNo.Clear()
-        dtETD.SetToNullValue()
-        txtETADestination.Clear()
-        drpShippedVia.Text = String.Empty
-        txtQCInspector.Clear()
-
-        txtPackingListName.Focus()
     End Sub
 
     Private Sub bwLoadData_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadData.DoWork
 
         myData = Slipknot.dbSelectManual("SELECT 
-                                        T0.fldID,
-                                        T0.fldStatus,
-                                        T0.fldPLID,
-                                        T0.fldCustomerID,
+                                        T0.fldID,                                        
+                                        T0.fldName,
+                                        T0.fldCustomerCode,
                                         T0.fldDestination,
-                                        T0.fldContainerNumber,
-                                        T0.fldDate,
-                                        T0.fldInvoiceNumber,
+                                        T0.fldContainerNo,
+                                        T0.fldDate,                                        
                                         T0.fldETD,
                                         T0.fldETADestination,
                                         T0.fldShippedVia,
-                                        T0.fldQCInspector,
-                                        T0.fldEmpAdded,
+                                        T0.fldInspector,
+                                        T0.fldAddedBy,
                                         T0.fldDateAdded,
-                                        (SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = T0.fldCustomerID) AS customer
+                                        (SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = T0.fldCustomerCode) AS customer
                                         FROM 
                                         tblHeaderPL T0")
 
@@ -408,7 +378,6 @@ Public Class frmPL
                     ctbEdit.Text = "Cancel Editting"
                     cbbAdd.Text = "Save"
                     cbbAdd.Image = My.Resources._001_floppy_disk
-                    GetRowForEditting()
 
                 Else
 
@@ -416,8 +385,6 @@ Public Class frmPL
                     cbbAdd.Text = "Add"
                     cbbAdd.Image = My.Resources._001_add
                     gvData.ReadOnly = True
-
-                    clearFields()
 
                 End If
             Else
@@ -429,54 +396,27 @@ Public Class frmPL
 
     End Sub
 
-    Private Sub GetRowForEditting()
-
-        If gvData.SelectedRows.Count > 0 Then
-
-            Dim row As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblHeaderPL WHERE fldID = '" & gvData.CurrentRow.Cells("fldID").Value & "' ")
-
-            If row IsNot Nothing Then
-
-                txtId.Text = Convert.ToString(row.Item("fldId"))
-                txtPackingListName.Text = Convert.ToString(row.Item("fldPLID"))
-                mcbCustomer.SelectedValue = Convert.ToString(row.Item("fldCustomerID"))
-                txtDestination.Text = Convert.ToString(row.Item("fldDestination"))
-                txtContainerNo.Text = Convert.ToString(row.Item("fldContainerNumber"))
-                dtDate.Value = Convert.ToDateTime(row.Item("fldDate"))
-                txtInvoiceNo.Text = Convert.ToString(row.Item("fldInvoiceNumber"))
-
-                If IsDBNull(row.Item("fldETD")) Then
-                    dtETD.Value = Nothing
-                    dtETD.Checked = False
-                Else
-                    dtETD.Value = Convert.ToDateTime(row.Item("fldETD"))
-                    dtETD.Checked = True
-                End If
-
-                txtETADestination.Text = Convert.ToString(row.Item("fldETADestination"))
-                drpShippedVia.Text = Convert.ToString(row.Item("fldShippedVia"))
-                txtQCInspector.Text = Convert.ToString(row.Item("fldQCInspector"))
-
-            End If
-
-        End If
-
-    End Sub
-
     Private Sub cbbAsignPallet_Click(sender As Object, e As EventArgs) Handles cbbAsignPallet.Click
 
         If gvData.SelectedRows.Count > 0 Then
 
-            If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
-                If Slipknot.IsFormOpen(FrmAssignPalletNo) Then
-                    FrmAssignPalletNo.Focus()
-                Else
-                    FrmAssignPalletNo.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldID").Value)
-                    FrmAssignPalletNo.Show(Me)
-                End If
+            If Slipknot.IsFormOpen(FrmAssignPalletNo) Then
+                FrmAssignPalletNo.Focus()
             Else
-                RadMessageBox.Show("This item is already closed, no futher editing can be perform to this item", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                FrmAssignPalletNo.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldID").Value)
+                FrmAssignPalletNo.Show(Me)
             End If
+
+            'If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
+            '    If Slipknot.IsFormOpen(FrmAssignPalletNo) Then
+            '        FrmAssignPalletNo.Focus()
+            '    Else
+            '        FrmAssignPalletNo.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldID").Value)
+            '        FrmAssignPalletNo.Show(Me)
+            '    End If
+            'Else
+            '    RadMessageBox.Show("This item is already closed, no futher editing can be perform to this item", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            'End If
 
         End If
 
@@ -494,6 +434,16 @@ Public Class frmPL
                 FrmPackingListD.Show(Me)
             End If
 
+        End If
+
+    End Sub
+
+    Private Sub cbbPathSettings_Click(sender As Object, e As EventArgs) Handles cbbPathSettings.Click
+
+        If Slipknot.IsFormOpen(frmCSVPathSettings) Then
+            frmCSVPathSettings.Focus()
+        Else
+            frmCSVPathSettings.Show(Me)
         End If
 
     End Sub
