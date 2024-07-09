@@ -22,16 +22,20 @@ Partial Class frmImportItemPL
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmImportItemPL))
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.cbbLoadCSVData = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbStartImport = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbDeleteSelected = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbClearList = New Telerik.WinControls.UI.CommandBarButton()
         Me.lblError = New Telerik.WinControls.UI.CommandBarLabel()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
@@ -41,10 +45,6 @@ Partial Class frmImportItemPL
         Me.txtPONo = New Telerik.WinControls.UI.RadTextBox()
         Me.txtCustomer = New Telerik.WinControls.UI.RadTextBox()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
-        Me.cbbLoadCSVData = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbStartImport = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbDeleteSelected = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbClearList = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
         Me.mcbPalletSizePreset = New Telerik.WinControls.UI.RadMultiColumnComboBox()
         Me.RadLabel1 = New Telerik.WinControls.UI.RadLabel()
@@ -115,17 +115,61 @@ Partial Class frmImportItemPL
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         '
+        'cbbLoadCSVData
+        '
+        Me.cbbLoadCSVData.AutoSize = False
+        Me.cbbLoadCSVData.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbLoadCSVData.DisplayName = "Load CSV Data"
+        Me.cbbLoadCSVData.DrawText = True
+        Me.cbbLoadCSVData.Image = CType(resources.GetObject("cbbLoadCSVData.Image"), System.Drawing.Image)
+        Me.cbbLoadCSVData.Name = "cbbLoadCSVData"
+        Me.cbbLoadCSVData.Text = "Load CSV Data"
+        Me.cbbLoadCSVData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbStartImport
+        '
+        Me.cbbStartImport.AutoSize = False
+        Me.cbbStartImport.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbStartImport.DisplayName = "Start Import"
+        Me.cbbStartImport.DrawText = True
+        Me.cbbStartImport.Image = CType(resources.GetObject("cbbStartImport.Image"), System.Drawing.Image)
+        Me.cbbStartImport.Name = "cbbStartImport"
+        Me.cbbStartImport.Text = "Start Import"
+        Me.cbbStartImport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'CommandBarSeparator1
         '
         Me.CommandBarSeparator1.DisplayName = "Separator 1"
         Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
+        'cbbDeleteSelected
+        '
+        Me.cbbDeleteSelected.AutoSize = False
+        Me.cbbDeleteSelected.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbDeleteSelected.DisplayName = "Delete Selected"
+        Me.cbbDeleteSelected.DrawText = True
+        Me.cbbDeleteSelected.Image = CType(resources.GetObject("cbbDeleteSelected.Image"), System.Drawing.Image)
+        Me.cbbDeleteSelected.Name = "cbbDeleteSelected"
+        Me.cbbDeleteSelected.Text = "Delete Selected"
+        Me.cbbDeleteSelected.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'CommandBarSeparator2
         '
         Me.CommandBarSeparator2.DisplayName = "Separator 2"
         Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
         Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'cbbClearList
+        '
+        Me.cbbClearList.AutoSize = False
+        Me.cbbClearList.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbClearList.DisplayName = "Clear List"
+        Me.cbbClearList.DrawText = True
+        Me.cbbClearList.Image = CType(resources.GetObject("cbbClearList.Image"), System.Drawing.Image)
+        Me.cbbClearList.Name = "cbbClearList"
+        Me.cbbClearList.Text = "Clear List"
+        Me.cbbClearList.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'lblError
         '
@@ -180,13 +224,13 @@ Partial Class frmImportItemPL
         Me.gvData.Controls.Add(Me.txtPONo)
         Me.gvData.Controls.Add(Me.txtCustomer)
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 201)
+        Me.gvData.Location = New System.Drawing.Point(0, 237)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1113, 345)
+        Me.gvData.Size = New System.Drawing.Size(1113, 309)
         Me.gvData.TabIndex = 2
         '
         'txtPONo
@@ -209,50 +253,6 @@ Partial Class frmImportItemPL
         '
         Me.bwSave.WorkerReportsProgress = True
         '
-        'cbbLoadCSVData
-        '
-        Me.cbbLoadCSVData.AutoSize = False
-        Me.cbbLoadCSVData.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbLoadCSVData.DisplayName = "Load CSV Data"
-        Me.cbbLoadCSVData.DrawText = True
-        Me.cbbLoadCSVData.Image = CType(resources.GetObject("cbbLoadCSVData.Image"), System.Drawing.Image)
-        Me.cbbLoadCSVData.Name = "cbbLoadCSVData"
-        Me.cbbLoadCSVData.Text = "Load CSV Data"
-        Me.cbbLoadCSVData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbStartImport
-        '
-        Me.cbbStartImport.AutoSize = False
-        Me.cbbStartImport.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbStartImport.DisplayName = "Start Import"
-        Me.cbbStartImport.DrawText = True
-        Me.cbbStartImport.Image = CType(resources.GetObject("cbbStartImport.Image"), System.Drawing.Image)
-        Me.cbbStartImport.Name = "cbbStartImport"
-        Me.cbbStartImport.Text = "Start Import"
-        Me.cbbStartImport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbDeleteSelected
-        '
-        Me.cbbDeleteSelected.AutoSize = False
-        Me.cbbDeleteSelected.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbDeleteSelected.DisplayName = "Delete Selected"
-        Me.cbbDeleteSelected.DrawText = True
-        Me.cbbDeleteSelected.Image = CType(resources.GetObject("cbbDeleteSelected.Image"), System.Drawing.Image)
-        Me.cbbDeleteSelected.Name = "cbbDeleteSelected"
-        Me.cbbDeleteSelected.Text = "Delete Selected"
-        Me.cbbDeleteSelected.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbClearList
-        '
-        Me.cbbClearList.AutoSize = False
-        Me.cbbClearList.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbClearList.DisplayName = "Clear List"
-        Me.cbbClearList.DrawText = True
-        Me.cbbClearList.Image = CType(resources.GetObject("cbbClearList.Image"), System.Drawing.Image)
-        Me.cbbClearList.Name = "cbbClearList"
-        Me.cbbClearList.Text = "Clear List"
-        Me.cbbClearList.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
         'RadPanel1
         '
         Me.RadPanel1.AutoScroll = True
@@ -271,7 +271,7 @@ Partial Class frmImportItemPL
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadPanel1.Location = New System.Drawing.Point(0, 101)
         Me.RadPanel1.Name = "RadPanel1"
-        Me.RadPanel1.Size = New System.Drawing.Size(1113, 100)
+        Me.RadPanel1.Size = New System.Drawing.Size(1113, 136)
         Me.RadPanel1.TabIndex = 36
         '
         'mcbPalletSizePreset
@@ -299,7 +299,7 @@ Partial Class frmImportItemPL
         Me.mcbPalletSizePreset.EditorControl.ShowGroupPanel = False
         Me.mcbPalletSizePreset.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbPalletSizePreset.EditorControl.TabIndex = 0
-        Me.mcbPalletSizePreset.Location = New System.Drawing.Point(765, 36)
+        Me.mcbPalletSizePreset.Location = New System.Drawing.Point(425, 36)
         Me.mcbPalletSizePreset.Name = "mcbPalletSizePreset"
         Me.mcbPalletSizePreset.NullText = "-- Select Pallet No. --"
         Me.mcbPalletSizePreset.Size = New System.Drawing.Size(241, 27)
@@ -311,7 +311,7 @@ Partial Class frmImportItemPL
         '
         Me.RadLabel1.BackColor = System.Drawing.Color.Transparent
         Me.RadLabel1.Font = New System.Drawing.Font("Segoe UI", 8.25!)
-        Me.RadLabel1.Location = New System.Drawing.Point(666, 41)
+        Me.RadLabel1.Location = New System.Drawing.Point(326, 41)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(93, 18)
         Me.RadLabel1.TabIndex = 42
@@ -320,7 +320,7 @@ Partial Class frmImportItemPL
         '
         'chkEnablePalletNo
         '
-        Me.chkEnablePalletNo.Location = New System.Drawing.Point(10, 9)
+        Me.chkEnablePalletNo.Location = New System.Drawing.Point(97, 9)
         Me.chkEnablePalletNo.Name = "chkEnablePalletNo"
         Me.chkEnablePalletNo.Size = New System.Drawing.Size(108, 18)
         Me.chkEnablePalletNo.TabIndex = 43
@@ -330,7 +330,7 @@ Partial Class frmImportItemPL
         '
         Me.RadLabel15.BackColor = System.Drawing.Color.Transparent
         Me.RadLabel15.Font = New System.Drawing.Font("Segoe UI", 8.25!)
-        Me.RadLabel15.Location = New System.Drawing.Point(67, 39)
+        Me.RadLabel15.Location = New System.Drawing.Point(11, 39)
         Me.RadLabel15.Name = "RadLabel15"
         Me.RadLabel15.Size = New System.Drawing.Size(80, 18)
         Me.RadLabel15.TabIndex = 38
@@ -362,7 +362,7 @@ Partial Class frmImportItemPL
         Me.mcbPalletNo.EditorControl.ShowGroupPanel = False
         Me.mcbPalletNo.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbPalletNo.EditorControl.TabIndex = 0
-        Me.mcbPalletNo.Location = New System.Drawing.Point(153, 36)
+        Me.mcbPalletNo.Location = New System.Drawing.Point(97, 36)
         Me.mcbPalletNo.Name = "mcbPalletNo"
         Me.mcbPalletNo.NullText = "-- Select Pallet No. --"
         Me.mcbPalletNo.Size = New System.Drawing.Size(148, 24)
@@ -375,7 +375,7 @@ Partial Class frmImportItemPL
         Me.ddBoxType.AutoSize = False
         Me.ddBoxType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddBoxType.Font = New System.Drawing.Font("Segoe UI", 12.0!)
-        Me.ddBoxType.Location = New System.Drawing.Point(153, 66)
+        Me.ddBoxType.Location = New System.Drawing.Point(97, 66)
         Me.ddBoxType.Name = "ddBoxType"
         Me.ddBoxType.Size = New System.Drawing.Size(148, 24)
         Me.ddBoxType.TabIndex = 34
@@ -384,7 +384,7 @@ Partial Class frmImportItemPL
         '
         Me.RadLabel14.BackColor = System.Drawing.Color.Transparent
         Me.RadLabel14.Font = New System.Drawing.Font("Segoe UI", 8.25!)
-        Me.RadLabel14.Location = New System.Drawing.Point(94, 69)
+        Me.RadLabel14.Location = New System.Drawing.Point(38, 69)
         Me.RadLabel14.Name = "RadLabel14"
         Me.RadLabel14.Size = New System.Drawing.Size(54, 18)
         Me.RadLabel14.TabIndex = 39
@@ -416,8 +416,7 @@ Partial Class frmImportItemPL
         Me.mcbBoxSizePreset.EditorControl.ShowGroupPanel = False
         Me.mcbBoxSizePreset.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbBoxSizePreset.EditorControl.TabIndex = 0
-        Me.mcbBoxSizePreset.Enabled = False
-        Me.mcbBoxSizePreset.Location = New System.Drawing.Point(409, 36)
+        Me.mcbBoxSizePreset.Location = New System.Drawing.Point(425, 66)
         Me.mcbBoxSizePreset.Name = "mcbBoxSizePreset"
         Me.mcbBoxSizePreset.NullText = "-- Select Pallet No. --"
         Me.mcbBoxSizePreset.Size = New System.Drawing.Size(241, 27)
@@ -429,7 +428,7 @@ Partial Class frmImportItemPL
         '
         Me.RadLabel12.BackColor = System.Drawing.Color.Transparent
         Me.RadLabel12.Font = New System.Drawing.Font("Segoe UI", 8.25!)
-        Me.RadLabel12.Location = New System.Drawing.Point(320, 40)
+        Me.RadLabel12.Location = New System.Drawing.Point(336, 70)
         Me.RadLabel12.Name = "RadLabel12"
         Me.RadLabel12.Size = New System.Drawing.Size(84, 18)
         Me.RadLabel12.TabIndex = 41
@@ -440,7 +439,7 @@ Partial Class frmImportItemPL
         '
         Me.RadLabel13.BackColor = System.Drawing.Color.Transparent
         Me.RadLabel13.Font = New System.Drawing.Font("Segoe UI", 8.25!)
-        Me.RadLabel13.Location = New System.Drawing.Point(340, 72)
+        Me.RadLabel13.Location = New System.Drawing.Point(28, 99)
         Me.RadLabel13.Name = "RadLabel13"
         Me.RadLabel13.Size = New System.Drawing.Size(63, 18)
         Me.RadLabel13.TabIndex = 40
@@ -452,7 +451,7 @@ Partial Class frmImportItemPL
         Me.ddPalletType.AutoSize = False
         Me.ddPalletType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddPalletType.Font = New System.Drawing.Font("Segoe UI", 12.0!)
-        Me.ddPalletType.Location = New System.Drawing.Point(409, 69)
+        Me.ddPalletType.Location = New System.Drawing.Point(97, 96)
         Me.ddPalletType.Name = "ddPalletType"
         Me.ddPalletType.Size = New System.Drawing.Size(148, 24)
         Me.ddPalletType.TabIndex = 36
