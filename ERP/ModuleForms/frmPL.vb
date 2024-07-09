@@ -126,10 +126,10 @@ Public Class frmPL
         destination.MinWidth = 150
         gvData.Columns.Add(destination)
 
-        Dim containerNo As New GridViewTextBoxColumn("Container No")
-        containerNo.FieldName = "fldContainerNumber"
-        containerNo.MinWidth = 150
-        gvData.Columns.Add(containerNo)
+        Dim fldContainerNo As New GridViewTextBoxColumn("Container No")
+        fldContainerNo.FieldName = "fldContainerNo"
+        fldContainerNo.MinWidth = 150
+        gvData.Columns.Add(fldContainerNo)
 
         Dim fldDate As New GridViewDateTimeColumn("Date")
         fldDate.FieldName = "fldDate"
@@ -160,11 +160,11 @@ Public Class frmPL
         fldInspector.MinWidth = 150
         gvData.Columns.Add(fldInspector)
 
-        Dim empAdded As New GridViewTextBoxColumn("Emp. Added")
-        empAdded.FieldName = "fldEmpAdded"
-        empAdded.MinWidth = 150
-        empAdded.ReadOnly = True
-        gvData.Columns.Add(empAdded)
+        Dim fldAddedBy As New GridViewTextBoxColumn("Added By")
+        fldAddedBy.FieldName = "fldAddedBy"
+        fldAddedBy.MinWidth = 150
+        fldAddedBy.ReadOnly = True
+        gvData.Columns.Add(fldAddedBy)
 
         Dim dateAdded As New GridViewDateTimeColumn("Date Added")
         dateAdded.FieldName = "fldDateAdded"
@@ -197,51 +197,39 @@ Public Class frmPL
             Exit Sub
         End If
 
-        'If cbbAdd.Text = "Add" Then
+        If dtpDate.Value = Nothing Then
+            RadMessageBox.Show("Please put date", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            dtpDate.Focus()
 
-        '    Slipknot.addParameter("plID", txtPackingListName.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("customerID", mcbCustomer.SelectedValue)
-        '    Slipknot.addParameter("destination", txtDestination.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("containerNo", txtContainerNo.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("_date", dtDate.Value)
-        '    Slipknot.addParameter("invoiceNo", txtInvoiceNo.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("etd", ETD)
-        '    Slipknot.addParameter("etaDestination", txtETADestination.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("shippedVia", drpShippedVia.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("qcInspector", txtQCInspector.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("empAdded", currentUser.Item("fldUsername"))
-        '    Slipknot.addParameter("dateAdded", Now)
+            Exit Sub
+        End If
 
-        '    If Slipknot.dbAED("SP_InsertHeaderPL") Then
+        If ddShippedVia.Text = String.Empty Then
+            RadMessageBox.Show("Please select shipped via properly", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            ddShippedVia.Focus()
 
-        '        If bwLoadData.IsBusy = False Then
+            Exit Sub
+        End If
 
-        '            clearFields()
+        If KillSwitch.addHeaderPL(txtPLName.Text, mcbCustomer.SelectedValue, txtDestination.Text, txtContainer.Text, dtpDate.Value, dtpETD.Value, txtETADestination.Text, ddShippedVia.Text, txtInspector.Text) Then
 
-        '            bwLoadData.RunWorkerAsync()
-        '        End If
+            If bwLoadData.IsBusy = False Then
+                bwLoadData.RunWorkerAsync()
+            End If
 
-        '    End If
+            clearTexts()
 
-        'Else
+        End If
 
-        '    Slipknot.addParameter("parID", txtId.Text)
-        '    Slipknot.addParameter("parPLID", txtPackingListName.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("parCustomerID", mcbCustomer.SelectedValue)
-        '    Slipknot.addParameter("parDestination", txtDestination.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("parContainerNumber", txtContainerNo.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("parDate", dtDate.Value)
-        '    Slipknot.addParameter("parInvoiceNumber", txtInvoiceNo.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("parETD", ETD)
-        '    Slipknot.addParameter("parETADestination", txtETADestination.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("parShippedVia", drpShippedVia.Text.TrimStart.TrimEnd)
-        '    Slipknot.addParameter("parQCInspector", txtQCInspector.Text.TrimStart.TrimEnd)
+    End Sub
 
-        '    If Slipknot.dbAED("SP_UpdatePakingList") Then
+    Private Sub clearTexts()
 
-        '    End If
-
-        'End If
+        txtPLName.Clear()
+        txtDestination.Clear()
+        txtContainer.Clear()
+        txtETADestination.Clear()
+        txtInspector.Clear()
 
     End Sub
 
@@ -306,91 +294,81 @@ Public Class frmPL
         leCountRec.Text = gvData.ChildRows.Count.ToString
     End Sub
 
-    Private Sub cbbClose_Click(sender As Object, e As EventArgs) Handles cbbClose.Click
+    'Private Sub cbbClose_Click(sender As Object, e As EventArgs) Handles cbbClose.Click
 
-        If gvData.SelectedRows.Count > 0 Then
+    '    If gvData.SelectedRows.Count > 0 Then
 
-            If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
+    '        If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
 
-                If RadMessageBox.Show("WARNING! Closing a packing list is irreversable, it can never be re-open again once closed. Are you sure you want to continue?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-                    Slipknot.addParameter("parId", Convert.ToString(gvData.CurrentRow.Cells("fldID").Value))
+    '            If RadMessageBox.Show("WARNING! Closing a packing list is irreversable, it can never be re-open again once closed. Are you sure you want to continue?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+    '                Slipknot.addParameter("parId", Convert.ToString(gvData.CurrentRow.Cells("fldID").Value))
 
-                    If Slipknot.dbAED("SP_UpdateCloseHeaderPL") Then
-                        gvData.CurrentRow.Cells("fldStatus").Value = "CLOSED"
-                    End If
-                End If
+    '                If Slipknot.dbAED("SP_UpdateCloseHeaderPL") Then
+    '                    gvData.CurrentRow.Cells("fldStatus").Value = "CLOSED"
+    '                End If
+    '            End If
 
-            Else
-                RadMessageBox.Show("This item is already closed, no futher editing can be perform to this item", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            End If
+    '        Else
+    '            RadMessageBox.Show("This item is already closed, no futher editing can be perform to this item", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+    '        End If
 
-        End If
+    '    End If
 
-    End Sub
+    'End Sub
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
 
         If Me.gvData.SelectedRows.Count > 0 Then
 
-            If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
+            Dim id As Integer = Me.gvData.SelectedRows(0).Cells("fldID").Value
 
-                Dim id As Integer = Me.gvData.SelectedRows(0).Cells("fldID").Value
+            Dim result As DialogResult = RadMessageBox.Show(Me, "Please confirm to delete packing list header.", "Deleting PL Header",
+                                                            MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
 
-                Dim result As DialogResult = RadMessageBox.Show(Me, "Please confirm to delete packing list header.", "Deleting PL Header",
-                                                                MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
+            If result = DialogResult.Yes Then
 
-                If result = DialogResult.Yes Then
+                Try
 
-                    Try
+                    Slipknot.addParameter("id", id)
+                    If Slipknot.dbAED("SP_DeleteHeaderPL") Then
+                        Me.gvData.SelectedRows(0).Delete()
+                    End If
 
-                        Slipknot.addParameter("id", id)
-                        If Slipknot.dbAED("SP_DeleteHeaderPL") Then
-                            Me.gvData.SelectedRows(0).Delete()
-                        End If
+                Catch ex As Exception
 
-                    Catch ex As Exception
+                    RadMessageBox.Show(Me, ex.Message, "System Error", MessageBoxButtons.OK, RadMessageIcon.Error)
 
-                        RadMessageBox.Show(Me, ex.Message, "System Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+                End Try
 
-                    End Try
-
-                End If
-
-            Else
-                RadMessageBox.Show("This item is already closed, no futher editing can be perform to this item", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
             End If
 
-        End If
+            'If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
 
+            '    Dim id As Integer = Me.gvData.SelectedRows(0).Cells("fldID").Value
 
-    End Sub
+            '    Dim result As DialogResult = RadMessageBox.Show(Me, "Please confirm to delete packing list header.", "Deleting PL Header",
+            '                                                    MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
 
-    Private Sub cbtbEdit_Click(sender As Object, e As EventArgs) Handles ctbEdit.Click
+            '    If result = DialogResult.Yes Then
 
-        If gvData.SelectedRows.Count > 0 Then
+            '        Try
 
-            If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
+            '            Slipknot.addParameter("id", id)
+            '            If Slipknot.dbAED("SP_DeleteHeaderPL") Then
+            '                Me.gvData.SelectedRows(0).Delete()
+            '            End If
 
-                If Me.ctbEdit.CheckState = CheckState.Unchecked Then
+            '        Catch ex As Exception
 
-                    rowIndex = gvData.CurrentRow.Index
+            '            RadMessageBox.Show(Me, ex.Message, "System Error", MessageBoxButtons.OK, RadMessageIcon.Error)
 
-                    ctbEdit.Text = "Cancel Editting"
-                    cbbAdd.Text = "Save"
-                    cbbAdd.Image = My.Resources._001_floppy_disk
+            '        End Try
 
-                Else
+            '    End If
 
-                    ctbEdit.Text = "Edit"
-                    cbbAdd.Text = "Add"
-                    cbbAdd.Image = My.Resources._001_add
-                    gvData.ReadOnly = True
-
-                End If
-            Else
-                ctbEdit.CheckState = CheckState.Checked
-                RadMessageBox.Show("This item is already closed, no futher editing can be perform to this item", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            End If
+            'Else
+            '    RadMessageBox.Show("This item is already closed, no futher editing can be perform to this item", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            'End If
 
         End If
 
@@ -426,13 +404,19 @@ Public Class frmPL
 
         If gvData.SelectedRows.Count > 0 Then
 
-            If Slipknot.IsFormOpen(FrmPackingListD) Then
-                FrmPackingListD.Focus()
+            If Slipknot.IsFormOpen(frmAddPackingList) Then
+                frmAddPackingList.Focus()
             Else
-                FrmPackingListD.txtID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldID").Value)
-                FrmPackingListD.txtPLID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldPLID").Value)
-                FrmPackingListD.Show(Me)
+                frmAddPackingList.Show(Me)
             End If
+
+            'If Slipknot.IsFormOpen(FrmPackingListD) Then
+            '    FrmPackingListD.Focus()
+            'Else
+            '    FrmPackingListD.txtID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldID").Value)
+            '    FrmPackingListD.txtPLID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldPLID").Value)
+            '    FrmPackingListD.Show(Me)
+            'End If
 
         End If
 
@@ -447,4 +431,20 @@ Public Class frmPL
         End If
 
     End Sub
+
+    Private Sub cbbEdit_Click(sender As Object, e As EventArgs) Handles cbbEdit.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            If Slipknot.IsFormOpen(frmAddPackingList) Then
+                frmAddPackingList.Focus()
+            Else
+                frmAddPackingList.txtID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+                frmAddPackingList.Show(Me)
+            End If
+
+        End If
+
+    End Sub
+
 End Class

@@ -1,0 +1,574 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class frmImportItemPL
+    Inherits Telerik.WinControls.UI.RadForm
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()>
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()>
+    Private Sub InitializeComponent()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmImportItemPL))
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
+        Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
+        Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.lblError = New Telerik.WinControls.UI.CommandBarLabel()
+        Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
+        Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
+        Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
+        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
+        Me.gvData = New Telerik.WinControls.UI.RadGridView()
+        Me.txtPONo = New Telerik.WinControls.UI.RadTextBox()
+        Me.txtCustomer = New Telerik.WinControls.UI.RadTextBox()
+        Me.bwSave = New System.ComponentModel.BackgroundWorker()
+        Me.cbbLoadCSVData = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbStartImport = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbDeleteSelected = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbClearList = New Telerik.WinControls.UI.CommandBarButton()
+        Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
+        Me.mcbPalletSizePreset = New Telerik.WinControls.UI.RadMultiColumnComboBox()
+        Me.RadLabel1 = New Telerik.WinControls.UI.RadLabel()
+        Me.chkEnablePalletNo = New Telerik.WinControls.UI.RadCheckBox()
+        Me.RadLabel15 = New Telerik.WinControls.UI.RadLabel()
+        Me.mcbPalletNo = New Telerik.WinControls.UI.RadMultiColumnComboBox()
+        Me.ddBoxType = New Telerik.WinControls.UI.RadDropDownList()
+        Me.RadLabel14 = New Telerik.WinControls.UI.RadLabel()
+        Me.mcbBoxSizePreset = New Telerik.WinControls.UI.RadMultiColumnComboBox()
+        Me.RadLabel12 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel13 = New Telerik.WinControls.UI.RadLabel()
+        Me.ddPalletType = New Telerik.WinControls.UI.RadDropDownList()
+        Me.panelPath = New Telerik.WinControls.UI.RadPanel()
+        Me.bePath = New Telerik.WinControls.UI.RadBrowseEditor()
+        Me.lblPath = New Telerik.WinControls.UI.RadLabel()
+        CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.gvData.SuspendLayout()
+        CType(Me.txtPONo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtCustomer, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.RadPanel1.SuspendLayout()
+        CType(Me.mcbPalletSizePreset, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbPalletSizePreset.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbPalletSizePreset.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.chkEnablePalletNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel15, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbPalletNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbPalletNo.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbPalletNo.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.ddBoxType, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel14, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbBoxSizePreset, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbBoxSizePreset.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbBoxSizePreset.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel12, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel13, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.ddPalletType, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.panelPath, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.panelPath.SuspendLayout()
+        CType(Me.bePath, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.lblPath, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'RadCommandBar1
+        '
+        Me.RadCommandBar1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
+        Me.RadCommandBar1.Name = "RadCommandBar1"
+        Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1113, 58)
+        Me.RadCommandBar1.TabIndex = 0
+        '
+        'CommandBarRowElement1
+        '
+        Me.CommandBarRowElement1.MinSize = New System.Drawing.Size(25, 25)
+        Me.CommandBarRowElement1.Name = "CommandBarRowElement1"
+        Me.CommandBarRowElement1.Strips.AddRange(New Telerik.WinControls.UI.CommandBarStripElement() {Me.CommandBarStripElement1})
+        '
+        'CommandBarStripElement1
+        '
+        Me.CommandBarStripElement1.DisplayName = "Tool Bar"
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbLoadCSVData, Me.cbbStartImport, Me.CommandBarSeparator1, Me.cbbDeleteSelected, Me.CommandBarSeparator2, Me.cbbClearList, Me.lblError})
+        Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
+        Me.CommandBarStripElement1.StretchHorizontally = True
+        '
+        'CommandBarSeparator1
+        '
+        Me.CommandBarSeparator1.DisplayName = "Separator 1"
+        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
+        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
+        '
+        'CommandBarSeparator2
+        '
+        Me.CommandBarSeparator2.DisplayName = "Separator 2"
+        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
+        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'lblError
+        '
+        Me.lblError.DisplayName = "Error Label"
+        Me.lblError.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Bold)
+        Me.lblError.ForeColor = System.Drawing.Color.FromArgb(CType(CType(211, Byte), Integer), CType(CType(27, Byte), Integer), CType(CType(27, Byte), Integer))
+        Me.lblError.Name = "lblError"
+        Me.lblError.Text = ""
+        '
+        'RadStatusStrip1
+        '
+        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadProgressBarElement1})
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 546)
+        Me.RadStatusStrip1.Name = "RadStatusStrip1"
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(1113, 24)
+        Me.RadStatusStrip1.TabIndex = 1
+        '
+        'RadLabelElement1
+        '
+        Me.RadLabelElement1.Name = "RadLabelElement1"
+        Me.RadStatusStrip1.SetSpring(Me.RadLabelElement1, False)
+        Me.RadLabelElement1.Text = "Records Found:"
+        Me.RadLabelElement1.TextWrap = True
+        '
+        'leCountRec
+        '
+        Me.leCountRec.Name = "leCountRec"
+        Me.RadStatusStrip1.SetSpring(Me.leCountRec, True)
+        Me.leCountRec.Text = "0"
+        Me.leCountRec.TextWrap = True
+        '
+        'RadProgressBarElement1
+        '
+        Me.RadProgressBarElement1.AutoSize = False
+        Me.RadProgressBarElement1.Bounds = New System.Drawing.Rectangle(0, 0, 100, 18)
+        Me.RadProgressBarElement1.Name = "RadProgressBarElement1"
+        Me.RadProgressBarElement1.SeparatorColor1 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor2 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor3 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor4 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorGradientAngle = 0
+        Me.RadProgressBarElement1.SeparatorGradientPercentage1 = 0.4!
+        Me.RadProgressBarElement1.SeparatorGradientPercentage2 = 0.6!
+        Me.RadProgressBarElement1.SeparatorNumberOfColors = 2
+        Me.RadStatusStrip1.SetSpring(Me.RadProgressBarElement1, False)
+        Me.RadProgressBarElement1.StepWidth = 14
+        Me.RadProgressBarElement1.SweepAngle = 90
+        Me.RadProgressBarElement1.Text = ""
+        '
+        'gvData
+        '
+        Me.gvData.Controls.Add(Me.txtPONo)
+        Me.gvData.Controls.Add(Me.txtCustomer)
+        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.gvData.Location = New System.Drawing.Point(0, 201)
+        '
+        '
+        '
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.gvData.Name = "gvData"
+        Me.gvData.Size = New System.Drawing.Size(1113, 345)
+        Me.gvData.TabIndex = 2
+        '
+        'txtPONo
+        '
+        Me.txtPONo.Location = New System.Drawing.Point(18, 25)
+        Me.txtPONo.Name = "txtPONo"
+        Me.txtPONo.Size = New System.Drawing.Size(100, 24)
+        Me.txtPONo.TabIndex = 1
+        Me.txtPONo.Visible = False
+        '
+        'txtCustomer
+        '
+        Me.txtCustomer.Location = New System.Drawing.Point(18, 55)
+        Me.txtCustomer.Name = "txtCustomer"
+        Me.txtCustomer.Size = New System.Drawing.Size(100, 24)
+        Me.txtCustomer.TabIndex = 0
+        Me.txtCustomer.Visible = False
+        '
+        'bwSave
+        '
+        Me.bwSave.WorkerReportsProgress = True
+        '
+        'cbbLoadCSVData
+        '
+        Me.cbbLoadCSVData.AutoSize = False
+        Me.cbbLoadCSVData.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbLoadCSVData.DisplayName = "Load CSV Data"
+        Me.cbbLoadCSVData.DrawText = True
+        Me.cbbLoadCSVData.Image = CType(resources.GetObject("cbbLoadCSVData.Image"), System.Drawing.Image)
+        Me.cbbLoadCSVData.Name = "cbbLoadCSVData"
+        Me.cbbLoadCSVData.Text = "Load CSV Data"
+        Me.cbbLoadCSVData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbStartImport
+        '
+        Me.cbbStartImport.AutoSize = False
+        Me.cbbStartImport.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbStartImport.DisplayName = "Start Import"
+        Me.cbbStartImport.DrawText = True
+        Me.cbbStartImport.Image = CType(resources.GetObject("cbbStartImport.Image"), System.Drawing.Image)
+        Me.cbbStartImport.Name = "cbbStartImport"
+        Me.cbbStartImport.Text = "Start Import"
+        Me.cbbStartImport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbDeleteSelected
+        '
+        Me.cbbDeleteSelected.AutoSize = False
+        Me.cbbDeleteSelected.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbDeleteSelected.DisplayName = "Delete Selected"
+        Me.cbbDeleteSelected.DrawText = True
+        Me.cbbDeleteSelected.Image = CType(resources.GetObject("cbbDeleteSelected.Image"), System.Drawing.Image)
+        Me.cbbDeleteSelected.Name = "cbbDeleteSelected"
+        Me.cbbDeleteSelected.Text = "Delete Selected"
+        Me.cbbDeleteSelected.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbClearList
+        '
+        Me.cbbClearList.AutoSize = False
+        Me.cbbClearList.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbClearList.DisplayName = "Clear List"
+        Me.cbbClearList.DrawText = True
+        Me.cbbClearList.Image = CType(resources.GetObject("cbbClearList.Image"), System.Drawing.Image)
+        Me.cbbClearList.Name = "cbbClearList"
+        Me.cbbClearList.Text = "Clear List"
+        Me.cbbClearList.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'RadPanel1
+        '
+        Me.RadPanel1.AutoScroll = True
+        Me.RadPanel1.BackColor = System.Drawing.Color.Silver
+        Me.RadPanel1.Controls.Add(Me.mcbPalletSizePreset)
+        Me.RadPanel1.Controls.Add(Me.RadLabel1)
+        Me.RadPanel1.Controls.Add(Me.chkEnablePalletNo)
+        Me.RadPanel1.Controls.Add(Me.RadLabel15)
+        Me.RadPanel1.Controls.Add(Me.mcbPalletNo)
+        Me.RadPanel1.Controls.Add(Me.ddBoxType)
+        Me.RadPanel1.Controls.Add(Me.RadLabel14)
+        Me.RadPanel1.Controls.Add(Me.mcbBoxSizePreset)
+        Me.RadPanel1.Controls.Add(Me.RadLabel12)
+        Me.RadPanel1.Controls.Add(Me.RadLabel13)
+        Me.RadPanel1.Controls.Add(Me.ddPalletType)
+        Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 101)
+        Me.RadPanel1.Name = "RadPanel1"
+        Me.RadPanel1.Size = New System.Drawing.Size(1113, 100)
+        Me.RadPanel1.TabIndex = 36
+        '
+        'mcbPalletSizePreset
+        '
+        Me.mcbPalletSizePreset.AutoSize = False
+        Me.mcbPalletSizePreset.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        '
+        'mcbPalletSizePreset.NestedRadGridView
+        '
+        Me.mcbPalletSizePreset.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.mcbPalletSizePreset.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.mcbPalletSizePreset.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.mcbPalletSizePreset.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.mcbPalletSizePreset.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.mcbPalletSizePreset.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.mcbPalletSizePreset.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.mcbPalletSizePreset.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.mcbPalletSizePreset.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.mcbPalletSizePreset.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.mcbPalletSizePreset.EditorControl.Name = "NestedRadGridView"
+        Me.mcbPalletSizePreset.EditorControl.ReadOnly = True
+        Me.mcbPalletSizePreset.EditorControl.ShowGroupPanel = False
+        Me.mcbPalletSizePreset.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.mcbPalletSizePreset.EditorControl.TabIndex = 0
+        Me.mcbPalletSizePreset.Location = New System.Drawing.Point(765, 36)
+        Me.mcbPalletSizePreset.Name = "mcbPalletSizePreset"
+        Me.mcbPalletSizePreset.NullText = "-- Select Pallet No. --"
+        Me.mcbPalletSizePreset.Size = New System.Drawing.Size(241, 27)
+        Me.mcbPalletSizePreset.TabIndex = 37
+        Me.mcbPalletSizePreset.TabStop = False
+        Me.mcbPalletSizePreset.Text = "-- Select Preset --"
+        '
+        'RadLabel1
+        '
+        Me.RadLabel1.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel1.Font = New System.Drawing.Font("Segoe UI", 8.25!)
+        Me.RadLabel1.Location = New System.Drawing.Point(666, 41)
+        Me.RadLabel1.Name = "RadLabel1"
+        Me.RadLabel1.Size = New System.Drawing.Size(93, 18)
+        Me.RadLabel1.TabIndex = 42
+        Me.RadLabel1.Text = "Pallet Size Preset:"
+        Me.RadLabel1.ThemeName = "Office2013Light"
+        '
+        'chkEnablePalletNo
+        '
+        Me.chkEnablePalletNo.Location = New System.Drawing.Point(10, 9)
+        Me.chkEnablePalletNo.Name = "chkEnablePalletNo"
+        Me.chkEnablePalletNo.Size = New System.Drawing.Size(108, 18)
+        Me.chkEnablePalletNo.TabIndex = 43
+        Me.chkEnablePalletNo.Text = "Enable Pallet No."
+        '
+        'RadLabel15
+        '
+        Me.RadLabel15.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel15.Font = New System.Drawing.Font("Segoe UI", 8.25!)
+        Me.RadLabel15.Location = New System.Drawing.Point(67, 39)
+        Me.RadLabel15.Name = "RadLabel15"
+        Me.RadLabel15.Size = New System.Drawing.Size(80, 18)
+        Me.RadLabel15.TabIndex = 38
+        Me.RadLabel15.Text = "Pallet Number:"
+        Me.RadLabel15.ThemeName = "Office2013Light"
+        '
+        'mcbPalletNo
+        '
+        Me.mcbPalletNo.AutoSize = False
+        Me.mcbPalletNo.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        '
+        'mcbPalletNo.NestedRadGridView
+        '
+        Me.mcbPalletNo.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.mcbPalletNo.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.mcbPalletNo.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.mcbPalletNo.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.mcbPalletNo.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.mcbPalletNo.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.mcbPalletNo.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.mcbPalletNo.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.mcbPalletNo.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.mcbPalletNo.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition3
+        Me.mcbPalletNo.EditorControl.Name = "NestedRadGridView"
+        Me.mcbPalletNo.EditorControl.ReadOnly = True
+        Me.mcbPalletNo.EditorControl.ShowGroupPanel = False
+        Me.mcbPalletNo.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.mcbPalletNo.EditorControl.TabIndex = 0
+        Me.mcbPalletNo.Location = New System.Drawing.Point(153, 36)
+        Me.mcbPalletNo.Name = "mcbPalletNo"
+        Me.mcbPalletNo.NullText = "-- Select Pallet No. --"
+        Me.mcbPalletNo.Size = New System.Drawing.Size(148, 24)
+        Me.mcbPalletNo.TabIndex = 33
+        Me.mcbPalletNo.TabStop = False
+        Me.mcbPalletNo.Text = "-- Select Pallet No. --"
+        '
+        'ddBoxType
+        '
+        Me.ddBoxType.AutoSize = False
+        Me.ddBoxType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        Me.ddBoxType.Font = New System.Drawing.Font("Segoe UI", 12.0!)
+        Me.ddBoxType.Location = New System.Drawing.Point(153, 66)
+        Me.ddBoxType.Name = "ddBoxType"
+        Me.ddBoxType.Size = New System.Drawing.Size(148, 24)
+        Me.ddBoxType.TabIndex = 34
+        '
+        'RadLabel14
+        '
+        Me.RadLabel14.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel14.Font = New System.Drawing.Font("Segoe UI", 8.25!)
+        Me.RadLabel14.Location = New System.Drawing.Point(94, 69)
+        Me.RadLabel14.Name = "RadLabel14"
+        Me.RadLabel14.Size = New System.Drawing.Size(54, 18)
+        Me.RadLabel14.TabIndex = 39
+        Me.RadLabel14.Text = "Box Type:"
+        Me.RadLabel14.ThemeName = "Office2013Light"
+        '
+        'mcbBoxSizePreset
+        '
+        Me.mcbBoxSizePreset.AutoSize = False
+        Me.mcbBoxSizePreset.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        '
+        'mcbBoxSizePreset.NestedRadGridView
+        '
+        Me.mcbBoxSizePreset.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.mcbBoxSizePreset.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.mcbBoxSizePreset.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.mcbBoxSizePreset.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.mcbBoxSizePreset.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.mcbBoxSizePreset.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.mcbBoxSizePreset.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.mcbBoxSizePreset.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.mcbBoxSizePreset.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.mcbBoxSizePreset.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition4
+        Me.mcbBoxSizePreset.EditorControl.Name = "NestedRadGridView"
+        Me.mcbBoxSizePreset.EditorControl.ReadOnly = True
+        Me.mcbBoxSizePreset.EditorControl.ShowGroupPanel = False
+        Me.mcbBoxSizePreset.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.mcbBoxSizePreset.EditorControl.TabIndex = 0
+        Me.mcbBoxSizePreset.Enabled = False
+        Me.mcbBoxSizePreset.Location = New System.Drawing.Point(409, 36)
+        Me.mcbBoxSizePreset.Name = "mcbBoxSizePreset"
+        Me.mcbBoxSizePreset.NullText = "-- Select Pallet No. --"
+        Me.mcbBoxSizePreset.Size = New System.Drawing.Size(241, 27)
+        Me.mcbBoxSizePreset.TabIndex = 35
+        Me.mcbBoxSizePreset.TabStop = False
+        Me.mcbBoxSizePreset.Text = "-- Select Preset --"
+        '
+        'RadLabel12
+        '
+        Me.RadLabel12.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel12.Font = New System.Drawing.Font("Segoe UI", 8.25!)
+        Me.RadLabel12.Location = New System.Drawing.Point(320, 40)
+        Me.RadLabel12.Name = "RadLabel12"
+        Me.RadLabel12.Size = New System.Drawing.Size(84, 18)
+        Me.RadLabel12.TabIndex = 41
+        Me.RadLabel12.Text = "Box Size Preset:"
+        Me.RadLabel12.ThemeName = "Office2013Light"
+        '
+        'RadLabel13
+        '
+        Me.RadLabel13.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel13.Font = New System.Drawing.Font("Segoe UI", 8.25!)
+        Me.RadLabel13.Location = New System.Drawing.Point(340, 72)
+        Me.RadLabel13.Name = "RadLabel13"
+        Me.RadLabel13.Size = New System.Drawing.Size(63, 18)
+        Me.RadLabel13.TabIndex = 40
+        Me.RadLabel13.Text = "Pallet Type:"
+        Me.RadLabel13.ThemeName = "Office2013Light"
+        '
+        'ddPalletType
+        '
+        Me.ddPalletType.AutoSize = False
+        Me.ddPalletType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        Me.ddPalletType.Font = New System.Drawing.Font("Segoe UI", 12.0!)
+        Me.ddPalletType.Location = New System.Drawing.Point(409, 69)
+        Me.ddPalletType.Name = "ddPalletType"
+        Me.ddPalletType.Size = New System.Drawing.Size(148, 24)
+        Me.ddPalletType.TabIndex = 36
+        '
+        'panelPath
+        '
+        Me.panelPath.BackColor = System.Drawing.Color.Silver
+        Me.panelPath.Controls.Add(Me.bePath)
+        Me.panelPath.Controls.Add(Me.lblPath)
+        Me.panelPath.Dock = System.Windows.Forms.DockStyle.Top
+        Me.panelPath.Location = New System.Drawing.Point(0, 58)
+        Me.panelPath.Name = "panelPath"
+        Me.panelPath.Size = New System.Drawing.Size(1113, 43)
+        Me.panelPath.TabIndex = 37
+        Me.panelPath.Visible = False
+        '
+        'bePath
+        '
+        Me.bePath.Location = New System.Drawing.Point(68, 9)
+        Me.bePath.Name = "bePath"
+        Me.bePath.Size = New System.Drawing.Size(758, 24)
+        Me.bePath.TabIndex = 2
+        '
+        'lblPath
+        '
+        Me.lblPath.Location = New System.Drawing.Point(11, 12)
+        Me.lblPath.Name = "lblPath"
+        Me.lblPath.Size = New System.Drawing.Size(51, 18)
+        Me.lblPath.TabIndex = 1
+        Me.lblPath.Text = "File Path:"
+        '
+        'frmImportItemPL
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(1113, 570)
+        Me.Controls.Add(Me.gvData)
+        Me.Controls.Add(Me.RadPanel1)
+        Me.Controls.Add(Me.panelPath)
+        Me.Controls.Add(Me.RadStatusStrip1)
+        Me.Controls.Add(Me.RadCommandBar1)
+        Me.Name = "frmImportItemPL"
+        Me.ShowIcon = False
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "Import Packing List Item"
+        CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.gvData.ResumeLayout(False)
+        Me.gvData.PerformLayout()
+        CType(Me.txtPONo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtCustomer, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.RadPanel1.ResumeLayout(False)
+        Me.RadPanel1.PerformLayout()
+        CType(Me.mcbPalletSizePreset.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbPalletSizePreset.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbPalletSizePreset, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.chkEnablePalletNo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel15, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbPalletNo.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbPalletNo.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbPalletNo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.ddBoxType, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel14, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbBoxSizePreset.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbBoxSizePreset.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbBoxSizePreset, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel12, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel13, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.ddPalletType, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.panelPath, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.panelPath.ResumeLayout(False)
+        Me.panelPath.PerformLayout()
+        CType(Me.bePath, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.lblPath, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+        Me.PerformLayout()
+
+    End Sub
+
+    Friend WithEvents RadCommandBar1 As Telerik.WinControls.UI.RadCommandBar
+    Friend WithEvents CommandBarRowElement1 As Telerik.WinControls.UI.CommandBarRowElement
+    Friend WithEvents CommandBarStripElement1 As Telerik.WinControls.UI.CommandBarStripElement
+    Friend WithEvents RadStatusStrip1 As Telerik.WinControls.UI.RadStatusStrip
+    Friend WithEvents RadLabelElement1 As Telerik.WinControls.UI.RadLabelElement
+    Friend WithEvents leCountRec As Telerik.WinControls.UI.RadLabelElement
+    Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
+    Friend WithEvents gvData As Telerik.WinControls.UI.RadGridView
+    Friend WithEvents cbbLoadCSVData As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents cbbStartImport As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents CommandBarSeparator1 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents cbbDeleteSelected As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents CommandBarSeparator2 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents cbbClearList As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents bwSave As System.ComponentModel.BackgroundWorker
+    Friend WithEvents lblError As Telerik.WinControls.UI.CommandBarLabel
+    Friend WithEvents txtCustomer As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtPONo As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents RadPanel1 As Telerik.WinControls.UI.RadPanel
+    Friend WithEvents mcbPalletSizePreset As Telerik.WinControls.UI.RadMultiColumnComboBox
+    Friend WithEvents RadLabel1 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents chkEnablePalletNo As Telerik.WinControls.UI.RadCheckBox
+    Friend WithEvents RadLabel15 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents mcbPalletNo As Telerik.WinControls.UI.RadMultiColumnComboBox
+    Friend WithEvents ddBoxType As Telerik.WinControls.UI.RadDropDownList
+    Friend WithEvents RadLabel14 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents mcbBoxSizePreset As Telerik.WinControls.UI.RadMultiColumnComboBox
+    Friend WithEvents RadLabel12 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents RadLabel13 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents ddPalletType As Telerik.WinControls.UI.RadDropDownList
+    Friend WithEvents panelPath As Telerik.WinControls.UI.RadPanel
+    Friend WithEvents bePath As Telerik.WinControls.UI.RadBrowseEditor
+    Friend WithEvents lblPath As Telerik.WinControls.UI.RadLabel
+End Class
+

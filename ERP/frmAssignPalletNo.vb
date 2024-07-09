@@ -65,11 +65,11 @@ Public Class FrmAssignPalletNo
 
     Private Sub loadRecord()
 
-        Dim row As DataRow = Slipknot.rowSelectManual("SELECT fldPLID FROM tblHeaderPL WHERE fldId = '" & txtId.Text & "' ")
+        Dim row As DataRow = Slipknot.rowSelectManual("SELECT fldName FROM tblHeaderPL WHERE fldId = '" & txtId.Text & "' ")
 
         If row IsNot Nothing Then
 
-            txtPackingList.Text = Convert.ToString(row.Item("fldPLID"))
+            txtPackingList.Text = Convert.ToString(row.Item("fldName"))
 
         End If
 

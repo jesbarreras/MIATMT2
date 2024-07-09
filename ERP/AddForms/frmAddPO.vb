@@ -622,7 +622,7 @@ Public Class frmAddPO
 
                 Next
 
-                RadMessageBox.Show("Date updated successfully", "Info", MessageBoxButtons.OK, RadMessageIcon.Info)
+                RadMessageBox.Show("Data updated successfully", "Info", MessageBoxButtons.OK, RadMessageIcon.Info)
 
             End If
 

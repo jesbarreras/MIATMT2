@@ -23,8 +23,12 @@ Partial Class frmPL
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmPL))
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem4 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmPL))
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -40,18 +44,6 @@ Partial Class frmPL
         Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbAdd = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbClose = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
-        Me.ctbEdit = New Telerik.WinControls.UI.CommandBarToggleButton()
-        Me.cbbAsignPallet = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbItems = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbddViewPL = New Telerik.WinControls.UI.CommandBarDropDownButton()
-        Me.cbbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
-        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
-        Me.cbbPathSettings = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
         Me.dtpETD = New Telerik.WinControls.UI.RadDateTimePicker()
         Me.RadLabel11 = New Telerik.WinControls.UI.RadLabel()
@@ -68,11 +60,20 @@ Partial Class frmPL
         Me.txtDestination = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel7 = New Telerik.WinControls.UI.RadLabel()
         Me.dtpDate = New Telerik.WinControls.UI.RadDateTimePicker()
-        Me.txtInvoice = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel3 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadLabel6 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel4 = New Telerik.WinControls.UI.RadLabel()
         Me.txtContainer = New Telerik.WinControls.UI.RadTextBox()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbAdd = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbAsignPallet = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbItems = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbddViewPL = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.cbbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
+        Me.cbbPathSettings = New Telerik.WinControls.UI.CommandBarButton()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -96,9 +97,7 @@ Partial Class frmPL
         CType(Me.txtDestination, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel7, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.dtpDate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtInvoice, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtContainer, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -167,19 +166,19 @@ Partial Class frmPL
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 187)
+        Me.gvData.Location = New System.Drawing.Point(0, 181)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1118, 354)
+        Me.gvData.Size = New System.Drawing.Size(1118, 360)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
         '
         Me.RadCommandBar1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadCommandBar1.Location = New System.Drawing.Point(0, 133)
+        Me.RadCommandBar1.Location = New System.Drawing.Point(0, 127)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
         Me.RadCommandBar1.Size = New System.Drawing.Size(1118, 54)
@@ -194,7 +193,7 @@ Partial Class frmPL
         'CommandBarStripElement1
         '
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAdd, Me.cbbClose, Me.cbbDelete, Me.ctbEdit, Me.cbbAsignPallet, Me.cbbItems, Me.CommandBarSeparator4, Me.cbddViewPL, Me.CommandBarSeparator3, Me.cbbddOptions, Me.cbbPathSettings})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAdd, Me.cbbEdit, Me.cbbDelete, Me.cbbAsignPallet, Me.cbbItems, Me.CommandBarSeparator4, Me.cbddViewPL, Me.CommandBarSeparator3, Me.cbbddOptions, Me.cbbPathSettings})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         '
@@ -220,6 +219,217 @@ Partial Class frmPL
         '
         Me.bwLoadData.WorkerReportsProgress = True
         '
+        'RadPanel1
+        '
+        Me.RadPanel1.AutoScroll = True
+        Me.RadPanel1.BackColor = System.Drawing.Color.Silver
+        Me.RadPanel1.Controls.Add(Me.dtpETD)
+        Me.RadPanel1.Controls.Add(Me.RadLabel11)
+        Me.RadPanel1.Controls.Add(Me.txtPLName)
+        Me.RadPanel1.Controls.Add(Me.RadLabel5)
+        Me.RadPanel1.Controls.Add(Me.mcbCustomer)
+        Me.RadPanel1.Controls.Add(Me.txtInspector)
+        Me.RadPanel1.Controls.Add(Me.RadLabel8)
+        Me.RadPanel1.Controls.Add(Me.RadLabel10)
+        Me.RadPanel1.Controls.Add(Me.RadLabel9)
+        Me.RadPanel1.Controls.Add(Me.ddShippedVia)
+        Me.RadPanel1.Controls.Add(Me.RadLabel2)
+        Me.RadPanel1.Controls.Add(Me.txtETADestination)
+        Me.RadPanel1.Controls.Add(Me.txtDestination)
+        Me.RadPanel1.Controls.Add(Me.RadLabel7)
+        Me.RadPanel1.Controls.Add(Me.dtpDate)
+        Me.RadPanel1.Controls.Add(Me.RadLabel3)
+        Me.RadPanel1.Controls.Add(Me.RadLabel4)
+        Me.RadPanel1.Controls.Add(Me.txtContainer)
+        Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 0)
+        Me.RadPanel1.Name = "RadPanel1"
+        Me.RadPanel1.Size = New System.Drawing.Size(1118, 127)
+        Me.RadPanel1.TabIndex = 4
+        '
+        'dtpETD
+        '
+        Me.dtpETD.CalendarSize = New System.Drawing.Size(290, 320)
+        Me.dtpETD.Location = New System.Drawing.Point(459, 79)
+        Me.dtpETD.Name = "dtpETD"
+        Me.dtpETD.Size = New System.Drawing.Size(241, 24)
+        Me.dtpETD.TabIndex = 39
+        Me.dtpETD.TabStop = False
+        Me.dtpETD.Text = "Wednesday, June 26, 2024"
+        Me.dtpETD.Value = New Date(2024, 6, 26, 14, 57, 20, 106)
+        '
+        'RadLabel11
+        '
+        Me.RadLabel11.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel11.Location = New System.Drawing.Point(426, 82)
+        Me.RadLabel11.Name = "RadLabel11"
+        Me.RadLabel11.Size = New System.Drawing.Size(28, 18)
+        Me.RadLabel11.TabIndex = 51
+        Me.RadLabel11.Text = "ETD:"
+        '
+        'txtPLName
+        '
+        Me.txtPLName.Location = New System.Drawing.Point(120, 19)
+        Me.txtPLName.Name = "txtPLName"
+        Me.txtPLName.Size = New System.Drawing.Size(241, 24)
+        Me.txtPLName.TabIndex = 32
+        '
+        'RadLabel5
+        '
+        Me.RadLabel5.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel5.Location = New System.Drawing.Point(15, 23)
+        Me.RadLabel5.Name = "RadLabel5"
+        Me.RadLabel5.Size = New System.Drawing.Size(100, 18)
+        Me.RadLabel5.TabIndex = 35
+        Me.RadLabel5.Text = "Packing List Name:"
+        '
+        'mcbCustomer
+        '
+        '
+        'mcbCustomer.NestedRadGridView
+        '
+        Me.mcbCustomer.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.mcbCustomer.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.mcbCustomer.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.mcbCustomer.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.mcbCustomer.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.mcbCustomer.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.mcbCustomer.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.mcbCustomer.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.mcbCustomer.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.mcbCustomer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.mcbCustomer.EditorControl.Name = "NestedRadGridView"
+        Me.mcbCustomer.EditorControl.ReadOnly = True
+        Me.mcbCustomer.EditorControl.ShowGroupPanel = False
+        Me.mcbCustomer.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.mcbCustomer.EditorControl.TabIndex = 0
+        Me.mcbCustomer.Location = New System.Drawing.Point(120, 49)
+        Me.mcbCustomer.Name = "mcbCustomer"
+        Me.mcbCustomer.Size = New System.Drawing.Size(241, 24)
+        Me.mcbCustomer.TabIndex = 33
+        Me.mcbCustomer.TabStop = False
+        '
+        'txtInspector
+        '
+        Me.txtInspector.Location = New System.Drawing.Point(808, 81)
+        Me.txtInspector.Name = "txtInspector"
+        Me.txtInspector.Size = New System.Drawing.Size(241, 24)
+        Me.txtInspector.TabIndex = 43
+        '
+        'RadLabel8
+        '
+        Me.RadLabel8.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel8.Location = New System.Drawing.Point(57, 55)
+        Me.RadLabel8.Name = "RadLabel8"
+        Me.RadLabel8.Size = New System.Drawing.Size(57, 18)
+        Me.RadLabel8.TabIndex = 42
+        Me.RadLabel8.Text = "Customer:"
+        '
+        'RadLabel10
+        '
+        Me.RadLabel10.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel10.Location = New System.Drawing.Point(747, 84)
+        Me.RadLabel10.Name = "RadLabel10"
+        Me.RadLabel10.Size = New System.Drawing.Size(55, 18)
+        Me.RadLabel10.TabIndex = 50
+        Me.RadLabel10.Text = "Inspector:"
+        '
+        'RadLabel9
+        '
+        Me.RadLabel9.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel9.Location = New System.Drawing.Point(735, 54)
+        Me.RadLabel9.Name = "RadLabel9"
+        Me.RadLabel9.Size = New System.Drawing.Size(68, 18)
+        Me.RadLabel9.TabIndex = 49
+        Me.RadLabel9.Text = "Shipped Via:"
+        '
+        'ddShippedVia
+        '
+        Me.ddShippedVia.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        RadListDataItem1.Text = "SEA"
+        RadListDataItem2.Text = "AIR"
+        RadListDataItem3.Text = "FEDEX"
+        RadListDataItem4.Text = "DHL"
+        Me.ddShippedVia.Items.Add(RadListDataItem1)
+        Me.ddShippedVia.Items.Add(RadListDataItem2)
+        Me.ddShippedVia.Items.Add(RadListDataItem3)
+        Me.ddShippedVia.Items.Add(RadListDataItem4)
+        Me.ddShippedVia.Location = New System.Drawing.Point(808, 51)
+        Me.ddShippedVia.Name = "ddShippedVia"
+        Me.ddShippedVia.Size = New System.Drawing.Size(241, 24)
+        Me.ddShippedVia.TabIndex = 41
+        '
+        'RadLabel2
+        '
+        Me.RadLabel2.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel2.Location = New System.Drawing.Point(48, 81)
+        Me.RadLabel2.Name = "RadLabel2"
+        Me.RadLabel2.Size = New System.Drawing.Size(66, 18)
+        Me.RadLabel2.TabIndex = 44
+        Me.RadLabel2.Text = "Destination:"
+        '
+        'txtETADestination
+        '
+        Me.txtETADestination.Location = New System.Drawing.Point(808, 22)
+        Me.txtETADestination.Name = "txtETADestination"
+        Me.txtETADestination.Size = New System.Drawing.Size(241, 24)
+        Me.txtETADestination.TabIndex = 40
+        '
+        'txtDestination
+        '
+        Me.txtDestination.Location = New System.Drawing.Point(120, 79)
+        Me.txtDestination.Name = "txtDestination"
+        Me.txtDestination.Size = New System.Drawing.Size(241, 24)
+        Me.txtDestination.TabIndex = 34
+        '
+        'RadLabel7
+        '
+        Me.RadLabel7.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel7.Location = New System.Drawing.Point(719, 25)
+        Me.RadLabel7.Name = "RadLabel7"
+        Me.RadLabel7.Size = New System.Drawing.Size(88, 18)
+        Me.RadLabel7.TabIndex = 48
+        Me.RadLabel7.Text = "ETA Destination:"
+        '
+        'dtpDate
+        '
+        Me.dtpDate.CalendarSize = New System.Drawing.Size(290, 320)
+        Me.dtpDate.Location = New System.Drawing.Point(459, 49)
+        Me.dtpDate.Name = "dtpDate"
+        Me.dtpDate.Size = New System.Drawing.Size(241, 24)
+        Me.dtpDate.TabIndex = 37
+        Me.dtpDate.TabStop = False
+        Me.dtpDate.Text = "Wednesday, June 26, 2024"
+        Me.dtpDate.Value = New Date(2024, 6, 26, 14, 57, 20, 106)
+        '
+        'RadLabel3
+        '
+        Me.RadLabel3.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel3.Location = New System.Drawing.Point(425, 53)
+        Me.RadLabel3.Name = "RadLabel3"
+        Me.RadLabel3.Size = New System.Drawing.Size(32, 18)
+        Me.RadLabel3.TabIndex = 45
+        Me.RadLabel3.Text = "Date:"
+        '
+        'RadLabel4
+        '
+        Me.RadLabel4.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel4.Location = New System.Drawing.Point(376, 22)
+        Me.RadLabel4.Name = "RadLabel4"
+        Me.RadLabel4.Size = New System.Drawing.Size(78, 18)
+        Me.RadLabel4.TabIndex = 46
+        Me.RadLabel4.Text = "Container No.:"
+        '
+        'txtContainer
+        '
+        Me.txtContainer.Location = New System.Drawing.Point(459, 19)
+        Me.txtContainer.Name = "txtContainer"
+        Me.txtContainer.Size = New System.Drawing.Size(241, 24)
+        Me.txtContainer.TabIndex = 36
+        '
         'cbbRefresh
         '
         Me.cbbRefresh.DisplayName = "Refresh"
@@ -231,7 +441,8 @@ Partial Class frmPL
         '
         'cbbAdd
         '
-        Me.cbbAdd.AutoSize = True
+        Me.cbbAdd.AutoSize = False
+        Me.cbbAdd.Bounds = New System.Drawing.Rectangle(0, 0, 50, 48)
         Me.cbbAdd.DisplayName = "Add"
         Me.cbbAdd.DrawText = True
         Me.cbbAdd.Image = CType(resources.GetObject("cbbAdd.Image"), System.Drawing.Image)
@@ -239,36 +450,27 @@ Partial Class frmPL
         Me.cbbAdd.Text = "Add"
         Me.cbbAdd.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
-        'cbbClose
+        'cbbEdit
         '
-        Me.cbbClose.AutoSize = False
-        Me.cbbClose.Bounds = New System.Drawing.Rectangle(0, 0, 47, 48)
-        Me.cbbClose.DisplayName = "Close"
-        Me.cbbClose.DrawText = True
-        Me.cbbClose.Image = CType(resources.GetObject("cbbClose.Image"), System.Drawing.Image)
-        Me.cbbClose.Name = "cbbClose"
-        Me.cbbClose.Text = "Close"
-        Me.cbbClose.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbEdit.AutoSize = False
+        Me.cbbEdit.Bounds = New System.Drawing.Rectangle(0, 0, 50, 48)
+        Me.cbbEdit.DisplayName = "Edit"
+        Me.cbbEdit.DrawText = True
+        Me.cbbEdit.Image = CType(resources.GetObject("cbbEdit.Image"), System.Drawing.Image)
+        Me.cbbEdit.Name = "cbbEdit"
+        Me.cbbEdit.Text = "Edit"
+        Me.cbbEdit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'cbbDelete
         '
         Me.cbbDelete.AutoSize = False
-        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 47, 48)
+        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 50, 48)
         Me.cbbDelete.DisplayName = "Delete"
         Me.cbbDelete.DrawText = True
         Me.cbbDelete.Image = CType(resources.GetObject("cbbDelete.Image"), System.Drawing.Image)
         Me.cbbDelete.Name = "cbbDelete"
         Me.cbbDelete.Text = "Delete"
         Me.cbbDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'ctbEdit
-        '
-        Me.ctbEdit.DisplayName = "Edit Mode"
-        Me.ctbEdit.DrawText = True
-        Me.ctbEdit.Image = CType(resources.GetObject("ctbEdit.Image"), System.Drawing.Image)
-        Me.ctbEdit.Name = "ctbEdit"
-        Me.ctbEdit.Text = "Edit Mode"
-        Me.ctbEdit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'cbbAsignPallet
         '
@@ -328,227 +530,6 @@ Partial Class frmPL
         Me.cbbPathSettings.Text = "Path Settings"
         Me.cbbPathSettings.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
-        'RadPanel1
-        '
-        Me.RadPanel1.AutoScroll = True
-        Me.RadPanel1.BackColor = System.Drawing.Color.Silver
-        Me.RadPanel1.Controls.Add(Me.dtpETD)
-        Me.RadPanel1.Controls.Add(Me.RadLabel11)
-        Me.RadPanel1.Controls.Add(Me.txtPLName)
-        Me.RadPanel1.Controls.Add(Me.RadLabel5)
-        Me.RadPanel1.Controls.Add(Me.mcbCustomer)
-        Me.RadPanel1.Controls.Add(Me.txtInspector)
-        Me.RadPanel1.Controls.Add(Me.RadLabel8)
-        Me.RadPanel1.Controls.Add(Me.RadLabel10)
-        Me.RadPanel1.Controls.Add(Me.RadLabel9)
-        Me.RadPanel1.Controls.Add(Me.ddShippedVia)
-        Me.RadPanel1.Controls.Add(Me.RadLabel2)
-        Me.RadPanel1.Controls.Add(Me.txtETADestination)
-        Me.RadPanel1.Controls.Add(Me.txtDestination)
-        Me.RadPanel1.Controls.Add(Me.RadLabel7)
-        Me.RadPanel1.Controls.Add(Me.dtpDate)
-        Me.RadPanel1.Controls.Add(Me.txtInvoice)
-        Me.RadPanel1.Controls.Add(Me.RadLabel3)
-        Me.RadPanel1.Controls.Add(Me.RadLabel6)
-        Me.RadPanel1.Controls.Add(Me.RadLabel4)
-        Me.RadPanel1.Controls.Add(Me.txtContainer)
-        Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadPanel1.Location = New System.Drawing.Point(0, 0)
-        Me.RadPanel1.Name = "RadPanel1"
-        Me.RadPanel1.Size = New System.Drawing.Size(1118, 133)
-        Me.RadPanel1.TabIndex = 4
-        '
-        'dtpETD
-        '
-        Me.dtpETD.CalendarSize = New System.Drawing.Size(290, 320)
-        Me.dtpETD.Location = New System.Drawing.Point(456, 68)
-        Me.dtpETD.Name = "dtpETD"
-        Me.dtpETD.Size = New System.Drawing.Size(241, 24)
-        Me.dtpETD.TabIndex = 39
-        Me.dtpETD.TabStop = False
-        Me.dtpETD.Text = "Wednesday, June 26, 2024"
-        Me.dtpETD.Value = New Date(2024, 6, 26, 14, 57, 20, 106)
-        '
-        'RadLabel11
-        '
-        Me.RadLabel11.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel11.Location = New System.Drawing.Point(423, 71)
-        Me.RadLabel11.Name = "RadLabel11"
-        Me.RadLabel11.Size = New System.Drawing.Size(28, 18)
-        Me.RadLabel11.TabIndex = 51
-        Me.RadLabel11.Text = "ETD:"
-        '
-        'txtPLName
-        '
-        Me.txtPLName.Location = New System.Drawing.Point(117, 8)
-        Me.txtPLName.Name = "txtPLName"
-        Me.txtPLName.Size = New System.Drawing.Size(241, 24)
-        Me.txtPLName.TabIndex = 32
-        '
-        'RadLabel5
-        '
-        Me.RadLabel5.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel5.Location = New System.Drawing.Point(12, 12)
-        Me.RadLabel5.Name = "RadLabel5"
-        Me.RadLabel5.Size = New System.Drawing.Size(100, 18)
-        Me.RadLabel5.TabIndex = 35
-        Me.RadLabel5.Text = "Packing List Name:"
-        '
-        'mcbCustomer
-        '
-        '
-        'mcbCustomer.NestedRadGridView
-        '
-        Me.mcbCustomer.EditorControl.BackColor = System.Drawing.SystemColors.Window
-        Me.mcbCustomer.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.mcbCustomer.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.mcbCustomer.EditorControl.Location = New System.Drawing.Point(0, 0)
-        '
-        '
-        '
-        Me.mcbCustomer.EditorControl.MasterTemplate.AllowAddNewRow = False
-        Me.mcbCustomer.EditorControl.MasterTemplate.AllowCellContextMenu = False
-        Me.mcbCustomer.EditorControl.MasterTemplate.AllowColumnChooser = False
-        Me.mcbCustomer.EditorControl.MasterTemplate.EnableGrouping = False
-        Me.mcbCustomer.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCustomer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
-        Me.mcbCustomer.EditorControl.Name = "NestedRadGridView"
-        Me.mcbCustomer.EditorControl.ReadOnly = True
-        Me.mcbCustomer.EditorControl.ShowGroupPanel = False
-        Me.mcbCustomer.EditorControl.Size = New System.Drawing.Size(240, 150)
-        Me.mcbCustomer.EditorControl.TabIndex = 0
-        Me.mcbCustomer.Location = New System.Drawing.Point(117, 38)
-        Me.mcbCustomer.Name = "mcbCustomer"
-        Me.mcbCustomer.Size = New System.Drawing.Size(241, 24)
-        Me.mcbCustomer.TabIndex = 33
-        Me.mcbCustomer.TabStop = False
-        '
-        'txtInspector
-        '
-        Me.txtInspector.Location = New System.Drawing.Point(801, 38)
-        Me.txtInspector.Name = "txtInspector"
-        Me.txtInspector.Size = New System.Drawing.Size(241, 24)
-        Me.txtInspector.TabIndex = 43
-        '
-        'RadLabel8
-        '
-        Me.RadLabel8.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel8.Location = New System.Drawing.Point(54, 44)
-        Me.RadLabel8.Name = "RadLabel8"
-        Me.RadLabel8.Size = New System.Drawing.Size(57, 18)
-        Me.RadLabel8.TabIndex = 42
-        Me.RadLabel8.Text = "Customer:"
-        '
-        'RadLabel10
-        '
-        Me.RadLabel10.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel10.Location = New System.Drawing.Point(740, 41)
-        Me.RadLabel10.Name = "RadLabel10"
-        Me.RadLabel10.Size = New System.Drawing.Size(55, 18)
-        Me.RadLabel10.TabIndex = 50
-        Me.RadLabel10.Text = "Inspector:"
-        '
-        'RadLabel9
-        '
-        Me.RadLabel9.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel9.Location = New System.Drawing.Point(728, 11)
-        Me.RadLabel9.Name = "RadLabel9"
-        Me.RadLabel9.Size = New System.Drawing.Size(68, 18)
-        Me.RadLabel9.TabIndex = 49
-        Me.RadLabel9.Text = "Shipped Via:"
-        '
-        'ddShippedVia
-        '
-        Me.ddShippedVia.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        Me.ddShippedVia.Location = New System.Drawing.Point(801, 8)
-        Me.ddShippedVia.Name = "ddShippedVia"
-        Me.ddShippedVia.Size = New System.Drawing.Size(241, 24)
-        Me.ddShippedVia.TabIndex = 41
-        '
-        'RadLabel2
-        '
-        Me.RadLabel2.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel2.Location = New System.Drawing.Point(45, 70)
-        Me.RadLabel2.Name = "RadLabel2"
-        Me.RadLabel2.Size = New System.Drawing.Size(66, 18)
-        Me.RadLabel2.TabIndex = 44
-        Me.RadLabel2.Text = "Destination:"
-        '
-        'txtETADestination
-        '
-        Me.txtETADestination.Location = New System.Drawing.Point(456, 98)
-        Me.txtETADestination.Name = "txtETADestination"
-        Me.txtETADestination.Size = New System.Drawing.Size(241, 24)
-        Me.txtETADestination.TabIndex = 40
-        '
-        'txtDestination
-        '
-        Me.txtDestination.Location = New System.Drawing.Point(117, 68)
-        Me.txtDestination.Name = "txtDestination"
-        Me.txtDestination.Size = New System.Drawing.Size(241, 24)
-        Me.txtDestination.TabIndex = 34
-        '
-        'RadLabel7
-        '
-        Me.RadLabel7.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel7.Location = New System.Drawing.Point(367, 101)
-        Me.RadLabel7.Name = "RadLabel7"
-        Me.RadLabel7.Size = New System.Drawing.Size(88, 18)
-        Me.RadLabel7.TabIndex = 48
-        Me.RadLabel7.Text = "ETA Destination:"
-        '
-        'dtpDate
-        '
-        Me.dtpDate.CalendarSize = New System.Drawing.Size(290, 320)
-        Me.dtpDate.Location = New System.Drawing.Point(456, 8)
-        Me.dtpDate.Name = "dtpDate"
-        Me.dtpDate.Size = New System.Drawing.Size(241, 24)
-        Me.dtpDate.TabIndex = 37
-        Me.dtpDate.TabStop = False
-        Me.dtpDate.Text = "Wednesday, June 26, 2024"
-        Me.dtpDate.Value = New Date(2024, 6, 26, 14, 57, 20, 106)
-        '
-        'txtInvoice
-        '
-        Me.txtInvoice.Location = New System.Drawing.Point(456, 38)
-        Me.txtInvoice.Name = "txtInvoice"
-        Me.txtInvoice.Size = New System.Drawing.Size(241, 24)
-        Me.txtInvoice.TabIndex = 38
-        '
-        'RadLabel3
-        '
-        Me.RadLabel3.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel3.Location = New System.Drawing.Point(422, 12)
-        Me.RadLabel3.Name = "RadLabel3"
-        Me.RadLabel3.Size = New System.Drawing.Size(32, 18)
-        Me.RadLabel3.TabIndex = 45
-        Me.RadLabel3.Text = "Date:"
-        '
-        'RadLabel6
-        '
-        Me.RadLabel6.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel6.Location = New System.Drawing.Point(386, 42)
-        Me.RadLabel6.Name = "RadLabel6"
-        Me.RadLabel6.Size = New System.Drawing.Size(65, 18)
-        Me.RadLabel6.TabIndex = 47
-        Me.RadLabel6.Text = "Invoice No.:"
-        '
-        'RadLabel4
-        '
-        Me.RadLabel4.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel4.Location = New System.Drawing.Point(33, 101)
-        Me.RadLabel4.Name = "RadLabel4"
-        Me.RadLabel4.Size = New System.Drawing.Size(78, 18)
-        Me.RadLabel4.TabIndex = 46
-        Me.RadLabel4.Text = "Container No.:"
-        '
-        'txtContainer
-        '
-        Me.txtContainer.Location = New System.Drawing.Point(116, 98)
-        Me.txtContainer.Name = "txtContainer"
-        Me.txtContainer.Size = New System.Drawing.Size(241, 24)
-        Me.txtContainer.TabIndex = 36
-        '
         'frmPL
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -586,9 +567,7 @@ Partial Class frmPL
         CType(Me.txtDestination, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel7, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.dtpDate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtInvoice, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel4, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtContainer, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
@@ -604,7 +583,6 @@ Partial Class frmPL
     Friend WithEvents cbbRefresh As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator1 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbbAdd As Telerik.WinControls.UI.CommandBarButton
-    Friend WithEvents cbbClose As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbDelete As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbAsignPallet As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbddViewPL As Telerik.WinControls.UI.CommandBarDropDownButton
@@ -619,7 +597,6 @@ Partial Class frmPL
     Friend WithEvents miEnableFiltering As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miEnableGrouping As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
-    Friend WithEvents ctbEdit As Telerik.WinControls.UI.CommandBarToggleButton
     Friend WithEvents cbbItems As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator4 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbbPathSettings As Telerik.WinControls.UI.CommandBarButton
@@ -639,10 +616,9 @@ Partial Class frmPL
     Friend WithEvents txtDestination As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel7 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents dtpDate As Telerik.WinControls.UI.RadDateTimePicker
-    Friend WithEvents txtInvoice As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel3 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents RadLabel6 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadLabel4 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents txtContainer As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents cbbEdit As Telerik.WinControls.UI.CommandBarButton
 End Class
 

@@ -3796,6 +3796,106 @@ Public Class KillSwitch
         Return success
     End Function
 
+    Shared Function addHeaderPL(ByVal plName As String, ByVal customerCode As String, ByVal destination As String, ByVal containerNo As String, ByVal plDate As Date, ByVal etd As Date, ByVal etaDestination As String, ByVal shippedVia As String, ByVal inspector As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblHeaderPL (fldName, fldCustomerCode, fldDestination, fldContainerNo, fldDate, fldETD, fldETADestination, fldShippedVia, fldInspector, fldAddedBy, fldDateAdded) VALUES (@fldName, @fldCustomerCode, @fldDestination, @fldContainerNo, @fldDate, @fldETD, @fldETADestination, @fldShippedVia, @fldInspector, @fldAddedBy, @fldDateAdded)"
+            myCmd.Parameters.AddWithValue("@fldName", plName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCustomerCode", customerCode.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDestination", destination.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldContainerNo", containerNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDate", plDate)
+            myCmd.Parameters.AddWithValue("@fldETD", etd)
+            myCmd.Parameters.AddWithValue("@fldETADestination", etaDestination.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldShippedVia", shippedVia)
+            myCmd.Parameters.AddWithValue("@fldInspector", inspector.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function editHeaderPL(ByVal id As String, ByVal plName As String, ByVal customerCode As String, ByVal destination As String, ByVal containerNo As String, ByVal plDate As Date, ByVal etd As Date, ByVal etaDestination As String, ByVal shippedVia As String, ByVal inspector As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE tblHeaderPL SET fldName = @fldName, fldCustomerCode = @fldCustomerCode, fldDestination = @fldDestination, fldContainerNo = @fldContainerNo, fldDate = @fldDate, fldETD = @fldETD, fldETADestination = @fldETADestination, fldShippedVia = @fldShippedVia, fldInspector = @fldInspector WHERE fldID = @fldID"
+
+            myCmd.Parameters.AddWithValue("@fldID", id)
+            myCmd.Parameters.AddWithValue("@fldName", plName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCustomerCode", customerCode.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDestination", destination.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldContainerNo", containerNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDate", plDate)
+            myCmd.Parameters.AddWithValue("@fldETD", etd)
+            myCmd.Parameters.AddWithValue("@fldETADestination", etaDestination.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldShippedVia", shippedVia)
+            myCmd.Parameters.AddWithValue("@fldInspector", inspector.TrimStart.TrimEnd)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deletePLItem(ByVal id As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE
+                                 FROM
+                                 tblItemPL                                 
+                                 WHERE
+                                 fldId = @fldId"
+
+            myCmd.Parameters.AddWithValue("@fldId", id)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            Else
+                errorMessage = ex.Message
+            End If
+
+        End Try
+
+        Return success
+    End Function
+
     '//
 
     Shared Function updateTemp(ByVal itemCode As String, ByVal desc As String) As Boolean
