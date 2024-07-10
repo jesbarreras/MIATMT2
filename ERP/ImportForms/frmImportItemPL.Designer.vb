@@ -42,7 +42,7 @@ Partial Class frmImportItemPL
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
-        Me.txtPONo = New Telerik.WinControls.UI.RadTextBox()
+        Me.txtId = New Telerik.WinControls.UI.RadTextBox()
         Me.txtCustomer = New Telerik.WinControls.UI.RadTextBox()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
@@ -65,7 +65,7 @@ Partial Class frmImportItemPL
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.gvData.SuspendLayout()
-        CType(Me.txtPONo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtId, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtCustomer, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
@@ -221,25 +221,25 @@ Partial Class frmImportItemPL
         '
         'gvData
         '
-        Me.gvData.Controls.Add(Me.txtPONo)
+        Me.gvData.Controls.Add(Me.txtId)
         Me.gvData.Controls.Add(Me.txtCustomer)
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 237)
+        Me.gvData.Location = New System.Drawing.Point(0, 296)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1113, 309)
+        Me.gvData.Size = New System.Drawing.Size(1113, 250)
         Me.gvData.TabIndex = 2
         '
-        'txtPONo
+        'txtId
         '
-        Me.txtPONo.Location = New System.Drawing.Point(18, 25)
-        Me.txtPONo.Name = "txtPONo"
-        Me.txtPONo.Size = New System.Drawing.Size(100, 24)
-        Me.txtPONo.TabIndex = 1
-        Me.txtPONo.Visible = False
+        Me.txtId.Location = New System.Drawing.Point(18, 25)
+        Me.txtId.Name = "txtId"
+        Me.txtId.Size = New System.Drawing.Size(100, 24)
+        Me.txtId.TabIndex = 1
+        Me.txtId.Visible = False
         '
         'txtCustomer
         '
@@ -271,8 +271,9 @@ Partial Class frmImportItemPL
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadPanel1.Location = New System.Drawing.Point(0, 101)
         Me.RadPanel1.Name = "RadPanel1"
-        Me.RadPanel1.Size = New System.Drawing.Size(1113, 136)
+        Me.RadPanel1.Size = New System.Drawing.Size(1113, 195)
         Me.RadPanel1.TabIndex = 36
+        Me.RadPanel1.Text = "s"
         '
         'mcbPalletSizePreset
         '
@@ -299,11 +300,11 @@ Partial Class frmImportItemPL
         Me.mcbPalletSizePreset.EditorControl.ShowGroupPanel = False
         Me.mcbPalletSizePreset.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbPalletSizePreset.EditorControl.TabIndex = 0
-        Me.mcbPalletSizePreset.Location = New System.Drawing.Point(425, 36)
+        Me.mcbPalletSizePreset.Location = New System.Drawing.Point(97, 159)
         Me.mcbPalletSizePreset.Name = "mcbPalletSizePreset"
         Me.mcbPalletSizePreset.NullText = "-- Select Pallet No. --"
         Me.mcbPalletSizePreset.Size = New System.Drawing.Size(241, 27)
-        Me.mcbPalletSizePreset.TabIndex = 37
+        Me.mcbPalletSizePreset.TabIndex = 5
         Me.mcbPalletSizePreset.TabStop = False
         Me.mcbPalletSizePreset.Text = "-- Select Preset --"
         '
@@ -311,7 +312,7 @@ Partial Class frmImportItemPL
         '
         Me.RadLabel1.BackColor = System.Drawing.Color.Transparent
         Me.RadLabel1.Font = New System.Drawing.Font("Segoe UI", 8.25!)
-        Me.RadLabel1.Location = New System.Drawing.Point(326, 41)
+        Me.RadLabel1.Location = New System.Drawing.Point(-2, 164)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(93, 18)
         Me.RadLabel1.TabIndex = 42
@@ -320,10 +321,11 @@ Partial Class frmImportItemPL
         '
         'chkEnablePalletNo
         '
+        Me.chkEnablePalletNo.CheckState = System.Windows.Forms.CheckState.Checked
         Me.chkEnablePalletNo.Location = New System.Drawing.Point(97, 9)
         Me.chkEnablePalletNo.Name = "chkEnablePalletNo"
         Me.chkEnablePalletNo.Size = New System.Drawing.Size(108, 18)
-        Me.chkEnablePalletNo.TabIndex = 43
+        Me.chkEnablePalletNo.TabIndex = 0
         Me.chkEnablePalletNo.Text = "Enable Pallet No."
         '
         'RadLabel15
@@ -366,7 +368,7 @@ Partial Class frmImportItemPL
         Me.mcbPalletNo.Name = "mcbPalletNo"
         Me.mcbPalletNo.NullText = "-- Select Pallet No. --"
         Me.mcbPalletNo.Size = New System.Drawing.Size(148, 24)
-        Me.mcbPalletNo.TabIndex = 33
+        Me.mcbPalletNo.TabIndex = 1
         Me.mcbPalletNo.TabStop = False
         Me.mcbPalletNo.Text = "-- Select Pallet No. --"
         '
@@ -378,7 +380,7 @@ Partial Class frmImportItemPL
         Me.ddBoxType.Location = New System.Drawing.Point(97, 66)
         Me.ddBoxType.Name = "ddBoxType"
         Me.ddBoxType.Size = New System.Drawing.Size(148, 24)
-        Me.ddBoxType.TabIndex = 34
+        Me.ddBoxType.TabIndex = 2
         '
         'RadLabel14
         '
@@ -416,11 +418,11 @@ Partial Class frmImportItemPL
         Me.mcbBoxSizePreset.EditorControl.ShowGroupPanel = False
         Me.mcbBoxSizePreset.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbBoxSizePreset.EditorControl.TabIndex = 0
-        Me.mcbBoxSizePreset.Location = New System.Drawing.Point(425, 66)
+        Me.mcbBoxSizePreset.Location = New System.Drawing.Point(97, 96)
         Me.mcbBoxSizePreset.Name = "mcbBoxSizePreset"
         Me.mcbBoxSizePreset.NullText = "-- Select Pallet No. --"
         Me.mcbBoxSizePreset.Size = New System.Drawing.Size(241, 27)
-        Me.mcbBoxSizePreset.TabIndex = 35
+        Me.mcbBoxSizePreset.TabIndex = 3
         Me.mcbBoxSizePreset.TabStop = False
         Me.mcbBoxSizePreset.Text = "-- Select Preset --"
         '
@@ -428,7 +430,7 @@ Partial Class frmImportItemPL
         '
         Me.RadLabel12.BackColor = System.Drawing.Color.Transparent
         Me.RadLabel12.Font = New System.Drawing.Font("Segoe UI", 8.25!)
-        Me.RadLabel12.Location = New System.Drawing.Point(336, 70)
+        Me.RadLabel12.Location = New System.Drawing.Point(8, 100)
         Me.RadLabel12.Name = "RadLabel12"
         Me.RadLabel12.Size = New System.Drawing.Size(84, 18)
         Me.RadLabel12.TabIndex = 41
@@ -439,7 +441,7 @@ Partial Class frmImportItemPL
         '
         Me.RadLabel13.BackColor = System.Drawing.Color.Transparent
         Me.RadLabel13.Font = New System.Drawing.Font("Segoe UI", 8.25!)
-        Me.RadLabel13.Location = New System.Drawing.Point(28, 99)
+        Me.RadLabel13.Location = New System.Drawing.Point(28, 132)
         Me.RadLabel13.Name = "RadLabel13"
         Me.RadLabel13.Size = New System.Drawing.Size(63, 18)
         Me.RadLabel13.TabIndex = 40
@@ -451,10 +453,10 @@ Partial Class frmImportItemPL
         Me.ddPalletType.AutoSize = False
         Me.ddPalletType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddPalletType.Font = New System.Drawing.Font("Segoe UI", 12.0!)
-        Me.ddPalletType.Location = New System.Drawing.Point(97, 96)
+        Me.ddPalletType.Location = New System.Drawing.Point(97, 129)
         Me.ddPalletType.Name = "ddPalletType"
         Me.ddPalletType.Size = New System.Drawing.Size(148, 24)
-        Me.ddPalletType.TabIndex = 36
+        Me.ddPalletType.TabIndex = 4
         '
         'panelPath
         '
@@ -503,7 +505,7 @@ Partial Class frmImportItemPL
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
         Me.gvData.ResumeLayout(False)
         Me.gvData.PerformLayout()
-        CType(Me.txtPONo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtId, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtCustomer, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadPanel1.ResumeLayout(False)
@@ -553,7 +555,7 @@ Partial Class frmImportItemPL
     Friend WithEvents bwSave As System.ComponentModel.BackgroundWorker
     Friend WithEvents lblError As Telerik.WinControls.UI.CommandBarLabel
     Friend WithEvents txtCustomer As Telerik.WinControls.UI.RadTextBox
-    Friend WithEvents txtPONo As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtId As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadPanel1 As Telerik.WinControls.UI.RadPanel
     Friend WithEvents mcbPalletSizePreset As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents RadLabel1 As Telerik.WinControls.UI.RadLabel

@@ -260,6 +260,7 @@ Public Class frmAddPackingList
         If Slipknot.IsFormOpen(frmImportItemPL) Then
             frmImportItemPL.Focus()
         Else
+            frmImportItemPL.txtId.Text = txtID.Text
             frmImportItemPL.Show(Me)
         End If
 

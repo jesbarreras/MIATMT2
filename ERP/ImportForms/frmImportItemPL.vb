@@ -1,10 +1,17 @@
 ﻿Imports System.ComponentModel
 Imports System.IO
+Imports MySql.Data.MySqlClient
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
+Imports Telerik.WinControls.UI.Export.ExcelML
+Imports Telerik.Windows.Documents.Fixed.FormatProviders.Pdf.Model.Elements.Fonts
 Imports Telerik.Windows.Documents.Spreadsheet.FormatProviders.TextBased
 Public Class frmImportItemPL
 
+    Private polyItemWeight As Decimal
+    Private boxWeight As Decimal
+    Private airlineMeasurement As Decimal
+    Private containerComputation As Decimal
     Private LotNo As String = Nothing
     Private Note As String = Nothing
     Private UOM As String = Nothing
@@ -13,82 +20,95 @@ Public Class frmImportItemPL
         Slipknot.changeTheme(Me)
 
         readyGrid()
+
+        loadBoxType()
+        loadPalletType()
+        loadPallet()
+        loadBoxSizePreset()
+        loadPalletSizePreset()
+
+        Dim settings As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblSettings")
+
+        If settings IsNot Nothing Then
+            polyItemWeight = Convert.ToDecimal(settings.Item("fldPolyItemWeight"))
+            boxWeight = Convert.ToDecimal(settings.Item("fldBoxWeight"))
+            airlineMeasurement = Convert.ToDecimal(settings.Item("fldAirlineMeasurement"))
+            containerComputation = Convert.ToDecimal(settings.Item("fldContainerComputation"))
+        End If
     End Sub
 
     Private Sub readyGrid()
 
-        Dim fldStatColumn As New GridViewTextBoxColumn("Status")
-        fldStatColumn.FieldName = "Status"
-        fldStatColumn.Width = 60
-        fldStatColumn.TextAlignment = ContentAlignment.MiddleCenter
-        fldStatColumn.ReadOnly = True
-        fldStatColumn.IsPinned = True
-        fldStatColumn.PinPosition = PinnedColumnPosition.Left
-        gvData.Columns.Add(fldStatColumn)
+        Dim status As New GridViewTextBoxColumn("STATUS")
+        status.FieldName = "status"
+        status.Width = 60
+        status.ReadOnly = True
+        status.TextAlignment = ContentAlignment.MiddleCenter
+        gvData.Columns.Add(status)
 
-        Dim PONumber As New GridViewTextBoxColumn("PO Number")
+        Dim PONumber As New GridViewTextBoxColumn("PO NUMBER")
         PONumber.FieldName = "PONumber"
         PONumber.Width = 120
         PONumber.ReadOnly = True
         gvData.Columns.Add(PONumber)
 
-        Dim category As New GridViewComboBoxColumn("Activity")
+        Dim category As New GridViewComboBoxColumn("ACTIVITY")
         category.FieldName = "activity"
         category.Width = 100
         category.DataSource = New [String]() {"RM", "WP", "NCV", "For Repair", "For Return", "Replacement", "Others"}
         gvData.Columns.Add(category)
 
-        Dim customer As New GridViewTextBoxColumn("Customer")
+        Dim customer As New GridViewTextBoxColumn("CUSTOMER")
         customer.FieldName = "customer"
         customer.Width = 100
         customer.IsVisible = False
         customer.ReadOnly = True
         gvData.Columns.Add(customer)
 
-        Dim partNo As New GridViewTextBoxColumn("Customer Part No.")
+        Dim partNo As New GridViewTextBoxColumn("PART NO.")
         partNo.FieldName = "partNo"
         partNo.Width = 140
         partNo.ReadOnly = True
         gvData.Columns.Add(partNo)
 
-        Dim partName As New GridViewTextBoxColumn("Part Name")
+        Dim partName As New GridViewTextBoxColumn("PART NAME")
         partName.FieldName = "partName"
-        partName.Width = 200
+        partName.Width = 160
         partName.ReadOnly = True
         gvData.Columns.Add(partName)
 
-        Dim note As New GridViewTextBoxColumn("Note")
+        Dim note As New GridViewTextBoxColumn("NOTE")
         note.FieldName = "note"
         note.Width = 80
         note.ReadOnly = True
         gvData.Columns.Add(note)
 
-        Dim lotNo As New GridViewTextBoxColumn("Lot No.")
+        Dim lotNo As New GridViewTextBoxColumn("LOT NO")
         lotNo.FieldName = "lotNo"
         lotNo.Width = 120
         lotNo.ReadOnly = True
         gvData.Columns.Add(lotNo)
 
-        Dim recordID As New GridViewTextBoxColumn("Record ID")
+        Dim recordID As New GridViewTextBoxColumn("RECORD ID")
         recordID.FieldName = "recordId"
         recordID.Width = 160
         recordID.ReadOnly = True
         gvData.Columns.Add(recordID)
 
-        Dim quantity As New GridViewDecimalColumn("Quantity")
+        Dim quantity As New GridViewDecimalColumn("QUANTITY")
         quantity.FieldName = "quantity"
         quantity.Width = 80
         quantity.ReadOnly = True
         quantity.TextAlignment = ContentAlignment.MiddleCenter
         gvData.Columns.Add(quantity)
 
-        Dim fldCSVFileName As New GridViewTextBoxColumn("CSV File Name")
+        Dim fldCSVFileName As New GridViewTextBoxColumn("CSV FILE NAME")
         fldCSVFileName.FieldName = "CSVFileName"
         fldCSVFileName.Width = 160
         fldCSVFileName.ReadOnly = True
         gvData.Columns.Add(fldCSVFileName)
 
-        Dim dateUploaded As New GridViewDateTimeColumn("Date Uploaded")
+        Dim dateUploaded As New GridViewDateTimeColumn("DATE UPLOADED")
         dateUploaded.FieldName = "dateUploaded"
         dateUploaded.Width = 140
         dateUploaded.ReadOnly = True
@@ -103,20 +123,20 @@ Public Class frmImportItemPL
         fldUOM.ReadOnly = True
         gvData.Columns.Add(fldUOM)
 
-        Dim fldBoxType As New GridViewTextBoxColumn("Box Type")
+        Dim fldBoxType As New GridViewTextBoxColumn("BOX TYPE")
         fldBoxType.FieldName = "boxType"
         fldBoxType.Width = 70
         fldBoxType.IsVisible = False
         fldBoxType.ReadOnly = True
         gvData.Columns.Add(fldBoxType)
 
-        Dim fldNetWeight As New GridViewDecimalColumn("Net Weight")
+        Dim fldNetWeight As New GridViewDecimalColumn("NET WEIGHT")
         fldNetWeight.FieldName = "netWeight"
         fldNetWeight.Width = 90
         fldNetWeight.ReadOnly = True
         gvData.Columns.Add(fldNetWeight)
 
-        Dim fldGrossWeight As New GridViewDecimalColumn("Gross Weight")
+        Dim fldGrossWeight As New GridViewDecimalColumn("GROSS WEIGHT")
         fldGrossWeight.FieldName = "grossWeight"
         fldGrossWeight.Width = 100
         fldGrossWeight.ReadOnly = True
@@ -146,42 +166,62 @@ Public Class frmImportItemPL
         fldH.ReadOnly = True
         gvData.Columns.Add(fldH)
 
-        Dim fldNoOfInitialDelivery As New GridViewComboBoxColumn("No. of Initial Delivery")
+        Dim fldNoOfInitialDelivery As New GridViewComboBoxColumn("NO. OF INITIAL DELIVERY")
         fldNoOfInitialDelivery.FieldName = "noOfInitialDelivery"
         fldNoOfInitialDelivery.Width = 180
         fldNoOfInitialDelivery.DataSource = New String() {"INITIAL", "2ND", "3RD"}
         gvData.Columns.Add(fldNoOfInitialDelivery)
 
-        Dim fldECINo As New GridViewTextBoxColumn("ECI No.")
+        Dim fldECINo As New GridViewTextBoxColumn("ECI NO.")
         fldECINo.FieldName = "eciNo"
         fldECINo.Width = 80
         gvData.Columns.Add(fldECINo)
 
-        Dim fldECIDescription As New GridViewTextBoxColumn("ECI Description")
+        Dim fldECIDescription As New GridViewTextBoxColumn("ECI DESCRIPTION")
         fldECIDescription.FieldName = "eciDescription"
         fldECIDescription.Width = 180
         gvData.Columns.Add(fldECIDescription)
 
-        Dim fldRemarks As New GridViewTextBoxColumn("Remarks")
+        Dim fldRemarks As New GridViewTextBoxColumn("REMARKS")
         fldRemarks.FieldName = "remarks"
         fldRemarks.Width = 180
         gvData.Columns.Add(fldRemarks)
 
-        Dim fldWarningColumn As New GridViewTextBoxColumn("Warning")
-        fldWarningColumn.FieldName = "fldWarning"
-        fldWarningColumn.Width = 300
-        fldWarningColumn.ReadOnly = True
-        gvData.Columns.Add(fldWarningColumn)
+        Dim warning As New GridViewTextBoxColumn("WARNING")
+        warning.FieldName = "warning"
+        warning.Width = 350
+        warning.ReadOnly = True
+        gvData.Columns.Add(warning)
 
-        gvData.ReadOnly = True
+        gvData.EnableCustomSorting = False
+        gvData.EnableSorting = False
         gvData.AllowAddNewRow = False
         gvData.AllowDeleteRow = False
-        gvData.EnableFiltering = True
-        gvData.ShowFilteringRow = False
+        gvData.AllowColumnReorder = False
+        gvData.AllowRowReorder = False
         gvData.ShowGroupPanel = False
+        gvData.ShowFilteringRow = False
         gvData.MultiSelect = True
 
-        gvData.TableElement.RowHeight = 25
+        Dim qtySum As New GridViewSummaryItem("quantity", "{0:N2}", GridAggregateFunction.Sum)
+        Dim netWeightSum As New GridViewSummaryItem("netWeight", "{0:N2}", GridAggregateFunction.Sum)
+        Dim grossWeightSum As New GridViewSummaryItem("grossWeight", "{0:N2}", GridAggregateFunction.Sum)
+        Dim M3Sum As New GridViewSummaryItem("M3", "{0:N2}", GridAggregateFunction.Sum)
+        Dim LSum As New GridViewSummaryItem("L", "{0:N2}", GridAggregateFunction.Sum)
+        Dim WSum As New GridViewSummaryItem("W", "{0:N2}", GridAggregateFunction.Sum)
+        Dim HSum As New GridViewSummaryItem("H", "{0:N2}", GridAggregateFunction.Sum)
+
+        Dim summaryRowItem As New GridViewSummaryRowItem
+
+        summaryRowItem.Add(qtySum)
+        summaryRowItem.Add(netWeightSum)
+        summaryRowItem.Add(grossWeightSum)
+        summaryRowItem.Add(M3Sum)
+        summaryRowItem.Add(LSum)
+        summaryRowItem.Add(WSum)
+        summaryRowItem.Add(HSum)
+
+        gvData.SummaryRowsBottom.Add(summaryRowItem)
 
     End Sub
 
@@ -222,32 +262,6 @@ Public Class frmImportItemPL
             End If
 
         End If
-
-        'Try
-
-        '    gvData.DataSource = Nothing
-
-        '    Dim table As DataTable = Slipknot.getClipboard
-
-        '    Dim joinResult As IEnumerable = (From T0 In table.AsEnumerable()
-        '                                     Select New With
-        '                                         {
-        '                                           .fldItemNo = T0.Item(0),
-        '                                           .fldCustomerPartNo = T0.Item(1),
-        '                                           .fldUnitPrice1 = T0.Item(2),
-        '                                           .fldUnitPrice2 = T0.Item(3),
-        '                                           .fldStdLot = T0.Item(4),
-        '                                           .fldQty = T0.Item(5),
-        '                                           .fldRemarks = T0.Item(6),
-        '                                           .fldWarning = validateItemOnPaste(.fldCustomerPartNo),
-        '                                           .Status = If(.fldWarning = String.Empty, String.Empty, "NG")
-        '                                         }).ToList
-
-        '    gvData.DataSource = joinResult
-
-        'Catch ex As Exception
-        '    RadMessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
-        'End Try
 
     End Sub
 
@@ -378,61 +392,241 @@ Public Class frmImportItemPL
 
     End Sub
 
-    Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvData.CellFormatting
+    'Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvData.CellFormatting
 
-        If (e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "OK") Then
-            e.CellElement.DrawFill = True
-            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
-            e.CellElement.BackColor = Color.LimeGreen
-            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
-        ElseIf e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "NG" Then
-            e.CellElement.DrawFill = True
-            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
-            e.CellElement.BackColor = Color.Red
-            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
-        Else
-            e.CellElement.DrawFill = False
-            e.CellElement.BackColor = DefaultBackColor
+    '    If (e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "OK") Then
+    '        e.CellElement.DrawFill = True
+    '        e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+    '        e.CellElement.BackColor = Color.LimeGreen
+    '        e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+    '    ElseIf e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "NG" Then
+    '        e.CellElement.DrawFill = True
+    '        e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+    '        e.CellElement.BackColor = Color.Red
+    '        e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+    '    Else
+    '        e.CellElement.DrawFill = False
+    '        e.CellElement.BackColor = DefaultBackColor
 
-        End If
+    '    End If
 
-    End Sub
+    'End Sub
+
+    Private PLID As String
+    Private CustomerID As Integer
+    Private CustomerCode As String
+    Private CustomerName As String
+    Private Destination As String
+    Private ContainerNo As String
+    Private PLdate As Date
+    Private InvoiceNo As String
+    Private ETD As Date
+    Private ETADestination As String
+    Private ShippedVia As String
+    Private PONumber As String
+    Private Activity As String
+    Private PalletType As String
+    Private ContainerType As String
+    Private NETWeight As Decimal
+    Private GrossWeight As Decimal
+    Private M3 As Decimal
+    Private PLLength As Decimal
+    Private PLWidth As Decimal
+    Private PLHeight As Decimal
+    Private NoOfInitialDelivery As String
+    Private ECINo As String
+    Private ECIDestination As String
+    Private Remarks As String
+    Private LCSID As String
+    Private CSVFileName As String
+    Private DateUploadedToFSIB As DateTime
+
+    Private PalletNo As String
+    Private PalletNoYear As String
+    Private PalletID As String
+
+    Private PartNo As String
+    Private PartName As String
+
+    Private Qty As Decimal
+    Private SumQty As Decimal
+    Private CountBox As Decimal
 
     Private lineNo As Integer
     Private lineStat As String
-    Private Sub bwSave_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwSave.DoWork
+    Private lineWarning As String
 
-        aedType = 1
-
-        Dim fldItemNo As Integer
-        Dim fldCustomerPartNo As String
-        Dim fldUnitPrice1 As Decimal
-        Dim fldUnitPrice2 As Decimal
-        Dim fldStdLot As Decimal
-        Dim fldQty As Decimal
-        Dim fldRemarks As String
+    Private Sub test()
 
         For counter As Integer = 0 To gvData.Rows.Count - 1
 
-            fldItemNo = Convert.ToInt32(gvData.Rows(counter).Cells("fldItemNo").Value)
-            fldCustomerPartNo = Convert.ToString(gvData.Rows(counter).Cells("fldCustomerPartNo").Value)
-            fldUnitPrice1 = Convert.ToDecimal(gvData.Rows(counter).Cells("fldUnitPrice1").Value)
-            fldUnitPrice2 = Convert.ToDecimal(gvData.Rows(counter).Cells("fldUnitPrice2").Value)
-            fldStdLot = Convert.ToDecimal(gvData.Rows(counter).Cells("fldStdLot").Value)
-            fldQty = Convert.ToDecimal(gvData.Rows(counter).Cells("fldQty").Value)
-            fldRemarks = Convert.ToString(gvData.Rows(counter).Cells("fldRemarks").Value)
+            If Convert.ToString(gvData.Rows(counter).Cells(0).Value) <> "OK" Then
 
-            If KillSwitch.addPOItem(txtPONo.Text, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks) Then
-                lineStat = "OK"
-            Else
-                lineStat = "NG"
+                PLID = txtId.Text
+                PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
+                Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
+                PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
+                NETWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("netWeight").Value)
+                GrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("grossWeight").Value)
+                M3 = Convert.ToDecimal(gvData.Rows(counter).Cells("M3").Value)
+                PLLength = Convert.ToDecimal(gvData.Rows(counter).Cells("L").Value)
+                PLWidth = Convert.ToDecimal(gvData.Rows(counter).Cells("W").Value)
+                PLHeight = Convert.ToDecimal(gvData.Rows(counter).Cells("H").Value)
+                LotNo = Convert.ToString(gvData.Rows(counter).Cells("lotNo").Value)
+                Qty = Convert.ToDecimal(gvData.Rows(counter).Cells("quantity").Value)
+                UOM = Convert.ToString(gvData.Rows(counter).Cells("uom").Value)
+                NoOfInitialDelivery = Convert.ToString(gvData.Rows(counter).Cells("noOfInitialDelivery").Value)
+                ECINo = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
+                ECIDestination = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
+                Remarks = Convert.ToString(gvData.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
+                LCSID = Convert.ToString(gvData.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
+                CSVFileName = Convert.ToString(gvData.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
+                DateUploadedToFSIB = Convert.ToDateTime(gvData.Rows(counter).Cells("dateUploaded").Value)
+                CustomerCode = Convert.ToString(gvData.Rows(counter).Cells("customer").Value)
+
+                Slipknot.addParameter("parHeaderID", PLID)
+                Slipknot.addParameter("parPONumber", PONumber)
+                Slipknot.addParameter("parDescription", Activity)
+                Slipknot.addParameter("parCustomerPartNumber", PartNo)
+                Slipknot.addParameter("parNetWeight", NETWeight)
+                Slipknot.addParameter("parGrossWeight", GrossWeight)
+                Slipknot.addParameter("parM3", M3)
+                Slipknot.addParameter("parL", PLLength)
+                Slipknot.addParameter("parW", PLWidth)
+                Slipknot.addParameter("parH", PLHeight)
+                Slipknot.addParameter("parLotNumber", LotNo)
+
+                If chkEnablePalletNo.Checked Then
+
+                    PalletNo = Convert.ToString(mcbPalletNo.SelectedValue)
+                    PalletNoYear = Convert.ToString(mcbPalletNo.EditorControl.CurrentRow.Cells("fldYear").Value)
+                    PalletID = Convert.ToString(ddPalletType.SelectedValue)
+
+                Else
+
+                    PalletNo = Nothing
+                    PalletNoYear = Nothing
+                    PalletID = Nothing
+
+                End If
+
+                Slipknot.addParameter("parContainerID", ddBoxType.SelectedValue)
+                Slipknot.addParameter("parQty", Qty)
+                Slipknot.addParameter("parUOM", UOM)
+                Slipknot.addParameter("parContainerPalletNumber", setMaxContainerPalletNo(PLID, PONumber, PartNo) + 1)
+                Slipknot.addParameter("parTimesDelivered", NoOfInitialDelivery)
+                Slipknot.addParameter("parECINumber", ECINo)
+                Slipknot.addParameter("parECIDescription", ECIDestination)
+                Slipknot.addParameter("parRemarks", Remarks)
+                Slipknot.addParameter("parLCSID", LCSID)
+                Slipknot.addParameter("parCSVFileName", CSVFileName)
+                Slipknot.addParameter("parDateUploadedToFSIB", DateUploadedToFSIB)
+                Slipknot.addParameter("parCustCode", CustomerCode)
+                Slipknot.addParameter("parEmpAdded", globalVariables.currentUser("fldUsername"))
+                Slipknot.addParameter("parDateAdded", Now)
+
+                '    Dim success As Boolean = Slipknot.dbAED("SP_InsertItemPL2")
+
+                '    If success Then
+                '        lineStat = "OK"
+                '    Else
+                '        lineStat = "NG"
+                '    End If
+
+            End If
+
+            'Dim percent As Double = counter / gvData.Rows.Count * 100
+            'lineNo = counter
+            'RadProgressBarElement1.Text = "Saving..."
+            'bwSave.ReportProgress(Convert.ToInt32(percent))
+            'Threading.Thread.Sleep(20)
+
+        Next
+
+    End Sub
+
+    Private Sub bwSave_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwSave.DoWork
+
+        For counter As Integer = 0 To gvData.Rows.Count - 1
+
+            If Convert.ToString(gvData.Rows(counter).Cells(0).Value) <> "OK" Then
+
+                PLID = txtId.Text
+                PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
+                Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
+                PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
+                NETWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("netWeight").Value)
+                GrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("grossWeight").Value)
+                M3 = Convert.ToDecimal(gvData.Rows(counter).Cells("M3").Value)
+                PLLength = Convert.ToDecimal(gvData.Rows(counter).Cells("L").Value)
+                PLWidth = Convert.ToDecimal(gvData.Rows(counter).Cells("W").Value)
+                PLHeight = Convert.ToDecimal(gvData.Rows(counter).Cells("H").Value)
+                LotNo = Convert.ToString(gvData.Rows(counter).Cells("lotNo").Value)
+                Qty = Convert.ToDecimal(gvData.Rows(counter).Cells("quantity").Value)
+                UOM = Convert.ToString(gvData.Rows(counter).Cells("uom").Value)
+                NoOfInitialDelivery = Convert.ToString(gvData.Rows(counter).Cells("noOfInitialDelivery").Value)
+                ECINo = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
+                ECIDestination = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
+                Remarks = Convert.ToString(gvData.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
+                LCSID = Convert.ToString(gvData.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
+                CSVFileName = Convert.ToString(gvData.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
+                DateUploadedToFSIB = Convert.ToDateTime(gvData.Rows(counter).Cells("dateUploaded").Value)
+                CustomerCode = Convert.ToString(gvData.Rows(counter).Cells("customer").Value)
+
+                If chkEnablePalletNo.Checked Then
+
+                    PalletNo = Convert.ToString(mcbPalletNo.SelectedValue)
+                    PalletNoYear = Convert.ToString(mcbPalletNo.EditorControl.CurrentRow.Cells("fldYear").Value)
+                    PalletID = Convert.ToString(ddPalletType.SelectedValue)
+
+                Else
+
+                    PalletNo = Nothing
+                    PalletNoYear = Nothing
+                    PalletID = Nothing
+
+                End If
+
+                Dim success As Boolean = KillSwitch.addItemPL(PLID,
+                                        PONumber,
+                                        Activity,
+                                        PartNo,
+                                        NETWeight,
+                                        GrossWeight,
+                                        M3,
+                                        PLLength,
+                                        PLWidth,
+                                        PLHeight,
+                                        LotNo,
+                                        PalletNo,
+                                        PalletNoYear,
+                                        PalletID,
+                                        Convert.ToString(ddBoxType.SelectedValue),
+                                        Qty,
+                                        UOM,
+                                        setMaxContainerPalletNo(PLID, PONumber, PartNo) + 1,
+                                        NoOfInitialDelivery,
+                                        ECINo,
+                                        ECIDestination,
+                                        Remarks,
+                                        LCSID,
+                                        CSVFileName,
+                                        DateUploadedToFSIB,
+                                        CustomerCode)
+
+                If success Then
+                    lineStat = "OK"
+                Else
+                    lineStat = "NG"
+                End If
+
             End If
 
             Dim percent As Double = counter / gvData.Rows.Count * 100
             lineNo = counter
             RadProgressBarElement1.Text = "Saving..."
             bwSave.ReportProgress(Convert.ToInt32(percent))
-            Threading.Thread.Sleep(50)
+            Threading.Thread.Sleep(20)
 
         Next
 
@@ -452,12 +646,73 @@ Public Class frmImportItemPL
 
     End Sub
 
+    Public Function setMaxContainerPalletNo(headerID As Integer, poNo As String, custPartNo As String) As String
+
+        Dim maxContainerPalletNo As String = String.Empty
+
+        Dim con As New MySqlConnection(ConnString)
+        Dim myDBConnection As New MySqlConnection
+        myDBConnection = con
+
+        Dim mySP As String = "SP_GetMaxContainerPalletNo"
+        Dim myCommand As New MySqlCommand(mySP, myDBConnection)
+        myCommand.CommandType = CommandType.StoredProcedure
+        myCommand.Parameters.AddWithValue("headerID", headerID)
+        myCommand.Parameters.AddWithValue("poNo", poNo)
+        myCommand.Parameters.AddWithValue("custPartNo", custPartNo)
+        myCommand.Parameters.AddWithValue("maxContainerPalletNo", maxContainerPalletNo)
+        myCommand.Parameters("maxContainerPalletNo").Direction = ParameterDirection.Output
+
+        myDBConnection.Open()
+
+        myCommand.ExecuteScalar()
+        maxContainerPalletNo = myCommand.Parameters("maxContainerPalletNo").Value
+
+        myDBConnection.Close()
+
+        Return maxContainerPalletNo
+
+    End Function
+
     Private Sub cbbStartImport_Click(sender As Object, e As EventArgs) Handles cbbStartImport.Click
-        If bwSave.IsBusy = False Then
-            If RadMessageBox.Show("Are you sure want to upload the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-                bwSave.RunWorkerAsync()
+
+        If chkEnablePalletNo.Checked Then
+            If mcbPalletNo.SelectedValue Is Nothing Then
+                RadMessageBox.Show("Select the pallet number properly", "Warning", MessageBoxButtons.OK, RadMessageIcon.Error)
+
+                Exit Sub
             End If
         End If
+
+        If countError() > 0 Then
+            RadMessageBox.Show("Please fix the error first before you proceed", "Warning", MessageBoxButtons.OK, RadMessageIcon.Error)
+
+            Exit Sub
+        End If
+
+
+        If RadMessageBox.Show("Are you sure you want to continue?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+
+            If bwSave.IsBusy = False Then
+
+                aedType = 1
+
+                mcbPalletNo.Enabled = False
+                ddBoxType.Enabled = False
+                mcbBoxSizePreset.Enabled = False
+                ddPalletType.Enabled = False
+                mcbPalletSizePreset.Enabled = False
+                bePath.Enabled = False
+                cbbStartImport.Enabled = False
+
+                bwSave.RunWorkerAsync()
+
+                'test()
+
+            End If
+
+        End If
+
     End Sub
 
     Private Function validateItemOnPaste(ByVal customerPartNo As String) As String
@@ -480,6 +735,21 @@ Public Class frmImportItemPL
         Return validateItemOnPaste
     End Function
 
+    Function countError() As Integer
+
+        countError = 0
+
+        For i As Integer = 0 To gvData.Rows.Count - 1
+
+            If Convert.ToString(gvData.Rows(i).Cells("status").Value) = "NG" Then
+                countError = countError + 1
+            End If
+
+        Next
+
+        Return countError
+    End Function
+
     Private Sub countGridError()
 
         Dim errorCount As Integer = 0
@@ -492,11 +762,11 @@ Public Class frmImportItemPL
 
         Next
 
-        If errorCount < 1 And gvData.Rows.Count > 0 Then
-            cbbStartImport.Enabled = True
-        Else
-            cbbStartImport.Enabled = False
-        End If
+        'If errorCount < 1 And gvData.Rows.Count > 0 Then
+        '    cbbStartImport.Enabled = True
+        'Else
+        '    cbbStartImport.Enabled = False
+        'End If
 
     End Sub
 
@@ -556,7 +826,10 @@ Public Class frmImportItemPL
                               .note = Note,
                               .activity = GetActivity(.partNo),
                               .uom = UOM,
-                              .CSVFileName = fileName
+                              .CSVFileName = fileName,
+                              .boxType = ddBoxType.Text,
+                              .netWeight = computeNetWeight(.boxType),
+                              .grossWeight = computeGrossWeight(.boxType)
             }).ToList
 
             Dim dt As DataTable = Slipknot.convertToDatatable(result)
@@ -581,6 +854,63 @@ Public Class frmImportItemPL
         Return True
     End Function
 
+    Function makeCustomerWarning(ByVal custCode As String) As String
+
+        Dim warning As String = String.Empty
+
+        Dim dr As DataRow = Slipknot.rowSelectManual("SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = '" & custCode & "' LIMIT 1")
+
+        If dr IsNot Nothing Then
+
+            If Not (
+                (txtCustomer.Text = "MINDA") AndAlso
+                (Convert.ToString(dr.Item("fldCustomerName")) = "FME")
+                ) Then
+
+                If txtCustomer.Text <> Convert.ToString(dr.Item("fldCustomerName")) Then
+                    warning = "This LCS is not for customer " & txtCustomer.Text & ""
+                End If
+
+            End If
+
+        Else
+            warning = "Customer is LCS not found in masterlist"
+        End If
+
+        Return warning
+    End Function
+
+    Function computeNetWeight(ByVal boxType As String) As Decimal
+
+        If boxType = "Polytainer" Then
+            computeNetWeight = polyItemWeight
+        Else
+            computeNetWeight = 0
+        End If
+
+        Return computeNetWeight
+
+    End Function
+
+    Function computeGrossWeight(ByVal boxType As String) As Decimal
+
+        If boxType = "Polytainer" Then
+
+            Dim row As DataRow = Slipknot.rowSelectManual("SELECT fldWeight FROM tblContainer WHERE fldID = '" & ddPalletType.SelectedValue & "'")
+
+            If row IsNot Nothing Then
+                computeGrossWeight = polyItemWeight + Convert.ToDecimal(row.Item("fldWeight"))
+            Else
+                computeGrossWeight = 0
+            End If
+        Else
+            computeGrossWeight = 0
+        End If
+
+        Return computeGrossWeight
+
+    End Function
+
     Private Sub chkEnablePalletNo_Click(sender As Object, e As EventArgs) Handles chkEnablePalletNo.Click
 
         If chkEnablePalletNo.Checked Then
@@ -588,6 +918,10 @@ Public Class frmImportItemPL
             mcbPalletNo.Enabled = False
             ddBoxType.Enabled = False
             ddPalletType.Enabled = False
+
+            mcbPalletNo.SelectedIndex = -1
+            ddBoxType.SelectedIndex = -1
+            ddPalletType.SelectedIndex = -1
 
         Else
 
@@ -599,4 +933,253 @@ Public Class frmImportItemPL
 
     End Sub
 
+    Private Sub loadBoxType()
+
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblContainer")
+
+        ddBoxType.DataSource = dt
+        ddBoxType.ValueMember = "fldID"
+        ddBoxType.DisplayMember = "fldType"
+
+        ddBoxType.SelectedIndex = -1
+
+    End Sub
+
+    Private Sub loadPalletType()
+
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPallet")
+
+        ddPalletType.DataSource = dt
+        ddPalletType.ValueMember = "fldID"
+        ddPalletType.DisplayMember = "fldType"
+
+        ddPalletType.SelectedIndex = -1
+
+    End Sub
+
+    Private Sub loadPallet()
+
+        Dim fldId As New GridViewTextBoxColumn("ID")
+        fldId.FieldName = "fldId"
+        fldId.IsVisible = False
+        mcbPalletNo.MultiColumnComboBoxElement.Columns.Add(fldId)
+
+        Dim fldPLID As New GridViewTextBoxColumn("PL ID")
+        fldPLID.FieldName = "fldPLID"
+        fldPLID.IsVisible = False
+        mcbPalletNo.MultiColumnComboBoxElement.Columns.Add(fldPLID)
+
+        Dim fldPalletNo As New GridViewTextBoxColumn("PALLET NO.")
+        fldPalletNo.FieldName = "fldPalletNo"
+        fldPalletNo.IsVisible = False
+        mcbPalletNo.MultiColumnComboBoxElement.Columns.Add(fldPalletNo)
+
+        Dim fldYear As New GridViewTextBoxColumn("YEAR")
+        fldYear.FieldName = "fldYear"
+        fldYear.IsVisible = False
+        mcbPalletNo.MultiColumnComboBoxElement.Columns.Add(fldYear)
+
+        Dim palletNoYear As New GridViewTextBoxColumn("PALLET NO. / YEAR")
+        palletNoYear.FieldName = "palletNoYear"
+        palletNoYear.TextAlignment = ContentAlignment.MiddleCenter
+        palletNoYear.Width = 120
+        mcbPalletNo.MultiColumnComboBoxElement.Columns.Add(palletNoYear)
+
+        Dim used As New GridViewCheckBoxColumn("USED")
+        used.FieldName = "used"
+        used.Width = 50
+        mcbPalletNo.MultiColumnComboBoxElement.Columns.Add(used)
+
+        Dim dtPallet As DataTable = Slipknot.dbSelectManual("SELECT 
+                                                             fldId, 
+                                                             fldPLID,
+                                                             fldPalletNo, 
+                                                             fldYear, 
+                                                             CONCAT(fldPalletNo, ' / ' , fldYear) AS palletNoYear,
+                                                             IF((SELECT fldID FROM tblItemPL WHERE fldPalletNumber = tblPalletNoPerPL.fldPalletNo AND fldPalletNumberYear = tblPalletNoPerPL.fldYear LIMIT 1) IS NULL, 0, 1) AS used
+                                                             FROM 
+                                                             tblPalletNoPerPL 
+                                                             WHERE 
+                                                             fldPLID = '" & txtId.Text & "' 
+                                                             ORDER BY 
+                                                             fldYear, fldPalletNo ASC")
+
+        mcbPalletNo.DataSource = dtPallet
+
+        mcbPalletNo.ValueMember = "fldPalletNo"
+        mcbPalletNo.DisplayMember = "palletNoYear"
+        mcbPalletNo.MultiColumnComboBoxElement.DropDownWidth = 220
+
+        mcbPalletNo.SelectedIndex = -1
+
+    End Sub
+
+    Private Sub loadBoxSizePreset()
+
+        Dim fldPresetName As New GridViewTextBoxColumn("NAME")
+        fldPresetName.FieldName = "fldPresetName"
+        fldPresetName.Width = 230
+        mcbBoxSizePreset.MultiColumnComboBoxElement.Columns.Add(fldPresetName)
+
+        Dim fldLength As New GridViewDecimalColumn("LENGTH (cm)")
+        fldLength.FieldName = "fldLength"
+        fldLength.Width = 90
+        mcbBoxSizePreset.MultiColumnComboBoxElement.Columns.Add(fldLength)
+        mcbBoxSizePreset.MultiColumnComboBoxElement.Columns("fldLength").FormatString = "{0:N2}"
+
+        Dim fldWidth As New GridViewDecimalColumn("WIDTH (cm)")
+        fldWidth.FieldName = "fldWidth"
+        fldWidth.Width = 90
+        mcbBoxSizePreset.MultiColumnComboBoxElement.Columns.Add(fldWidth)
+        mcbBoxSizePreset.MultiColumnComboBoxElement.Columns("fldWidth").FormatString = "{0:N2}"
+
+        Dim fldHeight As New GridViewDecimalColumn("HEIGHT (cm)")
+        fldHeight.FieldName = "fldHeight"
+        fldHeight.Width = 90
+        mcbBoxSizePreset.MultiColumnComboBoxElement.Columns.Add(fldHeight)
+        mcbBoxSizePreset.MultiColumnComboBoxElement.Columns("fldHeight").FormatString = "{0:N2}"
+
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblBoxSizePreset WHERE fldPresetType = 'Box'")
+
+        mcbBoxSizePreset.DataSource = dt
+        mcbBoxSizePreset.ValueMember = "fldId"
+        mcbBoxSizePreset.DisplayMember = "fldPresetName"
+        mcbBoxSizePreset.MultiColumnComboBoxElement.DropDownWidth = 560
+
+        mcbBoxSizePreset.SelectedIndex = -1
+    End Sub
+
+    Private Sub loadPalletSizePreset()
+
+        Dim fldPresetName As New GridViewTextBoxColumn("NAME")
+        fldPresetName.FieldName = "fldPresetName"
+        fldPresetName.Width = 230
+        mcbPalletSizePreset.MultiColumnComboBoxElement.Columns.Add(fldPresetName)
+
+        Dim fldLength As New GridViewDecimalColumn("LENGTH (cm)")
+        fldLength.FieldName = "fldLength"
+        fldLength.Width = 90
+        mcbPalletSizePreset.MultiColumnComboBoxElement.Columns.Add(fldLength)
+        mcbPalletSizePreset.MultiColumnComboBoxElement.Columns("fldLength").FormatString = "{0:N2}"
+
+        Dim fldWidth As New GridViewDecimalColumn("WIDTH (cm)")
+        fldWidth.FieldName = "fldWidth"
+        fldWidth.Width = 90
+        mcbPalletSizePreset.MultiColumnComboBoxElement.Columns.Add(fldWidth)
+        mcbPalletSizePreset.MultiColumnComboBoxElement.Columns("fldWidth").FormatString = "{0:N2}"
+
+        Dim fldHeight As New GridViewDecimalColumn("HEIGHT (cm)")
+        fldHeight.FieldName = "fldHeight"
+        fldHeight.Width = 90
+        mcbPalletSizePreset.MultiColumnComboBoxElement.Columns.Add(fldHeight)
+        mcbPalletSizePreset.MultiColumnComboBoxElement.Columns("fldHeight").FormatString = "{0:N2}"
+
+        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblBoxSizePreset WHERE fldPresetType = 'Pallet'")
+
+        mcbPalletSizePreset.DataSource = dt
+        mcbPalletSizePreset.ValueMember = "fldId"
+        mcbPalletSizePreset.DisplayMember = "fldPresetName"
+        mcbPalletSizePreset.MultiColumnComboBoxElement.DropDownWidth = 560
+
+        mcbPalletSizePreset.SelectedIndex = -1
+
+    End Sub
+
+    Private Sub ddBoxType_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddBoxType.SelectedIndexChanged
+
+        For i As Integer = 0 To gvData.Rows.Count - 1
+
+            gvData.Rows(i).Cells("boxType").Value = ddBoxType.Text
+
+            If ddBoxType.Text = "Polytainer" Then
+                gvData.Rows(i).Cells("netWeight").Value = polyItemWeight
+
+                Dim row As DataRow = Slipknot.rowSelectManual("SELECT fldWeight FROM tblContainer WHERE fldID = '" & Convert.ToString(ddPalletType.SelectedValue) & "'")
+
+                If row IsNot Nothing Then
+                    gvData.Rows(i).Cells("grossWeight").Value = polyItemWeight + Convert.ToDecimal(row.Item("fldWeight"))
+                Else
+                    gvData.Rows(i).Cells("grossWeight").Value = 0
+                End If
+
+            Else
+                gvData.Rows(i).Cells("netWeight").Value = 0
+                gvData.Rows(i).Cells("grossWeight").Value = 0
+            End If
+
+        Next
+
+        If ddBoxType.Text = "Polytainer" Then
+
+            mcbBoxSizePreset.SelectedIndex = -1
+            mcbBoxSizePreset.Enabled = False
+
+        Else
+            mcbBoxSizePreset.Enabled = True
+            mcbBoxSizePreset.Select()
+
+            mcbBoxSizePreset.MultiColumnComboBoxElement.Columns.Clear()
+
+            loadBoxSizePreset()
+
+        End If
+
+    End Sub
+
+    Private Sub mcbBoxSizePreset_SelectedIndexChanged(sender As Object, e As EventArgs) Handles mcbBoxSizePreset.SelectedIndexChanged
+        changeBoxPreset()
+    End Sub
+
+    Private Sub changeBoxPreset()
+
+        If ddBoxType.Text = "Carton" Then
+
+            If mcbBoxSizePreset.SelectedIndex <> -1 Then
+
+                Dim length As Decimal = Convert.ToDecimal(mcbBoxSizePreset.EditorControl.CurrentRow.Cells("fldLength").Value)
+                Dim width As Decimal = Convert.ToDecimal(mcbBoxSizePreset.EditorControl.CurrentRow.Cells("fldWidth").Value)
+                Dim Height As Decimal = Convert.ToDecimal(mcbBoxSizePreset.EditorControl.CurrentRow.Cells("fldHeight").Value)
+
+                Dim grossWeight As Decimal = (length * width * Height) / airlineMeasurement
+                Dim netWeight As Decimal = grossWeight - boxWeight
+
+                For i As Integer = 0 To gvData.Rows.Count - 1
+
+                    gvData.Rows(i).Cells("netWeight").Value = netWeight
+                    gvData.Rows(i).Cells("grossWeight").Value = grossWeight
+
+                Next
+
+            End If
+
+        End If
+
+    End Sub
+
+    Private Sub mcbPalletSizePreset_SelectedIndexChanged(sender As Object, e As EventArgs) Handles mcbPalletSizePreset.SelectedIndexChanged
+        changePalletPreset
+    End Sub
+
+    Private Sub changePalletPreset()
+
+        If mcbPalletSizePreset.SelectedIndex <> -1 Then
+
+            Dim length As Double = Convert.ToDouble(mcbPalletSizePreset.EditorControl.CurrentRow.Cells("fldLength").Value)
+            Dim width As Double = Convert.ToDouble(mcbPalletSizePreset.EditorControl.CurrentRow.Cells("fldWidth").Value)
+            Dim Height As Double = Convert.ToDouble(mcbPalletSizePreset.EditorControl.CurrentRow.Cells("fldHeight").Value)
+
+            Dim m3 As Double = (length * width * Height) / containerComputation
+
+            For i As Integer = 0 To gvData.Rows.Count - 1
+
+                gvData.Rows(i).Cells("M3").Value = m3
+                gvData.Rows(i).Cells("L").Value = length
+                gvData.Rows(i).Cells("W").Value = width
+                gvData.Rows(i).Cells("H").Value = Height
+
+            Next
+
+        End If
+
+    End Sub
 End Class

@@ -3862,6 +3862,146 @@ Public Class KillSwitch
         Return success
     End Function
 
+    Shared Function addItemPL(ByVal parHeaderID As Integer,
+                              ByVal parPONumber As String,
+                              ByVal parDescription As String,
+                              ByVal parCustomerPartNumber As String,
+                              ByVal parNetWeight As String,
+                              ByVal parGrossWeight As String,
+                              ByVal parM3 As String,
+                              ByVal parL As Double,
+                              ByVal parW As Double,
+                              ByVal parH As Double,
+                              ByVal parLotNumber As String,
+                              ByVal parPalletNumber As Integer,
+                              ByVal parPalletNumberYear As Integer,
+                              ByVal parPalletID As Integer,
+                              ByVal parContainerID As Integer,
+                              ByVal parQty As Integer,
+                              ByVal parUOM As String,
+                              ByVal parContainerPalletNumber As Integer,
+                              ByVal parECINumber As String,
+                              ByVal parTimesDelivered As String,
+                              ByVal parECIDescription As String,
+                              ByVal parRemarks As String,
+                              ByVal parLCSID As String,
+                              ByVal parCSVFileName As String,
+                              ByVal parDateUploadedToFSIB As DateTime,
+                              ByVal parCustCode As String) As Boolean
+
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT 
+                                 INTO 
+                                 tblItemPL 
+                                 (
+		                            fldHeaderID, 
+		                            fldPONumber, 
+                                    fldDescription,
+                                    fldCustomerPartNumber,
+		                            fldNetWeight,
+		                            fldGrossWeight,
+                                    fldM3,
+                                    fldL,
+                                    fldW,
+                                    fldH,
+                                    fldLotNumber,
+                                    fldPalletNumber, 
+                                    fldPalletNumberYear, 
+                                    fldPalletID,
+                                    fldContainerID,
+                                    fldQty, 
+                                    fldUOM, 
+                                    fldContainerPalletNumber, 
+                                    fldECINumber, 
+                                    fldTimesDelivered, 
+                                    fldECIDescription, 
+                                    fldRemarks, 
+                                    fldLCSID,
+                                    fldCSVFileName,
+                                    fldDateUploadedToFSIB,
+                                    fldCustCode,
+                                    fldEmpAdded, 
+                                    fldDateAdded
+		                            )
+		                            VALUES 
+		                            (
+		                            @fldHeaderID, 
+		                            @fldPONumber, 
+                                    @fldDescription,
+                                    @fldCustomerPartNumber,
+		                            @fldNetWeight,
+		                            @fldGrossWeight,
+                                    @fldM3,
+                                    @fldL,
+                                    @fldW,
+                                    @fldH,
+                                    @fldLotNumber,
+                                    @fldPalletNumber, 
+                                    @fldPalletNumberYear, 
+                                    @fldPalletID,
+                                    @fldContainerID,
+                                    @fldQty, 
+                                    @fldUOM, 
+                                    @fldContainerPalletNumber, 
+                                    @fldECINumber, 
+                                    @fldTimesDelivered, 
+                                    @fldECIDescription, 
+                                    @fldRemarks, 
+                                    @fldLCSID,
+                                    @fldCSVFileName,
+                                    @fldDateUploadedToFSIB,
+                                    @fldCustCode,
+                                    @fldEmpAdded, 
+                                    @fldDateAdded
+                                 )"
+
+            myCmd.Parameters.AddWithValue("@fldHeaderID", parHeaderID)
+            myCmd.Parameters.AddWithValue("@fldPONumber", parPONumber.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDescription", parDescription.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCustomerPartNumber", parCustomerPartNumber.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldNetWeight", parNetWeight)
+            myCmd.Parameters.AddWithValue("@parGrossWeight", parGrossWeight)
+            myCmd.Parameters.AddWithValue("@fldM3", parM3)
+            myCmd.Parameters.AddWithValue("@fldL", parL)
+            myCmd.Parameters.AddWithValue("@fldW", parW)
+            myCmd.Parameters.AddWithValue("@fldH", parH)
+            myCmd.Parameters.AddWithValue("@fldLotNumber", parLotNumber.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPalletNumber", parPalletNumber)
+            myCmd.Parameters.AddWithValue("@fldPalletNumberYear", parPalletNumberYear)
+            myCmd.Parameters.AddWithValue("@fldPalletID", parPalletID)
+            myCmd.Parameters.AddWithValue("@fldContainerID", parContainerID)
+            myCmd.Parameters.AddWithValue("@fldQty", parQty)
+            myCmd.Parameters.AddWithValue("@fldUOM", parUOM)
+            myCmd.Parameters.AddWithValue("@fldContainerPalletNumber", parContainerPalletNumber)
+            myCmd.Parameters.AddWithValue("@fldECINumber", parECINumber.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTimesDelivered", parTimesDelivered.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldECIDescription", parECIDescription.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldRemarks", parRemarks.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldLCSID", parLCSID.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCSVFileName", parCSVFileName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDateUploadedToFSIB", parDateUploadedToFSIB)
+            myCmd.Parameters.AddWithValue("@fldCustCode", parCustCode)
+            myCmd.Parameters.AddWithValue("@fldEmpAdded", globalVariables.currentUser("fldUsername"))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
     Shared Function deletePLItem(ByVal id As String) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
