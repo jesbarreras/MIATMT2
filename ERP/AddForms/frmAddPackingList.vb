@@ -261,6 +261,7 @@ Public Class frmAddPackingList
             frmImportItemPL.Focus()
         Else
             frmImportItemPL.txtId.Text = txtID.Text
+            frmImportItemPL.txtCustomer.Text = mcbCustomer.SelectedValue
             frmImportItemPL.Show(Me)
         End If
 

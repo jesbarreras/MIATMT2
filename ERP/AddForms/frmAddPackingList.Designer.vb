@@ -27,8 +27,8 @@ Partial Class frmAddPackingList
         Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem4 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmAddPackingList))
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmAddPackingList))
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
         Me.txtInspector = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
@@ -53,11 +53,7 @@ Partial Class frmAddPackingList
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbAddItems = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbDeleteRow = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -66,6 +62,10 @@ Partial Class frmAddPackingList
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbAddItems = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbDeleteRow = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -133,7 +133,7 @@ Partial Class frmAddPackingList
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtDestination)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtID)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblLabel)
-        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(369, 938)
+        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(367, 936)
         Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(394, 940)
         Me.RadCollapsiblePanel1.TabIndex = 30
         '
@@ -367,20 +367,6 @@ Partial Class frmAddPackingList
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.UseCompatibleTextRendering = False
         '
-        'cbbRefresh
-        '
-        Me.cbbRefresh.AutoSize = False
-        Me.cbbRefresh.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbbRefresh.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbRefresh.DisplayName = "Refresh"
-        Me.cbbRefresh.DrawText = True
-        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
-        Me.cbbRefresh.Name = "cbbRefresh"
-        Me.cbbRefresh.Text = "Refresh"
-        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbRefresh.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbRefresh.UseCompatibleTextRendering = False
-        '
         'CommandBarSeparator1
         '
         Me.CommandBarSeparator1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
@@ -389,42 +375,6 @@ Partial Class frmAddPackingList
         Me.CommandBarSeparator1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarSeparator1.UseCompatibleTextRendering = False
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
-        '
-        'cbbAddItems
-        '
-        Me.cbbAddItems.AutoSize = True
-        Me.cbbAddItems.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbAddItems.DisplayName = "Add Items"
-        Me.cbbAddItems.DrawText = True
-        Me.cbbAddItems.Image = CType(resources.GetObject("cbbAddItems.Image"), System.Drawing.Image)
-        Me.cbbAddItems.Name = "cbbAddItems"
-        Me.cbbAddItems.Text = "Add Items"
-        Me.cbbAddItems.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbAddItems.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbAddItems.UseCompatibleTextRendering = False
-        '
-        'cbbDeleteRow
-        '
-        Me.cbbDeleteRow.AutoSize = False
-        Me.cbbDeleteRow.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbbDeleteRow.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbDeleteRow.DisplayName = "Delete Row"
-        Me.cbbDeleteRow.DrawText = True
-        Me.cbbDeleteRow.Image = CType(resources.GetObject("cbbDeleteRow.Image"), System.Drawing.Image)
-        Me.cbbDeleteRow.Name = "cbbDeleteRow"
-        Me.cbbDeleteRow.Text = "Delete Row"
-        Me.cbbDeleteRow.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbDeleteRow.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbDeleteRow.UseCompatibleTextRendering = False
-        '
-        'cbbEdit
-        '
-        Me.cbbEdit.DisplayName = "Edit"
-        Me.cbbEdit.DrawText = True
-        Me.cbbEdit.Image = Global.MIA.My.Resources.Resources.sketch
-        Me.cbbEdit.Name = "cbbEdit"
-        Me.cbbEdit.Text = "Edit"
-        Me.cbbEdit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'RadStatusStrip1
         '
@@ -496,6 +446,56 @@ Partial Class frmAddPackingList
         'OpenFileDialog1
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
+        '
+        'cbbRefresh
+        '
+        Me.cbbRefresh.AutoSize = False
+        Me.cbbRefresh.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbRefresh.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbRefresh.DisplayName = "Refresh"
+        Me.cbbRefresh.DrawText = True
+        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
+        Me.cbbRefresh.Name = "cbbRefresh"
+        Me.cbbRefresh.Text = "Refresh"
+        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbRefresh.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbRefresh.UseCompatibleTextRendering = False
+        '
+        'cbbAddItems
+        '
+        Me.cbbAddItems.AutoSize = True
+        Me.cbbAddItems.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbAddItems.DisplayName = "Add Items"
+        Me.cbbAddItems.DrawText = True
+        Me.cbbAddItems.Image = CType(resources.GetObject("cbbAddItems.Image"), System.Drawing.Image)
+        Me.cbbAddItems.Name = "cbbAddItems"
+        Me.cbbAddItems.Text = "Add Items"
+        Me.cbbAddItems.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbAddItems.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbAddItems.UseCompatibleTextRendering = False
+        '
+        'cbbDeleteRow
+        '
+        Me.cbbDeleteRow.AutoSize = False
+        Me.cbbDeleteRow.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbDeleteRow.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbDeleteRow.DisplayName = "Delete Row"
+        Me.cbbDeleteRow.DrawText = True
+        Me.cbbDeleteRow.Image = CType(resources.GetObject("cbbDeleteRow.Image"), System.Drawing.Image)
+        Me.cbbDeleteRow.Name = "cbbDeleteRow"
+        Me.cbbDeleteRow.Text = "Delete Row"
+        Me.cbbDeleteRow.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbDeleteRow.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbDeleteRow.UseCompatibleTextRendering = False
+        '
+        'cbbEdit
+        '
+        Me.cbbEdit.DisplayName = "Edit"
+        Me.cbbEdit.DrawText = True
+        Me.cbbEdit.Image = Global.MIA.My.Resources.Resources.sketch
+        Me.cbbEdit.Name = "cbbEdit"
+        Me.cbbEdit.Text = "Edit"
+        Me.cbbEdit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'frmAddPackingList
         '

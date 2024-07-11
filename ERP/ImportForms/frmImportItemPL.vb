@@ -244,7 +244,7 @@ Public Class frmImportItemPL
             If countCSVFiles(My.Settings.setCSVSourcePath) > 1 Then
                 panelPath.Visible = True
 
-                RadMessageBox.Show("There are more than 1 CSV files in source directory, please browse the specific file that you want to upload", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                RadMessageBox.Show("There are more than 1 CSV files in source directory, please select the specific file that you want to upload", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
                 Exit Sub
             ElseIf countCSVFiles(My.Settings.setCSVSourcePath) = 0 Then
                 RadMessageBox.Show("There is no CSV file in source directory, please make sure the data is transferred from handy to PC in source computer", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
@@ -295,6 +295,7 @@ Public Class frmImportItemPL
 
         Return result
     End Function
+
 
     Private Function GetPartName(ByVal id As String) As String
 
@@ -392,25 +393,25 @@ Public Class frmImportItemPL
 
     End Sub
 
-    'Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvData.CellFormatting
+    Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvData.CellFormatting
 
-    '    If (e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "OK") Then
-    '        e.CellElement.DrawFill = True
-    '        e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
-    '        e.CellElement.BackColor = Color.LimeGreen
-    '        e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
-    '    ElseIf e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "NG" Then
-    '        e.CellElement.DrawFill = True
-    '        e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
-    '        e.CellElement.BackColor = Color.Red
-    '        e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
-    '    Else
-    '        e.CellElement.DrawFill = False
-    '        e.CellElement.BackColor = DefaultBackColor
+        If (e.CellElement.ColumnInfo.Name = "status" And Convert.ToString(e.CellElement.RowInfo.Cells("status").Value) = "OK") Then
+            e.CellElement.DrawFill = True
+            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+            e.CellElement.BackColor = Color.LimeGreen
+            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+        ElseIf e.CellElement.ColumnInfo.Name = "status" And Convert.ToString(e.CellElement.RowInfo.Cells("status").Value) = "NG" Then
+            e.CellElement.DrawFill = True
+            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+            e.CellElement.BackColor = Color.Red
+            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+        Else
+            e.CellElement.DrawFill = False
+            e.CellElement.BackColor = DefaultBackColor
 
-    '    End If
+        End If
 
-    'End Sub
+    End Sub
 
     Private PLID As String
     Private CustomerID As Integer
@@ -549,45 +550,43 @@ Public Class frmImportItemPL
 
         For counter As Integer = 0 To gvData.Rows.Count - 1
 
-            If Convert.ToString(gvData.Rows(counter).Cells(0).Value) <> "OK" Then
+            PLID = txtId.Text
+            PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
+            Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
+            PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
+            NETWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("netWeight").Value)
+            GrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("grossWeight").Value)
+            M3 = Convert.ToDecimal(gvData.Rows(counter).Cells("M3").Value)
+            PLLength = Convert.ToDecimal(gvData.Rows(counter).Cells("L").Value)
+            PLWidth = Convert.ToDecimal(gvData.Rows(counter).Cells("W").Value)
+            PLHeight = Convert.ToDecimal(gvData.Rows(counter).Cells("H").Value)
+            LotNo = Convert.ToString(gvData.Rows(counter).Cells("lotNo").Value)
+            Qty = Convert.ToDecimal(gvData.Rows(counter).Cells("quantity").Value)
+            UOM = Convert.ToString(gvData.Rows(counter).Cells("uom").Value)
+            NoOfInitialDelivery = Convert.ToString(gvData.Rows(counter).Cells("noOfInitialDelivery").Value)
+            ECINo = Convert.ToString(gvData.Rows(counter).Cells("ECINo").Value).TrimStart.TrimEnd
+            ECIDestination = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
+            Remarks = Convert.ToString(gvData.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
+            LCSID = Convert.ToString(gvData.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
+            CSVFileName = Convert.ToString(gvData.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
+            DateUploadedToFSIB = Convert.ToDateTime(gvData.Rows(counter).Cells("dateUploaded").Value)
+            CustomerCode = Convert.ToString(gvData.Rows(counter).Cells("customer").Value)
 
-                PLID = txtId.Text
-                PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
-                Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
-                PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
-                NETWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("netWeight").Value)
-                GrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("grossWeight").Value)
-                M3 = Convert.ToDecimal(gvData.Rows(counter).Cells("M3").Value)
-                PLLength = Convert.ToDecimal(gvData.Rows(counter).Cells("L").Value)
-                PLWidth = Convert.ToDecimal(gvData.Rows(counter).Cells("W").Value)
-                PLHeight = Convert.ToDecimal(gvData.Rows(counter).Cells("H").Value)
-                LotNo = Convert.ToString(gvData.Rows(counter).Cells("lotNo").Value)
-                Qty = Convert.ToDecimal(gvData.Rows(counter).Cells("quantity").Value)
-                UOM = Convert.ToString(gvData.Rows(counter).Cells("uom").Value)
-                NoOfInitialDelivery = Convert.ToString(gvData.Rows(counter).Cells("noOfInitialDelivery").Value)
-                ECINo = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
-                ECIDestination = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
-                Remarks = Convert.ToString(gvData.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
-                LCSID = Convert.ToString(gvData.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
-                CSVFileName = Convert.ToString(gvData.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
-                DateUploadedToFSIB = Convert.ToDateTime(gvData.Rows(counter).Cells("dateUploaded").Value)
-                CustomerCode = Convert.ToString(gvData.Rows(counter).Cells("customer").Value)
+            If chkEnablePalletNo.Checked Then
 
-                If chkEnablePalletNo.Checked Then
+                PalletNo = Convert.ToString(mcbPalletNo.SelectedValue)
+                PalletNoYear = Convert.ToString(mcbPalletNo.EditorControl.CurrentRow.Cells("fldYear").Value)
+                PalletID = Convert.ToString(ddPalletType.SelectedValue)
 
-                    PalletNo = Convert.ToString(mcbPalletNo.SelectedValue)
-                    PalletNoYear = Convert.ToString(mcbPalletNo.EditorControl.CurrentRow.Cells("fldYear").Value)
-                    PalletID = Convert.ToString(ddPalletType.SelectedValue)
+            Else
 
-                Else
+                PalletNo = Nothing
+                PalletNoYear = Nothing
+                PalletID = Nothing
 
-                    PalletNo = Nothing
-                    PalletNoYear = Nothing
-                    PalletID = Nothing
+            End If
 
-                End If
-
-                Dim success As Boolean = KillSwitch.addItemPL(PLID,
+            Dim success As Boolean = KillSwitch.addItemPL(PLID,
                                         PONumber,
                                         Activity,
                                         PartNo,
@@ -614,12 +613,10 @@ Public Class frmImportItemPL
                                         DateUploadedToFSIB,
                                         CustomerCode)
 
-                If success Then
-                    lineStat = "OK"
-                Else
-                    lineStat = "NG"
-                End If
-
+            If success Then
+                lineStat = "OK"
+            Else
+                lineStat = "NG"
             End If
 
             Dim percent As Double = counter / gvData.Rows.Count * 100
@@ -635,7 +632,7 @@ Public Class frmImportItemPL
     Private Sub bwSave_ProgressChanged(sender As Object, e As ProgressChangedEventArgs) Handles bwSave.ProgressChanged
         gvData.CurrentRow = gvData.Rows(lineNo)
         gvData.CurrentRow.Cells(0).Value = lineStat
-        gvData.CurrentRow.Cells("fldWarning").Value = errorMessage
+        gvData.CurrentRow.Cells("warning").Value = errorMessage
 
         RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
@@ -704,6 +701,9 @@ Public Class frmImportItemPL
                 mcbPalletSizePreset.Enabled = False
                 bePath.Enabled = False
                 cbbStartImport.Enabled = False
+                cbbLoadCSVData.Enabled = False
+                cbbClearList.Enabled = False
+                cbbDeleteSelected.Enabled = False
 
                 bwSave.RunWorkerAsync()
 
@@ -715,7 +715,7 @@ Public Class frmImportItemPL
 
     End Sub
 
-    Private Function validateItemOnPaste(ByVal customerPartNo As String) As String
+    Private Function validateItemOnPaste(ByVal customerPartNo As String, ByVal poNo As String) As String
 
         validateItemOnPaste = Nothing
 
@@ -731,6 +731,19 @@ Public Class frmImportItemPL
             Exit Function
 
         End If
+
+        row = Slipknot.rowSelectManual("SELECT T0.fldId FROM tblPOD T0 WHERE T0.fldCustomerPartNo = '" & customerPartNo & "' AND T0.fldPONo = '" & poNo & "' ")
+
+        If row Is Nothing Then
+
+            validateItemOnPaste = "No Purchase Order (PO) exits for this Part Number"
+
+            Return validateItemOnPaste
+            Exit Function
+
+        End If
+
+
 
         Return validateItemOnPaste
     End Function
@@ -756,17 +769,17 @@ Public Class frmImportItemPL
 
         For Each row As GridViewRowInfo In gvData.Rows
 
-            If row.Cells("Status").Value <> String.Empty Then
+            If row.Cells("status").Value <> String.Empty Then
                 errorCount = errorCount + 1
             End If
 
         Next
 
-        'If errorCount < 1 And gvData.Rows.Count > 0 Then
-        '    cbbStartImport.Enabled = True
-        'Else
-        '    cbbStartImport.Enabled = False
-        'End If
+        If errorCount < 1 And gvData.Rows.Count > 0 Then
+            cbbStartImport.Enabled = True
+        Else
+            cbbStartImport.Enabled = False
+        End If
 
     End Sub
 
@@ -829,7 +842,9 @@ Public Class frmImportItemPL
                               .CSVFileName = fileName,
                               .boxType = ddBoxType.Text,
                               .netWeight = computeNetWeight(.boxType),
-                              .grossWeight = computeGrossWeight(.boxType)
+                              .grossWeight = computeGrossWeight(.boxType),
+                              .warning = validateItemOnPaste(.partNo, ""),
+                              .status = If(.warning = String.Empty, String.Empty, "NG")
             }).ToList
 
             Dim dt As DataTable = Slipknot.convertToDatatable(result)
@@ -1178,6 +1193,21 @@ Public Class frmImportItemPL
                 gvData.Rows(i).Cells("H").Value = Height
 
             Next
+
+        End If
+
+    End Sub
+
+    Private Sub cbbPutPONumber_Click(sender As Object, e As EventArgs) Handles cbbPutPONumber.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            Dim frm As New FrmPONumber()
+
+            frm.txtCustomerCode.Text = txtCustomer.Text
+
+            frm.ShowDialog()
+            frm.Dispose()
 
         End If
 

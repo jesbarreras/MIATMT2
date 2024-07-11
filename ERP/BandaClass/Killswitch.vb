@@ -3960,22 +3960,38 @@ Public Class KillSwitch
                                     @fldCustCode,
                                     @fldEmpAdded, 
                                     @fldDateAdded
-                                 )"
+                                   )"
 
             myCmd.Parameters.AddWithValue("@fldHeaderID", parHeaderID)
             myCmd.Parameters.AddWithValue("@fldPONumber", parPONumber.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldDescription", parDescription.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldCustomerPartNumber", parCustomerPartNumber.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldNetWeight", parNetWeight)
-            myCmd.Parameters.AddWithValue("@parGrossWeight", parGrossWeight)
+            myCmd.Parameters.AddWithValue("@fldGrossWeight", parGrossWeight)
             myCmd.Parameters.AddWithValue("@fldM3", parM3)
             myCmd.Parameters.AddWithValue("@fldL", parL)
             myCmd.Parameters.AddWithValue("@fldW", parW)
             myCmd.Parameters.AddWithValue("@fldH", parH)
             myCmd.Parameters.AddWithValue("@fldLotNumber", parLotNumber.TrimStart.TrimEnd)
-            myCmd.Parameters.AddWithValue("@fldPalletNumber", parPalletNumber)
-            myCmd.Parameters.AddWithValue("@fldPalletNumberYear", parPalletNumberYear)
-            myCmd.Parameters.AddWithValue("@fldPalletID", parPalletID)
+
+            If parPalletNumber = Nothing Then
+                myCmd.Parameters.AddWithValue("@fldPalletNumber", 0)
+            Else
+                myCmd.Parameters.AddWithValue("@fldPalletNumber", parPalletNumber)
+            End If
+
+            If parPalletNumberYear = Nothing Then
+                myCmd.Parameters.AddWithValue("@fldPalletNumberYear", 0)
+            Else
+                myCmd.Parameters.AddWithValue("@fldPalletNumberYear", parPalletNumberYear)
+            End If
+
+            If parPalletID = Nothing Then
+                myCmd.Parameters.AddWithValue("@fldPalletID", 0)
+            Else
+                myCmd.Parameters.AddWithValue("@fldPalletID", parPalletID)
+            End If
+
             myCmd.Parameters.AddWithValue("@fldContainerID", parContainerID)
             myCmd.Parameters.AddWithValue("@fldQty", parQty)
             myCmd.Parameters.AddWithValue("@fldUOM", parUOM)
@@ -3996,7 +4012,13 @@ Public Class KillSwitch
             conn.Close()
         Catch ex As Exception
             success = False
-            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            Else
+                errorMessage = ex.Message
+            End If
+
         End Try
 
         Return success

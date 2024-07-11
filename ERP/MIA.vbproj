@@ -944,6 +944,12 @@
     <Compile Include="frmCSVPathSettings.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmPONumber.designer.vb">
+      <DependentUpon>frmPONumber.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPONumber.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReportGen.Designer.vb">
       <DependentUpon>frmReportGen.vb</DependentUpon>
     </Compile>
@@ -2387,6 +2393,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmCSVPathSettings.resx">
       <DependentUpon>frmCSVPathSettings.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPONumber.resx">
+      <DependentUpon>frmPONumber.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReportGen.resx">
       <DependentUpon>frmReportGen.vb</DependentUpon>
