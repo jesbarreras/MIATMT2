@@ -373,7 +373,42 @@ Public Class frmAddPackingList
             ddShippedVia.Text = Convert.ToString(row.Item("fldShippedVia"))
             txtInspector.Text = Convert.ToString(row.Item("fldInspector"))
 
-            gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblItemPL T0 WHERE fldHeaderID = '" & txtID.Text & "'")
+            gvData.DataSource = Slipknot.dbSelectManual("SELECT 
+                                                         T0.fldID,
+                                                         T0.fldHeaderID,
+                                                         T0.fldPONumber,
+                                                         T0.fldDescription,
+                                                         T0.fldItemID,
+                                                         T0.fldCustomerPartNumber,
+                                                         T0.fldQtyPerBoxID,
+                                                         T0.fldNetWeight,
+                                                         T0.fldGrossWeight,
+                                                         T0.fldM3,
+                                                         T0.fldL,
+                                                         T0.fldW,
+                                                         T0.fldH,
+                                                         T0.fldNoOfBox,
+                                                         T0.fldLotNumber,
+                                                         T0.fldPalletNumber,
+                                                         T0.fldPalletNumberYear,
+                                                         T0.fldPalletID,
+                                                         T0.fldContainerID,
+                                                         T0.fldQty,
+                                                         T0.fldUOM,
+                                                         T0.fldContainerPalletNumber,
+                                                         T0.fldECINumber,
+                                                         T0.fldTimesDelivered,
+                                                         T0.fldECIDescription,
+                                                         T0.fldRemarks,
+                                                         T0.fldLCSID,
+                                                         T0.fldCSVFileName,
+                                                         T0.fldDateUploadedToFSIB,
+                                                         T0.fldCustCode,
+                                                         T0.fldEmpAdded,
+                                                         T0.fldDateAdded,
+                                                         (SELECT (SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = tblItemMasterPerCustomer.fldItemCode LIMIT 1) FROM tblItemMasterPerCustomer WHERE fldCustomerPartNumber = T0.fldCustomerPartNumber OR fldPartLevel = T0.fldCustomerPartNumber LIMIT 1) AS partname
+                                                         FROM tblItemPL T0 WHERE fldHeaderID = '" & txtID.Text & "'                                                         
+                                                         ")
 
         End If
 

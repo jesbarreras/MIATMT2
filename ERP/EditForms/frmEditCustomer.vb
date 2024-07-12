@@ -23,6 +23,7 @@ Public Class FrmEditCustomer
             txtName.Text = Convert.ToString(row.Item("fldCustomerName"))
             txtCompanyName.Text = Convert.ToString(row.Item("fldDescription"))
             txtLocation.Text = Convert.ToString(row.Item("fldLocation"))
+            txtDestination.Text = Convert.ToString(row.Item("fldDestination"))
             txtTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
             txtPaymentTerms.Text = Convert.ToString(row.Item("fldPaymentTerms"))
             txtBusinessType.Text = Convert.ToString(row.Item("fldBusinessType"))
@@ -83,7 +84,7 @@ Public Class FrmEditCustomer
         fldFaxNo.Width = 100
         gvData.Columns.Add(fldFaxNo)
 
-        Dim fldEmailAddress As New GridViewTextBoxColumn("Fax No.")
+        Dim fldEmailAddress As New GridViewTextBoxColumn("Email")
         fldEmailAddress.FieldName = "fldEmailAddress"
         fldEmailAddress.Width = 100
         gvData.Columns.Add(fldEmailAddress)
@@ -144,7 +145,7 @@ Public Class FrmEditCustomer
 
     Private Sub btnSaveGeneral_Click(sender As Object, e As EventArgs) Handles btnSaveGeneral.Click
 
-        If KillSwitch.editCustomer(txtId.Text, txtCompanyName.Text, txtLocation.Text, txtTradeTerms.Text, txtPaymentTerms.Text, txtBusinessType.Text) Then
+        If KillSwitch.editCustomer(txtId.Text, txtCompanyName.Text, txtLocation.Text, txtDestination.Text, txtTradeTerms.Text, txtPaymentTerms.Text, txtBusinessType.Text) Then
 
             RadMessageBox.Show("Record updated successfully", "Error", MessageBoxButtons.OK, RadMessageIcon.Info)
 

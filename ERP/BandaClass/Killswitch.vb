@@ -3682,7 +3682,7 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function editCustomer(ByVal id As String, ByVal companyName As String, ByVal location As String, ByVal tradeTerms As String, ByVal paymentTerms As String, ByVal businessType As String) As Boolean
+    Shared Function editCustomer(ByVal id As String, ByVal companyName As String, ByVal location As String, ByVal destination As String, ByVal tradeTerms As String, ByVal paymentTerms As String, ByVal businessType As String) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -3691,10 +3691,11 @@ Public Class KillSwitch
             conn.Open()
             myCmd.Connection = conn
 
-            myCmd.CommandText = "UPDATE tblCustomer SET fldDescription = @fldDescription, fldLocation = @fldLocation, fldTradeTerms = @fldTradeTerms, fldPaymentTerms = @fldPaymentTerms, fldBusinessType = @fldBusinessType WHERE fldId = @fldId "
+            myCmd.CommandText = "UPDATE tblCustomer SET fldDescription = @fldDescription, fldLocation = @fldLocation, fldDestination = @fldDestination, fldTradeTerms = @fldTradeTerms, fldPaymentTerms = @fldPaymentTerms, fldBusinessType = @fldBusinessType WHERE fldId = @fldId "
             myCmd.Parameters.AddWithValue("@fldId", id)
             myCmd.Parameters.AddWithValue("@fldDescription", companyName.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldLocation", location.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDestination", destination.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldTradeTerms", tradeTerms.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldPaymentTerms", paymentTerms.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldBusinessType", businessType.TrimStart.TrimEnd)

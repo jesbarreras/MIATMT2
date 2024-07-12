@@ -69,6 +69,8 @@ Partial Class FrmEditCustomer
         Me.txtFaxNo = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel7 = New Telerik.WinControls.UI.RadLabel()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
+        Me.txtDestination = New Telerik.WinControls.UI.RadTextBox()
+        Me.RadLabel18 = New Telerik.WinControls.UI.RadLabel()
         CType(Me.txtId, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtCode, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtName, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -115,6 +117,8 @@ Partial Class FrmEditCustomer
         CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtFaxNo, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel7, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtDestination, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel18, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -196,7 +200,7 @@ Partial Class FrmEditCustomer
         Me.RadPageView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPageView1.Location = New System.Drawing.Point(0, 0)
         Me.RadPageView1.Name = "RadPageView1"
-        Me.RadPageView1.SelectedPage = Me.RadPageViewPage2
+        Me.RadPageView1.SelectedPage = Me.RadPageViewPage1
         Me.RadPageView1.Size = New System.Drawing.Size(950, 482)
         Me.RadPageView1.TabIndex = 19
         CType(Me.RadPageView1.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).StripButtons = Telerik.WinControls.UI.StripViewButtons.None
@@ -204,6 +208,8 @@ Partial Class FrmEditCustomer
         'RadPageViewPage1
         '
         Me.RadPageViewPage1.BackColor = System.Drawing.Color.Silver
+        Me.RadPageViewPage1.Controls.Add(Me.txtDestination)
+        Me.RadPageViewPage1.Controls.Add(Me.RadLabel18)
         Me.RadPageViewPage1.Controls.Add(Me.RadLabel16)
         Me.RadPageViewPage1.Controls.Add(Me.txtPaymentTerms)
         Me.RadPageViewPage1.Controls.Add(Me.RadLabel15)
@@ -228,7 +234,7 @@ Partial Class FrmEditCustomer
         '
         'RadLabel16
         '
-        Me.RadLabel16.Location = New System.Drawing.Point(20, 170)
+        Me.RadLabel16.Location = New System.Drawing.Point(20, 200)
         Me.RadLabel16.Name = "RadLabel16"
         Me.RadLabel16.Size = New System.Drawing.Size(86, 18)
         Me.RadLabel16.TabIndex = 33
@@ -236,14 +242,14 @@ Partial Class FrmEditCustomer
         '
         'txtPaymentTerms
         '
-        Me.txtPaymentTerms.Location = New System.Drawing.Point(109, 167)
+        Me.txtPaymentTerms.Location = New System.Drawing.Point(109, 197)
         Me.txtPaymentTerms.Name = "txtPaymentTerms"
         Me.txtPaymentTerms.Size = New System.Drawing.Size(276, 24)
-        Me.txtPaymentTerms.TabIndex = 5
+        Me.txtPaymentTerms.TabIndex = 6
         '
         'RadLabel15
         '
-        Me.RadLabel15.Location = New System.Drawing.Point(36, 140)
+        Me.RadLabel15.Location = New System.Drawing.Point(36, 170)
         Me.RadLabel15.Name = "RadLabel15"
         Me.RadLabel15.Size = New System.Drawing.Size(70, 18)
         Me.RadLabel15.TabIndex = 31
@@ -251,22 +257,22 @@ Partial Class FrmEditCustomer
         '
         'txtTradeTerms
         '
-        Me.txtTradeTerms.Location = New System.Drawing.Point(109, 137)
+        Me.txtTradeTerms.Location = New System.Drawing.Point(109, 167)
         Me.txtTradeTerms.Name = "txtTradeTerms"
         Me.txtTradeTerms.Size = New System.Drawing.Size(276, 24)
-        Me.txtTradeTerms.TabIndex = 4
+        Me.txtTradeTerms.TabIndex = 5
         '
         'btnSaveGeneral
         '
-        Me.btnSaveGeneral.Location = New System.Drawing.Point(109, 261)
+        Me.btnSaveGeneral.Location = New System.Drawing.Point(109, 303)
         Me.btnSaveGeneral.Name = "btnSaveGeneral"
         Me.btnSaveGeneral.Size = New System.Drawing.Size(110, 24)
-        Me.btnSaveGeneral.TabIndex = 7
+        Me.btnSaveGeneral.TabIndex = 8
         Me.btnSaveGeneral.Text = "Edit"
         '
         'RadLabel8
         '
-        Me.RadLabel8.Location = New System.Drawing.Point(28, 200)
+        Me.RadLabel8.Location = New System.Drawing.Point(28, 230)
         Me.RadLabel8.Name = "RadLabel8"
         Me.RadLabel8.Size = New System.Drawing.Size(78, 18)
         Me.RadLabel8.TabIndex = 29
@@ -274,10 +280,10 @@ Partial Class FrmEditCustomer
         '
         'txtBusinessType
         '
-        Me.txtBusinessType.Location = New System.Drawing.Point(109, 197)
+        Me.txtBusinessType.Location = New System.Drawing.Point(109, 227)
         Me.txtBusinessType.Name = "txtBusinessType"
         Me.txtBusinessType.Size = New System.Drawing.Size(276, 24)
-        Me.txtBusinessType.TabIndex = 6
+        Me.txtBusinessType.TabIndex = 7
         '
         'RadPageViewPage2
         '
@@ -516,6 +522,21 @@ Partial Class FrmEditCustomer
         'bwLoadData
         '
         '
+        'txtDestination
+        '
+        Me.txtDestination.Location = New System.Drawing.Point(109, 137)
+        Me.txtDestination.Name = "txtDestination"
+        Me.txtDestination.Size = New System.Drawing.Size(276, 24)
+        Me.txtDestination.TabIndex = 4
+        '
+        'RadLabel18
+        '
+        Me.RadLabel18.Location = New System.Drawing.Point(37, 140)
+        Me.RadLabel18.Name = "RadLabel18"
+        Me.RadLabel18.Size = New System.Drawing.Size(66, 18)
+        Me.RadLabel18.TabIndex = 35
+        Me.RadLabel18.Text = "Destination:"
+        '
         'FrmEditCustomer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -576,6 +597,8 @@ Partial Class FrmEditCustomer
         CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtFaxNo, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel7, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtDestination, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel18, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
@@ -627,5 +650,7 @@ Partial Class FrmEditCustomer
     Friend WithEvents txtTradeTerms As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel17 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents txtGroup As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtDestination As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents RadLabel18 As Telerik.WinControls.UI.RadLabel
 End Class
 
