@@ -58,12 +58,17 @@ Public Class frmImportItemPL
         category.DataSource = New [String]() {"RM", "WP", "NCV", "For Repair", "For Return", "Replacement", "Others"}
         gvData.Columns.Add(category)
 
-        Dim customer As New GridViewTextBoxColumn("CUSTOMER")
+        Dim customer As New GridViewTextBoxColumn("CUSTOMER CODE")
         customer.FieldName = "customer"
         customer.Width = 100
-        customer.IsVisible = False
         customer.ReadOnly = True
         gvData.Columns.Add(customer)
+
+        Dim customerName As New GridViewTextBoxColumn("CUSTOMER NAME")
+        customerName.FieldName = "customerName"
+        customerName.Width = 120
+        customerName.ReadOnly = True
+        gvData.Columns.Add(customerName)
 
         Dim partNo As New GridViewTextBoxColumn("PART NO.")
         partNo.FieldName = "partNo"
@@ -715,7 +720,23 @@ Public Class frmImportItemPL
 
     End Sub
 
-    Private Function validateItemOnPaste(ByVal customerPartNo As String, ByVal poNo As String) As String
+    Shared Function getCustomerName(ByVal customerCode As String) As String
+
+        getCustomerName = Nothing
+
+        Dim row As DataRow = Slipknot.rowSelectManual("SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = '" & customerCode & "' ")
+
+        If row IsNot Nothing Then
+
+            getCustomerName = Convert.ToString(row.Item("fldCustomerName"))
+
+        End If
+
+        Return getCustomerName
+
+    End Function
+
+    Public Function validateItemOnPaste(ByVal customerPartNo As String, ByVal poNo As String, ByVal customerCode As String) As String
 
         validateItemOnPaste = Nothing
 
@@ -743,7 +764,14 @@ Public Class frmImportItemPL
 
         End If
 
+        If txtCustomer.Text <> customerCode Then
 
+            validateItemOnPaste = "Wrong customer"
+
+            Return validateItemOnPaste
+            Exit Function
+
+        End If
 
         Return validateItemOnPaste
     End Function
@@ -830,6 +858,7 @@ Public Class frmImportItemPL
                           Select New With
                               {
                               .customer = T0("Column1"),
+                              .customerName = getCustomerName(.customer),
                               .partNo = T0("Column2"),
                               .recordId = T0("Column3"),
                               .quantity = T0("Column5"),
@@ -843,7 +872,7 @@ Public Class frmImportItemPL
                               .boxType = ddBoxType.Text,
                               .netWeight = computeNetWeight(.boxType),
                               .grossWeight = computeGrossWeight(.boxType),
-                              .warning = validateItemOnPaste(.partNo, ""),
+                              .warning = validateItemOnPaste(.partNo, "", .customer),
                               .status = If(.warning = String.Empty, String.Empty, "NG")
             }).ToList
 

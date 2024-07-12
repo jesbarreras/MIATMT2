@@ -68,32 +68,44 @@ Public Class FrmPONumber
 
     Private Sub providePOForAddPallet()
 
-        Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(frmImportItemPO.gvData.SelectedRows.Count - 1) {}
-        frmImportItemPO.gvData.SelectedRows.CopyTo(rows, 0)
+        Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(frmImportItemPL.gvData.SelectedRows.Count - 1) {}
+        frmImportItemPL.gvData.SelectedRows.CopyTo(rows, 0)
 
         For i As Integer = 0 To rows.Length - 1
 
+            frmImportItemPL.gvData.SelectedRows(i).Cells("PONumber").Value = mcbPONo.SelectedValue
 
+            'If validateItem(Convert.ToString(frmImportItemPL.gvData.SelectedRows(i).Cells("partNo").Value)) = False Then
 
-            frmImportItemPO.gvData.SelectedRows(i).Cells("PONumber").Value = mcbPONo.SelectedValue
-
-            'If validateItem(Convert.ToString(frmImportItemPO.gvData.SelectedRows(i).Cells("partNo").Value)) = False Then
-
-            '    If Convert.ToString(frmImportItemPO.gvData.SelectedRows(i).Cells("warning").Value) = "This LCS is not for customer " & frmImportItemPO.txtCustomer.Text & "" Then
-            '        frmImportItemPO.gvData.SelectedRows(i).Cells("warning").Value = frmImportItemPO.gvData.SelectedRows(i).Cells("warning").Value & ", " & "This part number is not excluded on PO number " & mcbPONo.SelectedValue & ""
+            '    If Convert.ToString(frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value) = "This LCS is not for customer " & frmImportItemPL.txtCustomer.Text & "" Then
+            '        frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value = frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value & ", " & "This part number is not excluded on PO number " & mcbPONo.SelectedValue & ""
             '    Else
-            '        frmImportItemPO.gvData.SelectedRows(i).Cells("warning").Value = "This part number is not excluded on PO number " & mcbPONo.SelectedValue & ""
+            '        frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value = "This part number is not excluded on PO number " & mcbPONo.SelectedValue & ""
             '    End If
 
             'Else
-            '    frmImportItemPO.gvData.SelectedRows(i).Cells("warning").Value = String.Empty
+            '    frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value = String.Empty
             'End If
 
-            'If frmImportItemPO.gvData.SelectedRows(i).Cells("warning").Value = String.Empty Then
-            '    frmImportItemPO.gvData.SelectedRows(i).Cells("status").Value = String.Empty
+            'If frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value = String.Empty Then
+            '    frmImportItemPL.gvData.SelectedRows(i).Cells("status").Value = String.Empty
             'Else
-            '    frmImportItemPO.gvData.SelectedRows(i).Cells("status").Value = "NG"
+            '    frmImportItemPL.gvData.SelectedRows(i).Cells("status").Value = "NG"
             'End If
+
+        Next
+
+        For Each row As GridViewRowInfo In frmImportItemPL.gvData.Rows
+
+            Dim warning As String = frmImportItemPL.validateItemOnPaste(Convert.ToString(row.Cells("partNo").Value), Convert.ToString(row.Cells("PONumber").Value), Convert.ToString(row.Cells("customer").Value))
+
+            row.Cells("warning").Value = warning
+
+            If warning <> String.Empty Then
+                row.Cells("status").Value = "NG"
+            Else
+                row.Cells("status").Value = String.Empty
+            End If
 
         Next
 
@@ -111,7 +123,7 @@ Public Class FrmPONumber
     '        If validateItem(Convert.ToString(frm.gvTo.SelectedRows(i).Cells("fldCustomerPartNumber").Value)) = False Then
 
     '            If Convert.ToString(frm.gvTo.SelectedRows(i).Cells("warning").Value) = "This LCS is not for customer " & Convert.ToString(frm.mcbPlTo.EditorControl.CurrentRow.Cells("fldCode").Value) & "" Then
-    '                frm.gvTo.SelectedRows(i).Cells("warning").Value = frmImportItemPO.gvData.SelectedRows(i).Cells("warning").Value & ", " & "This part number is not excluded on PO number " & mcbPONo.SelectedValue & ""
+    '                frm.gvTo.SelectedRows(i).Cells("warning").Value = frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value & ", " & "This part number is not excluded on PO number " & mcbPONo.SelectedValue & ""
     '            Else
     '                frm.gvTo.SelectedRows(i).Cells("warning").Value = "This part number is not excluded on PO number " & mcbPONo.SelectedValue & ""
     '            End If
@@ -129,17 +141,4 @@ Public Class FrmPONumber
     '    Next
 
     'End Sub
-
-    Function validateItem(ByVal customerPartNo As String) As Boolean
-
-        Dim checkRow As DataRow = Slipknot.rowSelectManual("SELECT fldCustomerPartNumber FROM tblPOD WHERE fldPONo = '" & mcbPONo.SelectedValue & "' AND fldCustomerPartNo = '" & customerPartNo & "' LIMIT 1 ")
-
-        If checkRow Is Nothing Then
-            Return False
-
-            Exit Function
-        End If
-
-        Return True
-    End Function
 End Class

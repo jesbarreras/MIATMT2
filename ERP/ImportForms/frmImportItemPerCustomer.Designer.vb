@@ -22,13 +22,17 @@ Partial Class frmImportItemPerCustomer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmImportItemPerCustomer))
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.cbbPaste = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbStartImport = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbDeleteSelected = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbClearList = New Telerik.WinControls.UI.CommandBarButton()
         Me.lblError = New Telerik.WinControls.UI.CommandBarLabel()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
@@ -36,10 +40,6 @@ Partial Class frmImportItemPerCustomer
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
-        Me.cbbPaste = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbStartImport = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbDeleteSelected = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbClearList = New Telerik.WinControls.UI.CommandBarButton()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -53,7 +53,7 @@ Partial Class frmImportItemPerCustomer
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(825, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(825, 83)
         Me.RadCommandBar1.TabIndex = 0
         '
         'CommandBarRowElement1
@@ -69,17 +69,61 @@ Partial Class frmImportItemPerCustomer
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         '
+        'cbbPaste
+        '
+        Me.cbbPaste.AutoSize = False
+        Me.cbbPaste.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbPaste.DisplayName = "Paste Data"
+        Me.cbbPaste.DrawText = True
+        Me.cbbPaste.Image = CType(resources.GetObject("cbbPaste.Image"), System.Drawing.Image)
+        Me.cbbPaste.Name = "cbbPaste"
+        Me.cbbPaste.Text = "Paste Data"
+        Me.cbbPaste.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbStartImport
+        '
+        Me.cbbStartImport.AutoSize = False
+        Me.cbbStartImport.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbStartImport.DisplayName = "Start Import"
+        Me.cbbStartImport.DrawText = True
+        Me.cbbStartImport.Image = CType(resources.GetObject("cbbStartImport.Image"), System.Drawing.Image)
+        Me.cbbStartImport.Name = "cbbStartImport"
+        Me.cbbStartImport.Text = "Start Import"
+        Me.cbbStartImport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'CommandBarSeparator1
         '
         Me.CommandBarSeparator1.DisplayName = "Separator 1"
         Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
+        'cbbDeleteSelected
+        '
+        Me.cbbDeleteSelected.AutoSize = False
+        Me.cbbDeleteSelected.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbDeleteSelected.DisplayName = "Delete Selected"
+        Me.cbbDeleteSelected.DrawText = True
+        Me.cbbDeleteSelected.Image = CType(resources.GetObject("cbbDeleteSelected.Image"), System.Drawing.Image)
+        Me.cbbDeleteSelected.Name = "cbbDeleteSelected"
+        Me.cbbDeleteSelected.Text = "Delete Selected"
+        Me.cbbDeleteSelected.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'CommandBarSeparator2
         '
         Me.CommandBarSeparator2.DisplayName = "Separator 2"
         Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
         Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'cbbClearList
+        '
+        Me.cbbClearList.AutoSize = False
+        Me.cbbClearList.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbClearList.DisplayName = "Clear List"
+        Me.cbbClearList.DrawText = True
+        Me.cbbClearList.Image = CType(resources.GetObject("cbbClearList.Image"), System.Drawing.Image)
+        Me.cbbClearList.Name = "cbbClearList"
+        Me.cbbClearList.Text = "Clear List"
+        Me.cbbClearList.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'lblError
         '
@@ -92,9 +136,9 @@ Partial Class frmImportItemPerCustomer
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 544)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 546)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(825, 26)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(825, 24)
         Me.RadStatusStrip1.TabIndex = 1
         '
         'RadLabelElement1
@@ -132,7 +176,7 @@ Partial Class frmImportItemPerCustomer
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 81)
+        Me.gvData.Location = New System.Drawing.Point(0, 83)
         '
         '
         '
@@ -145,50 +189,6 @@ Partial Class frmImportItemPerCustomer
         '
         Me.bwSave.WorkerReportsProgress = True
         '
-        'cbbPaste
-        '
-        Me.cbbPaste.AutoSize = False
-        Me.cbbPaste.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbPaste.DisplayName = "Paste Data"
-        Me.cbbPaste.DrawText = True
-        Me.cbbPaste.Image = CType(resources.GetObject("cbbPaste.Image"), System.Drawing.Image)
-        Me.cbbPaste.Name = "cbbPaste"
-        Me.cbbPaste.Text = "Paste Data"
-        Me.cbbPaste.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbStartImport
-        '
-        Me.cbbStartImport.AutoSize = False
-        Me.cbbStartImport.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbStartImport.DisplayName = "Start Import"
-        Me.cbbStartImport.DrawText = True
-        Me.cbbStartImport.Image = CType(resources.GetObject("cbbStartImport.Image"), System.Drawing.Image)
-        Me.cbbStartImport.Name = "cbbStartImport"
-        Me.cbbStartImport.Text = "Start Import"
-        Me.cbbStartImport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbDeleteSelected
-        '
-        Me.cbbDeleteSelected.AutoSize = False
-        Me.cbbDeleteSelected.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbDeleteSelected.DisplayName = "Delete Selected"
-        Me.cbbDeleteSelected.DrawText = True
-        Me.cbbDeleteSelected.Image = CType(resources.GetObject("cbbDeleteSelected.Image"), System.Drawing.Image)
-        Me.cbbDeleteSelected.Name = "cbbDeleteSelected"
-        Me.cbbDeleteSelected.Text = "Delete Selected"
-        Me.cbbDeleteSelected.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbClearList
-        '
-        Me.cbbClearList.AutoSize = False
-        Me.cbbClearList.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbClearList.DisplayName = "Clear List"
-        Me.cbbClearList.DrawText = True
-        Me.cbbClearList.Image = CType(resources.GetObject("cbbClearList.Image"), System.Drawing.Image)
-        Me.cbbClearList.Name = "cbbClearList"
-        Me.cbbClearList.Text = "Clear List"
-        Me.cbbClearList.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
         'frmImportItemPerCustomer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -198,10 +198,6 @@ Partial Class frmImportItemPerCustomer
         Me.Controls.Add(Me.RadStatusStrip1)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Name = "frmImportItemPerCustomer"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Import Item Per Customer"
