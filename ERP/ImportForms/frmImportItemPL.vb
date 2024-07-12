@@ -709,6 +709,7 @@ Public Class frmImportItemPL
                 cbbLoadCSVData.Enabled = False
                 cbbClearList.Enabled = False
                 cbbDeleteSelected.Enabled = False
+                cbbPutPONumber.Enabled = False
 
                 bwSave.RunWorkerAsync()
 
@@ -878,12 +879,12 @@ Public Class frmImportItemPL
 
             Dim dt As DataTable = Slipknot.convertToDatatable(result)
 
-            'If dt.Rows.Count > My.Settings.setMaxBoxPerPallet Then
-            '    RadMessageBox.Show("CSV file contains records that is more than the maximum boxes per pallet threshold which is " & My.Settings.setMaxBoxPerPallet & " ", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            If dt.Rows.Count > My.Settings.setMaxBoxPerPallet Then
+                RadMessageBox.Show("CSV file contains records that is more than the maximum boxes per pallet threshold which is " & My.Settings.setMaxBoxPerPallet & " ", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
-            '    Return False
-            '    Exit Function
-            'End If
+                Return False
+                Exit Function
+            End If
 
             gvData.DataSource = result
 

@@ -87,20 +87,18 @@ Public Class frmAddPackingList
 
     Private Sub readyGrid()
 
-        Dim fldStatColumn As New GridViewTextBoxColumn("Status")
-        fldStatColumn.FieldName = "Status"
-        fldStatColumn.Width = 60
-        fldStatColumn.TextAlignment = ContentAlignment.MiddleCenter
-        fldStatColumn.ReadOnly = True
-        fldStatColumn.IsPinned = True
-        fldStatColumn.PinPosition = PinnedColumnPosition.Left
-        gvData.Columns.Add(fldStatColumn)
+        Dim fldId As New GridViewDecimalColumn("ID")
+        fldId.FieldName = "fldId"
+        fldId.Width = 120
+        fldId.IsVisible = False
+        fldId.ReadOnly = True
+        gvData.Columns.Add(fldId)
 
-        Dim PONumber As New GridViewTextBoxColumn("PO Number")
-        PONumber.FieldName = "PONumber"
-        PONumber.Width = 120
-        PONumber.ReadOnly = True
-        gvData.Columns.Add(PONumber)
+        Dim fldPONumber As New GridViewTextBoxColumn("PO Number")
+        fldPONumber.FieldName = "fldPONumber"
+        fldPONumber.Width = 120
+        fldPONumber.ReadOnly = True
+        gvData.Columns.Add(fldPONumber)
 
         Dim category As New GridViewComboBoxColumn("Activity")
         category.FieldName = "activity"
@@ -115,11 +113,11 @@ Public Class frmAddPackingList
         customer.ReadOnly = True
         gvData.Columns.Add(customer)
 
-        Dim partNo As New GridViewTextBoxColumn("Customer Part No.")
-        partNo.FieldName = "partNo"
-        partNo.Width = 140
-        partNo.ReadOnly = True
-        gvData.Columns.Add(partNo)
+        Dim fldCustomerPartNumber As New GridViewTextBoxColumn("Customer Part No.")
+        fldCustomerPartNumber.FieldName = "fldCustomerPartNumber"
+        fldCustomerPartNumber.Width = 140
+        fldCustomerPartNumber.ReadOnly = True
+        gvData.Columns.Add(fldCustomerPartNumber)
 
         Dim partName As New GridViewTextBoxColumn("Part Name")
         partName.FieldName = "partName"
@@ -133,42 +131,42 @@ Public Class frmAddPackingList
         note.ReadOnly = True
         gvData.Columns.Add(note)
 
-        Dim lotNo As New GridViewTextBoxColumn("Lot No.")
-        lotNo.FieldName = "lotNo"
-        lotNo.Width = 120
-        lotNo.ReadOnly = True
-        gvData.Columns.Add(lotNo)
+        Dim fldLotNumber As New GridViewTextBoxColumn("Lot No.")
+        fldLotNumber.FieldName = "fldLotNumber"
+        fldLotNumber.Width = 120
+        fldLotNumber.ReadOnly = True
+        gvData.Columns.Add(fldLotNumber)
 
-        Dim recordID As New GridViewTextBoxColumn("Record ID")
-        recordID.FieldName = "recordId"
-        recordID.Width = 160
-        recordID.ReadOnly = True
-        gvData.Columns.Add(recordID)
+        Dim fldLCSID As New GridViewTextBoxColumn("Record ID")
+        fldLCSID.FieldName = "fldLCSID"
+        fldLCSID.Width = 160
+        fldLCSID.ReadOnly = True
+        gvData.Columns.Add(fldLCSID)
 
-        Dim quantity As New GridViewDecimalColumn("Quantity")
-        quantity.FieldName = "quantity"
-        quantity.Width = 80
-        quantity.ReadOnly = True
-        quantity.TextAlignment = ContentAlignment.MiddleCenter
-        gvData.Columns.Add(quantity)
+        Dim fldQty As New GridViewDecimalColumn("Quantity")
+        fldQty.FieldName = "fldQty"
+        fldQty.Width = 80
+        fldQty.ReadOnly = True
+        fldQty.TextAlignment = ContentAlignment.MiddleCenter
+        gvData.Columns.Add(fldQty)
 
         Dim fldCSVFileName As New GridViewTextBoxColumn("CSV File Name")
-        fldCSVFileName.FieldName = "CSVFileName"
+        fldCSVFileName.FieldName = "fldCSVFileName"
         fldCSVFileName.Width = 160
         fldCSVFileName.ReadOnly = True
         gvData.Columns.Add(fldCSVFileName)
 
-        Dim dateUploaded As New GridViewDateTimeColumn("Date Uploaded")
-        dateUploaded.FieldName = "dateUploaded"
-        dateUploaded.Width = 140
-        dateUploaded.ReadOnly = True
-        dateUploaded.Format = DateTimePickerFormat.Custom
-        dateUploaded.CustomFormat = "MM/dd/yyyy HH:mm:ss"
-        gvData.Columns.Add(dateUploaded)
-        gvData.Columns("dateUploaded").FormatString = "{0:MM/dd/yyyy HH:mm:ss}"
+        Dim fldDateUploadedToFSIB As New GridViewDateTimeColumn("Date Uploaded")
+        fldDateUploadedToFSIB.FieldName = "fldDateUploadedToFSIB"
+        fldDateUploadedToFSIB.Width = 140
+        fldDateUploadedToFSIB.ReadOnly = True
+        fldDateUploadedToFSIB.Format = DateTimePickerFormat.Custom
+        fldDateUploadedToFSIB.CustomFormat = "MM/dd/yyyy HH:mm:ss"
+        gvData.Columns.Add(fldDateUploadedToFSIB)
+        gvData.Columns("fldDateUploadedToFSIB").FormatString = "{0:MM/dd/yyyy HH:mm:ss}"
 
         Dim fldUOM As New GridViewTextBoxColumn("UOM")
-        fldUOM.FieldName = "uom"
+        fldUOM.FieldName = "fldUOM"
         fldUOM.Width = 70
         fldUOM.ReadOnly = True
         gvData.Columns.Add(fldUOM)
@@ -181,37 +179,37 @@ Public Class frmAddPackingList
         gvData.Columns.Add(fldBoxType)
 
         Dim fldNetWeight As New GridViewDecimalColumn("Net Weight")
-        fldNetWeight.FieldName = "netWeight"
+        fldNetWeight.FieldName = "fldNetWeight"
         fldNetWeight.Width = 90
         fldNetWeight.ReadOnly = True
         gvData.Columns.Add(fldNetWeight)
 
         Dim fldGrossWeight As New GridViewDecimalColumn("Gross Weight")
-        fldGrossWeight.FieldName = "grossWeight"
+        fldGrossWeight.FieldName = "fldGrossWeight"
         fldGrossWeight.Width = 100
         fldGrossWeight.ReadOnly = True
         gvData.Columns.Add(fldGrossWeight)
 
         Dim fldM3 As New GridViewDecimalColumn("M3")
-        fldM3.FieldName = "M3"
+        fldM3.FieldName = "fldM3"
         fldM3.Width = 70
         fldM3.ReadOnly = True
         gvData.Columns.Add(fldM3)
 
         Dim fldL As New GridViewDecimalColumn("L")
-        fldL.FieldName = "L"
+        fldL.FieldName = "fldL"
         fldL.Width = 70
         fldL.ReadOnly = True
         gvData.Columns.Add(fldL)
 
         Dim fldW As New GridViewDecimalColumn("W")
-        fldW.FieldName = "W"
+        fldW.FieldName = "fldW"
         fldW.Width = 70
         fldW.ReadOnly = True
         gvData.Columns.Add(fldW)
 
         Dim fldH As New GridViewDecimalColumn("H")
-        fldH.FieldName = "H"
+        fldH.FieldName = "fldH"
         fldH.Width = 70
         fldH.ReadOnly = True
         gvData.Columns.Add(fldH)
@@ -222,26 +220,20 @@ Public Class frmAddPackingList
         fldNoOfInitialDelivery.DataSource = New String() {"INITIAL", "2ND", "3RD"}
         gvData.Columns.Add(fldNoOfInitialDelivery)
 
-        Dim fldECINo As New GridViewTextBoxColumn("ECI No.")
-        fldECINo.FieldName = "eciNo"
-        fldECINo.Width = 80
-        gvData.Columns.Add(fldECINo)
+        Dim fldECINumber As New GridViewTextBoxColumn("ECI No.")
+        fldECINumber.FieldName = "fldECINumber"
+        fldECINumber.Width = 80
+        gvData.Columns.Add(fldECINumber)
 
         Dim fldECIDescription As New GridViewTextBoxColumn("ECI Description")
-        fldECIDescription.FieldName = "eciDescription"
+        fldECIDescription.FieldName = "fldECIDescription"
         fldECIDescription.Width = 180
         gvData.Columns.Add(fldECIDescription)
 
         Dim fldRemarks As New GridViewTextBoxColumn("Remarks")
-        fldRemarks.FieldName = "remarks"
+        fldRemarks.FieldName = "fldRemarks"
         fldRemarks.Width = 180
         gvData.Columns.Add(fldRemarks)
-
-        Dim fldWarningColumn As New GridViewTextBoxColumn("Warning")
-        fldWarningColumn.FieldName = "fldWarning"
-        fldWarningColumn.Width = 300
-        fldWarningColumn.ReadOnly = True
-        gvData.Columns.Add(fldWarningColumn)
 
         gvData.ReadOnly = True
         gvData.AllowAddNewRow = False
@@ -380,6 +372,8 @@ Public Class frmAddPackingList
             txtETADestination.Text = Convert.ToString(row.Item("fldETADestination"))
             ddShippedVia.Text = Convert.ToString(row.Item("fldShippedVia"))
             txtInspector.Text = Convert.ToString(row.Item("fldInspector"))
+
+            gvData.DataSource = Slipknot.dbSelectManual("SELECT * FROM tblItemPL T0 WHERE fldHeaderID = '" & txtID.Text & "'")
 
         End If
 
