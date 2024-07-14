@@ -4010,6 +4010,8 @@ Public Class KillSwitch
 
             myCmd.ExecuteNonQuery()
 
+            updateUsedQtyInPO(parPONumber, parCustomerPartNumber, parQty)
+
             conn.Close()
         Catch ex As Exception
             success = False
@@ -4023,6 +4025,45 @@ Public Class KillSwitch
         End Try
 
         Return success
+    End Function
+
+    Shared Function updateUsedQtyInPO(ByVal PONo As String, ByVal customerPartNo As String, ByVal qty As Decimal) As Boolean
+
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "UPDATE 
+                                 tblPOD 
+                                 SET 
+                                 fldUsedQty = (fldUsedQty + @fldUsedQty)
+                                 WHERE 
+                                 fldPONo = @fldPONo AND fldCustomerPartNo = @fldCustomerPartNo"
+
+            myCmd.Parameters.AddWithValue("@fldPONo", PONo)
+            myCmd.Parameters.AddWithValue("@fldCustomerPartNo", customerPartNo)
+            myCmd.Parameters.AddWithValue("@fldUsedQty", qty)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            Else
+                errorMessage = ex.Message
+            End If
+
+        End Try
+
+        Return success
+
     End Function
 
     Shared Function deletePLItem(ByVal id As String) As Boolean

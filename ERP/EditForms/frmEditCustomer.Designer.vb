@@ -22,7 +22,7 @@ Partial Class FrmEditCustomer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.txtId = New Telerik.WinControls.UI.RadTextBox()
         Me.txtCode = New Telerik.WinControls.UI.RadTextBox()
         Me.txtName = New Telerik.WinControls.UI.RadTextBox()
@@ -303,7 +303,7 @@ Partial Class FrmEditCustomer
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvData.Name = "gvData"
         Me.gvData.Size = New System.Drawing.Size(938, 204)
         Me.gvData.TabIndex = 10
