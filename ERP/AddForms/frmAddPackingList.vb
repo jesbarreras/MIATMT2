@@ -5,6 +5,7 @@ Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.UI
 Public Class frmAddPackingList
 
+    Private myData As DataTable
     Private Sub FrmEditPO_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
@@ -14,7 +15,6 @@ Public Class frmAddPackingList
 
         If txtID.Text <> String.Empty Then
             loadData()
-
         End If
 
     End Sub
@@ -285,16 +285,22 @@ Public Class frmAddPackingList
                 Me.gvData.SelectedRows.CopyTo(rows, 0)
 
                 Dim id As String
+                Dim POno As String
+                Dim customerPartNo As String
+                Dim qty As Decimal
 
                 For i As Integer = 0 To rows.Length - 1
 
                     id = Convert.ToString(rows(i).Cells("fldId").Value)
+                    POno = Convert.ToString(rows(i).Cells("fldPONumber").Value)
+                    customerPartNo = Convert.ToString(rows(i).Cells("fldCustomerPartNumber").Value)
+                    qty = Convert.ToDecimal(rows(i).Cells("fldQty").Value)
 
-                    KillSwitch.deletePLItem(id)
+                    KillSwitch.deletePLItem(id, POno, customerPartNo, qty)
 
                 Next
 
-                loadItems()
+                bwLoadData.RunWorkerAsync()
 
             End If
 
@@ -373,42 +379,7 @@ Public Class frmAddPackingList
             ddShippedVia.Text = Convert.ToString(row.Item("fldShippedVia"))
             txtInspector.Text = Convert.ToString(row.Item("fldInspector"))
 
-            gvData.DataSource = Slipknot.dbSelectManual("SELECT 
-                                                         T0.fldID,
-                                                         T0.fldHeaderID,
-                                                         T0.fldPONumber,
-                                                         T0.fldDescription,
-                                                         T0.fldItemID,
-                                                         T0.fldCustomerPartNumber,
-                                                         T0.fldQtyPerBoxID,
-                                                         T0.fldNetWeight,
-                                                         T0.fldGrossWeight,
-                                                         T0.fldM3,
-                                                         T0.fldL,
-                                                         T0.fldW,
-                                                         T0.fldH,
-                                                         T0.fldNoOfBox,
-                                                         T0.fldLotNumber,
-                                                         T0.fldPalletNumber,
-                                                         T0.fldPalletNumberYear,
-                                                         T0.fldPalletID,
-                                                         T0.fldContainerID,
-                                                         T0.fldQty,
-                                                         T0.fldUOM,
-                                                         T0.fldContainerPalletNumber,
-                                                         T0.fldECINumber,
-                                                         T0.fldTimesDelivered,
-                                                         T0.fldECIDescription,
-                                                         T0.fldRemarks,
-                                                         T0.fldLCSID,
-                                                         T0.fldCSVFileName,
-                                                         T0.fldDateUploadedToFSIB,
-                                                         T0.fldCustCode,
-                                                         T0.fldEmpAdded,
-                                                         T0.fldDateAdded,
-                                                         (SELECT (SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = tblItemMasterPerCustomer.fldItemCode LIMIT 1) FROM tblItemMasterPerCustomer WHERE fldCustomerPartNumber = T0.fldCustomerPartNumber OR fldPartLevel = T0.fldCustomerPartNumber LIMIT 1) AS partname
-                                                         FROM tblItemPL T0 WHERE fldHeaderID = '" & txtID.Text & "'                                                         
-                                                         ")
+            bwLoadData.RunWorkerAsync()
 
         End If
 
@@ -416,17 +387,54 @@ Public Class frmAddPackingList
 
     Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
 
-        loadItems()
+        If bwLoadData.IsBusy = False Then
+            bwLoadData.RunWorkerAsync()
+        End If
 
     End Sub
 
-    Private Sub loadItems()
+    Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
 
-        'Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPOD WHERE fldPONo = '" & txtPLName.Text & "' ")
-
-        'gvData.DataSource = dt
+        myData = Slipknot.dbSelectManual("SELECT 
+                                            T0.fldID,
+                                            T0.fldHeaderID,
+                                            T0.fldPONumber,
+                                            T0.fldDescription,
+                                            T0.fldItemID,
+                                            T0.fldCustomerPartNumber,
+                                            T0.fldQtyPerBoxID,
+                                            T0.fldNetWeight,
+                                            T0.fldGrossWeight,
+                                            T0.fldM3,
+                                            T0.fldL,
+                                            T0.fldW,
+                                            T0.fldH,
+                                            T0.fldNoOfBox,
+                                            T0.fldLotNumber,
+                                            T0.fldPalletNumber,
+                                            T0.fldPalletNumberYear,
+                                            T0.fldPalletID,
+                                            T0.fldContainerID,
+                                            T0.fldQty,
+                                            T0.fldUOM,
+                                            T0.fldContainerPalletNumber,
+                                            T0.fldECINumber,
+                                            T0.fldTimesDelivered,
+                                            T0.fldECIDescription,
+                                            T0.fldRemarks,
+                                            T0.fldLCSID,
+                                            T0.fldCSVFileName,
+                                            T0.fldDateUploadedToFSIB,
+                                            T0.fldCustCode,
+                                            T0.fldEmpAdded,
+                                            T0.fldDateAdded,
+                                            (SELECT (SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = tblItemMasterPerCustomer.fldItemCode LIMIT 1) FROM tblItemMasterPerCustomer WHERE fldCustomerPartNumber = T0.fldCustomerPartNumber OR fldPartLevel = T0.fldCustomerPartNumber LIMIT 1) AS partname
+                                            FROM tblItemPL T0 WHERE fldHeaderID = '" & txtID.Text & "'                                                         
+                                            ")
 
     End Sub
 
-
+    Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
+        gvData.DataSource = myData
+    End Sub
 End Class

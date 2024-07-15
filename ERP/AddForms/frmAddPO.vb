@@ -4,6 +4,7 @@ Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.UI
 Public Class frmAddPO
 
+    Private myData As DataTable
     Private Sub FrmEditPO_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
@@ -31,6 +32,19 @@ Public Class frmAddPO
             fldId.FieldName = "fldId"
             fldId.IsVisible = False
             gvData.Columns.Add(fldId)
+
+            Dim fldUsedQty As New GridViewDecimalColumn("Used Qty")
+            fldUsedQty.FieldName = "fldUsedQty"
+            fldUsedQty.Width = 100
+            fldUsedQty.ReadOnly = True
+            gvData.Columns.Add(fldUsedQty)
+
+            Dim qtyStatus As New GridViewTextBoxColumn("Quantity Status")
+            qtyStatus.FieldName = "qtyStatus"
+            qtyStatus.Width = 120
+            qtyStatus.IsPinned = True
+            qtyStatus.PinPosition = PinnedColumnPosition.Right
+            gvData.Columns.Add(qtyStatus)
 
             cbbUpload.Text = "Edit"
             cbbUpload.Enabled = True
@@ -430,7 +444,33 @@ Public Class frmAddPO
             Else
                 e.CellElement.DrawFill = False
                 e.CellElement.BackColor = DefaultBackColor
+            End If
 
+        Else
+
+            If e.CellElement.RowInfo.Cells("qtyStatus").Value = "Pending" And e.CellElement.ColumnInfo.Name = "qtyStatus" Then
+                e.CellElement.DrawFill = True
+                e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+                e.CellElement.BackColor = Color.Red
+                e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+            ElseIf e.CellElement.RowInfo.Cells("qtyStatus").Value = "Incomplete" And e.CellElement.ColumnInfo.Name = "qtyStatus" Then
+                e.CellElement.DrawFill = True
+                e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+                e.CellElement.BackColor = Color.Orange
+                e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+            ElseIf e.CellElement.RowInfo.Cells("qtyStatus").Value = "Completed" And e.CellElement.ColumnInfo.Name = "qtyStatus" Then
+                e.CellElement.DrawFill = True
+                e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+                e.CellElement.BackColor = Color.Green
+                e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+            ElseIf e.CellElement.RowInfo.Cells("qtyStatus").Value = "Exceeded" And e.CellElement.ColumnInfo.Name = "qtyStatus" Then
+                e.CellElement.DrawFill = True
+                e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+                e.CellElement.BackColor = Color.Blue
+                e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+            Else
+                e.CellElement.DrawFill = False
+                e.CellElement.BackColor = DefaultBackColor
             End If
 
         End If
@@ -683,7 +723,7 @@ Public Class frmAddPO
 
                     Next
 
-                    loadItems()
+                    bwLoadData.RunWorkerAsync()
 
                 End If
 
@@ -912,9 +952,7 @@ Public Class frmAddPO
             txtFaxNo2.Text = Convert.ToString(row.Item("fldFaxNo2"))
             ddCurrencyChecking.Text = Convert.ToString(row.Item("fldCheckCurrency"))
 
-            Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ORDER BY fldItemNo ")
-
-            gvData.DataSource = dt
+            bwLoadData.RunWorkerAsync()
 
         End If
 
@@ -922,15 +960,33 @@ Public Class frmAddPO
 
     Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
 
-        loadItems()
+        If bwLoadData.IsBusy = False Then
+            bwLoadData.RunWorkerAsync()
+        End If
 
     End Sub
 
-    Private Sub loadItems()
+    Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ")
+        myData = Slipknot.dbSelectManual("SELECT 
+                                            fldId, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks, fldUsedQty,
+                                            CASE
+                                                WHEN fldUsedQty <= 0 THEN
+                                                    'Pending'
+                                                WHEN fldUsedQty < fldQty THEN
+                                                    'Incomplete'
+                                                WHEN fldUsedQty = fldQty THEN
+                                                    'Completed'
+                                                WHEN fldUsedQty > fldQty THEN
+                                                    'Exceeded'
+                                                ELSE
+                                                    ''
+                                            END AS qtyStatus
+                                            FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ORDER BY fldItemNo ")
 
-        gvData.DataSource = dt
+    End Sub
 
+    Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
+        gvData.DataSource = myData
     End Sub
 End Class

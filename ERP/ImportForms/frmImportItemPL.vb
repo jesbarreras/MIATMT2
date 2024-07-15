@@ -19,7 +19,8 @@ Public Class frmImportItemPL
     Private Sub frmImportItemSpecs_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Slipknot.changeTheme(Me)
 
-        readyGrid()
+        readyGridCSV()
+        readyGridCustomTemplate()
 
         loadBoxType()
         loadPalletType()
@@ -37,176 +38,176 @@ Public Class frmImportItemPL
         End If
     End Sub
 
-    Private Sub readyGrid()
+    Private Sub readyGridCSV()
 
         Dim status As New GridViewTextBoxColumn("STATUS")
         status.FieldName = "status"
         status.Width = 60
         status.ReadOnly = True
         status.TextAlignment = ContentAlignment.MiddleCenter
-        gvData.Columns.Add(status)
+        gvCSV.Columns.Add(status)
 
-        Dim PONumber As New GridViewTextBoxColumn("PO NUMBER")
+        Dim PONumber As New GridViewTextBoxColumn("PO Number")
         PONumber.FieldName = "PONumber"
         PONumber.Width = 120
         PONumber.ReadOnly = True
-        gvData.Columns.Add(PONumber)
+        gvCSV.Columns.Add(PONumber)
 
-        Dim category As New GridViewComboBoxColumn("ACTIVITY")
+        Dim category As New GridViewComboBoxColumn("Activity")
         category.FieldName = "activity"
         category.Width = 100
         category.DataSource = New [String]() {"RM", "WP", "NCV", "For Repair", "For Return", "Replacement", "Others"}
-        gvData.Columns.Add(category)
+        gvCSV.Columns.Add(category)
 
-        Dim customer As New GridViewTextBoxColumn("CUSTOMER CODE")
+        Dim customer As New GridViewTextBoxColumn("Customer Code")
         customer.FieldName = "customer"
         customer.Width = 100
         customer.ReadOnly = True
-        gvData.Columns.Add(customer)
+        gvCSV.Columns.Add(customer)
 
-        Dim customerName As New GridViewTextBoxColumn("CUSTOMER NAME")
+        Dim customerName As New GridViewTextBoxColumn("Customer Name")
         customerName.FieldName = "customerName"
         customerName.Width = 120
         customerName.ReadOnly = True
-        gvData.Columns.Add(customerName)
+        gvCSV.Columns.Add(customerName)
 
-        Dim partNo As New GridViewTextBoxColumn("PART NO.")
+        Dim partNo As New GridViewTextBoxColumn("Part No.")
         partNo.FieldName = "partNo"
         partNo.Width = 140
         partNo.ReadOnly = True
-        gvData.Columns.Add(partNo)
+        gvCSV.Columns.Add(partNo)
 
-        Dim partName As New GridViewTextBoxColumn("PART NAME")
+        Dim partName As New GridViewTextBoxColumn("Part Name")
         partName.FieldName = "partName"
         partName.Width = 160
         partName.ReadOnly = True
-        gvData.Columns.Add(partName)
+        gvCSV.Columns.Add(partName)
 
-        Dim note As New GridViewTextBoxColumn("NOTE")
+        Dim note As New GridViewTextBoxColumn("Note")
         note.FieldName = "note"
         note.Width = 80
         note.ReadOnly = True
-        gvData.Columns.Add(note)
+        gvCSV.Columns.Add(note)
 
-        Dim lotNo As New GridViewTextBoxColumn("LOT NO")
+        Dim lotNo As New GridViewTextBoxColumn("Lot No.")
         lotNo.FieldName = "lotNo"
         lotNo.Width = 120
         lotNo.ReadOnly = True
-        gvData.Columns.Add(lotNo)
+        gvCSV.Columns.Add(lotNo)
 
-        Dim recordID As New GridViewTextBoxColumn("RECORD ID")
+        Dim recordID As New GridViewTextBoxColumn("Record ID")
         recordID.FieldName = "recordId"
         recordID.Width = 160
         recordID.ReadOnly = True
-        gvData.Columns.Add(recordID)
+        gvCSV.Columns.Add(recordID)
 
-        Dim quantity As New GridViewDecimalColumn("QUANTITY")
+        Dim quantity As New GridViewDecimalColumn("Quantity")
         quantity.FieldName = "quantity"
         quantity.Width = 80
         quantity.ReadOnly = True
         quantity.TextAlignment = ContentAlignment.MiddleCenter
-        gvData.Columns.Add(quantity)
+        gvCSV.Columns.Add(quantity)
 
-        Dim fldCSVFileName As New GridViewTextBoxColumn("CSV FILE NAME")
+        Dim fldCSVFileName As New GridViewTextBoxColumn("CSV File Name")
         fldCSVFileName.FieldName = "CSVFileName"
         fldCSVFileName.Width = 160
         fldCSVFileName.ReadOnly = True
-        gvData.Columns.Add(fldCSVFileName)
+        gvCSV.Columns.Add(fldCSVFileName)
 
-        Dim dateUploaded As New GridViewDateTimeColumn("DATE UPLOADED")
+        Dim dateUploaded As New GridViewDateTimeColumn("Date Uploaded")
         dateUploaded.FieldName = "dateUploaded"
         dateUploaded.Width = 140
         dateUploaded.ReadOnly = True
         dateUploaded.Format = DateTimePickerFormat.Custom
         dateUploaded.CustomFormat = "MM/dd/yyyy HH:mm:ss"
-        gvData.Columns.Add(dateUploaded)
-        gvData.Columns("dateUploaded").FormatString = "{0:MM/dd/yyyy HH:mm:ss}"
+        gvCSV.Columns.Add(dateUploaded)
+        gvCSV.Columns("dateUploaded").FormatString = "{0:MM/dd/yyyy HH:mm:ss}"
 
         Dim fldUOM As New GridViewTextBoxColumn("UOM")
         fldUOM.FieldName = "uom"
         fldUOM.Width = 70
         fldUOM.ReadOnly = True
-        gvData.Columns.Add(fldUOM)
+        gvCSV.Columns.Add(fldUOM)
 
-        Dim fldBoxType As New GridViewTextBoxColumn("BOX TYPE")
+        Dim fldBoxType As New GridViewTextBoxColumn("Box Type")
         fldBoxType.FieldName = "boxType"
         fldBoxType.Width = 70
         fldBoxType.IsVisible = False
         fldBoxType.ReadOnly = True
-        gvData.Columns.Add(fldBoxType)
+        gvCSV.Columns.Add(fldBoxType)
 
-        Dim fldNetWeight As New GridViewDecimalColumn("NET WEIGHT")
+        Dim fldNetWeight As New GridViewDecimalColumn("Net Weight")
         fldNetWeight.FieldName = "netWeight"
         fldNetWeight.Width = 90
         fldNetWeight.ReadOnly = True
-        gvData.Columns.Add(fldNetWeight)
+        gvCSV.Columns.Add(fldNetWeight)
 
-        Dim fldGrossWeight As New GridViewDecimalColumn("GROSS WEIGHT")
+        Dim fldGrossWeight As New GridViewDecimalColumn("Gross Weight")
         fldGrossWeight.FieldName = "grossWeight"
         fldGrossWeight.Width = 100
         fldGrossWeight.ReadOnly = True
-        gvData.Columns.Add(fldGrossWeight)
+        gvCSV.Columns.Add(fldGrossWeight)
 
         Dim fldM3 As New GridViewDecimalColumn("M3")
         fldM3.FieldName = "M3"
         fldM3.Width = 70
         fldM3.ReadOnly = True
-        gvData.Columns.Add(fldM3)
+        gvCSV.Columns.Add(fldM3)
 
         Dim fldL As New GridViewDecimalColumn("L")
         fldL.FieldName = "L"
         fldL.Width = 70
         fldL.ReadOnly = True
-        gvData.Columns.Add(fldL)
+        gvCSV.Columns.Add(fldL)
 
         Dim fldW As New GridViewDecimalColumn("W")
         fldW.FieldName = "W"
         fldW.Width = 70
         fldW.ReadOnly = True
-        gvData.Columns.Add(fldW)
+        gvCSV.Columns.Add(fldW)
 
         Dim fldH As New GridViewDecimalColumn("H")
         fldH.FieldName = "H"
         fldH.Width = 70
         fldH.ReadOnly = True
-        gvData.Columns.Add(fldH)
+        gvCSV.Columns.Add(fldH)
 
-        Dim fldNoOfInitialDelivery As New GridViewComboBoxColumn("NO. OF INITIAL DELIVERY")
+        Dim fldNoOfInitialDelivery As New GridViewComboBoxColumn("No. of Initial Delivery")
         fldNoOfInitialDelivery.FieldName = "noOfInitialDelivery"
         fldNoOfInitialDelivery.Width = 180
         fldNoOfInitialDelivery.DataSource = New String() {"INITIAL", "2ND", "3RD"}
-        gvData.Columns.Add(fldNoOfInitialDelivery)
+        gvCSV.Columns.Add(fldNoOfInitialDelivery)
 
-        Dim fldECINo As New GridViewTextBoxColumn("ECI NO.")
+        Dim fldECINo As New GridViewTextBoxColumn("ECI No.")
         fldECINo.FieldName = "eciNo"
         fldECINo.Width = 80
-        gvData.Columns.Add(fldECINo)
+        gvCSV.Columns.Add(fldECINo)
 
-        Dim fldECIDescription As New GridViewTextBoxColumn("ECI DESCRIPTION")
+        Dim fldECIDescription As New GridViewTextBoxColumn("ECI Description")
         fldECIDescription.FieldName = "eciDescription"
         fldECIDescription.Width = 180
-        gvData.Columns.Add(fldECIDescription)
+        gvCSV.Columns.Add(fldECIDescription)
 
-        Dim fldRemarks As New GridViewTextBoxColumn("REMARKS")
+        Dim fldRemarks As New GridViewTextBoxColumn("Remarks")
         fldRemarks.FieldName = "remarks"
         fldRemarks.Width = 180
-        gvData.Columns.Add(fldRemarks)
+        gvCSV.Columns.Add(fldRemarks)
 
-        Dim warning As New GridViewTextBoxColumn("WARNING")
+        Dim warning As New GridViewTextBoxColumn("Warning")
         warning.FieldName = "warning"
         warning.Width = 350
         warning.ReadOnly = True
-        gvData.Columns.Add(warning)
+        gvCSV.Columns.Add(warning)
 
-        gvData.EnableCustomSorting = False
-        gvData.EnableSorting = False
-        gvData.AllowAddNewRow = False
-        gvData.AllowDeleteRow = False
-        gvData.AllowColumnReorder = False
-        gvData.AllowRowReorder = False
-        gvData.ShowGroupPanel = False
-        gvData.ShowFilteringRow = False
-        gvData.MultiSelect = True
+        gvCSV.EnableCustomSorting = False
+        gvCSV.EnableSorting = False
+        gvCSV.AllowAddNewRow = False
+        gvCSV.AllowDeleteRow = False
+        gvCSV.AllowColumnReorder = False
+        gvCSV.AllowRowReorder = False
+        gvCSV.ShowGroupPanel = False
+        gvCSV.ShowFilteringRow = False
+        gvCSV.MultiSelect = True
 
         Dim qtySum As New GridViewSummaryItem("quantity", "{0:N2}", GridAggregateFunction.Sum)
         Dim netWeightSum As New GridViewSummaryItem("netWeight", "{0:N2}", GridAggregateFunction.Sum)
@@ -226,7 +227,46 @@ Public Class frmImportItemPL
         summaryRowItem.Add(WSum)
         summaryRowItem.Add(HSum)
 
-        gvData.SummaryRowsBottom.Add(summaryRowItem)
+        gvCSV.SummaryRowsBottom.Add(summaryRowItem)
+
+    End Sub
+
+    Private Sub readyGridCustomTemplate()
+
+        Dim status As New GridViewTextBoxColumn("STATUS")
+        status.FieldName = "status"
+        status.Width = 60
+        status.ReadOnly = True
+        status.TextAlignment = ContentAlignment.MiddleCenter
+        gvTemplate.Columns.Add(status)
+
+        Dim fldPONo As New GridViewTextBoxColumn("PO Number")
+        fldPONo.FieldName = "fldPONo"
+        fldPONo.Width = 120
+        fldPONo.ReadOnly = True
+        gvTemplate.Columns.Add(fldPONo)
+
+        Dim fldPartNo As New GridViewTextBoxColumn("Part No.")
+        fldPartNo.FieldName = "fldPartNo"
+        fldPartNo.Width = 130
+        fldPartNo.ReadOnly = True
+        gvTemplate.Columns.Add(fldPartNo)
+
+        Dim warning As New GridViewTextBoxColumn("Warning")
+        warning.FieldName = "warning"
+        warning.Width = 350
+        warning.ReadOnly = True
+        gvTemplate.Columns.Add(warning)
+
+        gvTemplate.EnableCustomSorting = False
+        gvTemplate.EnableSorting = False
+        gvTemplate.AllowAddNewRow = False
+        gvTemplate.AllowDeleteRow = False
+        gvTemplate.AllowColumnReorder = False
+        gvTemplate.AllowRowReorder = False
+        gvTemplate.ShowGroupPanel = False
+        gvTemplate.ShowFilteringRow = False
+        gvTemplate.MultiSelect = True
 
     End Sub
 
@@ -371,19 +411,19 @@ Public Class frmImportItemPL
 
     End Function
 
-    Private Sub gvData_RowsChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.RowsChanged
-        leCountRec.Text = gvData.ChildRows.Count.ToString
+    Private Sub gvData_RowsChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvCSV.RowsChanged
+        leCountRec.Text = gvCSV.ChildRows.Count.ToString
 
         countGridError()
     End Sub
 
     Private Sub cbbDeleteSelected_Click(sender As Object, e As EventArgs) Handles cbbDeleteSelected.Click
-        If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-            Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
-            Me.gvData.SelectedRows.CopyTo(rows, 0)
+        If RadMessageBox.Show("Are you sure you want to delete " & gvCSV.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+            Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvCSV.SelectedRows.Count - 1) {}
+            Me.gvCSV.SelectedRows.CopyTo(rows, 0)
 
             For i As Integer = 0 To rows.Length - 1
-                Me.gvData.Rows.Remove(rows(i))
+                Me.gvCSV.Rows.Remove(rows(i))
             Next
 
         End If
@@ -392,13 +432,13 @@ Public Class frmImportItemPL
     Private Sub cbbClearList_Click(sender As Object, e As EventArgs) Handles cbbClearList.Click
 
         If RadMessageBox.Show("Are you sure you want to clear the list?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-            gvData.DataSource = Nothing
+            gvCSV.DataSource = Nothing
 
         End If
 
     End Sub
 
-    Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvData.CellFormatting
+    Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvCSV.CellFormatting
 
         If (e.CellElement.ColumnInfo.Name = "status" And Convert.ToString(e.CellElement.RowInfo.Cells("status").Value) = "OK") Then
             e.CellElement.DrawFill = True
@@ -464,31 +504,31 @@ Public Class frmImportItemPL
 
     Private Sub test()
 
-        For counter As Integer = 0 To gvData.Rows.Count - 1
+        For counter As Integer = 0 To gvCSV.Rows.Count - 1
 
-            If Convert.ToString(gvData.Rows(counter).Cells(0).Value) <> "OK" Then
+            If Convert.ToString(gvCSV.Rows(counter).Cells(0).Value) <> "OK" Then
 
                 PLID = txtId.Text
-                PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
-                Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
-                PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
-                NETWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("netWeight").Value)
-                GrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("grossWeight").Value)
-                M3 = Convert.ToDecimal(gvData.Rows(counter).Cells("M3").Value)
-                PLLength = Convert.ToDecimal(gvData.Rows(counter).Cells("L").Value)
-                PLWidth = Convert.ToDecimal(gvData.Rows(counter).Cells("W").Value)
-                PLHeight = Convert.ToDecimal(gvData.Rows(counter).Cells("H").Value)
-                LotNo = Convert.ToString(gvData.Rows(counter).Cells("lotNo").Value)
-                Qty = Convert.ToDecimal(gvData.Rows(counter).Cells("quantity").Value)
-                UOM = Convert.ToString(gvData.Rows(counter).Cells("uom").Value)
-                NoOfInitialDelivery = Convert.ToString(gvData.Rows(counter).Cells("noOfInitialDelivery").Value)
-                ECINo = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
-                ECIDestination = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
-                Remarks = Convert.ToString(gvData.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
-                LCSID = Convert.ToString(gvData.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
-                CSVFileName = Convert.ToString(gvData.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
-                DateUploadedToFSIB = Convert.ToDateTime(gvData.Rows(counter).Cells("dateUploaded").Value)
-                CustomerCode = Convert.ToString(gvData.Rows(counter).Cells("customer").Value)
+                PONumber = Convert.ToString(gvCSV.Rows(counter).Cells("PONumber").Value)
+                Activity = Convert.ToString(gvCSV.Rows(counter).Cells("activity").Value)
+                PartNo = Convert.ToString(gvCSV.Rows(counter).Cells("partNo").Value)
+                NETWeight = Convert.ToDecimal(gvCSV.Rows(counter).Cells("netWeight").Value)
+                GrossWeight = Convert.ToDecimal(gvCSV.Rows(counter).Cells("grossWeight").Value)
+                M3 = Convert.ToDecimal(gvCSV.Rows(counter).Cells("M3").Value)
+                PLLength = Convert.ToDecimal(gvCSV.Rows(counter).Cells("L").Value)
+                PLWidth = Convert.ToDecimal(gvCSV.Rows(counter).Cells("W").Value)
+                PLHeight = Convert.ToDecimal(gvCSV.Rows(counter).Cells("H").Value)
+                LotNo = Convert.ToString(gvCSV.Rows(counter).Cells("lotNo").Value)
+                Qty = Convert.ToDecimal(gvCSV.Rows(counter).Cells("quantity").Value)
+                UOM = Convert.ToString(gvCSV.Rows(counter).Cells("uom").Value)
+                NoOfInitialDelivery = Convert.ToString(gvCSV.Rows(counter).Cells("noOfInitialDelivery").Value)
+                ECINo = Convert.ToString(gvCSV.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
+                ECIDestination = Convert.ToString(gvCSV.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
+                Remarks = Convert.ToString(gvCSV.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
+                LCSID = Convert.ToString(gvCSV.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
+                CSVFileName = Convert.ToString(gvCSV.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
+                DateUploadedToFSIB = Convert.ToDateTime(gvCSV.Rows(counter).Cells("dateUploaded").Value)
+                CustomerCode = Convert.ToString(gvCSV.Rows(counter).Cells("customer").Value)
 
                 Slipknot.addParameter("parHeaderID", PLID)
                 Slipknot.addParameter("parPONumber", PONumber)
@@ -553,29 +593,29 @@ Public Class frmImportItemPL
 
     Private Sub bwSave_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwSave.DoWork
 
-        For counter As Integer = 0 To gvData.Rows.Count - 1
+        For counter As Integer = 0 To gvCSV.Rows.Count - 1
 
             PLID = txtId.Text
-            PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
-            Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
-            PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
-            NETWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("netWeight").Value)
-            GrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("grossWeight").Value)
-            M3 = Convert.ToDecimal(gvData.Rows(counter).Cells("M3").Value)
-            PLLength = Convert.ToDecimal(gvData.Rows(counter).Cells("L").Value)
-            PLWidth = Convert.ToDecimal(gvData.Rows(counter).Cells("W").Value)
-            PLHeight = Convert.ToDecimal(gvData.Rows(counter).Cells("H").Value)
-            LotNo = Convert.ToString(gvData.Rows(counter).Cells("lotNo").Value)
-            Qty = Convert.ToDecimal(gvData.Rows(counter).Cells("quantity").Value)
-            UOM = Convert.ToString(gvData.Rows(counter).Cells("uom").Value)
-            NoOfInitialDelivery = Convert.ToString(gvData.Rows(counter).Cells("noOfInitialDelivery").Value)
-            ECINo = Convert.ToString(gvData.Rows(counter).Cells("ECINo").Value).TrimStart.TrimEnd
-            ECIDestination = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
-            Remarks = Convert.ToString(gvData.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
-            LCSID = Convert.ToString(gvData.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
-            CSVFileName = Convert.ToString(gvData.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
-            DateUploadedToFSIB = Convert.ToDateTime(gvData.Rows(counter).Cells("dateUploaded").Value)
-            CustomerCode = Convert.ToString(gvData.Rows(counter).Cells("customer").Value)
+            PONumber = Convert.ToString(gvCSV.Rows(counter).Cells("PONumber").Value)
+            Activity = Convert.ToString(gvCSV.Rows(counter).Cells("activity").Value)
+            PartNo = Convert.ToString(gvCSV.Rows(counter).Cells("partNo").Value)
+            NETWeight = Convert.ToDecimal(gvCSV.Rows(counter).Cells("netWeight").Value)
+            GrossWeight = Convert.ToDecimal(gvCSV.Rows(counter).Cells("grossWeight").Value)
+            M3 = Convert.ToDecimal(gvCSV.Rows(counter).Cells("M3").Value)
+            PLLength = Convert.ToDecimal(gvCSV.Rows(counter).Cells("L").Value)
+            PLWidth = Convert.ToDecimal(gvCSV.Rows(counter).Cells("W").Value)
+            PLHeight = Convert.ToDecimal(gvCSV.Rows(counter).Cells("H").Value)
+            LotNo = Convert.ToString(gvCSV.Rows(counter).Cells("lotNo").Value)
+            Qty = Convert.ToDecimal(gvCSV.Rows(counter).Cells("quantity").Value)
+            UOM = Convert.ToString(gvCSV.Rows(counter).Cells("uom").Value)
+            NoOfInitialDelivery = Convert.ToString(gvCSV.Rows(counter).Cells("noOfInitialDelivery").Value)
+            ECINo = Convert.ToString(gvCSV.Rows(counter).Cells("ECINo").Value).TrimStart.TrimEnd
+            ECIDestination = Convert.ToString(gvCSV.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
+            Remarks = Convert.ToString(gvCSV.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
+            LCSID = Convert.ToString(gvCSV.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
+            CSVFileName = Convert.ToString(gvCSV.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
+            DateUploadedToFSIB = Convert.ToDateTime(gvCSV.Rows(counter).Cells("dateUploaded").Value)
+            CustomerCode = Convert.ToString(gvCSV.Rows(counter).Cells("customer").Value)
 
             If chkEnablePalletNo.Checked Then
 
@@ -624,7 +664,7 @@ Public Class frmImportItemPL
                 lineStat = "NG"
             End If
 
-            Dim percent As Double = counter / gvData.Rows.Count * 100
+            Dim percent As Double = counter / gvCSV.Rows.Count * 100
             lineNo = counter
             RadProgressBarElement1.Text = "Saving..."
             bwSave.ReportProgress(Convert.ToInt32(percent))
@@ -635,9 +675,9 @@ Public Class frmImportItemPL
     End Sub
 
     Private Sub bwSave_ProgressChanged(sender As Object, e As ProgressChangedEventArgs) Handles bwSave.ProgressChanged
-        gvData.CurrentRow = gvData.Rows(lineNo)
-        gvData.CurrentRow.Cells(0).Value = lineStat
-        gvData.CurrentRow.Cells("warning").Value = errorMessage
+        gvCSV.CurrentRow = gvCSV.Rows(lineNo)
+        gvCSV.CurrentRow.Cells(0).Value = lineStat
+        gvCSV.CurrentRow.Cells("warning").Value = errorMessage
 
         RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
@@ -781,9 +821,9 @@ Public Class frmImportItemPL
 
         countError = 0
 
-        For i As Integer = 0 To gvData.Rows.Count - 1
+        For i As Integer = 0 To gvCSV.Rows.Count - 1
 
-            If Convert.ToString(gvData.Rows(i).Cells("status").Value) = "NG" Then
+            If Convert.ToString(gvCSV.Rows(i).Cells("status").Value) = "NG" Then
                 countError = countError + 1
             End If
 
@@ -796,7 +836,7 @@ Public Class frmImportItemPL
 
         Dim errorCount As Integer = 0
 
-        For Each row As GridViewRowInfo In gvData.Rows
+        For Each row As GridViewRowInfo In gvCSV.Rows
 
             If row.Cells("status").Value <> String.Empty Then
                 errorCount = errorCount + 1
@@ -804,7 +844,7 @@ Public Class frmImportItemPL
 
         Next
 
-        If errorCount < 1 And gvData.Rows.Count > 0 Then
+        If errorCount < 1 And gvCSV.Rows.Count > 0 Then
             cbbStartImport.Enabled = True
         Else
             cbbStartImport.Enabled = False
@@ -886,7 +926,7 @@ Public Class frmImportItemPL
                 Exit Function
             End If
 
-            gvData.DataSource = result
+            gvCSV.DataSource = result
 
         Catch ex As Exception
 
@@ -1132,24 +1172,24 @@ Public Class frmImportItemPL
 
     Private Sub ddBoxType_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddBoxType.SelectedIndexChanged
 
-        For i As Integer = 0 To gvData.Rows.Count - 1
+        For i As Integer = 0 To gvCSV.Rows.Count - 1
 
-            gvData.Rows(i).Cells("boxType").Value = ddBoxType.Text
+            gvCSV.Rows(i).Cells("boxType").Value = ddBoxType.Text
 
             If ddBoxType.Text = "Polytainer" Then
-                gvData.Rows(i).Cells("netWeight").Value = polyItemWeight
+                gvCSV.Rows(i).Cells("netWeight").Value = polyItemWeight
 
                 Dim row As DataRow = Slipknot.rowSelectManual("SELECT fldWeight FROM tblContainer WHERE fldID = '" & Convert.ToString(ddPalletType.SelectedValue) & "'")
 
                 If row IsNot Nothing Then
-                    gvData.Rows(i).Cells("grossWeight").Value = polyItemWeight + Convert.ToDecimal(row.Item("fldWeight"))
+                    gvCSV.Rows(i).Cells("grossWeight").Value = polyItemWeight + Convert.ToDecimal(row.Item("fldWeight"))
                 Else
-                    gvData.Rows(i).Cells("grossWeight").Value = 0
+                    gvCSV.Rows(i).Cells("grossWeight").Value = 0
                 End If
 
             Else
-                gvData.Rows(i).Cells("netWeight").Value = 0
-                gvData.Rows(i).Cells("grossWeight").Value = 0
+                gvCSV.Rows(i).Cells("netWeight").Value = 0
+                gvCSV.Rows(i).Cells("grossWeight").Value = 0
             End If
 
         Next
@@ -1188,10 +1228,10 @@ Public Class frmImportItemPL
                 Dim grossWeight As Decimal = (length * width * Height) / airlineMeasurement
                 Dim netWeight As Decimal = grossWeight - boxWeight
 
-                For i As Integer = 0 To gvData.Rows.Count - 1
+                For i As Integer = 0 To gvCSV.Rows.Count - 1
 
-                    gvData.Rows(i).Cells("netWeight").Value = netWeight
-                    gvData.Rows(i).Cells("grossWeight").Value = grossWeight
+                    gvCSV.Rows(i).Cells("netWeight").Value = netWeight
+                    gvCSV.Rows(i).Cells("grossWeight").Value = grossWeight
 
                 Next
 
@@ -1202,7 +1242,7 @@ Public Class frmImportItemPL
     End Sub
 
     Private Sub mcbPalletSizePreset_SelectedIndexChanged(sender As Object, e As EventArgs) Handles mcbPalletSizePreset.SelectedIndexChanged
-        changePalletPreset
+        changePalletPreset()
     End Sub
 
     Private Sub changePalletPreset()
@@ -1215,12 +1255,12 @@ Public Class frmImportItemPL
 
             Dim m3 As Double = (length * width * Height) / containerComputation
 
-            For i As Integer = 0 To gvData.Rows.Count - 1
+            For i As Integer = 0 To gvCSV.Rows.Count - 1
 
-                gvData.Rows(i).Cells("M3").Value = m3
-                gvData.Rows(i).Cells("L").Value = length
-                gvData.Rows(i).Cells("W").Value = width
-                gvData.Rows(i).Cells("H").Value = Height
+                gvCSV.Rows(i).Cells("M3").Value = m3
+                gvCSV.Rows(i).Cells("L").Value = length
+                gvCSV.Rows(i).Cells("W").Value = width
+                gvCSV.Rows(i).Cells("H").Value = Height
 
             Next
 
@@ -1230,7 +1270,7 @@ Public Class frmImportItemPL
 
     Private Sub cbbPutPONumber_Click(sender As Object, e As EventArgs) Handles cbbPutPONumber.Click
 
-        If gvData.SelectedRows.Count > 0 Then
+        If gvCSV.SelectedRows.Count > 0 Then
 
             Dim frm As New FrmPONumber()
 

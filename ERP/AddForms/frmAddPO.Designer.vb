@@ -26,8 +26,8 @@ Partial Class frmAddPO
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmAddPO))
+        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
         Me.RadGroupBox3 = New Telerik.WinControls.UI.RadGroupBox()
         Me.RadLabel24 = New Telerik.WinControls.UI.RadLabel()
@@ -84,7 +84,11 @@ Partial Class frmAddPO
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbPaste = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbDeleteRow = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbUpload = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -93,10 +97,7 @@ Partial Class frmAddPO
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.txtID = New Telerik.WinControls.UI.RadTextBox()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbPaste = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbDeleteRow = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbUpload = New Telerik.WinControls.UI.CommandBarButton()
+        Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -211,7 +212,7 @@ Partial Class frmAddPO
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel6)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel4)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtVendor)
-        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(387, 936)
+        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(389, 938)
         Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(414, 940)
         Me.RadCollapsiblePanel1.TabIndex = 30
         '
@@ -806,6 +807,20 @@ Partial Class frmAddPO
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.UseCompatibleTextRendering = False
         '
+        'cbbRefresh
+        '
+        Me.cbbRefresh.AutoSize = False
+        Me.cbbRefresh.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbRefresh.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbRefresh.DisplayName = "Refresh"
+        Me.cbbRefresh.DrawText = True
+        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
+        Me.cbbRefresh.Name = "cbbRefresh"
+        Me.cbbRefresh.Text = "Refresh"
+        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbRefresh.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbRefresh.UseCompatibleTextRendering = False
+        '
         'CommandBarSeparator1
         '
         Me.CommandBarSeparator1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
@@ -814,6 +829,43 @@ Partial Class frmAddPO
         Me.CommandBarSeparator1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarSeparator1.UseCompatibleTextRendering = False
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
+        '
+        'cbbPaste
+        '
+        Me.cbbPaste.AutoSize = True
+        Me.cbbPaste.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbPaste.DisplayName = "Paste Data"
+        Me.cbbPaste.DrawText = True
+        Me.cbbPaste.Image = CType(resources.GetObject("cbbPaste.Image"), System.Drawing.Image)
+        Me.cbbPaste.Name = "cbbPaste"
+        Me.cbbPaste.Text = "Paste Data"
+        Me.cbbPaste.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbPaste.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbPaste.UseCompatibleTextRendering = False
+        '
+        'cbbDeleteRow
+        '
+        Me.cbbDeleteRow.AutoSize = False
+        Me.cbbDeleteRow.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbDeleteRow.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbDeleteRow.DisplayName = "Delete Row"
+        Me.cbbDeleteRow.DrawText = True
+        Me.cbbDeleteRow.Image = CType(resources.GetObject("cbbDeleteRow.Image"), System.Drawing.Image)
+        Me.cbbDeleteRow.Name = "cbbDeleteRow"
+        Me.cbbDeleteRow.Text = "Delete Row"
+        Me.cbbDeleteRow.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbDeleteRow.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbDeleteRow.UseCompatibleTextRendering = False
+        '
+        'cbbUpload
+        '
+        Me.cbbUpload.DisplayName = "Submit"
+        Me.cbbUpload.DrawText = True
+        Me.cbbUpload.Enabled = False
+        Me.cbbUpload.Image = CType(resources.GetObject("cbbUpload.Image"), System.Drawing.Image)
+        Me.cbbUpload.Name = "cbbUpload"
+        Me.cbbUpload.Text = "Submit"
+        Me.cbbUpload.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'RadStatusStrip1
         '
@@ -891,56 +943,8 @@ Partial Class frmAddPO
         '
         Me.bwSave.WorkerReportsProgress = True
         '
-        'cbbRefresh
+        'bwLoadData
         '
-        Me.cbbRefresh.AutoSize = False
-        Me.cbbRefresh.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbbRefresh.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbRefresh.DisplayName = "Refresh"
-        Me.cbbRefresh.DrawText = True
-        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
-        Me.cbbRefresh.Name = "cbbRefresh"
-        Me.cbbRefresh.Text = "Refresh"
-        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbRefresh.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbRefresh.UseCompatibleTextRendering = False
-        '
-        'cbbPaste
-        '
-        Me.cbbPaste.AutoSize = True
-        Me.cbbPaste.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbPaste.DisplayName = "Paste Data"
-        Me.cbbPaste.DrawText = True
-        Me.cbbPaste.Image = CType(resources.GetObject("cbbPaste.Image"), System.Drawing.Image)
-        Me.cbbPaste.Name = "cbbPaste"
-        Me.cbbPaste.Text = "Paste Data"
-        Me.cbbPaste.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbPaste.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbPaste.UseCompatibleTextRendering = False
-        '
-        'cbbDeleteRow
-        '
-        Me.cbbDeleteRow.AutoSize = False
-        Me.cbbDeleteRow.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbbDeleteRow.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbDeleteRow.DisplayName = "Delete Row"
-        Me.cbbDeleteRow.DrawText = True
-        Me.cbbDeleteRow.Image = CType(resources.GetObject("cbbDeleteRow.Image"), System.Drawing.Image)
-        Me.cbbDeleteRow.Name = "cbbDeleteRow"
-        Me.cbbDeleteRow.Text = "Delete Row"
-        Me.cbbDeleteRow.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbDeleteRow.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbDeleteRow.UseCompatibleTextRendering = False
-        '
-        'cbbUpload
-        '
-        Me.cbbUpload.DisplayName = "Submit"
-        Me.cbbUpload.DrawText = True
-        Me.cbbUpload.Enabled = False
-        Me.cbbUpload.Image = CType(resources.GetObject("cbbUpload.Image"), System.Drawing.Image)
-        Me.cbbUpload.Name = "cbbUpload"
-        Me.cbbUpload.Text = "Submit"
-        Me.cbbUpload.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'frmAddPO
         '
@@ -1106,5 +1110,6 @@ Partial Class frmAddPO
     Friend WithEvents mcbBuyer As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents RadLabel25 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents txtID As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
 End Class
 

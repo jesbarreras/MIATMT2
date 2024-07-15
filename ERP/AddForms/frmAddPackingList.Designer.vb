@@ -66,6 +66,7 @@ Partial Class frmAddPackingList
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
+        Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -344,7 +345,7 @@ Partial Class frmAddPackingList
         Me.RadCommandBar1.Location = New System.Drawing.Point(394, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1022, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1022, 83)
         Me.RadCommandBar1.TabIndex = 31
         '
         'CommandBarRowElement1
@@ -480,13 +481,13 @@ Partial Class frmAddPackingList
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(394, 58)
+        Me.gvData.Location = New System.Drawing.Point(394, 83)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1022, 858)
+        Me.gvData.Size = New System.Drawing.Size(1022, 833)
         Me.gvData.TabIndex = 33
         '
         'bwSave
@@ -496,6 +497,9 @@ Partial Class frmAddPackingList
         'OpenFileDialog1
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
+        '
+        'bwLoadData
+        '
         '
         'frmAddPackingList
         '
@@ -582,5 +586,6 @@ Partial Class frmAddPackingList
     Friend WithEvents ddShippedVia As Telerik.WinControls.UI.RadDropDownList
     Friend WithEvents txtETADestination As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel7 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
 End Class
 
