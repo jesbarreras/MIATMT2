@@ -68,12 +68,12 @@ Public Class FrmPONumber
 
     Private Sub providePOForAddPallet()
 
-        Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(frmImportItemPL.gvCSV.SelectedRows.Count - 1) {}
-        frmImportItemPL.gvCSV.SelectedRows.CopyTo(rows, 0)
+        Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(frmImportItemPL.gvData.SelectedRows.Count - 1) {}
+        frmImportItemPL.gvData.SelectedRows.CopyTo(rows, 0)
 
         For i As Integer = 0 To rows.Length - 1
 
-            frmImportItemPL.gvCSV.SelectedRows(i).Cells("PONumber").Value = mcbPONo.SelectedValue
+            frmImportItemPL.gvData.SelectedRows(i).Cells("PONumber").Value = mcbPONo.SelectedValue
 
             'If validateItem(Convert.ToString(frmImportItemPL.gvData.SelectedRows(i).Cells("partNo").Value)) = False Then
 
@@ -95,7 +95,7 @@ Public Class FrmPONumber
 
         Next
 
-        For Each row As GridViewRowInfo In frmImportItemPL.gvCSV.Rows
+        For Each row As GridViewRowInfo In frmImportItemPL.gvData.Rows
 
             Dim warning As String = frmImportItemPL.validateItemOnPaste(Convert.ToString(row.Cells("partNo").Value), Convert.ToString(row.Cells("PONumber").Value), Convert.ToString(row.Cells("customer").Value))
 

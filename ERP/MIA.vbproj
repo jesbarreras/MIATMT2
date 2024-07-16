@@ -3674,6 +3674,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="icon.ico" />
+    <None Include="Resources\export_excel.png" />
+    <None Include="Resources\paste_plain.png" />
     <None Include="Resources\other.png" />
     <None Include="Resources\group.png" />
     <None Include="Resources\list2.png" />
