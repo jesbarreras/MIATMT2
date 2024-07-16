@@ -335,51 +335,6 @@ Public Class frmPL
 
             End If
 
-            'If result = DialogResult.Yes Then
-
-            '    Try
-
-            '        Slipknot.addParameter("id", id)
-            '        If Slipknot.dbAED("SP_DeleteHeaderPL") Then
-            '            Me.gvData.SelectedRows(0).Delete()
-            '        End If
-
-            '    Catch ex As Exception
-
-            '        RadMessageBox.Show(Me, ex.Message, "System Error", MessageBoxButtons.OK, RadMessageIcon.Error)
-
-            '    End Try
-
-            'End If
-
-            'If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
-
-            '    Dim id As Integer = Me.gvData.SelectedRows(0).Cells("fldID").Value
-
-            '    Dim result As DialogResult = RadMessageBox.Show(Me, "Please confirm to delete packing list header.", "Deleting PL Header",
-            '                                                    MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
-
-            '    If result = DialogResult.Yes Then
-
-            '        Try
-
-            '            Slipknot.addParameter("id", id)
-            '            If Slipknot.dbAED("SP_DeleteHeaderPL") Then
-            '                Me.gvData.SelectedRows(0).Delete()
-            '            End If
-
-            '        Catch ex As Exception
-
-            '            RadMessageBox.Show(Me, ex.Message, "System Error", MessageBoxButtons.OK, RadMessageIcon.Error)
-
-            '        End Try
-
-            '    End If
-
-            'Else
-            '    RadMessageBox.Show("This item is already closed, no futher editing can be perform to this item", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            'End If
-
         End If
 
     End Sub
@@ -464,7 +419,7 @@ Public Class frmPL
             Dim spreadStreamExport As New GridViewSpreadStreamExport(Me.gvData)
             spreadStreamExport.HiddenColumnOption = HiddenOption.DoNotExport
             spreadStreamExport.HiddenRowOption = HiddenOption.DoNotExport
-            spreadStreamExport.ExportVisualSettings = True
+            spreadStreamExport.ExportVisualSettings = My.Settings.setExportVisualSettings
 
             SaveFileDialog1.Filter = "Excel files (*.xlsx)|*.xlsx|All files (*.*)|*.*"
             SaveFileDialog1.FilterIndex = 1

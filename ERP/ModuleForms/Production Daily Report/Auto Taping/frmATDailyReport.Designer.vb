@@ -308,10 +308,10 @@ Partial Class FrmATDailyReport
         '
         Me.Manpower.Controls.Add(Me.RadPanel1)
         Me.Manpower.Image = CType(resources.GetObject("Manpower.Image"), System.Drawing.Image)
-        Me.Manpower.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
-        Me.Manpower.Location = New System.Drawing.Point(281, 30)
+        Me.Manpower.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
+        Me.Manpower.Location = New System.Drawing.Point(281, 37)
         Me.Manpower.Name = "Manpower"
-        Me.Manpower.Size = New System.Drawing.Size(1003, 684)
+        Me.Manpower.Size = New System.Drawing.Size(1003, 677)
         Me.Manpower.Text = "Manpower"
         '
         'RadPanel1
@@ -321,7 +321,7 @@ Partial Class FrmATDailyReport
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPanel1.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel1.Name = "RadPanel1"
-        Me.RadPanel1.Size = New System.Drawing.Size(1003, 684)
+        Me.RadPanel1.Size = New System.Drawing.Size(1003, 677)
         Me.RadPanel1.TabIndex = 0
         Me.RadPanel1.ThemeName = "CrystalDark"
         '
@@ -345,7 +345,7 @@ Partial Class FrmATDailyReport
         Me.rgvManpower.MasterTemplate.AutoSizeColumnsMode = Telerik.WinControls.UI.GridViewAutoSizeColumnsMode.Fill
         Me.rgvManpower.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.rgvManpower.Name = "rgvManpower"
-        Me.rgvManpower.Size = New System.Drawing.Size(1003, 460)
+        Me.rgvManpower.Size = New System.Drawing.Size(1003, 453)
         Me.rgvManpower.TabIndex = 1
         Me.rgvManpower.ThemeName = "CrystalDark"
         '
@@ -474,7 +474,7 @@ Partial Class FrmATDailyReport
         '
         Me.GoodQty.Controls.Add(Me.RadPanel3)
         Me.GoodQty.Image = CType(resources.GetObject("GoodQty.Image"), System.Drawing.Image)
-        Me.GoodQty.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
+        Me.GoodQty.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
         Me.GoodQty.Location = New System.Drawing.Point(281, 30)
         Me.GoodQty.Name = "GoodQty"
         Me.GoodQty.Size = New System.Drawing.Size(1003, 684)
@@ -609,7 +609,7 @@ Partial Class FrmATDailyReport
         '
         Me.Interupt.Controls.Add(Me.RadPanel5)
         Me.Interupt.Image = CType(resources.GetObject("Interupt.Image"), System.Drawing.Image)
-        Me.Interupt.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
+        Me.Interupt.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
         Me.Interupt.Location = New System.Drawing.Point(281, 30)
         Me.Interupt.Name = "Interupt"
         Me.Interupt.Size = New System.Drawing.Size(1003, 684)
@@ -812,7 +812,7 @@ Partial Class FrmATDailyReport
         '
         Me.Defects.Controls.Add(Me.RadPanel9)
         Me.Defects.Image = CType(resources.GetObject("Defects.Image"), System.Drawing.Image)
-        Me.Defects.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
+        Me.Defects.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
         Me.Defects.Location = New System.Drawing.Point(281, 30)
         Me.Defects.Name = "Defects"
         Me.Defects.Size = New System.Drawing.Size(1003, 684)
@@ -962,7 +962,7 @@ Partial Class FrmATDailyReport
         Me.Others.Controls.Add(Me.rgvOthers)
         Me.Others.Controls.Add(Me.RadPanel7)
         Me.Others.Image = Global.MIA.My.Resources.Resources.other
-        Me.Others.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
+        Me.Others.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
         Me.Others.Location = New System.Drawing.Point(281, 30)
         Me.Others.Name = "Others"
         Me.Others.Size = New System.Drawing.Size(1003, 684)
@@ -1052,7 +1052,7 @@ Partial Class FrmATDailyReport
         '
         Me.Lot.Controls.Add(Me.RadPanel12)
         Me.Lot.Image = CType(resources.GetObject("Lot.Image"), System.Drawing.Image)
-        Me.Lot.ItemSize = New System.Drawing.SizeF(134.0!, 38.0!)
+        Me.Lot.ItemSize = New System.Drawing.SizeF(145.0!, 40.0!)
         Me.Lot.Location = New System.Drawing.Point(281, 30)
         Me.Lot.Name = "Lot"
         Me.Lot.Size = New System.Drawing.Size(1003, 684)

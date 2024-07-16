@@ -73,6 +73,7 @@ Partial Class FrmDRH
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
         Me.cbbViewReport = New Telerik.WinControls.UI.CommandBarButton()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
         CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -147,7 +148,6 @@ Partial Class FrmDRH
         '
         'ddType
         '
-        Me.ddType.DropDownAnimationEnabled = True
         Me.ddType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem1.Text = "PREPROCESS"
         RadListDataItem2.Text = "LOWERCASE"
@@ -360,7 +360,7 @@ Partial Class FrmDRH
         Me.dtpDate.Size = New System.Drawing.Size(164, 24)
         Me.dtpDate.TabIndex = 1
         Me.dtpDate.TabStop = False
-        Me.dtpDate.Text = "September 21, 2022"
+        Me.dtpDate.Text = "Wednesday, September 21, 2022"
         Me.dtpDate.Value = New Date(2022, 9, 21, 7, 41, 11, 229)
         '
         'RadStatusStrip1
@@ -426,13 +426,13 @@ Partial Class FrmDRH
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 222)
+        Me.gvData.Location = New System.Drawing.Point(0, 197)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition4
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1286, 279)
+        Me.gvData.Size = New System.Drawing.Size(1286, 304)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
@@ -441,7 +441,7 @@ Partial Class FrmDRH
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 143)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1286, 79)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1286, 54)
         Me.RadCommandBar1.TabIndex = 3
         '
         'CommandBarRowElement1
@@ -643,5 +643,6 @@ Partial Class FrmDRH
     Friend WithEvents RadLabel7 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadLabel10 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents ddType As Telerik.WinControls.UI.RadDropDownList
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
 End Class
 

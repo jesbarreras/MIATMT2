@@ -832,7 +832,7 @@ Public Class frmShiftReqEditor
 
             ' Assuming radGridView1 is your RadGridView instance
             Dim spreadExporter As New GridViewSpreadExport(gvReq)
-            spreadExporter.ExportVisualSettings = True
+            spreadExporter.ExportVisualSettings = My.Settings.setExportVisualSettings
             Dim exportRenderer As New SpreadExportRenderer()
 
             ' Create SaveFileDialog

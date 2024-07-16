@@ -125,7 +125,7 @@ Partial Class frmImportItemPL
         Me.cbtgCustom.DrawText = True
         Me.cbtgCustom.Image = CType(resources.GetObject("cbtgCustom.Image"), System.Drawing.Image)
         Me.cbtgCustom.Name = "cbtgCustom"
-        Me.cbtgCustom.Text = "Custom"
+        Me.cbtgCustom.Text = "Others"
         Me.cbtgCustom.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'CommandBarSeparator4

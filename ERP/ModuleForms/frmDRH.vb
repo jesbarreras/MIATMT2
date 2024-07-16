@@ -1,7 +1,9 @@
 ﻿Imports System.ComponentModel
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
+Imports Telerik.WinControls.Export
 Imports Telerik.WinControls.UI
+Imports Telerik.WinControls.UI.Export
 Public Class FrmDRH
 
     Private myData As DataTable
@@ -523,5 +525,36 @@ Public Class FrmDRH
 
         End If
 
+    End Sub
+
+    Private Sub cbbExport_Click(sender As Object, e As EventArgs) Handles cbbExport.Click
+
+        If gvData.ChildRows.Count > 0 Then
+
+            Dim spreadStreamExport As New GridViewSpreadStreamExport(Me.gvData)
+            spreadStreamExport.HiddenColumnOption = HiddenOption.DoNotExport
+            spreadStreamExport.HiddenRowOption = HiddenOption.DoNotExport
+            spreadStreamExport.ExportVisualSettings = My.Settings.setExportVisualSettings
+
+            SaveFileDialog1.Filter = "Excel files (*.xlsx)|*.xlsx|All files (*.*)|*.*"
+            SaveFileDialog1.FilterIndex = 1
+            SaveFileDialog1.RestoreDirectory = True
+
+            If SaveFileDialog1.ShowDialog = DialogResult.OK Then
+                AddHandler spreadStreamExport.AsyncExportProgressChanged, AddressOf SpreadStreamExport_AsyncExportProgressChanged
+                AddHandler spreadStreamExport.AsyncExportCompleted, AddressOf SpreadStreamExport_AsyncExportCompleted
+                spreadStreamExport.RunExportAsync(SaveFileDialog1.FileName, New SpreadStreamExportRenderer())
+            End If
+
+        End If
+
+    End Sub
+    Private Sub SpreadStreamExport_AsyncExportCompleted(ByVal sender As Object, ByVal e As AsyncCompletedEventArgs)
+        RadMessageBox.Show("Export Completed", "INFORMATION", MessageBoxButtons.OK, RadMessageIcon.Info)
+    End Sub
+
+    Private Sub SpreadStreamExport_AsyncExportProgressChanged(ByVal sender As Object, ByVal e As ProgressChangedEventArgs)
+        RadProgressBarElement1.Text = e.ProgressPercentage & "%"
+        RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
 End Class

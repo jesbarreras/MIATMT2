@@ -296,7 +296,6 @@ Partial Class frmInventoryTransfer
         Me.rbtnBarcode.Size = New System.Drawing.Size(62, 18)
         Me.rbtnBarcode.TabIndex = 1
         Me.rbtnBarcode.Text = "Barcode"
-        Me.rbtnBarcode.ToggleState = Telerik.WinControls.Enumerations.ToggleState.[On]
         '
         'rbtnManual
         '
@@ -444,7 +443,7 @@ Partial Class frmInventoryTransfer
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 190)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(965, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(965, 83)
         Me.RadCommandBar1.TabIndex = 2
         '
         'CommandBarRowElement1
@@ -588,13 +587,13 @@ Partial Class frmInventoryTransfer
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 248)
+        Me.gvData.Location = New System.Drawing.Point(0, 273)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition6
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(965, 365)
+        Me.gvData.Size = New System.Drawing.Size(965, 340)
         Me.gvData.TabIndex = 3
         '
         'bwLoadData

@@ -213,7 +213,6 @@ Partial Class FrmProductionOutput
         Me.rbtnBarcode.Size = New System.Drawing.Size(62, 18)
         Me.rbtnBarcode.TabIndex = 1
         Me.rbtnBarcode.Text = "Barcode"
-        Me.rbtnBarcode.ToggleState = Telerik.WinControls.Enumerations.ToggleState.[On]
         '
         'rbtnManual
         '
@@ -448,7 +447,7 @@ Partial Class FrmProductionOutput
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 242)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1178, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1178, 83)
         Me.RadCommandBar1.TabIndex = 1
         '
         'CommandBarRowElement1
@@ -653,13 +652,13 @@ Partial Class FrmProductionOutput
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 300)
+        Me.gvData.Location = New System.Drawing.Point(0, 325)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition7
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1178, 330)
+        Me.gvData.Size = New System.Drawing.Size(1178, 305)
         Me.gvData.TabIndex = 3
         '
         'bwLoadData

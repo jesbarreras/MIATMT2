@@ -22,13 +22,13 @@ Partial Class FrmAndonReport
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition7 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition8 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition9 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem4 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim TableViewDefinition10 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmAndonReport))
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
         Me.mcbQc = New Telerik.WinControls.UI.RadMultiColumnComboBox()
@@ -76,6 +76,7 @@ Partial Class FrmAndonReport
         Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
         CType(Me.mcbQc, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -157,7 +158,7 @@ Partial Class FrmAndonReport
         Me.mcbQc.EditorControl.MasterTemplate.EnableFiltering = True
         Me.mcbQc.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbQc.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbQc.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.mcbQc.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition6
         Me.mcbQc.EditorControl.Name = "NestedRadGridView"
         Me.mcbQc.EditorControl.ReadOnly = True
         Me.mcbQc.EditorControl.ShowGroupPanel = False
@@ -189,7 +190,7 @@ Partial Class FrmAndonReport
         Me.mcbLineLead.EditorControl.MasterTemplate.EnableFiltering = True
         Me.mcbLineLead.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbLineLead.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbLineLead.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.mcbLineLead.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition7
         Me.mcbLineLead.EditorControl.Name = "NestedRadGridView"
         Me.mcbLineLead.EditorControl.ReadOnly = True
         Me.mcbLineLead.EditorControl.ShowGroupPanel = False
@@ -221,7 +222,7 @@ Partial Class FrmAndonReport
         Me.mcbIncharge.EditorControl.MasterTemplate.EnableFiltering = True
         Me.mcbIncharge.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbIncharge.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbIncharge.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition3
+        Me.mcbIncharge.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition8
         Me.mcbIncharge.EditorControl.Name = "NestedRadGridView"
         Me.mcbIncharge.EditorControl.ReadOnly = True
         Me.mcbIncharge.EditorControl.ShowGroupPanel = False
@@ -253,7 +254,7 @@ Partial Class FrmAndonReport
         Me.mcbModelType.EditorControl.MasterTemplate.EnableFiltering = True
         Me.mcbModelType.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbModelType.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbModelType.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition4
+        Me.mcbModelType.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition9
         Me.mcbModelType.EditorControl.Name = "NestedRadGridView"
         Me.mcbModelType.EditorControl.ReadOnly = True
         Me.mcbModelType.EditorControl.ShowGroupPanel = False
@@ -279,7 +280,6 @@ Partial Class FrmAndonReport
         '
         'ddMachineNo
         '
-        Me.ddMachineNo.DropDownAnimationEnabled = True
         Me.ddMachineNo.Location = New System.Drawing.Point(467, 20)
         Me.ddMachineNo.Name = "ddMachineNo"
         Me.ddMachineNo.Size = New System.Drawing.Size(242, 24)
@@ -288,11 +288,10 @@ Partial Class FrmAndonReport
         '
         'ddProblems
         '
-        Me.ddProblems.DropDownAnimationEnabled = True
-        RadListDataItem1.Text = "PREPROCESS"
-        RadListDataItem2.Text = "LOWERCASE"
-        Me.ddProblems.Items.Add(RadListDataItem1)
-        Me.ddProblems.Items.Add(RadListDataItem2)
+        RadListDataItem3.Text = "PREPROCESS"
+        RadListDataItem4.Text = "LOWERCASE"
+        Me.ddProblems.Items.Add(RadListDataItem3)
+        Me.ddProblems.Items.Add(RadListDataItem4)
         Me.ddProblems.Location = New System.Drawing.Point(467, 52)
         Me.ddProblems.Name = "ddProblems"
         Me.ddProblems.Size = New System.Drawing.Size(242, 24)
@@ -373,7 +372,7 @@ Partial Class FrmAndonReport
         Me.dtpDate.Size = New System.Drawing.Size(238, 24)
         Me.dtpDate.TabIndex = 2
         Me.dtpDate.TabStop = False
-        Me.dtpDate.Text = "Wednesday, 21 September 2022"
+        Me.dtpDate.Text = "Wednesday, September 21, 2022"
         Me.dtpDate.Value = New Date(2022, 9, 21, 7, 41, 11, 229)
         '
         'RadTextBox1
@@ -387,9 +386,9 @@ Partial Class FrmAndonReport
         '
         Me.RadPanel2.Controls.Add(Me.rgvAndonReport)
         Me.RadPanel2.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.RadPanel2.Location = New System.Drawing.Point(0, 249)
+        Me.RadPanel2.Location = New System.Drawing.Point(0, 224)
         Me.RadPanel2.Name = "RadPanel2"
-        Me.RadPanel2.Size = New System.Drawing.Size(1036, 307)
+        Me.RadPanel2.Size = New System.Drawing.Size(1036, 332)
         Me.RadPanel2.TabIndex = 5
         '
         'rgvAndonReport
@@ -403,9 +402,9 @@ Partial Class FrmAndonReport
         Me.rgvAndonReport.MasterTemplate.AllowDragToGroup = False
         Me.rgvAndonReport.MasterTemplate.AllowRowHeaderContextMenu = False
         Me.rgvAndonReport.MasterTemplate.AllowRowResize = False
-        Me.rgvAndonReport.MasterTemplate.ViewDefinition = TableViewDefinition5
+        Me.rgvAndonReport.MasterTemplate.ViewDefinition = TableViewDefinition10
         Me.rgvAndonReport.Name = "rgvAndonReport"
-        Me.rgvAndonReport.Size = New System.Drawing.Size(1036, 307)
+        Me.rgvAndonReport.Size = New System.Drawing.Size(1036, 332)
         Me.rgvAndonReport.TabIndex = 0
         '
         'CommandBarStripElement2
@@ -560,7 +559,7 @@ Partial Class FrmAndonReport
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 137)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1, Me.CommandBarRowElement2})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1036, 112)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1036, 87)
         Me.RadCommandBar1.TabIndex = 4
         Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
@@ -751,5 +750,6 @@ Partial Class FrmAndonReport
     Friend WithEvents lePermission As Telerik.WinControls.UI.RadLabelElement
     Friend WithEvents CommandBarSeparator4 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
 End Class
 

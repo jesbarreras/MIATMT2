@@ -68,10 +68,10 @@ Partial Class FrmCapacityForecast
         'pgCapacityForecast
         '
         Me.pgCapacityForecast.Controls.Add(Me.spnlCapacityForecast)
-        Me.pgCapacityForecast.ItemSize = New System.Drawing.SizeF(125.0!, 28.0!)
-        Me.pgCapacityForecast.Location = New System.Drawing.Point(6, 33)
+        Me.pgCapacityForecast.ItemSize = New System.Drawing.SizeF(103.0!, 28.0!)
+        Me.pgCapacityForecast.Location = New System.Drawing.Point(10, 37)
         Me.pgCapacityForecast.Name = "pgCapacityForecast"
-        Me.pgCapacityForecast.Size = New System.Drawing.Size(973, 525)
+        Me.pgCapacityForecast.Size = New System.Drawing.Size(964, 517)
         Me.pgCapacityForecast.Text = "Capacity Forecast"
         '
         'spnlCapacityForecast
@@ -89,7 +89,7 @@ Partial Class FrmCapacityForecast
         'pgModelSettings
         '
         Me.pgModelSettings.Controls.Add(Me.spnlModelSettings)
-        Me.pgModelSettings.ItemSize = New System.Drawing.SizeF(107.0!, 28.0!)
+        Me.pgModelSettings.ItemSize = New System.Drawing.SizeF(92.0!, 28.0!)
         Me.pgModelSettings.Location = New System.Drawing.Point(6, 33)
         Me.pgModelSettings.Name = "pgModelSettings"
         Me.pgModelSettings.Size = New System.Drawing.Size(973, 525)
@@ -110,7 +110,7 @@ Partial Class FrmCapacityForecast
         'pgLineGroup
         '
         Me.pgLineGroup.Controls.Add(Me.spnlLineGroup)
-        Me.pgLineGroup.ItemSize = New System.Drawing.SizeF(81.0!, 28.0!)
+        Me.pgLineGroup.ItemSize = New System.Drawing.SizeF(71.0!, 28.0!)
         Me.pgLineGroup.Location = New System.Drawing.Point(6, 33)
         Me.pgLineGroup.Name = "pgLineGroup"
         Me.pgLineGroup.Size = New System.Drawing.Size(973, 525)
@@ -131,7 +131,7 @@ Partial Class FrmCapacityForecast
         'pgWorkingDays
         '
         Me.pgWorkingDays.Controls.Add(Me.spnlWorkingDays)
-        Me.pgWorkingDays.ItemSize = New System.Drawing.SizeF(99.0!, 28.0!)
+        Me.pgWorkingDays.ItemSize = New System.Drawing.SizeF(86.0!, 28.0!)
         Me.pgWorkingDays.Location = New System.Drawing.Point(6, 33)
         Me.pgWorkingDays.Name = "pgWorkingDays"
         Me.pgWorkingDays.Size = New System.Drawing.Size(973, 525)
@@ -157,10 +157,6 @@ Partial Class FrmCapacityForecast
         Me.Controls.Add(Me.RadPageView1)
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "FrmCapacityForecast"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.Text = " Capacity Forecast"
         Me.ThemeName = "CrystalDark"
         CType(Me.RadPageView1, System.ComponentModel.ISupportInitialize).EndInit()

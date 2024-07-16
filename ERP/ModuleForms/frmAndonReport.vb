@@ -11,6 +11,8 @@ Imports CellFormattingEventArgs = Telerik.WinControls.UI.CellFormattingEventArgs
 Imports Telerik.Windows.Documents.Model.Drawing.Theming
 Imports Org.BouncyCastle.Asn1.X509.Qualified
 Imports System.Windows.Forms.VisualStyles.VisualStyleElement.Window
+Imports Telerik.WinControls.UI.Export
+Imports System.ComponentModel
 'Imports FEAPNS.HRMS
 
 Public Class FrmAndonReport
@@ -899,7 +901,35 @@ Public Class FrmAndonReport
 
     End Function
 
-    Private Sub RadPanel1_Paint(sender As Object, e As PaintEventArgs) Handles RadPanel1.Paint
+    Private Sub cbbExport_Click(sender As Object, e As EventArgs) Handles cbbExport.Click
 
+        If rgvAndonReport.ChildRows.Count > 0 Then
+
+            Dim spreadStreamExport As New GridViewSpreadStreamExport(Me.rgvAndonReport)
+            spreadStreamExport.HiddenColumnOption = HiddenOption.DoNotExport
+            spreadStreamExport.HiddenRowOption = HiddenOption.DoNotExport
+            spreadStreamExport.ExportVisualSettings = My.Settings.setExportVisualSettings
+
+            SaveFileDialog1.Filter = "Excel files (*.xlsx)|*.xlsx|All files (*.*)|*.*"
+            SaveFileDialog1.FilterIndex = 1
+            SaveFileDialog1.RestoreDirectory = True
+
+            If SaveFileDialog1.ShowDialog = DialogResult.OK Then
+                AddHandler spreadStreamExport.AsyncExportProgressChanged, AddressOf SpreadStreamExport_AsyncExportProgressChanged
+                AddHandler spreadStreamExport.AsyncExportCompleted, AddressOf SpreadStreamExport_AsyncExportCompleted
+                spreadStreamExport.RunExportAsync(SaveFileDialog1.FileName, New SpreadStreamExportRenderer())
+            End If
+
+        End If
+
+    End Sub
+
+    Private Sub SpreadStreamExport_AsyncExportCompleted(ByVal sender As Object, ByVal e As AsyncCompletedEventArgs)
+        RadMessageBox.Show("Export Completed", "INFORMATION", MessageBoxButtons.OK, RadMessageIcon.Info)
+    End Sub
+
+    Private Sub SpreadStreamExport_AsyncExportProgressChanged(ByVal sender As Object, ByVal e As ProgressChangedEventArgs)
+        RadProgressBarElement1.Text = e.ProgressPercentage & "%"
+        RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
 End Class

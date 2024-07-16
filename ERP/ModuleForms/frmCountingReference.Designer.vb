@@ -60,7 +60,7 @@ Partial Class FrmCountingReference
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(845, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(845, 83)
         Me.RadCommandBar1.TabIndex = 0
         '
         'CommandBarRowElement1
@@ -159,9 +159,9 @@ Partial Class FrmCountingReference
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadLabelElement3, Me.lePermission, Me.CommandBarSeparator1, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 455)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 457)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(845, 26)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(845, 24)
         Me.RadStatusStrip1.TabIndex = 1
         '
         'RadLabelElement1
@@ -219,7 +219,7 @@ Partial Class FrmCountingReference
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 81)
+        Me.gvData.Location = New System.Drawing.Point(0, 83)
         '
         '
         '
@@ -244,10 +244,6 @@ Partial Class FrmCountingReference
         Me.Controls.Add(Me.RadStatusStrip1)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Name = "FrmCountingReference"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Counting Reference"

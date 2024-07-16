@@ -111,7 +111,6 @@ Partial Class FldAssemblyDowntimeMain
         '
         'ddWeldingNo
         '
-        Me.ddWeldingNo.DropDownAnimationEnabled = True
         Me.ddWeldingNo.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddWeldingNo.Location = New System.Drawing.Point(681, 10)
         Me.ddWeldingNo.Name = "ddWeldingNo"
@@ -121,7 +120,6 @@ Partial Class FldAssemblyDowntimeMain
         '
         'ddType
         '
-        Me.ddType.DropDownAnimationEnabled = True
         RadListDataItem1.Text = "PW"
         RadListDataItem2.Text = "FW"
         RadListDataItem3.Text = "TM"
@@ -146,7 +144,6 @@ Partial Class FldAssemblyDowntimeMain
         '
         'ddLine
         '
-        Me.ddLine.DropDownAnimationEnabled = True
         Me.ddLine.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem4.Text = "L1"
         RadListDataItem5.Text = "L2"
@@ -177,7 +174,6 @@ Partial Class FldAssemblyDowntimeMain
         '
         'ddModel
         '
-        Me.ddModel.DropDownAnimationEnabled = True
         Me.ddModel.Location = New System.Drawing.Point(325, 12)
         Me.ddModel.Name = "ddModel"
         Me.ddModel.Size = New System.Drawing.Size(96, 20)
@@ -216,7 +212,7 @@ Partial Class FldAssemblyDowntimeMain
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 102)
+        Me.gvData.Location = New System.Drawing.Point(0, 127)
         '
         '
         '
@@ -228,7 +224,7 @@ Partial Class FldAssemblyDowntimeMain
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
         Me.gvData.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
-        Me.gvData.Size = New System.Drawing.Size(799, 400)
+        Me.gvData.Size = New System.Drawing.Size(799, 375)
         Me.gvData.TabIndex = 18
         Me.gvData.ThemeName = "Office2007Black"
         '
@@ -266,7 +262,7 @@ Partial Class FldAssemblyDowntimeMain
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 45)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(799, 57)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(799, 82)
         Me.RadCommandBar1.TabIndex = 19
         Me.RadCommandBar1.ThemeName = "Office2007Black"
         '

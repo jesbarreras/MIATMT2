@@ -825,6 +825,7 @@ Public Class frmImportItemPL
                 cbbClearList.Enabled = False
                 cbbDeleteSelected.Enabled = False
                 cbbPutPONumber.Enabled = False
+                cbtgCustom.Enabled = False
 
                 bwSave.RunWorkerAsync()
 

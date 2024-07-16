@@ -1266,7 +1266,7 @@ Partial Class FrmSRCDailyReportNewV2
         Me.cbDelivered.CheckState = System.Windows.Forms.CheckState.Checked
         Me.cbDelivered.Location = New System.Drawing.Point(474, 24)
         Me.cbDelivered.Name = "cbDelivered"
-        Me.cbDelivered.Size = New System.Drawing.Size(83, 21)
+        Me.cbDelivered.Size = New System.Drawing.Size(75, 19)
         Me.cbDelivered.TabIndex = 34
         Me.cbDelivered.Text = "Delivered"
         Me.cbDelivered.UseVisualStyleBackColor = True

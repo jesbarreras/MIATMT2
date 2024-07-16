@@ -43,6 +43,9 @@ Partial Class FrmModelGroupAssignment
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
+        Me.RadLabelElement2 = New Telerik.WinControls.UI.RadLabelElement()
+        Me.lePermission = New Telerik.WinControls.UI.RadLabelElement()
+        Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
@@ -59,9 +62,6 @@ Partial Class FrmModelGroupAssignment
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwDelete = New System.ComponentModel.BackgroundWorker()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.RadLabelElement2 = New Telerik.WinControls.UI.RadLabelElement()
-        Me.lePermission = New Telerik.WinControls.UI.RadLabelElement()
-        Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -93,7 +93,7 @@ Partial Class FrmModelGroupAssignment
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 102)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(910, 56)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(910, 83)
         Me.RadCommandBar1.TabIndex = 1
         '
         'CommandBarRowElement1
@@ -198,9 +198,9 @@ Partial Class FrmModelGroupAssignment
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadLabelElement2, Me.lePermission, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 565)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 567)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(910, 26)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(910, 24)
         Me.RadStatusStrip1.TabIndex = 2
         '
         'RadLabelElement1
@@ -216,6 +216,26 @@ Partial Class FrmModelGroupAssignment
         Me.RadStatusStrip1.SetSpring(Me.leCountRec, True)
         Me.leCountRec.Text = "0"
         Me.leCountRec.TextWrap = True
+        '
+        'RadLabelElement2
+        '
+        Me.RadLabelElement2.Name = "RadLabelElement2"
+        Me.RadStatusStrip1.SetSpring(Me.RadLabelElement2, False)
+        Me.RadLabelElement2.Text = "Permission:"
+        Me.RadLabelElement2.TextWrap = True
+        '
+        'lePermission
+        '
+        Me.lePermission.Name = "lePermission"
+        Me.RadStatusStrip1.SetSpring(Me.lePermission, False)
+        Me.lePermission.Text = "lePermission"
+        Me.lePermission.TextWrap = True
+        '
+        'CommandBarSeparator4
+        '
+        Me.CommandBarSeparator4.Name = "CommandBarSeparator4"
+        Me.RadStatusStrip1.SetSpring(Me.CommandBarSeparator4, False)
+        Me.CommandBarSeparator4.VisibleInOverflowMenu = False
         '
         'RadProgressBarElement1
         '
@@ -238,13 +258,13 @@ Partial Class FrmModelGroupAssignment
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 158)
+        Me.gvData.Location = New System.Drawing.Point(0, 185)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(910, 407)
+        Me.gvData.Size = New System.Drawing.Size(910, 382)
         Me.gvData.TabIndex = 3
         '
         'RadPanel1
@@ -266,6 +286,7 @@ Partial Class FrmModelGroupAssignment
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(910, 102)
         Me.RadPanel1.TabIndex = 0
+        CType(Me.RadPanel1.GetChildAt(0).GetChildAt(1), Telerik.WinControls.Primitives.BorderPrimitive).SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None
         CType(Me.RadPanel1.GetChildAt(0).GetChildAt(1), Telerik.WinControls.Primitives.BorderPrimitive).Visibility = Telerik.WinControls.ElementVisibility.Hidden
         '
         'RadLabel5
@@ -279,9 +300,10 @@ Partial Class FrmModelGroupAssignment
         '
         'dtpEffectivityDate
         '
+        Me.dtpEffectivityDate.CalendarSize = New System.Drawing.Size(290, 320)
         Me.dtpEffectivityDate.Location = New System.Drawing.Point(551, 42)
         Me.dtpEffectivityDate.Name = "dtpEffectivityDate"
-        Me.dtpEffectivityDate.Size = New System.Drawing.Size(174, 20)
+        Me.dtpEffectivityDate.Size = New System.Drawing.Size(174, 24)
         Me.dtpEffectivityDate.TabIndex = 8
         Me.dtpEffectivityDate.TabStop = False
         Me.dtpEffectivityDate.Text = "Friday, February 1, 2019"
@@ -303,7 +325,7 @@ Partial Class FrmModelGroupAssignment
         Me.seActualGroup.Name = "seActualGroup"
         Me.seActualGroup.NullableValue = New Decimal(New Integer() {1, 0, 0, 0})
         Me.seActualGroup.ShowUpDownButtons = False
-        Me.seActualGroup.Size = New System.Drawing.Size(59, 20)
+        Me.seActualGroup.Size = New System.Drawing.Size(59, 24)
         Me.seActualGroup.TabIndex = 6
         Me.seActualGroup.Value = New Decimal(New Integer() {1, 0, 0, 0})
         '
@@ -359,7 +381,7 @@ Partial Class FrmModelGroupAssignment
         Me.mcbCustomer.EditorControl.TabIndex = 0
         Me.mcbCustomer.Location = New System.Drawing.Point(92, 68)
         Me.mcbCustomer.Name = "mcbCustomer"
-        Me.mcbCustomer.Size = New System.Drawing.Size(328, 20)
+        Me.mcbCustomer.Size = New System.Drawing.Size(328, 24)
         Me.mcbCustomer.TabIndex = 2
         Me.mcbCustomer.TabStop = False
         '
@@ -388,7 +410,7 @@ Partial Class FrmModelGroupAssignment
         Me.mcbModel.EditorControl.TabIndex = 0
         Me.mcbModel.Location = New System.Drawing.Point(92, 42)
         Me.mcbModel.Name = "mcbModel"
-        Me.mcbModel.Size = New System.Drawing.Size(328, 20)
+        Me.mcbModel.Size = New System.Drawing.Size(328, 24)
         Me.mcbModel.TabIndex = 1
         Me.mcbModel.TabStop = False
         '
@@ -417,7 +439,7 @@ Partial Class FrmModelGroupAssignment
         Me.mcbLine.EditorControl.TabIndex = 0
         Me.mcbLine.Location = New System.Drawing.Point(92, 16)
         Me.mcbLine.Name = "mcbLine"
-        Me.mcbLine.Size = New System.Drawing.Size(328, 20)
+        Me.mcbLine.Size = New System.Drawing.Size(328, 24)
         Me.mcbLine.TabIndex = 0
         Me.mcbLine.TabStop = False
         '
@@ -427,27 +449,6 @@ Partial Class FrmModelGroupAssignment
         'bwDelete
         '
         Me.bwDelete.WorkerReportsProgress = True
-        '
-        'RadLabelElement2
-        '
-        Me.RadLabelElement2.Name = "RadLabelElement2"
-        Me.RadStatusStrip1.SetSpring(Me.RadLabelElement2, False)
-        Me.RadLabelElement2.Text = "Permission:"
-        Me.RadLabelElement2.TextWrap = True
-        '
-        'lePermission
-        '
-        Me.lePermission.Name = "lePermission"
-        Me.RadStatusStrip1.SetSpring(Me.lePermission, False)
-        Me.lePermission.Text = "lePermission"
-        Me.lePermission.TextWrap = True
-        '
-        'CommandBarSeparator4
-        '
-        Me.CommandBarSeparator4.Name = "CommandBarSeparator4"
-        Me.RadStatusStrip1.SetSpring(Me.CommandBarSeparator4, False)
-        Me.CommandBarSeparator4.Text = ""
-        Me.CommandBarSeparator4.VisibleInOverflowMenu = False
         '
         'FrmModelGroupAssignment
         '
@@ -459,10 +460,6 @@ Partial Class FrmModelGroupAssignment
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.RadPanel1)
         Me.Name = "FrmModelGroupAssignment"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Actual Group Assignment"

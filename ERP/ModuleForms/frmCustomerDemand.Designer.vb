@@ -424,7 +424,7 @@ Partial Class FrmCustomerDemand
         Me.dtpDate.Size = New System.Drawing.Size(141, 24)
         Me.dtpDate.TabIndex = 4
         Me.dtpDate.TabStop = False
-        Me.dtpDate.Text = "12/04/2018"
+        Me.dtpDate.Text = "12/4/2018"
         Me.dtpDate.Value = New Date(2018, 12, 4, 13, 33, 4, 90)
         '
         'RadLabel4
@@ -579,10 +579,6 @@ Partial Class FrmCustomerDemand
         Me.Controls.Add(Me.RadStatusStrip1)
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "FrmCustomerDemand"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.Text = "Customer Demand"
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel12, System.ComponentModel.ISupportInitialize).EndInit()

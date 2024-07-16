@@ -29,8 +29,8 @@ Partial Class FrmKanbanCreator
         Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmKanbanCreator))
+        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
         Me.RadLabel13 = New Telerik.WinControls.UI.RadLabel()
         Me.txtPartition = New Telerik.WinControls.UI.RadTextBox()
@@ -46,6 +46,7 @@ Partial Class FrmKanbanCreator
         Me.RadLabel8 = New Telerik.WinControls.UI.RadLabel()
         Me.ddKanbanType = New Telerik.WinControls.UI.RadDropDownList()
         Me.btnChangePhoto = New Telerik.WinControls.UI.RadButton()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.RadLabel7 = New Telerik.WinControls.UI.RadLabel()
         Me.seStdQty = New Telerik.WinControls.UI.RadSpinEditor()
         Me.RadLabel6 = New Telerik.WinControls.UI.RadLabel()
@@ -69,18 +70,11 @@ Partial Class FrmKanbanCreator
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
-        Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.CommandBarSeparator5 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.gvData = New Telerik.WinControls.UI.RadGridView()
-        Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
-        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
-        Me.bwDelete = New System.ComponentModel.BackgroundWorker()
         Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbAddRecord = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDeleteRecord = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator5 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbddViewKanban = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miIMWithdrawal = New Telerik.WinControls.UI.RadMenuItem()
         Me.miIMMachineIssuance = New Telerik.WinControls.UI.RadMenuItem()
@@ -89,13 +83,19 @@ Partial Class FrmKanbanCreator
         Me.miFGSpecial = New Telerik.WinControls.UI.RadMenuItem()
         Me.miFGFFC = New Telerik.WinControls.UI.RadMenuItem()
         Me.miFGExport = New Telerik.WinControls.UI.RadMenuItem()
+        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbExport = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
         Me.RadMenuSeparatorItem1 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
         Me.miShowPhoto = New Telerik.WinControls.UI.RadMenuItem()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.gvData = New Telerik.WinControls.UI.RadGridView()
+        Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
+        Me.bwDelete = New System.ComponentModel.BackgroundWorker()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
         CType(Me.RadLabel13, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -116,6 +116,7 @@ Partial Class FrmKanbanCreator
         CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ddKanbanType, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnChangePhoto, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel7, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.seStdQty, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -137,7 +138,6 @@ Partial Class FrmKanbanCreator
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -323,7 +323,6 @@ Partial Class FrmKanbanCreator
         '
         'ddKanbanType
         '
-        Me.ddKanbanType.DropDownAnimationEnabled = True
         Me.ddKanbanType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem1.Text = "IM WITHDRAWAL"
         RadListDataItem2.Text = "IM MACHINE ISSUANCE"
@@ -343,6 +342,16 @@ Partial Class FrmKanbanCreator
         Me.btnChangePhoto.Size = New System.Drawing.Size(110, 24)
         Me.btnChangePhoto.TabIndex = 8
         Me.btnChangePhoto.Text = "Change Photo"
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.BackColor = System.Drawing.Color.White
+        Me.PictureBox1.Location = New System.Drawing.Point(830, 14)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(110, 110)
+        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.PictureBox1.TabIndex = 32
+        Me.PictureBox1.TabStop = False
         '
         'RadLabel7
         '
@@ -588,53 +597,6 @@ Partial Class FrmKanbanCreator
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         '
-        'CommandBarSeparator1
-        '
-        Me.CommandBarSeparator1.DisplayName = "Separator 1"
-        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
-        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
-        '
-        'CommandBarSeparator5
-        '
-        Me.CommandBarSeparator5.DisplayName = "CommandBarSeparator5"
-        Me.CommandBarSeparator5.Name = "CommandBarSeparator5"
-        Me.CommandBarSeparator5.VisibleInOverflowMenu = False
-        '
-        'CommandBarSeparator2
-        '
-        Me.CommandBarSeparator2.DisplayName = "Separator 2"
-        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
-        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
-        '
-        'CommandBarSeparator3
-        '
-        Me.CommandBarSeparator3.DisplayName = "Separator 3"
-        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
-        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
-        '
-        'gvData
-        '
-        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 280)
-        '
-        '
-        '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition5
-        Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(963, 307)
-        Me.gvData.TabIndex = 3
-        '
-        'bwLoadData
-        '
-        '
-        'OpenFileDialog1
-        '
-        Me.OpenFileDialog1.FileName = "OpenFileDialog1"
-        '
-        'bwDelete
-        '
-        Me.bwDelete.WorkerReportsProgress = True
-        '
         'cbbRefresh
         '
         Me.cbbRefresh.AutoSize = False
@@ -645,6 +607,12 @@ Partial Class FrmKanbanCreator
         Me.cbbRefresh.Name = "cbbRefresh"
         Me.cbbRefresh.Text = "Refresh"
         Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'CommandBarSeparator1
+        '
+        Me.CommandBarSeparator1.DisplayName = "Separator 1"
+        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
+        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
         'cbbAddRecord
         '
@@ -667,6 +635,12 @@ Partial Class FrmKanbanCreator
         Me.cbbDeleteRecord.Name = "cbbDeleteRecord"
         Me.cbbDeleteRecord.Text = "Delete Record"
         Me.cbbDeleteRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'CommandBarSeparator5
+        '
+        Me.CommandBarSeparator5.DisplayName = "CommandBarSeparator5"
+        Me.CommandBarSeparator5.Name = "CommandBarSeparator5"
+        Me.CommandBarSeparator5.VisibleInOverflowMenu = False
         '
         'cbddViewKanban
         '
@@ -714,6 +688,12 @@ Partial Class FrmKanbanCreator
         Me.miFGExport.Name = "miFGExport"
         Me.miFGExport.Text = "EXPORT"
         '
+        'CommandBarSeparator2
+        '
+        Me.CommandBarSeparator2.DisplayName = "Separator 2"
+        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
+        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
         'cbbExport
         '
         Me.cbbExport.AutoSize = False
@@ -724,6 +704,12 @@ Partial Class FrmKanbanCreator
         Me.cbbExport.Name = "cbbExport"
         Me.cbbExport.Text = "Export Data"
         Me.cbbExport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'CommandBarSeparator3
+        '
+        Me.CommandBarSeparator3.DisplayName = "Separator 3"
+        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
+        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
         '
         'cbbOptions
         '
@@ -761,15 +747,28 @@ Partial Class FrmKanbanCreator
         Me.miShowPhoto.Name = "miShowPhoto"
         Me.miShowPhoto.Text = "Show Photo"
         '
-        'PictureBox1
+        'gvData
         '
-        Me.PictureBox1.BackColor = System.Drawing.Color.White
-        Me.PictureBox1.Location = New System.Drawing.Point(830, 14)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(110, 110)
-        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
-        Me.PictureBox1.TabIndex = 32
-        Me.PictureBox1.TabStop = False
+        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.gvData.Location = New System.Drawing.Point(0, 280)
+        '
+        '
+        '
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition5
+        Me.gvData.Name = "gvData"
+        Me.gvData.Size = New System.Drawing.Size(963, 307)
+        Me.gvData.TabIndex = 3
+        '
+        'bwLoadData
+        '
+        '
+        'OpenFileDialog1
+        '
+        Me.OpenFileDialog1.FileName = "OpenFileDialog1"
+        '
+        'bwDelete
+        '
+        Me.bwDelete.WorkerReportsProgress = True
         '
         'FrmKanbanCreator
         '
@@ -805,6 +804,7 @@ Partial Class FrmKanbanCreator
         CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ddKanbanType, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnChangePhoto, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel7, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.seStdQty, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).EndInit()
@@ -826,7 +826,6 @@ Partial Class FrmKanbanCreator
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

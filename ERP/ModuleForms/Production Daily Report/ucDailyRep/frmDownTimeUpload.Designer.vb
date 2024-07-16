@@ -209,7 +209,6 @@ Partial Class FrmDownTimeUpload
         '
         'ddType
         '
-        Me.ddType.DropDownAnimationEnabled = True
         RadListDataItem1.Text = "ASSY"
         RadListDataItem2.Text = "PW"
         RadListDataItem3.Text = "FW"
@@ -235,7 +234,6 @@ Partial Class FrmDownTimeUpload
         '
         'ddLine
         '
-        Me.ddLine.DropDownAnimationEnabled = True
         RadListDataItem4.Text = "L1"
         RadListDataItem5.Text = "L2"
         RadListDataItem6.Text = "L3"
@@ -265,7 +263,6 @@ Partial Class FrmDownTimeUpload
         '
         'ddModel
         '
-        Me.ddModel.DropDownAnimationEnabled = True
         Me.ddModel.Location = New System.Drawing.Point(318, 8)
         Me.ddModel.Name = "ddModel"
         Me.ddModel.Size = New System.Drawing.Size(96, 20)
@@ -299,7 +296,7 @@ Partial Class FrmDownTimeUpload
         Me.dpDate.Size = New System.Drawing.Size(160, 20)
         Me.dpDate.TabIndex = 124
         Me.dpDate.TabStop = False
-        Me.dpDate.Text = "Monday, 25 January 2021"
+        Me.dpDate.Text = "Monday, January 25, 2021"
         Me.dpDate.ThemeName = "Office2007Black"
         Me.dpDate.Value = New Date(2021, 1, 25, 9, 53, 50, 80)
         '
