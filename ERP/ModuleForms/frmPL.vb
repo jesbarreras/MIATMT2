@@ -97,12 +97,13 @@ Public Class frmPL
 
     Public Sub readyGrid()
 
-        Dim id As New GridViewTextBoxColumn("ID")
-        id.FieldName = "fldID"
-        id.MinWidth = 60
-        id.TextAlignment = ContentAlignment.MiddleCenter
-        id.ReadOnly = True
-        gvData.Columns.Add(id)
+        Dim fldID As New GridViewTextBoxColumn("ID")
+        fldID.FieldName = "fldID"
+        fldID.MinWidth = 60
+        fldID.IsVisible = False
+        fldID.TextAlignment = ContentAlignment.MiddleCenter
+        fldID.ReadOnly = True
+        gvData.Columns.Add(fldID)
 
         Dim status As New GridViewTextBoxColumn("Status")
         status.FieldName = "status"
@@ -324,25 +325,32 @@ Public Class frmPL
 
             Dim id As Integer = Me.gvData.SelectedRows(0).Cells("fldID").Value
 
-            Dim result As DialogResult = RadMessageBox.Show(Me, "Please confirm to delete packing list header.", "Deleting PL Header",
-                                                            MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
+            If RadMessageBox.Show(Me, "Please confirm to delete packing list.", "Warning", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2) Then
 
-            If result = DialogResult.Yes Then
+                KillSwitch.deleteHeaderPL(id)
 
-                Try
-
-                    Slipknot.addParameter("id", id)
-                    If Slipknot.dbAED("SP_DeleteHeaderPL") Then
-                        Me.gvData.SelectedRows(0).Delete()
-                    End If
-
-                Catch ex As Exception
-
-                    RadMessageBox.Show(Me, ex.Message, "System Error", MessageBoxButtons.OK, RadMessageIcon.Error)
-
-                End Try
+                If bwLoadData.IsBusy = False Then
+                    bwLoadData.RunWorkerAsync()
+                End If
 
             End If
+
+            'If result = DialogResult.Yes Then
+
+            '    Try
+
+            '        Slipknot.addParameter("id", id)
+            '        If Slipknot.dbAED("SP_DeleteHeaderPL") Then
+            '            Me.gvData.SelectedRows(0).Delete()
+            '        End If
+
+            '    Catch ex As Exception
+
+            '        RadMessageBox.Show(Me, ex.Message, "System Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+
+            '    End Try
+
+            'End If
 
             'If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
 

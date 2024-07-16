@@ -54,6 +54,8 @@ Partial Class frmPL
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
         Me.cbbPathSettings = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator5 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
         Me.dtpETD = New Telerik.WinControls.UI.RadDateTimePicker()
@@ -74,8 +76,6 @@ Partial Class frmPL
         Me.RadLabel3 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel4 = New Telerik.WinControls.UI.RadLabel()
         Me.txtContainer = New Telerik.WinControls.UI.RadTextBox()
-        Me.CommandBarSeparator5 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -318,6 +318,21 @@ Partial Class frmPL
         Me.cbbPathSettings.Text = "Path Settings"
         Me.cbbPathSettings.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
+        'CommandBarSeparator5
+        '
+        Me.CommandBarSeparator5.DisplayName = "Separator 4"
+        Me.CommandBarSeparator5.Name = "CommandBarSeparator5"
+        Me.CommandBarSeparator5.VisibleInOverflowMenu = False
+        '
+        'cbbExportData
+        '
+        Me.cbbExportData.DisplayName = "Export Data"
+        Me.cbbExportData.DrawText = True
+        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
+        Me.cbbExportData.Name = "cbbExportData"
+        Me.cbbExportData.Text = "Export Data"
+        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'bwLoadData
         '
         Me.bwLoadData.WorkerReportsProgress = True
@@ -532,22 +547,6 @@ Partial Class frmPL
         Me.txtContainer.Name = "txtContainer"
         Me.txtContainer.Size = New System.Drawing.Size(241, 24)
         Me.txtContainer.TabIndex = 36
-        '
-        'CommandBarSeparator5
-        '
-        Me.CommandBarSeparator5.DisplayName = "Separator 4"
-        Me.CommandBarSeparator5.Name = "CommandBarSeparator5"
-        Me.CommandBarSeparator5.Text = ""
-        Me.CommandBarSeparator5.VisibleInOverflowMenu = False
-        '
-        'cbbExportData
-        '
-        Me.cbbExportData.DisplayName = "Export Data"
-        Me.cbbExportData.DrawText = True
-        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
-        Me.cbbExportData.Name = "cbbExportData"
-        Me.cbbExportData.Text = "Export Data"
-        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'frmPL
         '

@@ -3883,13 +3883,13 @@ Public Class KillSwitch
                               ByVal parQty As Integer,
                               ByVal parUOM As String,
                               ByVal parContainerPalletNumber As Integer,
-                              ByVal parECINumber As String,
                               ByVal parTimesDelivered As String,
+                              ByVal parECINumber As String,
                               ByVal parECIDescription As String,
                               ByVal parRemarks As String,
                               ByVal parLCSID As String,
                               ByVal parCSVFileName As String,
-                              ByVal parDateUploadedToFSIB As DateTime,
+                              ByVal parDateUploadedToFSIB As Nullable(Of DateTime),
                               ByVal parCustCode As String) As Boolean
 
         Dim success As Boolean = True
@@ -4008,7 +4008,13 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldRemarks", parRemarks.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldLCSID", parLCSID.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldCSVFileName", parCSVFileName.TrimStart.TrimEnd)
-            myCmd.Parameters.AddWithValue("@fldDateUploadedToFSIB", parDateUploadedToFSIB)
+
+            If parDateUploadedToFSIB Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldDateUploadedToFSIB", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldDateUploadedToFSIB", parDateUploadedToFSIB)
+            End If
+
             myCmd.Parameters.AddWithValue("@fldCustCode", parCustCode)
             myCmd.Parameters.AddWithValue("@fldEmpAdded", globalVariables.currentUser("fldUsername"))
             myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
@@ -4052,6 +4058,55 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldPONo", PONo)
             myCmd.Parameters.AddWithValue("@fldCustomerPartNo", customerPartNo)
             myCmd.Parameters.AddWithValue("@fldUsedQty", qty)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            Else
+                errorMessage = ex.Message
+            End If
+
+        End Try
+
+        Return success
+
+    End Function
+
+    Shared Function deleteHeaderPL(ByVal id As String) As Boolean
+
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldID, fldPONumber, fldCustomerPartNumber, fldQty FROM tblItemPL WHERE fldHeaderID = '" & id & "' ")
+
+            Dim rowId As String
+            Dim rowCustomerPartNo As String
+            Dim rowPONo As String
+            Dim rowQty As Decimal
+
+            For Each row As DataRow In dt.Rows
+
+                rowId = Convert.ToString(row.Item("fldID"))
+                rowCustomerPartNo = Convert.ToString(row.Item("fldCustomerPartNumber"))
+                rowPONo = Convert.ToString(row.Item("fldPONumber"))
+                rowQty = Convert.ToDecimal(row.Item("fldQty"))
+
+                deletePLItem(rowId, rowPONo, rowCustomerPartNo, rowQty)
+
+            Next
+
+            myCmd.CommandText = "DELETE FROM tblHeaderPL WHERE fldID = @fldID"
+            myCmd.Parameters.AddWithValue("@fldID", id)
 
             myCmd.ExecuteNonQuery()
 

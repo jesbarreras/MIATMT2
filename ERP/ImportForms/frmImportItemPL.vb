@@ -257,7 +257,7 @@ Public Class frmImportItemPL
                                                    .noOfInitialDelivery = T0.Item(11),
                                                    .eciNo = T0.Item(12),
                                                    .eciDescription = T0.Item(13),
-                                                   .warning = validateItemOnPaste(.type, .partNo, "", txtCustomer.Text),
+                                                   .warning = validateItemOnPaste(.type, .partNo, .PONumber, txtCustomer.Text),
                                                    .status = If(.warning = String.Empty, String.Empty, "NG")
                                                  }).ToList
 
@@ -486,7 +486,7 @@ Public Class frmImportItemPL
     Private Remarks As String
     Private LCSID As String
     Private CSVFileName As String
-    Private DateUploadedToFSIB As DateTime
+    Private DateUploadedToFSIB As Nullable(Of DateTime)
 
     Private PalletNo As String
     Private PalletNoYear As String
@@ -502,7 +502,8 @@ Public Class frmImportItemPL
     Private lineNo As Integer
     Private lineStat As String
     Private lineWarning As String
-    Private Sub bwSave_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwSave.DoWork
+
+    Private Sub test()
 
         For counter As Integer = 0 To gvData.Rows.Count - 1
 
@@ -511,14 +512,51 @@ Public Class frmImportItemPL
             PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
             Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
             PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
-            NETWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("netWeight").Value)
-            GrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("grossWeight").Value)
-            M3 = Convert.ToDecimal(gvData.Rows(counter).Cells("M3").Value)
-            PLLength = Convert.ToDecimal(gvData.Rows(counter).Cells("L").Value)
-            PLWidth = Convert.ToDecimal(gvData.Rows(counter).Cells("W").Value)
-            PLHeight = Convert.ToDecimal(gvData.Rows(counter).Cells("H").Value)
+
+            If Convert.ToString(gvData.Rows(counter).Cells("netWeight").Value).TrimStart.TrimEnd = String.Empty Then
+                NETWeight = 0
+            Else
+                NETWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("netWeight").Value)
+            End If
+
+            If Convert.ToString(gvData.Rows(counter).Cells("grossWeight").Value).TrimStart.TrimEnd = String.Empty Then
+                GrossWeight = 0
+            Else
+                GrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("grossWeight").Value)
+            End If
+
+            If Convert.ToString(gvData.Rows(counter).Cells("M3").Value).TrimStart.TrimEnd = String.Empty Then
+                M3 = 0
+            Else
+                M3 = Convert.ToDecimal(gvData.Rows(counter).Cells("M3").Value)
+            End If
+
+            If Convert.ToString(gvData.Rows(counter).Cells("L").Value).TrimStart.TrimEnd = String.Empty Then
+                PLLength = 0
+            Else
+                PLLength = Convert.ToDecimal(gvData.Rows(counter).Cells("L").Value)
+            End If
+
+            If Convert.ToString(gvData.Rows(counter).Cells("W").Value).TrimStart.TrimEnd = String.Empty Then
+                PLWidth = 0
+            Else
+                PLWidth = Convert.ToDecimal(gvData.Rows(counter).Cells("W").Value)
+            End If
+
+            If Convert.ToString(gvData.Rows(counter).Cells("H").Value).TrimStart.TrimEnd = String.Empty Then
+                PLHeight = 0
+            Else
+                PLHeight = Convert.ToDecimal(gvData.Rows(counter).Cells("H").Value)
+            End If
+
             LotNo = Convert.ToString(gvData.Rows(counter).Cells("lotNo").Value)
-            Qty = Convert.ToDecimal(gvData.Rows(counter).Cells("quantity").Value)
+
+            If Convert.ToString(gvData.Rows(counter).Cells("quantity").Value).TrimStart.TrimEnd = String.Empty Then
+                Qty = 0
+            Else
+                Qty = Convert.ToDecimal(gvData.Rows(counter).Cells("quantity").Value)
+            End If
+
             UOM = Convert.ToString(gvData.Rows(counter).Cells("uom").Value)
             NoOfInitialDelivery = Convert.ToString(gvData.Rows(counter).Cells("noOfInitialDelivery").Value)
             ECINo = Convert.ToString(gvData.Rows(counter).Cells("ECINo").Value).TrimStart.TrimEnd
@@ -526,7 +564,13 @@ Public Class frmImportItemPL
             Remarks = Convert.ToString(gvData.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
             LCSID = Convert.ToString(gvData.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
             CSVFileName = Convert.ToString(gvData.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
-            DateUploadedToFSIB = Convert.ToDateTime(gvData.Rows(counter).Cells("dateUploaded").Value)
+
+            If Convert.ToString(gvData.Rows(counter).Cells("dateUploaded").Value).TrimStart.TrimEnd = String.Empty Then
+                DateUploadedToFSIB = Nothing
+            Else
+                DateUploadedToFSIB = Convert.ToDateTime(gvData.Rows(counter).Cells("dateUploaded").Value)
+            End If
+
             CustomerCode = Convert.ToString(gvData.Rows(counter).Cells("customer").Value)
 
             If chkEnablePalletNo.Checked Then
@@ -537,9 +581,9 @@ Public Class frmImportItemPL
 
             Else
 
-                PalletNo = Nothing
-                PalletNoYear = Nothing
-                PalletID = Nothing
+                PalletNo = 0
+                PalletNoYear = 0
+                PalletID = 0
 
             End If
 
@@ -559,7 +603,124 @@ Public Class frmImportItemPL
                                         PalletNo,
                                         PalletNoYear,
                                         PalletID,
-                                        Convert.ToString(ddBoxType.SelectedValue),
+                                        If(ddBoxType.SelectedIndex = -1, 0, Convert.ToString(ddBoxType.SelectedValue)),
+                                        Qty,
+                                        UOM,
+                                        setMaxContainerPalletNo(PLID, PONumber, PartNo) + 1,
+                                        NoOfInitialDelivery,
+                                        ECINo,
+                                        ECIDestination,
+                                        Remarks,
+                                        LCSID,
+                                        CSVFileName,
+                                        DateUploadedToFSIB,
+                                        CustomerCode)
+
+        Next
+
+    End Sub
+
+    Private Sub bwSave_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwSave.DoWork
+
+        For counter As Integer = 0 To gvData.Rows.Count - 1
+
+            PLID = txtId.Text
+            rowType = Convert.ToString(gvData.Rows(counter).Cells("type").Value)
+            PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
+            Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
+            PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
+
+            If Convert.ToString(gvData.Rows(counter).Cells("netWeight").Value).TrimStart.TrimEnd = String.Empty Then
+                NETWeight = 0
+            Else
+                NETWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("netWeight").Value)
+            End If
+
+            If Convert.ToString(gvData.Rows(counter).Cells("grossWeight").Value).TrimStart.TrimEnd = String.Empty Then
+                GrossWeight = 0
+            Else
+                GrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("grossWeight").Value)
+            End If
+
+            If Convert.ToString(gvData.Rows(counter).Cells("M3").Value).TrimStart.TrimEnd = String.Empty Then
+                M3 = 0
+            Else
+                M3 = Convert.ToDecimal(gvData.Rows(counter).Cells("M3").Value)
+            End If
+
+            If Convert.ToString(gvData.Rows(counter).Cells("L").Value).TrimStart.TrimEnd = String.Empty Then
+                PLLength = 0
+            Else
+                PLLength = Convert.ToDecimal(gvData.Rows(counter).Cells("L").Value)
+            End If
+
+            If Convert.ToString(gvData.Rows(counter).Cells("W").Value).TrimStart.TrimEnd = String.Empty Then
+                PLWidth = 0
+            Else
+                PLWidth = Convert.ToDecimal(gvData.Rows(counter).Cells("W").Value)
+            End If
+
+            If Convert.ToString(gvData.Rows(counter).Cells("H").Value).TrimStart.TrimEnd = String.Empty Then
+                PLHeight = 0
+            Else
+                PLHeight = Convert.ToDecimal(gvData.Rows(counter).Cells("H").Value)
+            End If
+
+            LotNo = Convert.ToString(gvData.Rows(counter).Cells("lotNo").Value)
+
+            If Convert.ToString(gvData.Rows(counter).Cells("quantity").Value).TrimStart.TrimEnd = String.Empty Then
+                Qty = 0
+            Else
+                Qty = Convert.ToDecimal(gvData.Rows(counter).Cells("quantity").Value)
+            End If
+
+            UOM = Convert.ToString(gvData.Rows(counter).Cells("uom").Value)
+            NoOfInitialDelivery = Convert.ToString(gvData.Rows(counter).Cells("noOfInitialDelivery").Value)
+            ECINo = Convert.ToString(gvData.Rows(counter).Cells("ECINo").Value).TrimStart.TrimEnd
+            ECIDestination = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
+            Remarks = Convert.ToString(gvData.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
+            LCSID = Convert.ToString(gvData.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
+            CSVFileName = Convert.ToString(gvData.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
+
+            If Convert.ToString(gvData.Rows(counter).Cells("dateUploaded").Value).TrimStart.TrimEnd = String.Empty Then
+                DateUploadedToFSIB = Nothing
+            Else
+                DateUploadedToFSIB = Convert.ToDateTime(gvData.Rows(counter).Cells("dateUploaded").Value)
+            End If
+
+            CustomerCode = Convert.ToString(gvData.Rows(counter).Cells("customer").Value)
+
+            If chkEnablePalletNo.Checked Then
+
+                PalletNo = Convert.ToString(mcbPalletNo.SelectedValue)
+                PalletNoYear = Convert.ToString(mcbPalletNo.EditorControl.CurrentRow.Cells("fldYear").Value)
+                PalletID = Convert.ToString(ddPalletType.SelectedValue)
+
+            Else
+
+                PalletNo = 0
+                PalletNoYear = 0
+                PalletID = 0
+
+            End If
+
+            Dim success As Boolean = KillSwitch.addItemPL(
+                                        PLID,
+                                        rowType,
+                                        PONumber,
+                                        Activity,
+                                        PartNo,
+                                        NETWeight,
+                                        GrossWeight,
+                                        M3,
+                                        PLLength,
+                                        PLWidth,
+                                        PLHeight,
+                                        LotNo,
+                                        PalletNo,
+                                        PalletNoYear,
+                                        PalletID,
+                                        If(ddBoxType.SelectedIndex = -1, 0, Convert.ToString(ddBoxType.SelectedValue)),
                                         Qty,
                                         UOM,
                                         setMaxContainerPalletNo(PLID, PONumber, PartNo) + 1,
@@ -604,7 +765,7 @@ Public Class frmImportItemPL
 
     Public Function setMaxContainerPalletNo(headerID As Integer, poNo As String, custPartNo As String) As String
 
-        Dim maxContainerPalletNo As String = String.Empty
+        Dim maxContainerPalletNo As String = 0
 
         Dim con As New MySqlConnection(ConnString)
         Dim myDBConnection As New MySqlConnection
