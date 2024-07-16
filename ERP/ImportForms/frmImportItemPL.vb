@@ -39,12 +39,18 @@ Public Class frmImportItemPL
 
     Private Sub readyGridCSV()
 
-        Dim status As New GridViewTextBoxColumn("STATUS")
+        Dim status As New GridViewTextBoxColumn("Status")
         status.FieldName = "status"
         status.Width = 60
         status.ReadOnly = True
         status.TextAlignment = ContentAlignment.MiddleCenter
         gvData.Columns.Add(status)
+
+        Dim type As New GridViewTextBoxColumn("Type")
+        type.FieldName = "type"
+        type.Width = 150
+        type.ReadOnly = True
+        gvData.Columns.Add(type)
 
         Dim PONumber As New GridViewTextBoxColumn("PO Number")
         PONumber.FieldName = "PONumber"
@@ -60,7 +66,7 @@ Public Class frmImportItemPL
 
         Dim customer As New GridViewTextBoxColumn("Customer Code")
         customer.FieldName = "customer"
-        customer.Width = 100
+        customer.Width = 120
         customer.ReadOnly = True
         gvData.Columns.Add(customer)
 
@@ -243,9 +249,14 @@ Public Class frmImportItemPL
                 Dim joinResult As IEnumerable = (From T0 In table.AsEnumerable()
                                                  Select New With
                                                  {
-                                                   .PONumber = T0.Item(0),
-                                                   .partNo = T0.Item(1),
-                                                   .quantity = T0.Item(2)
+                                                   .type = T0.Item(0),
+                                                   .PONumber = T0.Item(1),
+                                                   .partNo = T0.Item(2),
+                                                   .quantity = T0.Item(3),
+                                                   .uom = T0.Item(10),
+                                                   .noOfInitialDelivery = T0.Item(11),
+                                                   .eciNo = T0.Item(12),
+                                                   .eciDescription = T0.Item(13)
                                                  }).ToList
 
                 gvData.DataSource = joinResult
@@ -764,40 +775,44 @@ Public Class frmImportItemPL
 
     End Function
 
-    Public Function validateItemOnPaste(ByVal customerPartNo As String, ByVal poNo As String, ByVal customerCode As String) As String
+    Public Function validateItemOnPaste(ByVal type As String, ByVal customerPartNo As String, ByVal poNo As String, ByVal customerCode As String) As String
 
         validateItemOnPaste = Nothing
 
-        Dim row As DataRow = Nothing
+        If type = "NORMAL" Then
 
-        row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' OR fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & txtCustomer.Text & "' ")
+            Dim row As DataRow = Nothing
 
-        If row Is Nothing Then
+            row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' OR fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & txtCustomer.Text & "' ")
 
-            validateItemOnPaste = "Customer Part No. not found in Masterlist"
+            If row Is Nothing Then
 
-            Return validateItemOnPaste
-            Exit Function
+                validateItemOnPaste = "Customer Part No. not found in Masterlist"
 
-        End If
+                Return validateItemOnPaste
+                Exit Function
 
-        row = Slipknot.rowSelectManual("SELECT T0.fldId FROM tblPOD T0 WHERE T0.fldCustomerPartNo = '" & customerPartNo & "' AND T0.fldPONo = '" & poNo & "' ")
+            End If
 
-        If row Is Nothing Then
+            row = Slipknot.rowSelectManual("SELECT T0.fldId FROM tblPOD T0 WHERE T0.fldCustomerPartNo = '" & customerPartNo & "' AND T0.fldPONo = '" & poNo & "' ")
 
-            validateItemOnPaste = "No Purchase Order (PO) exits for this Part Number"
+            If row Is Nothing Then
 
-            Return validateItemOnPaste
-            Exit Function
+                validateItemOnPaste = "No Purchase Order (PO) exits for this Part Number"
 
-        End If
+                Return validateItemOnPaste
+                Exit Function
 
-        If txtCustomer.Text <> customerCode Then
+            End If
 
-            validateItemOnPaste = "Wrong customer"
+            If txtCustomer.Text <> customerCode Then
 
-            Return validateItemOnPaste
-            Exit Function
+                validateItemOnPaste = "Wrong customer"
+
+                Return validateItemOnPaste
+                Exit Function
+
+            End If
 
         End If
 
@@ -861,30 +876,10 @@ Public Class frmImportItemPL
                 Your_DT.Rows.Add(dr)
             Next
 
-            'Dim result = (From T0 In Your_DT.AsEnumerable()
-            '              Select New With
-            '                  {
-            '                  .customer = T0("Column1"),
-            '                  .partNo = T0("Column2"),
-            '                  .recordId = T0("Column3"),
-            '                  .quantity = T0("Column5"),
-            '                  .dateUploaded = T0("Column6"),
-            '                  .partName = GetPartName(.recordId),
-            '                  .lotNo = LotNo,
-            '                  .note = Note,
-            '                  .activity = GetActivity(.partNo),
-            '                  .uom = UOM,
-            '                  .CSVFileName = fileName,
-            '                  .boxType = ddBoxType.Text,
-            '                  .netWeight = computeNetWeight(.boxType),
-            '                  .grossWeight = computeGrossWeight(.boxType),
-            '                  .warning = makeCustomerWarning(.customer),
-            '                  .status = setStatus(.warning)
-            '}).ToList
-
             Dim result = (From T0 In Your_DT.AsEnumerable()
                           Select New With
                               {
+                              .type = "NORMAL",
                               .customer = T0("Column1"),
                               .customerName = getCustomerName(.customer),
                               .partNo = T0("Column2"),
@@ -900,7 +895,7 @@ Public Class frmImportItemPL
                               .boxType = ddBoxType.Text,
                               .netWeight = computeNetWeight(.boxType),
                               .grossWeight = computeGrossWeight(.boxType),
-                              .warning = validateItemOnPaste(.partNo, "", .customer),
+                              .warning = validateItemOnPaste(.type, .partNo, "", .customer),
                               .status = If(.warning = String.Empty, String.Empty, "NG")
             }).ToList
 
@@ -1271,6 +1266,9 @@ Public Class frmImportItemPL
     End Sub
 
     Private Sub cbtgCustom_Click(sender As Object, e As EventArgs) Handles cbtgCustom.Click
+
+        panelPath.Visible = False
+        gvData.DataSource = Nothing
 
         If cbtgCustom.ToggleState = Enumerations.ToggleState.Off Then
             cbbLoadCSVData.Text = "Paste"
