@@ -12,6 +12,7 @@ Partial Public Class rptIMVerticalProcessingkanban
 
         Dim dt As DataTable = Slipknot.dbSelectManual("SELECT 
                                                        fldId,
+                                                       IF(fldCustomTitle IS NULL OR fldCustomTitle = '','VERTICAL INJECTION PROCESSING KANBAN', fldCustomTitle) AS customerTitle,
                                                        fldType,
                                                        fldDesc,
                                                        fldPartNo,

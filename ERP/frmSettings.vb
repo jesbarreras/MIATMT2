@@ -9,6 +9,7 @@ Public Class FrmSettings
         txtDbUser.Text = My.Settings.setDBUID
         txtDbPassword.Text = My.Settings.setDBPWD
         txtDbName.Text = My.Settings.setDBName
+        chkExportVisualSettings.Checked = My.Settings.setExportVisualSettings
 
         Try
 
@@ -28,7 +29,7 @@ Public Class FrmSettings
 
     End Sub
 
-    Private Sub btnSaveDb_Click(sender As Object, e As EventArgs) Handles btnSaveDb.Click
+    Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 
         Dim testConnString As String = "server=" & txtDbHost.Text & ";" & "uid=" & txtDbUser.Text & ";" & "pwd=" & txtDbPassword.Text & ";" & "Convert Zero Datetime=True;" & "database=" & txtDbName.Text & ";"
 
@@ -41,8 +42,15 @@ Public Class FrmSettings
             My.Settings.setDBUID = txtDbUser.Text
             My.Settings.setDBPWD = txtDbPassword.Text
             My.Settings.setDBName = txtDbName.Text
+            My.Settings.setExportVisualSettings = chkExportVisualSettings.Checked
 
             My.Settings.Save()
+
+            Slipknot.addParameter("parRepServerHost", txtRepHost.Text)
+            Slipknot.addParameter("parRepServerUser", txtRepUser.Text)
+            Slipknot.addParameter("parRepServerPwd", txtRepPassword.Text)
+
+            Slipknot.dbAED("SP_UpdateSetting")
 
             RadMessageBox.Show("Saved successfully! Restart the program for new settings to take effect.", "INFORMATION", MessageBoxButtons.OK, RadMessageIcon.Info)
 
@@ -53,18 +61,6 @@ Public Class FrmSettings
         End Try
 
         testConn = Nothing
-
-    End Sub
-
-    Private Sub btnSaveRep_Click(sender As Object, e As EventArgs) Handles btnSaveRep.Click
-
-        Slipknot.addParameter("parRepServerHost", txtRepHost.Text)
-        Slipknot.addParameter("parRepServerUser", txtRepUser.Text)
-        Slipknot.addParameter("parRepServerPwd", txtRepPassword.Text)
-
-        If Slipknot.dbAED("SP_UpdateSetting") Then
-            RadMessageBox.Show("Saved successfully!", "INFORMATION", MessageBoxButtons.OK, RadMessageIcon.Info)
-        End If
 
     End Sub
 End Class

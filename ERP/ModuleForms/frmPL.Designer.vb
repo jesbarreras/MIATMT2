@@ -23,12 +23,12 @@ Partial Class frmPL
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmPL))
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem4 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmPL))
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -40,9 +40,20 @@ Partial Class frmPL
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbAdd = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbAsignPallet = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbItems = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbddViewPL = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
+        Me.cbbPathSettings = New Telerik.WinControls.UI.CommandBarButton()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
         Me.dtpETD = New Telerik.WinControls.UI.RadDateTimePicker()
@@ -63,17 +74,9 @@ Partial Class frmPL
         Me.RadLabel3 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel4 = New Telerik.WinControls.UI.RadLabel()
         Me.txtContainer = New Telerik.WinControls.UI.RadTextBox()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbAdd = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbAsignPallet = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbItems = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbddViewPL = New Telerik.WinControls.UI.CommandBarDropDownButton()
-        Me.cbbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
-        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
-        Me.cbbPathSettings = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator5 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -166,13 +169,13 @@ Partial Class frmPL
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 181)
+        Me.gvData.Location = New System.Drawing.Point(0, 206)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1118, 360)
+        Me.gvData.Size = New System.Drawing.Size(1118, 335)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
@@ -181,7 +184,7 @@ Partial Class frmPL
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 127)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1118, 54)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1118, 79)
         Me.RadCommandBar1.TabIndex = 3
         '
         'CommandBarRowElement1
@@ -193,9 +196,18 @@ Partial Class frmPL
         'CommandBarStripElement1
         '
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAdd, Me.cbbEdit, Me.cbbDelete, Me.cbbAsignPallet, Me.cbbItems, Me.CommandBarSeparator4, Me.cbddViewPL, Me.CommandBarSeparator3, Me.cbbddOptions, Me.cbbPathSettings})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAdd, Me.cbbEdit, Me.cbbDelete, Me.cbbAsignPallet, Me.cbbItems, Me.CommandBarSeparator4, Me.cbddViewPL, Me.CommandBarSeparator3, Me.cbbddOptions, Me.cbbPathSettings, Me.CommandBarSeparator5, Me.cbbExportData})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
+        '
+        'cbbRefresh
+        '
+        Me.cbbRefresh.DisplayName = "Refresh"
+        Me.cbbRefresh.DrawText = True
+        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
+        Me.cbbRefresh.Name = "cbbRefresh"
+        Me.cbbRefresh.Text = "Refresh"
+        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'CommandBarSeparator1
         '
@@ -203,17 +215,108 @@ Partial Class frmPL
         Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
+        'cbbAdd
+        '
+        Me.cbbAdd.AutoSize = False
+        Me.cbbAdd.Bounds = New System.Drawing.Rectangle(0, 0, 50, 48)
+        Me.cbbAdd.DisplayName = "Add"
+        Me.cbbAdd.DrawText = True
+        Me.cbbAdd.Image = CType(resources.GetObject("cbbAdd.Image"), System.Drawing.Image)
+        Me.cbbAdd.Name = "cbbAdd"
+        Me.cbbAdd.Text = "Add"
+        Me.cbbAdd.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbEdit
+        '
+        Me.cbbEdit.AutoSize = False
+        Me.cbbEdit.Bounds = New System.Drawing.Rectangle(0, 0, 50, 48)
+        Me.cbbEdit.DisplayName = "Edit"
+        Me.cbbEdit.DrawText = True
+        Me.cbbEdit.Image = CType(resources.GetObject("cbbEdit.Image"), System.Drawing.Image)
+        Me.cbbEdit.Name = "cbbEdit"
+        Me.cbbEdit.Text = "Edit"
+        Me.cbbEdit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbDelete
+        '
+        Me.cbbDelete.AutoSize = False
+        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 50, 48)
+        Me.cbbDelete.DisplayName = "Delete"
+        Me.cbbDelete.DrawText = True
+        Me.cbbDelete.Image = CType(resources.GetObject("cbbDelete.Image"), System.Drawing.Image)
+        Me.cbbDelete.Name = "cbbDelete"
+        Me.cbbDelete.Text = "Delete"
+        Me.cbbDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbAsignPallet
+        '
+        Me.cbbAsignPallet.DisplayName = "Assign Pallet"
+        Me.cbbAsignPallet.DrawText = True
+        Me.cbbAsignPallet.Image = CType(resources.GetObject("cbbAsignPallet.Image"), System.Drawing.Image)
+        Me.cbbAsignPallet.Name = "cbbAsignPallet"
+        Me.cbbAsignPallet.Text = "Assign Pallet"
+        Me.cbbAsignPallet.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbItems
+        '
+        Me.cbbItems.DisplayName = "Items"
+        Me.cbbItems.DrawText = True
+        Me.cbbItems.Image = CType(resources.GetObject("cbbItems.Image"), System.Drawing.Image)
+        Me.cbbItems.Name = "cbbItems"
+        Me.cbbItems.Text = "Items"
+        Me.cbbItems.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'CommandBarSeparator4
         '
         Me.CommandBarSeparator4.DisplayName = "Separator 2"
         Me.CommandBarSeparator4.Name = "CommandBarSeparator4"
         Me.CommandBarSeparator4.VisibleInOverflowMenu = False
         '
+        'cbddViewPL
+        '
+        Me.cbddViewPL.DisplayName = "View Packing List"
+        Me.cbddViewPL.DrawText = True
+        Me.cbddViewPL.Image = CType(resources.GetObject("cbddViewPL.Image"), System.Drawing.Image)
+        Me.cbddViewPL.Name = "cbddViewPL"
+        Me.cbddViewPL.Text = "View Packing List"
+        Me.cbddViewPL.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'CommandBarSeparator3
         '
         Me.CommandBarSeparator3.DisplayName = "Separator 3"
         Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
         Me.CommandBarSeparator3.VisibleInOverflowMenu = False
+        '
+        'cbbddOptions
+        '
+        Me.cbbddOptions.DisplayName = "Options"
+        Me.cbbddOptions.DrawText = True
+        Me.cbbddOptions.Image = CType(resources.GetObject("cbbddOptions.Image"), System.Drawing.Image)
+        Me.cbbddOptions.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miEnableFiltering, Me.miEnableGrouping})
+        Me.cbbddOptions.Name = "cbbddOptions"
+        Me.cbbddOptions.Text = "Options"
+        Me.cbbddOptions.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'miEnableFiltering
+        '
+        Me.miEnableFiltering.CheckOnClick = True
+        Me.miEnableFiltering.Name = "miEnableFiltering"
+        Me.miEnableFiltering.Text = "Enable Filtering"
+        '
+        'miEnableGrouping
+        '
+        Me.miEnableGrouping.CheckOnClick = True
+        Me.miEnableGrouping.Name = "miEnableGrouping"
+        Me.miEnableGrouping.Text = "Enable Grouping"
+        '
+        'cbbPathSettings
+        '
+        Me.cbbPathSettings.DisplayName = "Path Settings"
+        Me.cbbPathSettings.DrawText = True
+        Me.cbbPathSettings.Image = CType(resources.GetObject("cbbPathSettings.Image"), System.Drawing.Image)
+        Me.cbbPathSettings.Name = "cbbPathSettings"
+        Me.cbbPathSettings.Text = "Path Settings"
+        Me.cbbPathSettings.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'bwLoadData
         '
@@ -430,105 +533,21 @@ Partial Class frmPL
         Me.txtContainer.Size = New System.Drawing.Size(241, 24)
         Me.txtContainer.TabIndex = 36
         '
-        'cbbRefresh
+        'CommandBarSeparator5
         '
-        Me.cbbRefresh.DisplayName = "Refresh"
-        Me.cbbRefresh.DrawText = True
-        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
-        Me.cbbRefresh.Name = "cbbRefresh"
-        Me.cbbRefresh.Text = "Refresh"
-        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.CommandBarSeparator5.DisplayName = "Separator 4"
+        Me.CommandBarSeparator5.Name = "CommandBarSeparator5"
+        Me.CommandBarSeparator5.Text = ""
+        Me.CommandBarSeparator5.VisibleInOverflowMenu = False
         '
-        'cbbAdd
+        'cbbExportData
         '
-        Me.cbbAdd.AutoSize = False
-        Me.cbbAdd.Bounds = New System.Drawing.Rectangle(0, 0, 50, 48)
-        Me.cbbAdd.DisplayName = "Add"
-        Me.cbbAdd.DrawText = True
-        Me.cbbAdd.Image = CType(resources.GetObject("cbbAdd.Image"), System.Drawing.Image)
-        Me.cbbAdd.Name = "cbbAdd"
-        Me.cbbAdd.Text = "Add"
-        Me.cbbAdd.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbEdit
-        '
-        Me.cbbEdit.AutoSize = False
-        Me.cbbEdit.Bounds = New System.Drawing.Rectangle(0, 0, 50, 48)
-        Me.cbbEdit.DisplayName = "Edit"
-        Me.cbbEdit.DrawText = True
-        Me.cbbEdit.Image = CType(resources.GetObject("cbbEdit.Image"), System.Drawing.Image)
-        Me.cbbEdit.Name = "cbbEdit"
-        Me.cbbEdit.Text = "Edit"
-        Me.cbbEdit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbDelete
-        '
-        Me.cbbDelete.AutoSize = False
-        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 50, 48)
-        Me.cbbDelete.DisplayName = "Delete"
-        Me.cbbDelete.DrawText = True
-        Me.cbbDelete.Image = CType(resources.GetObject("cbbDelete.Image"), System.Drawing.Image)
-        Me.cbbDelete.Name = "cbbDelete"
-        Me.cbbDelete.Text = "Delete"
-        Me.cbbDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbAsignPallet
-        '
-        Me.cbbAsignPallet.DisplayName = "Assign Pallet"
-        Me.cbbAsignPallet.DrawText = True
-        Me.cbbAsignPallet.Image = CType(resources.GetObject("cbbAsignPallet.Image"), System.Drawing.Image)
-        Me.cbbAsignPallet.Name = "cbbAsignPallet"
-        Me.cbbAsignPallet.Text = "Assign Pallet"
-        Me.cbbAsignPallet.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbItems
-        '
-        Me.cbbItems.DisplayName = "Items"
-        Me.cbbItems.DrawText = True
-        Me.cbbItems.Image = CType(resources.GetObject("cbbItems.Image"), System.Drawing.Image)
-        Me.cbbItems.Name = "cbbItems"
-        Me.cbbItems.Text = "Items"
-        Me.cbbItems.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbddViewPL
-        '
-        Me.cbddViewPL.DisplayName = "View Packing List"
-        Me.cbddViewPL.DrawText = True
-        Me.cbddViewPL.Image = CType(resources.GetObject("cbddViewPL.Image"), System.Drawing.Image)
-        Me.cbddViewPL.Name = "cbddViewPL"
-        Me.cbddViewPL.Text = "View Packing List"
-        Me.cbddViewPL.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbddOptions
-        '
-        Me.cbbddOptions.DisplayName = "Options"
-        Me.cbbddOptions.DrawText = True
-        Me.cbbddOptions.Image = CType(resources.GetObject("cbbddOptions.Image"), System.Drawing.Image)
-        Me.cbbddOptions.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miEnableFiltering, Me.miEnableGrouping})
-        Me.cbbddOptions.Name = "cbbddOptions"
-        Me.cbbddOptions.Text = "Options"
-        Me.cbbddOptions.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'miEnableFiltering
-        '
-        Me.miEnableFiltering.CheckOnClick = True
-        Me.miEnableFiltering.Name = "miEnableFiltering"
-        Me.miEnableFiltering.Text = "Enable Filtering"
-        '
-        'miEnableGrouping
-        '
-        Me.miEnableGrouping.CheckOnClick = True
-        Me.miEnableGrouping.Name = "miEnableGrouping"
-        Me.miEnableGrouping.Text = "Enable Grouping"
-        '
-        'cbbPathSettings
-        '
-        Me.cbbPathSettings.DisplayName = "Path Settings"
-        Me.cbbPathSettings.DrawText = True
-        Me.cbbPathSettings.Image = CType(resources.GetObject("cbbPathSettings.Image"), System.Drawing.Image)
-        Me.cbbPathSettings.Name = "cbbPathSettings"
-        Me.cbbPathSettings.Text = "Path Settings"
-        Me.cbbPathSettings.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbExportData.DisplayName = "Export Data"
+        Me.cbbExportData.DrawText = True
+        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
+        Me.cbbExportData.Name = "cbbExportData"
+        Me.cbbExportData.Text = "Export Data"
+        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'frmPL
         '
@@ -620,5 +639,8 @@ Partial Class frmPL
     Friend WithEvents RadLabel4 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents txtContainer As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents cbbEdit As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents CommandBarSeparator5 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents cbbExportData As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
 End Class
 

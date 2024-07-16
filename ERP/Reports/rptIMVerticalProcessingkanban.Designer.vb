@@ -64,7 +64,7 @@ Partial Class rptIMVerticalProcessingkanban
         Me.txtTitleLabel.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(15.0R)
         Me.txtTitleLabel.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
         Me.txtTitleLabel.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.txtTitleLabel.Value = "VERTICAL INJECTION PROCESSING KANBAN"
+        Me.txtTitleLabel.Value = "=Fields.customerTitle"
         '
         'txtLocationLabel
         '
@@ -81,9 +81,9 @@ Partial Class rptIMVerticalProcessingkanban
         '
         'txtPartNameLabel
         '
-        Me.txtPartNameLabel.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.601R), Telerik.Reporting.Drawing.Unit.Inch(0.234R))
+        Me.txtPartNameLabel.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.601R), Telerik.Reporting.Drawing.Unit.Inch(0.3R))
         Me.txtPartNameLabel.Name = "txtPartNameLabel"
-        Me.txtPartNameLabel.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.603R), Telerik.Reporting.Drawing.Unit.Inch(0.263R))
+        Me.txtPartNameLabel.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.603R), Telerik.Reporting.Drawing.Unit.Inch(0.197R))
         Me.txtPartNameLabel.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
         Me.txtPartNameLabel.Style.BorderWidth.Default = Telerik.Reporting.Drawing.Unit.Point(0.5R)
         Me.txtPartNameLabel.Style.Font.Bold = True
@@ -107,9 +107,9 @@ Partial Class rptIMVerticalProcessingkanban
         '
         'txtLocationVal
         '
-        Me.txtLocationVal.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.235R), Telerik.Reporting.Drawing.Unit.Inch(0.234R))
+        Me.txtLocationVal.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.235R), Telerik.Reporting.Drawing.Unit.Inch(0.3R))
         Me.txtLocationVal.Name = "txtLocationVal"
-        Me.txtLocationVal.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.822R), Telerik.Reporting.Drawing.Unit.Inch(0.603R))
+        Me.txtLocationVal.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.822R), Telerik.Reporting.Drawing.Unit.Inch(0.537R))
         Me.txtLocationVal.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
         Me.txtLocationVal.Style.BorderWidth.Default = Telerik.Reporting.Drawing.Unit.Point(0.5R)
         Me.txtLocationVal.Style.Font.Bold = True
@@ -148,10 +148,10 @@ Partial Class rptIMVerticalProcessingkanban
         '
         'pictureBox1
         '
-        Me.pictureBox1.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.043R), Telerik.Reporting.Drawing.Unit.Inch(0.234R))
+        Me.pictureBox1.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.043R), Telerik.Reporting.Drawing.Unit.Inch(0.3R))
         Me.pictureBox1.MimeType = ""
         Me.pictureBox1.Name = "pictureBox1"
-        Me.pictureBox1.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.534R), Telerik.Reporting.Drawing.Unit.Inch(1.469R))
+        Me.pictureBox1.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.534R), Telerik.Reporting.Drawing.Unit.Inch(1.403R))
         Me.pictureBox1.Sizing = Telerik.Reporting.Drawing.ImageSizeMode.Stretch
         Me.pictureBox1.Value = "=Fields.fldPhoto"
         '

@@ -34,6 +34,11 @@ Public Class frmIMVerticalProcessingKanban
         fldId.IsVisible = False
         gvData.Columns.Add(fldId)
 
+        Dim fldCustomTitle As New GridViewTextBoxColumn("Custom Title")
+        fldCustomTitle.FieldName = "fldCustomTitle"
+        fldCustomTitle.Width = 200
+        gvData.Columns.Add(fldCustomTitle)
+
         Dim fldPartNo As New GridViewTextBoxColumn("Part No.")
         fldPartNo.FieldName = "fldPartNo"
         fldPartNo.Width = 100
@@ -243,7 +248,7 @@ Public Class frmIMVerticalProcessingKanban
             Dim nextValue = rnd.Next(999999)
             thisRecordID = nextValue.ToString
 
-            KillSwitch.addIMProcessingKanban(thisRecordID, mcbItemCode.SelectedValue, txtDesc.Text, mcbMachineNo.SelectedValue, mcbRMNo.SelectedValue, txtGrade.Text, seStdQty.Value, seCycleTime.Value)
+            KillSwitch.addIMProcessingKanban(thisRecordID, txtCustomTitle.Text, mcbItemCode.SelectedValue, txtDesc.Text, mcbMachineNo.SelectedValue, mcbRMNo.SelectedValue, txtGrade.Text, seStdQty.Value, seCycleTime.Value)
             Slipknot.savePicture(OpenFileDialog1, thisRecordID, "SP_UpdateLabelPhoto")
 
         Next

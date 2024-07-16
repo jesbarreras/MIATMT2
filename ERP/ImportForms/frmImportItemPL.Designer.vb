@@ -22,19 +22,25 @@ Partial Class frmImportItemPL
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmImportItemPL))
         Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmImportItemPL))
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.cbtgCustom = New Telerik.WinControls.UI.CommandBarToggleButton()
         Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbLoadCSVData = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbStartImport = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbDeleteSelected = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbClearList = New Telerik.WinControls.UI.CommandBarButton()
         Me.lblError = New Telerik.WinControls.UI.CommandBarLabel()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbPutPONumber = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -58,12 +64,6 @@ Partial Class frmImportItemPL
         Me.panelPath = New Telerik.WinControls.UI.RadPanel()
         Me.bePath = New Telerik.WinControls.UI.RadBrowseEditor()
         Me.lblPath = New Telerik.WinControls.UI.RadLabel()
-        Me.cbtgCustom = New Telerik.WinControls.UI.CommandBarToggleButton()
-        Me.cbbLoadCSVData = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbStartImport = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbDeleteSelected = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbClearList = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbPutPONumber = New Telerik.WinControls.UI.CommandBarButton()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -103,7 +103,7 @@ Partial Class frmImportItemPL
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1113, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1113, 83)
         Me.RadCommandBar1.TabIndex = 0
         '
         'CommandBarRowElement1
@@ -119,11 +119,42 @@ Partial Class frmImportItemPL
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         '
+        'cbtgCustom
+        '
+        Me.cbtgCustom.DisplayName = "Custom"
+        Me.cbtgCustom.DrawText = True
+        Me.cbtgCustom.Image = CType(resources.GetObject("cbtgCustom.Image"), System.Drawing.Image)
+        Me.cbtgCustom.Name = "cbtgCustom"
+        Me.cbtgCustom.Text = "Custom"
+        Me.cbtgCustom.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'CommandBarSeparator4
         '
         Me.CommandBarSeparator4.DisplayName = "Separator 1"
         Me.CommandBarSeparator4.Name = "CommandBarSeparator4"
         Me.CommandBarSeparator4.VisibleInOverflowMenu = False
+        '
+        'cbbLoadCSVData
+        '
+        Me.cbbLoadCSVData.AutoSize = False
+        Me.cbbLoadCSVData.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbLoadCSVData.DisplayName = "Load CSV Data"
+        Me.cbbLoadCSVData.DrawText = True
+        Me.cbbLoadCSVData.Image = CType(resources.GetObject("cbbLoadCSVData.Image"), System.Drawing.Image)
+        Me.cbbLoadCSVData.Name = "cbbLoadCSVData"
+        Me.cbbLoadCSVData.Text = "Load CSV Data"
+        Me.cbbLoadCSVData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbStartImport
+        '
+        Me.cbbStartImport.AutoSize = False
+        Me.cbbStartImport.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbStartImport.DisplayName = "Start Import"
+        Me.cbbStartImport.DrawText = True
+        Me.cbbStartImport.Image = CType(resources.GetObject("cbbStartImport.Image"), System.Drawing.Image)
+        Me.cbbStartImport.Name = "cbbStartImport"
+        Me.cbbStartImport.Text = "Start Import"
+        Me.cbbStartImport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'CommandBarSeparator1
         '
@@ -131,11 +162,33 @@ Partial Class frmImportItemPL
         Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
+        'cbbDeleteSelected
+        '
+        Me.cbbDeleteSelected.AutoSize = False
+        Me.cbbDeleteSelected.Bounds = New System.Drawing.Rectangle(0, 0, 90, 52)
+        Me.cbbDeleteSelected.DisplayName = "Delete Selected"
+        Me.cbbDeleteSelected.DrawText = True
+        Me.cbbDeleteSelected.Image = CType(resources.GetObject("cbbDeleteSelected.Image"), System.Drawing.Image)
+        Me.cbbDeleteSelected.Name = "cbbDeleteSelected"
+        Me.cbbDeleteSelected.Text = "Delete Selected"
+        Me.cbbDeleteSelected.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'CommandBarSeparator2
         '
         Me.CommandBarSeparator2.DisplayName = "Separator 3"
         Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
         Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'cbbClearList
+        '
+        Me.cbbClearList.AutoSize = False
+        Me.cbbClearList.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
+        Me.cbbClearList.DisplayName = "Clear List"
+        Me.cbbClearList.DrawText = True
+        Me.cbbClearList.Image = CType(resources.GetObject("cbbClearList.Image"), System.Drawing.Image)
+        Me.cbbClearList.Name = "cbbClearList"
+        Me.cbbClearList.Text = "Clear List"
+        Me.cbbClearList.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'lblError
         '
@@ -150,6 +203,15 @@ Partial Class frmImportItemPL
         Me.CommandBarSeparator3.DisplayName = "Separator 4"
         Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
         Me.CommandBarSeparator3.VisibleInOverflowMenu = False
+        '
+        'cbbPutPONumber
+        '
+        Me.cbbPutPONumber.DisplayName = "Put PO Number"
+        Me.cbbPutPONumber.DrawText = True
+        Me.cbbPutPONumber.Image = CType(resources.GetObject("cbbPutPONumber.Image"), System.Drawing.Image)
+        Me.cbbPutPONumber.Name = "cbbPutPONumber"
+        Me.cbbPutPONumber.Text = "Put PO Number"
+        Me.cbbPutPONumber.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'RadStatusStrip1
         '
@@ -196,13 +258,13 @@ Partial Class frmImportItemPL
         Me.gvData.Controls.Add(Me.txtCustomer)
         Me.gvData.Controls.Add(Me.txtId)
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 296)
+        Me.gvData.Location = New System.Drawing.Point(0, 321)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1113, 382)
+        Me.gvData.Size = New System.Drawing.Size(1113, 357)
         Me.gvData.TabIndex = 2
         '
         'txtCustomer
@@ -241,7 +303,7 @@ Partial Class frmImportItemPL
         Me.RadPanel1.Controls.Add(Me.RadLabel13)
         Me.RadPanel1.Controls.Add(Me.ddPalletType)
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadPanel1.Location = New System.Drawing.Point(0, 101)
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 126)
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(1113, 195)
         Me.RadPanel1.TabIndex = 36
@@ -435,7 +497,7 @@ Partial Class frmImportItemPL
         Me.panelPath.Controls.Add(Me.bePath)
         Me.panelPath.Controls.Add(Me.lblPath)
         Me.panelPath.Dock = System.Windows.Forms.DockStyle.Top
-        Me.panelPath.Location = New System.Drawing.Point(0, 58)
+        Me.panelPath.Location = New System.Drawing.Point(0, 83)
         Me.panelPath.Name = "panelPath"
         Me.panelPath.Size = New System.Drawing.Size(1113, 43)
         Me.panelPath.TabIndex = 37
@@ -455,68 +517,6 @@ Partial Class frmImportItemPL
         Me.lblPath.Size = New System.Drawing.Size(51, 18)
         Me.lblPath.TabIndex = 1
         Me.lblPath.Text = "File Path:"
-        '
-        'cbtgCustom
-        '
-        Me.cbtgCustom.DisplayName = "Custom"
-        Me.cbtgCustom.DrawText = True
-        Me.cbtgCustom.Image = CType(resources.GetObject("cbtgCustom.Image"), System.Drawing.Image)
-        Me.cbtgCustom.Name = "cbtgCustom"
-        Me.cbtgCustom.Text = "Custom"
-        Me.cbtgCustom.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbLoadCSVData
-        '
-        Me.cbbLoadCSVData.AutoSize = False
-        Me.cbbLoadCSVData.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbLoadCSVData.DisplayName = "Load CSV Data"
-        Me.cbbLoadCSVData.DrawText = True
-        Me.cbbLoadCSVData.Image = CType(resources.GetObject("cbbLoadCSVData.Image"), System.Drawing.Image)
-        Me.cbbLoadCSVData.Name = "cbbLoadCSVData"
-        Me.cbbLoadCSVData.Text = "Load CSV Data"
-        Me.cbbLoadCSVData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbStartImport
-        '
-        Me.cbbStartImport.AutoSize = False
-        Me.cbbStartImport.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbStartImport.DisplayName = "Start Import"
-        Me.cbbStartImport.DrawText = True
-        Me.cbbStartImport.Image = CType(resources.GetObject("cbbStartImport.Image"), System.Drawing.Image)
-        Me.cbbStartImport.Name = "cbbStartImport"
-        Me.cbbStartImport.Text = "Start Import"
-        Me.cbbStartImport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbDeleteSelected
-        '
-        Me.cbbDeleteSelected.AutoSize = False
-        Me.cbbDeleteSelected.Bounds = New System.Drawing.Rectangle(0, 0, 90, 52)
-        Me.cbbDeleteSelected.DisplayName = "Delete Selected"
-        Me.cbbDeleteSelected.DrawText = True
-        Me.cbbDeleteSelected.Image = CType(resources.GetObject("cbbDeleteSelected.Image"), System.Drawing.Image)
-        Me.cbbDeleteSelected.Name = "cbbDeleteSelected"
-        Me.cbbDeleteSelected.Text = "Delete Selected"
-        Me.cbbDeleteSelected.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbClearList
-        '
-        Me.cbbClearList.AutoSize = False
-        Me.cbbClearList.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbClearList.DisplayName = "Clear List"
-        Me.cbbClearList.DrawText = True
-        Me.cbbClearList.Image = CType(resources.GetObject("cbbClearList.Image"), System.Drawing.Image)
-        Me.cbbClearList.Name = "cbbClearList"
-        Me.cbbClearList.Text = "Clear List"
-        Me.cbbClearList.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbPutPONumber
-        '
-        Me.cbbPutPONumber.DisplayName = "Put PO Number"
-        Me.cbbPutPONumber.DrawText = True
-        Me.cbbPutPONumber.Image = CType(resources.GetObject("cbbPutPONumber.Image"), System.Drawing.Image)
-        Me.cbbPutPONumber.Name = "cbbPutPONumber"
-        Me.cbbPutPONumber.Text = "Put PO Number"
-        Me.cbbPutPONumber.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'frmImportItemPL
         '

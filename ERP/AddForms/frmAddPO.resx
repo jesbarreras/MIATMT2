@@ -204,11 +204,32 @@
         /DgNs3gJwi5XKsXP80DDLjpfPtS6SVEU5TfBozP4Jzd5YwAAAABJRU5ErkJggg==
 </value>
   </data>
+  <data name="cbbExportData.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALISURBVFhH1ZdLTBNBGMcb48mT8SR0H8akPZjGgzHe8eBJ
+        JSYeSrhZQhpjIiR68eDstLQBUYga8dEAJo3RIMYiIqJCWwiU2t1pQYwHiKnxESmCoFiLxI4zy0BKaLBs
+        H0n/yS/bmenO959vdmZ3dJuJqwvrBRD2CED2ZQMPwz2cLWJm3WamUhAx8pLSI0goVOn+MnTdG1/QSnVH
+        LECMeFjX/5cAQgd4iHoFST4vQNRmuT894gpirJV6b+KTICl9rPvNJcJwmQCU5yRlp2i5oAZEKJ/gSXB6
+        ZVWFMyBIIQsJ1kszwKpUkRvb825AsIWqyMgHSOpfCDbUvIoeKi0iRP2X/Etf03WcKRkYQDdN9eOjx1xR
+        XyrH26I+x6uf79N1uhUyMmC++3Ew3c25oPgM3AokcW3XHK7xzOH6gYRad+HZD7WcKU2Df7QbaPAm8OGW
+        KVx2YwpXP4zh26NJfNQVVcuZcu7JvHYDuUaTgcv+Jdzo0w6dRs0GnP2/sdE5hg0O7Zx+9G3NQJM3/mt/
+        40QzC7dR+Z4Cyp1g0srCbVQ+DEh9i1i0Bf+S7R2nMMlCrleup6C267u6FI2OSFAE4Z2UPXZFpCZYyPXK
+        9UNIly01YHBGhlkIHTWxJQPZkpWB1I1IC6u7pmYDqVuxFq4OLavX4p0COoIK92ds1oiDrKLiNpAN9C1o
+        7ZzB5a0f0hrgoWKlcCBiYk25NXCoYTwhAhQ31I11GxwppyGAt5GDTiMH5ZcrRuQa1qLTkaOTZGqYGD77
+        eFbOCs+sfMW/uLzP/ia+144usu7XVALkHeTAEyBvxnZWtSIRBHeTr99rAlQ6sgM9qHRPnzzTGbOINjRD
+        MlvFQpAMeLdzQHnKQdRNf7Pa/Il85h8sAWiejLhcLUuolQdohGZB/UMhxIPwET1EC2Tu7+lh6C0HJnax
+        psKJk1AFSfu7UvtrnlWlSKf7B4fsXwE7HvT7AAAAAElFTkSuQmCC
+</value>
+  </data>
   <metadata name="bwSave.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
   <metadata name="bwLoadData.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>111, 17</value>
+  </metadata>
+  <metadata name="SaveFileDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>231, 17</value>
   </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>48</value>

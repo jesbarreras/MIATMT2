@@ -33,6 +33,10 @@ Partial Class FrmPO
         Me.cbbEditRecord = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDeleteRecord = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbViewPO = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator5 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
@@ -45,8 +49,7 @@ Partial Class FrmPO
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
-        Me.cbbViewPO = New Telerik.WinControls.UI.CommandBarButton()
-        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -60,7 +63,7 @@ Partial Class FrmPO
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1157, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1157, 83)
         Me.RadCommandBar1.TabIndex = 6
         '
         'CommandBarRowElement1
@@ -77,7 +80,7 @@ Partial Class FrmPO
         '
         Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddRecord, Me.cbbEditRecord, Me.cbbDeleteRecord, Me.CommandBarSeparator2, Me.cbbViewPO, Me.CommandBarSeparator3, Me.cbddOptions})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddRecord, Me.cbbEditRecord, Me.cbbDeleteRecord, Me.CommandBarSeparator2, Me.cbbViewPO, Me.CommandBarSeparator3, Me.cbbExportData, Me.CommandBarSeparator5, Me.cbddOptions})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
@@ -151,6 +154,36 @@ Partial Class FrmPO
         Me.CommandBarSeparator2.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarSeparator2.UseCompatibleTextRendering = False
         Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'cbbViewPO
+        '
+        Me.cbbViewPO.DisplayName = "View PO"
+        Me.cbbViewPO.DrawText = True
+        Me.cbbViewPO.Image = CType(resources.GetObject("cbbViewPO.Image"), System.Drawing.Image)
+        Me.cbbViewPO.Name = "cbbViewPO"
+        Me.cbbViewPO.Text = "View PO"
+        Me.cbbViewPO.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'CommandBarSeparator3
+        '
+        Me.CommandBarSeparator3.DisplayName = "Separator 3"
+        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
+        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
+        '
+        'cbbExportData
+        '
+        Me.cbbExportData.DisplayName = "Export Data"
+        Me.cbbExportData.DrawText = True
+        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
+        Me.cbbExportData.Name = "cbbExportData"
+        Me.cbbExportData.Text = "Export Data"
+        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'CommandBarSeparator5
+        '
+        Me.CommandBarSeparator5.DisplayName = "Separator 4"
+        Me.CommandBarSeparator5.Name = "CommandBarSeparator5"
+        Me.CommandBarSeparator5.VisibleInOverflowMenu = False
         '
         'cbddOptions
         '
@@ -252,33 +285,17 @@ Partial Class FrmPO
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 58)
+        Me.gvData.Location = New System.Drawing.Point(0, 83)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1157, 834)
+        Me.gvData.Size = New System.Drawing.Size(1157, 809)
         Me.gvData.TabIndex = 8
         '
         'bwLoadData
         '
-        '
-        'cbbViewPO
-        '
-        Me.cbbViewPO.DisplayName = "View PO"
-        Me.cbbViewPO.DrawText = True
-        Me.cbbViewPO.Image = CType(resources.GetObject("cbbViewPO.Image"), System.Drawing.Image)
-        Me.cbbViewPO.Name = "cbbViewPO"
-        Me.cbbViewPO.Text = "View PO"
-        Me.cbbViewPO.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'CommandBarSeparator3
-        '
-        Me.CommandBarSeparator3.DisplayName = "Separator 3"
-        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
-        Me.CommandBarSeparator3.Text = ""
-        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
         '
         'FrmPO
         '
@@ -323,5 +340,8 @@ Partial Class FrmPO
     Friend WithEvents cbbAddRecord As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbViewPO As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator3 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents cbbExportData As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents CommandBarSeparator5 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
 End Class
 

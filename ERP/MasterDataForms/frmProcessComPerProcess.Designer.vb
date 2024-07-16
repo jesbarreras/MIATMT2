@@ -165,7 +165,7 @@ Partial Class FrmProcessComPerProcess
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 74)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(918, 55)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(918, 80)
         Me.RadCommandBar1.TabIndex = 1
         '
         'CommandBarRowElement1
@@ -376,13 +376,13 @@ Partial Class FrmProcessComPerProcess
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 129)
+        Me.gvData.Location = New System.Drawing.Point(0, 154)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(918, 319)
+        Me.gvData.Size = New System.Drawing.Size(918, 294)
         Me.gvData.TabIndex = 2
         '
         'bwLoadData

@@ -67,6 +67,9 @@ Partial Class frmAddPackingList
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
+        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -362,7 +365,7 @@ Partial Class frmAddPackingList
         '
         Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddItems, Me.cbbDeleteRow, Me.cbbEdit})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddItems, Me.cbbDeleteRow, Me.cbbEdit, Me.CommandBarSeparator2, Me.cbbExportData})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
@@ -501,6 +504,22 @@ Partial Class frmAddPackingList
         'bwLoadData
         '
         '
+        'CommandBarSeparator2
+        '
+        Me.CommandBarSeparator2.DisplayName = "Separator 2"
+        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
+        Me.CommandBarSeparator2.Text = ""
+        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'cbbExportData
+        '
+        Me.cbbExportData.DisplayName = "Export Data"
+        Me.cbbExportData.DrawText = True
+        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
+        Me.cbbExportData.Name = "cbbExportData"
+        Me.cbbExportData.Text = "Export Data"
+        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'frmAddPackingList
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -587,5 +606,8 @@ Partial Class frmAddPackingList
     Friend WithEvents txtETADestination As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel7 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
+    Friend WithEvents CommandBarSeparator2 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents cbbExportData As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
 End Class
 

@@ -73,6 +73,8 @@ Partial Class frmIMVerticalProcessingKanban
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwOperation = New System.ComponentModel.BackgroundWorker()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
+        Me.RadLabel8 = New Telerik.WinControls.UI.RadLabel()
+        Me.txtCustomTitle = New Telerik.WinControls.UI.RadTextBox()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
         CType(Me.btnChangePhoto, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -103,13 +105,17 @@ Partial Class frmIMVerticalProcessingKanban
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtCustomTitle, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'RadPanel1
         '
         Me.RadPanel1.BackColor = System.Drawing.Color.Silver
+        Me.RadPanel1.Controls.Add(Me.RadLabel8)
         Me.RadPanel1.Controls.Add(Me.btnChangePhoto)
+        Me.RadPanel1.Controls.Add(Me.txtCustomTitle)
         Me.RadPanel1.Controls.Add(Me.PictureBox1)
         Me.RadPanel1.Controls.Add(Me.RadLabel5)
         Me.RadPanel1.Controls.Add(Me.seCycleTime)
@@ -130,12 +136,12 @@ Partial Class frmIMVerticalProcessingKanban
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadPanel1.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel1.Name = "RadPanel1"
-        Me.RadPanel1.Size = New System.Drawing.Size(934, 162)
+        Me.RadPanel1.Size = New System.Drawing.Size(954, 174)
         Me.RadPanel1.TabIndex = 0
         '
         'btnChangePhoto
         '
-        Me.btnChangePhoto.Location = New System.Drawing.Point(625, 124)
+        Me.btnChangePhoto.Location = New System.Drawing.Point(747, 127)
         Me.btnChangePhoto.Name = "btnChangePhoto"
         Me.btnChangePhoto.Size = New System.Drawing.Size(110, 24)
         Me.btnChangePhoto.TabIndex = 8
@@ -144,7 +150,7 @@ Partial Class frmIMVerticalProcessingKanban
         'PictureBox1
         '
         Me.PictureBox1.BackColor = System.Drawing.Color.White
-        Me.PictureBox1.Location = New System.Drawing.Point(625, 9)
+        Me.PictureBox1.Location = New System.Drawing.Point(747, 12)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(110, 110)
         Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
@@ -153,7 +159,7 @@ Partial Class frmIMVerticalProcessingKanban
         '
         'RadLabel5
         '
-        Me.RadLabel5.Location = New System.Drawing.Point(386, 42)
+        Me.RadLabel5.Location = New System.Drawing.Point(503, 80)
         Me.RadLabel5.Name = "RadLabel5"
         Me.RadLabel5.Size = New System.Drawing.Size(62, 18)
         Me.RadLabel5.TabIndex = 23
@@ -162,17 +168,17 @@ Partial Class frmIMVerticalProcessingKanban
         'seCycleTime
         '
         Me.seCycleTime.DecimalPlaces = 2
-        Me.seCycleTime.Location = New System.Drawing.Point(454, 39)
+        Me.seCycleTime.Location = New System.Drawing.Point(571, 77)
         Me.seCycleTime.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.seCycleTime.Name = "seCycleTime"
         Me.seCycleTime.ShowUpDownButtons = False
         Me.seCycleTime.Size = New System.Drawing.Size(141, 24)
-        Me.seCycleTime.TabIndex = 6
+        Me.seCycleTime.TabIndex = 7
         Me.seCycleTime.ThousandsSeparator = True
         '
         'RadLabel9
         '
-        Me.RadLabel9.Location = New System.Drawing.Point(373, 13)
+        Me.RadLabel9.Location = New System.Drawing.Point(490, 51)
         Me.RadLabel9.Name = "RadLabel9"
         Me.RadLabel9.Size = New System.Drawing.Size(75, 18)
         Me.RadLabel9.TabIndex = 21
@@ -181,20 +187,20 @@ Partial Class frmIMVerticalProcessingKanban
         'seStdQty
         '
         Me.seStdQty.DecimalPlaces = 2
-        Me.seStdQty.Location = New System.Drawing.Point(454, 10)
+        Me.seStdQty.Location = New System.Drawing.Point(571, 48)
         Me.seStdQty.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.seStdQty.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         Me.seStdQty.Name = "seStdQty"
         Me.seStdQty.NullableValue = New Decimal(New Integer() {1, 0, 0, 0})
         Me.seStdQty.ShowUpDownButtons = False
         Me.seStdQty.Size = New System.Drawing.Size(141, 24)
-        Me.seStdQty.TabIndex = 5
+        Me.seStdQty.TabIndex = 6
         Me.seStdQty.ThousandsSeparator = True
         Me.seStdQty.Value = New Decimal(New Integer() {1, 0, 0, 0})
         '
         'RadLabel4
         '
-        Me.RadLabel4.Location = New System.Drawing.Point(6, 43)
+        Me.RadLabel4.Location = New System.Drawing.Point(2, 82)
         Me.RadLabel4.Name = "RadLabel4"
         Me.RadLabel4.Size = New System.Drawing.Size(112, 18)
         Me.RadLabel4.TabIndex = 19
@@ -223,15 +229,15 @@ Partial Class frmIMVerticalProcessingKanban
         Me.mcbRMNo.EditorControl.ShowGroupPanel = False
         Me.mcbRMNo.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbRMNo.EditorControl.TabIndex = 0
-        Me.mcbRMNo.Location = New System.Drawing.Point(124, 39)
+        Me.mcbRMNo.Location = New System.Drawing.Point(120, 78)
         Me.mcbRMNo.Name = "mcbRMNo"
         Me.mcbRMNo.Size = New System.Drawing.Size(207, 24)
-        Me.mcbRMNo.TabIndex = 1
+        Me.mcbRMNo.TabIndex = 2
         Me.mcbRMNo.TabStop = False
         '
         'RadLabel3
         '
-        Me.RadLabel3.Location = New System.Drawing.Point(35, 104)
+        Me.RadLabel3.Location = New System.Drawing.Point(31, 143)
         Me.RadLabel3.Name = "RadLabel3"
         Me.RadLabel3.Size = New System.Drawing.Size(83, 18)
         Me.RadLabel3.TabIndex = 17
@@ -239,15 +245,15 @@ Partial Class frmIMVerticalProcessingKanban
         '
         'txtGrade
         '
-        Me.txtGrade.Location = New System.Drawing.Point(124, 100)
+        Me.txtGrade.Location = New System.Drawing.Point(120, 139)
         Me.txtGrade.Name = "txtGrade"
         Me.txtGrade.ReadOnly = True
         Me.txtGrade.Size = New System.Drawing.Size(207, 24)
-        Me.txtGrade.TabIndex = 3
+        Me.txtGrade.TabIndex = 4
         '
         'RadLabel7
         '
-        Me.RadLabel7.Location = New System.Drawing.Point(46, 133)
+        Me.RadLabel7.Location = New System.Drawing.Point(493, 22)
         Me.RadLabel7.Name = "RadLabel7"
         Me.RadLabel7.Size = New System.Drawing.Size(72, 18)
         Me.RadLabel7.TabIndex = 15
@@ -276,15 +282,15 @@ Partial Class frmIMVerticalProcessingKanban
         Me.mcbMachineNo.EditorControl.ShowGroupPanel = False
         Me.mcbMachineNo.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbMachineNo.EditorControl.TabIndex = 0
-        Me.mcbMachineNo.Location = New System.Drawing.Point(124, 130)
+        Me.mcbMachineNo.Location = New System.Drawing.Point(571, 19)
         Me.mcbMachineNo.Name = "mcbMachineNo"
-        Me.mcbMachineNo.Size = New System.Drawing.Size(207, 24)
-        Me.mcbMachineNo.TabIndex = 4
+        Me.mcbMachineNo.Size = New System.Drawing.Size(141, 24)
+        Me.mcbMachineNo.TabIndex = 5
         Me.mcbMachineNo.TabStop = False
         '
         'RadLabel6
         '
-        Me.RadLabel6.Location = New System.Drawing.Point(409, 70)
+        Me.RadLabel6.Location = New System.Drawing.Point(526, 108)
         Me.RadLabel6.Name = "RadLabel6"
         Me.RadLabel6.Size = New System.Drawing.Size(39, 18)
         Me.RadLabel6.TabIndex = 11
@@ -292,19 +298,19 @@ Partial Class frmIMVerticalProcessingKanban
         '
         'seCount
         '
-        Me.seCount.Location = New System.Drawing.Point(454, 67)
+        Me.seCount.Location = New System.Drawing.Point(571, 105)
         Me.seCount.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.seCount.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         Me.seCount.Name = "seCount"
         Me.seCount.NullableValue = New Decimal(New Integer() {1, 0, 0, 0})
         Me.seCount.ShowUpDownButtons = False
         Me.seCount.Size = New System.Drawing.Size(141, 24)
-        Me.seCount.TabIndex = 7
+        Me.seCount.TabIndex = 8
         Me.seCount.Value = New Decimal(New Integer() {1, 0, 0, 0})
         '
         'RadLabel2
         '
-        Me.RadLabel2.Location = New System.Drawing.Point(23, 74)
+        Me.RadLabel2.Location = New System.Drawing.Point(19, 113)
         Me.RadLabel2.Name = "RadLabel2"
         Me.RadLabel2.Size = New System.Drawing.Size(95, 18)
         Me.RadLabel2.TabIndex = 6
@@ -312,7 +318,7 @@ Partial Class frmIMVerticalProcessingKanban
         '
         'RadLabel1
         '
-        Me.RadLabel1.Location = New System.Drawing.Point(69, 14)
+        Me.RadLabel1.Location = New System.Drawing.Point(65, 53)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(49, 18)
         Me.RadLabel1.TabIndex = 5
@@ -320,11 +326,11 @@ Partial Class frmIMVerticalProcessingKanban
         '
         'txtDesc
         '
-        Me.txtDesc.Location = New System.Drawing.Point(124, 70)
+        Me.txtDesc.Location = New System.Drawing.Point(120, 109)
         Me.txtDesc.Name = "txtDesc"
         Me.txtDesc.ReadOnly = True
         Me.txtDesc.Size = New System.Drawing.Size(207, 24)
-        Me.txtDesc.TabIndex = 2
+        Me.txtDesc.TabIndex = 3
         '
         'mcbItemCode
         '
@@ -349,18 +355,18 @@ Partial Class frmIMVerticalProcessingKanban
         Me.mcbItemCode.EditorControl.ShowGroupPanel = False
         Me.mcbItemCode.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbItemCode.EditorControl.TabIndex = 0
-        Me.mcbItemCode.Location = New System.Drawing.Point(124, 10)
+        Me.mcbItemCode.Location = New System.Drawing.Point(120, 49)
         Me.mcbItemCode.Name = "mcbItemCode"
         Me.mcbItemCode.Size = New System.Drawing.Size(207, 24)
-        Me.mcbItemCode.TabIndex = 0
+        Me.mcbItemCode.TabIndex = 1
         Me.mcbItemCode.TabStop = False
         '
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadLabelElement3, Me.lePermission, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 423)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 463)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(934, 24)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(954, 24)
         Me.RadStatusStrip1.TabIndex = 1
         '
         'RadLabelElement1
@@ -418,22 +424,22 @@ Partial Class frmIMVerticalProcessingKanban
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 245)
+        Me.gvData.Location = New System.Drawing.Point(0, 232)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition4
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(934, 178)
+        Me.gvData.Size = New System.Drawing.Size(954, 231)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
         '
         Me.RadCommandBar1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadCommandBar1.Location = New System.Drawing.Point(0, 162)
+        Me.RadCommandBar1.Location = New System.Drawing.Point(0, 174)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(934, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(954, 58)
         Me.RadCommandBar1.TabIndex = 4
         '
         'CommandBarRowElement1
@@ -580,7 +586,6 @@ Partial Class frmIMVerticalProcessingKanban
         Me.cbddTemplate.DisplayName = "Applied Template"
         Me.cbddTemplate.DropDownAnimationEnabled = True
         Me.cbddTemplate.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        Me.cbddTemplate.MaxDropDownItems = 0
         Me.cbddTemplate.Name = "cbddTemplate"
         Me.cbddTemplate.PositionOffset = New System.Drawing.SizeF(0!, 15.0!)
         Me.cbddTemplate.Text = ""
@@ -597,11 +602,26 @@ Partial Class frmIMVerticalProcessingKanban
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
         '
+        'RadLabel8
+        '
+        Me.RadLabel8.Location = New System.Drawing.Point(43, 22)
+        Me.RadLabel8.Name = "RadLabel8"
+        Me.RadLabel8.Size = New System.Drawing.Size(71, 18)
+        Me.RadLabel8.TabIndex = 38
+        Me.RadLabel8.Text = "Custom Title:"
+        '
+        'txtCustomTitle
+        '
+        Me.txtCustomTitle.Location = New System.Drawing.Point(120, 19)
+        Me.txtCustomTitle.Name = "txtCustomTitle"
+        Me.txtCustomTitle.Size = New System.Drawing.Size(339, 24)
+        Me.txtCustomTitle.TabIndex = 0
+        '
         'frmIMVerticalProcessingKanban
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(934, 447)
+        Me.ClientSize = New System.Drawing.Size(954, 487)
         Me.Controls.Add(Me.gvData)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.RadStatusStrip1)
@@ -640,6 +660,8 @@ Partial Class frmIMVerticalProcessingKanban
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtCustomTitle, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -692,5 +714,7 @@ Partial Class frmIMVerticalProcessingKanban
     Friend WithEvents cbbTemplates As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarLabel1 As Telerik.WinControls.UI.CommandBarLabel
     Friend WithEvents cbddTemplate As Telerik.WinControls.UI.CommandBarDropDownList
+    Friend WithEvents RadLabel8 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents txtCustomTitle As Telerik.WinControls.UI.RadTextBox
 End Class
 

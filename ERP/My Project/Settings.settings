@@ -95,5 +95,8 @@
     <Setting Name="setMaxBoxPerPallet" Type="System.String" Scope="User">
       <Value Profile="(Default)">48</Value>
     </Setting>
+    <Setting Name="setExportVisualSettings" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

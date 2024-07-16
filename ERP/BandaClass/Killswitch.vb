@@ -1681,7 +1681,7 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function addIMProcessingKanban(ByVal id As String, ByVal partNo As String, ByVal Desc As String, ByVal machineNo As String, ByVal rmNo As String, ByVal grade As String, ByVal stdQty As Decimal, ByVal cycleTime As Decimal) As Boolean
+    Shared Function addIMProcessingKanban(ByVal id As String, ByVal customTitle As String, ByVal partNo As String, ByVal Desc As String, ByVal machineNo As String, ByVal rmNo As String, ByVal grade As String, ByVal stdQty As Decimal, ByVal cycleTime As Decimal) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -1690,8 +1690,9 @@ Public Class KillSwitch
             conn.Open()
             myCmd.Connection = conn
 
-            myCmd.CommandText = "INSERT INTO tblLabels (fldId, fldType, fldPartNo, fldDesc, fldMachineNo, fldRMNo, fldGrade, fldStdQty, fldCycleTime, fldDateAdded, fldAddedBy) VALUES (@fldId, @fldType, @fldPartNo, @fldDesc, @fldMachineNo, @fldRMNo, @fldGrade, @fldStdQty, @fldCycleTime, @fldDateAdded, @fldAddedBy)"
+            myCmd.CommandText = "INSERT INTO tblLabels (fldId, fldCustomTitle, fldType, fldPartNo, fldDesc, fldMachineNo, fldRMNo, fldGrade, fldStdQty, fldCycleTime, fldDateAdded, fldAddedBy) VALUES (@fldId, @fldCustomTitle, @fldType, @fldPartNo, @fldDesc, @fldMachineNo, @fldRMNo, @fldGrade, @fldStdQty, @fldCycleTime, @fldDateAdded, @fldAddedBy)"
             myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldCustomTitle", customTitle.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldType", "IM Vertical Processing Kanban")
             myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
             myCmd.Parameters.AddWithValue("@fldDesc", Desc.TrimStart.TrimEnd)
