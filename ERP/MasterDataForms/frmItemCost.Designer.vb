@@ -156,7 +156,7 @@ Partial Class frmItemCost
         Me.dtpYear.Size = New System.Drawing.Size(154, 24)
         Me.dtpYear.TabIndex = 2
         Me.dtpYear.TabStop = False
-        Me.dtpYear.Text = "November 25, 2022"
+        Me.dtpYear.Text = "Friday, November 25, 2022"
         Me.dtpYear.Value = New Date(2022, 11, 25, 15, 9, 27, 829)
         '
         'RadLabel6
@@ -278,7 +278,7 @@ Partial Class frmItemCost
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 114)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(911, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(911, 83)
         Me.RadCommandBar1.TabIndex = 3
         '
         'CommandBarRowElement1
@@ -496,13 +496,13 @@ Partial Class frmItemCost
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 172)
+        Me.gvData.Location = New System.Drawing.Point(0, 197)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(911, 357)
+        Me.gvData.Size = New System.Drawing.Size(911, 332)
         Me.gvData.TabIndex = 5
         '
         'bwLoadData

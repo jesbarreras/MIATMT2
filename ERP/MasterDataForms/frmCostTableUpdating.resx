@@ -121,7 +121,7 @@
   <data name="cbbRefresh.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAA/dJREFUWEfFl8trU0EUxrNTBIuI+FjYhQs3WtGtgoIg6EpwLYgL3fkPCFIbq2h9
+        vwAADr8BOAVTJAAAA/dJREFUWEfFl8trU0EUxrNTBIuI+FjYhQs3WtGtgoIg6EpwLYgL3fkPCFIbq2h9
         g2J9gKBg8QGiVGtqNaattrUtbfrUau07VZumbWIfedx7PN8kk07mTmJFpAd+XMjcnu9M58w3c10Ljas9
         9pIiv72vyG+VFrVZvpNtVo+71Yosr4jbazyxWH5VfHKTN9G5w5c4sbfezkv92b9HcZe9zu23bpxstcLu
         NiKdpRUJB3kVMXvT23jnntro1lSav4/CPlrKMy12t1nTJmGJqQDJ8lcJKvAmane10IpU2oVFYQetZeF6
@@ -144,7 +144,7 @@
   <data name="cbbSave.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAA
-        6QAAAOkBVJIUSwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAF+SURBVFhHYwAB
+        6AAAAOgBhtX2rwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAF+SURBVFhHYwAB
         3/AuH9+wjme+4R3/seHXF0L/fL4W9B8bfrnH7v9d30gwBrFh+Mlel++urqWqYAsIAaAlt9EtRcYvz4Vh
         tRyEcTngxV77/2Z2+d+sPGuUodbgBkBL3qNbiozJdYChVTbQEQXfCIYE0BKaOQDiCAIhAbSEpg4g6Aig
         JTR3AAib2ud/tfMtUYRaiwBASyhywMPiADAm5ACwI+wKMB0BtIQiB2DDuBwAwmb2hZ+cfKqlodbT3wEg
@@ -157,7 +157,7 @@
   <data name="cbbExport.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAAsdJREFUWEfVl0tME0EYxxvjyZPxpLAPY9IeTOPBGO948KQSEw8l3CwhjTEREr14
+        vwAADr8BOAVTJAAAAsdJREFUWEfVl0tME0EYxxvjyZPxpLAPY9IeTOPBGO948KQSEw8l3CwhjTEREr14
         cHZbWksqEjHiowFiGqNBjEVERIW+AqV2d1q0ykFianxEiiAYxFJix5llICU0WLaPpP/kn+3MdOf7zXw7
         szuazcQ0RSo5EHFzQPLmY1aM9DPmqIF2m5sqQFTHCnI/J8Bwretb4Lo/Na/W9d2JIAZx067/Lw6ED7Ii
         HOAE6QInwk7j/alRZwghtbZ7kl84QR6k3W8uXoxUcUB+jqfsNCmXFIAXpZMsDk6utKp0AJwQNuJgA2QG
@@ -175,7 +175,7 @@
   <data name="cbbView.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAA8ZJREFUWEfNl2tME1kUxxsepSCIKKwb32ZDjIpaFqpGrMQnKygIykOtgAhYtVZF
+        vwAADr8BOAVTJAAAA8ZJREFUWEfNl2tME1kUxxsepSCIKKwb32ZDjIpaFqpGrMQnKygIykOtgAhYtVZF
         qKiFCgg2DqJUSxRFKwoRRZTNoqsoLuJGdl3BR/aDyW6MH4x+MPGLYgwmf2euzgTI1ZnBkniTX2aa0+n5
         dXrnnB6F0sPjjUKhwEDi6el1mz1+ceHZi1d4+fqNU3j09AV+v/dEoKzqHLy8vf/7nIu6iECQ+mf4+A5x
         CoMG+xIWRsdLF+AuzGnsROGd505Bx1RjimaWPIG8m/+DefTWKayzN3w/Ai4uLt3uSuXLviiVHh2CgN8w
@@ -197,7 +197,7 @@
   <data name="cbbOptions.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAAjtJREFUWEe9102rTVEcx/HteSITpZTckpIpY2/AWCkDDAxcpZSBoQF5DQwMZEC8
+        vwAADr8BOAVTJAAAAjtJREFUWEe9102rTVEcx/HteSITpZTckpIpY2/AWCkDDAxcpZSBoQF5DQwMZEC8
         AkWhEHkFVyhFUp4lD3n4fk9n3ZbVf++13dY9v/rUvfue/97r7rPX2v/VLTE78Qyvp15iD2aWa/hTuI+Z
         ZCXeohzAT6xHk2zGOezHCg9MsxrnUV48uYg1yLMbx7Fl8tuI+MEFpJM+ximcxd3psSF3cBKHcQW/4fEn
         qA5iDk9RnrSV6iC8VVFhS2fQm11It2y57MVgLiEqbOEmqjmAqLiFeVRzAlFx6QecIQ/xfXqs5jQG4xyu
@@ -213,7 +213,7 @@
   <data name="cbbImport.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAAuFJREFUWEfVl0tME0EYxzfGkyfjSeg+jEl7MI0HY7zjwZNKTDyUcBNCiDEBE714
+        vwAADr8BOAVTJAAAAuFJREFUWEfVl0tME0EYxzfGkyfjSeg+jEl7MI0HY7zjwZNKTDyUcBNCiDEBE714
         cHYKbUBQokZ8EMCkMRrEWEVEVCiP0FK7O1sU40FiMD4ioAgi2EpknClTIrBI9wHRf/LLdmc73/efb2Zn
         dzk9ZZc9E3iIXvEyymNN6yceDG5xwNhLQVZvOCCaFIC2j11ae2UBZZMAUFiQUT09FyDKzQJoQgDq7tQf
         1lQgtJGUvYUH6gP6m7VyohcVSl40dqx5tCA/MHJYhOiWCNUmK0gQXZBAdCtLMS9RVhvJiCO0CqxpQdvL

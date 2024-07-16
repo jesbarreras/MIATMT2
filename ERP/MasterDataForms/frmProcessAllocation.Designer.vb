@@ -60,6 +60,7 @@ Partial Class FrmProcessAllocation
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.v, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.v.SuspendLayout()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -120,7 +121,7 @@ Partial Class FrmProcessAllocation
         Me.dtpMonthYear.Size = New System.Drawing.Size(164, 24)
         Me.dtpMonthYear.TabIndex = 13
         Me.dtpMonthYear.TabStop = False
-        Me.dtpMonthYear.Text = "September 6, 2022"
+        Me.dtpMonthYear.Text = "Tuesday, September 6, 2022"
         Me.dtpMonthYear.Value = New Date(2022, 9, 6, 10, 11, 16, 132)
         '
         'c
@@ -292,7 +293,7 @@ Partial Class FrmProcessAllocation
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 138)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(868, 54)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(868, 79)
         Me.RadCommandBar1.TabIndex = 2
         '
         'CommandBarRowElement1
@@ -396,13 +397,13 @@ Partial Class FrmProcessAllocation
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 192)
+        Me.gvData.Location = New System.Drawing.Point(0, 217)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(868, 260)
+        Me.gvData.Size = New System.Drawing.Size(868, 235)
         Me.gvData.TabIndex = 3
         '
         'bwLoadData
@@ -483,5 +484,6 @@ Partial Class FrmProcessAllocation
     Friend WithEvents miEnableFiltering As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miEnableGrouping As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
 End Class
 

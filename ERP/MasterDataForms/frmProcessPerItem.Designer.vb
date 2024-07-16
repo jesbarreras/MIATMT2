@@ -231,7 +231,7 @@ Partial Class FrmProcessPerItem
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 83)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(927, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(927, 83)
         Me.RadCommandBar1.TabIndex = 2
         '
         'CommandBarRowElement1
@@ -363,13 +363,13 @@ Partial Class FrmProcessPerItem
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
         Me.gvData.Font = New System.Drawing.Font("Arial", 8.0!)
-        Me.gvData.Location = New System.Drawing.Point(0, 141)
+        Me.gvData.Location = New System.Drawing.Point(0, 166)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(927, 404)
+        Me.gvData.Size = New System.Drawing.Size(927, 379)
         Me.gvData.TabIndex = 3
         Me.gvData.ThemeName = "Office2010Black"
         '

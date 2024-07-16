@@ -573,6 +573,7 @@ Public Class FrmCostTableUpdating
             Dim spreadStreamExport As New Telerik.WinControls.Export.GridViewSpreadStreamExport(Me.gvData)
             spreadStreamExport.HiddenColumnOption = UI.Export.HiddenOption.DoNotExport
             spreadStreamExport.HiddenRowOption = UI.Export.HiddenOption.DoNotExport
+            spreadStreamExport.ExportVisualSettings = My.Settings.setExportVisualSettings
 
             SaveFileDialog1.Filter = "Excel files (*.xlsx)|*.xlsx|All files (*.*)|*.*"
             SaveFileDialog1.FilterIndex = 1

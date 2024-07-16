@@ -320,14 +320,14 @@ Partial Class FrmCustomerItemMaster
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
         Me.gvData.Font = New System.Drawing.Font("Arial", 8.0!)
         Me.gvData.ForeColor = System.Drawing.Color.FromArgb(CType(CType(7, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.gvData.Location = New System.Drawing.Point(0, 159)
+        Me.gvData.Location = New System.Drawing.Point(0, 184)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.gvData.Name = "gvData"
         Me.gvData.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
-        Me.gvData.Size = New System.Drawing.Size(916, 429)
+        Me.gvData.Size = New System.Drawing.Size(916, 404)
         Me.gvData.TabIndex = 2
         '
         'bwLoadData
@@ -343,7 +343,7 @@ Partial Class FrmCustomerItemMaster
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 101)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(916, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(916, 83)
         Me.RadCommandBar1.TabIndex = 3
         '
         'CommandBarRowElement1

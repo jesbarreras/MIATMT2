@@ -88,13 +88,13 @@ Partial Class frmRMPriceList
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 209)
+        Me.gvData.Location = New System.Drawing.Point(0, 234)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(917, 337)
+        Me.gvData.Size = New System.Drawing.Size(917, 312)
         Me.gvData.TabIndex = 0
         '
         'RadPanel1
@@ -147,7 +147,6 @@ Partial Class frmRMPriceList
         '
         'ddCurrency
         '
-        Me.ddCurrency.DropDownAnimationEnabled = True
         Me.ddCurrency.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem1.Text = "JPY"
         RadListDataItem2.Text = "PHP"
@@ -177,7 +176,7 @@ Partial Class frmRMPriceList
         Me.dtpEffectivityDate.Size = New System.Drawing.Size(164, 24)
         Me.dtpEffectivityDate.TabIndex = 4
         Me.dtpEffectivityDate.TabStop = False
-        Me.dtpEffectivityDate.Text = "October 23, 2019"
+        Me.dtpEffectivityDate.Text = "Wednesday, October 23, 2019"
         Me.dtpEffectivityDate.Value = New Date(2019, 10, 23, 16, 5, 47, 422)
         '
         'RadLabel2
@@ -302,7 +301,7 @@ Partial Class frmRMPriceList
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 151)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(917, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(917, 83)
         Me.RadCommandBar1.TabIndex = 3
         '
         'CommandBarRowElement1

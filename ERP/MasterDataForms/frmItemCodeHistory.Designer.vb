@@ -274,7 +274,7 @@ Partial Class frmItemCodeHistory
         Me.dtpEffectivityDate.Size = New System.Drawing.Size(164, 24)
         Me.dtpEffectivityDate.TabIndex = 4
         Me.dtpEffectivityDate.TabStop = False
-        Me.dtpEffectivityDate.Text = "December 4, 2018"
+        Me.dtpEffectivityDate.Text = "Tuesday, December 4, 2018"
         Me.dtpEffectivityDate.Value = New Date(2018, 12, 4, 13, 33, 4, 90)
         '
         'sePrice
@@ -358,7 +358,7 @@ Partial Class frmItemCodeHistory
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 123)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(908, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(908, 83)
         Me.RadCommandBar1.TabIndex = 2
         '
         'CommandBarRowElement1
@@ -473,14 +473,14 @@ Partial Class frmItemCodeHistory
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
         Me.gvData.Font = New System.Drawing.Font("Arial", 8.0!)
-        Me.gvData.Location = New System.Drawing.Point(0, 181)
+        Me.gvData.Location = New System.Drawing.Point(0, 206)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.gvData.Name = "gvData"
         Me.gvData.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
-        Me.gvData.Size = New System.Drawing.Size(908, 401)
+        Me.gvData.Size = New System.Drawing.Size(908, 376)
         Me.gvData.TabIndex = 3
         '
         'bwLoadData

@@ -122,6 +122,7 @@ Public Class FrmProcessComPerProcess
             Dim spreadStreamExport As New GridViewSpreadStreamExport(Me.gvData)
             spreadStreamExport.HiddenColumnOption = HiddenOption.DoNotExport
             spreadStreamExport.HiddenRowOption = HiddenOption.DoNotExport
+            spreadStreamExport.ExportVisualSettings = My.Settings.setExportVisualSettings
 
             SaveFileDialog1.Filter = "Excel files (*.xlsx)|*.xlsx|All files (*.*)|*.*"
             SaveFileDialog1.FilterIndex = 1

@@ -149,7 +149,6 @@ Partial Class frmGLAccounts
         '
         'ddClass
         '
-        Me.ddClass.DropDownAnimationEnabled = True
         Me.ddClass.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem1.Text = "A"
         RadListDataItem2.Text = "C"

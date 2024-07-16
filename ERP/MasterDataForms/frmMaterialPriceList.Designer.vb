@@ -118,7 +118,6 @@ Partial Class FrmMaterialPriceList
         '
         'ddClassification
         '
-        Me.ddClassification.DropDownAnimationEnabled = True
         Me.ddClassification.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem1.Text = "Capital"
         RadListDataItem2.Text = "Selling"
@@ -140,7 +139,6 @@ Partial Class FrmMaterialPriceList
         '
         'ddCurrency
         '
-        Me.ddCurrency.DropDownAnimationEnabled = True
         Me.ddCurrency.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem3.Text = "PHP"
         RadListDataItem4.Text = "USD"
@@ -186,7 +184,7 @@ Partial Class FrmMaterialPriceList
         Me.dtpEffectivityDate.Size = New System.Drawing.Size(184, 24)
         Me.dtpEffectivityDate.TabIndex = 4
         Me.dtpEffectivityDate.TabStop = False
-        Me.dtpEffectivityDate.Text = "May 8, 2019"
+        Me.dtpEffectivityDate.Text = "Wednesday, May 8, 2019"
         Me.dtpEffectivityDate.Value = New Date(2019, 5, 8, 12, 12, 24, 575)
         '
         'sePrice
@@ -235,7 +233,7 @@ Partial Class FrmMaterialPriceList
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 152)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(939, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(939, 83)
         Me.RadCommandBar1.TabIndex = 2
         '
         'CommandBarRowElement1
@@ -411,13 +409,13 @@ Partial Class FrmMaterialPriceList
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 210)
+        Me.gvData.Location = New System.Drawing.Point(0, 235)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(939, 313)
+        Me.gvData.Size = New System.Drawing.Size(939, 288)
         Me.gvData.TabIndex = 4
         '
         'bwLoadData
