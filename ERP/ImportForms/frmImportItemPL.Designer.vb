@@ -103,7 +103,7 @@ Partial Class frmImportItemPL
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1113, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1113, 58)
         Me.RadCommandBar1.TabIndex = 0
         '
         'CommandBarRowElement1
@@ -196,13 +196,13 @@ Partial Class frmImportItemPL
         Me.gvData.Controls.Add(Me.txtCustomer)
         Me.gvData.Controls.Add(Me.txtId)
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 321)
+        Me.gvData.Location = New System.Drawing.Point(0, 296)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1113, 357)
+        Me.gvData.Size = New System.Drawing.Size(1113, 382)
         Me.gvData.TabIndex = 2
         '
         'txtCustomer
@@ -241,7 +241,7 @@ Partial Class frmImportItemPL
         Me.RadPanel1.Controls.Add(Me.RadLabel13)
         Me.RadPanel1.Controls.Add(Me.ddPalletType)
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadPanel1.Location = New System.Drawing.Point(0, 126)
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 101)
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(1113, 195)
         Me.RadPanel1.TabIndex = 36
@@ -435,7 +435,7 @@ Partial Class frmImportItemPL
         Me.panelPath.Controls.Add(Me.bePath)
         Me.panelPath.Controls.Add(Me.lblPath)
         Me.panelPath.Dock = System.Windows.Forms.DockStyle.Top
-        Me.panelPath.Location = New System.Drawing.Point(0, 83)
+        Me.panelPath.Location = New System.Drawing.Point(0, 58)
         Me.panelPath.Name = "panelPath"
         Me.panelPath.Size = New System.Drawing.Size(1113, 43)
         Me.panelPath.TabIndex = 37

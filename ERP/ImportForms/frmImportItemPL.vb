@@ -459,6 +459,7 @@ Public Class frmImportItemPL
     End Sub
 
     Private PLID As String
+    Private rowType As String
     Private CustomerID As Integer
     Private CustomerCode As String
     Private CustomerName As String
@@ -501,101 +502,12 @@ Public Class frmImportItemPL
     Private lineNo As Integer
     Private lineStat As String
     Private lineWarning As String
-
-    Private Sub test()
-
-        For counter As Integer = 0 To gvData.Rows.Count - 1
-
-            If Convert.ToString(gvData.Rows(counter).Cells(0).Value) <> "OK" Then
-
-                PLID = txtId.Text
-                PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
-                Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
-                PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
-                NETWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("netWeight").Value)
-                GrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("grossWeight").Value)
-                M3 = Convert.ToDecimal(gvData.Rows(counter).Cells("M3").Value)
-                PLLength = Convert.ToDecimal(gvData.Rows(counter).Cells("L").Value)
-                PLWidth = Convert.ToDecimal(gvData.Rows(counter).Cells("W").Value)
-                PLHeight = Convert.ToDecimal(gvData.Rows(counter).Cells("H").Value)
-                LotNo = Convert.ToString(gvData.Rows(counter).Cells("lotNo").Value)
-                Qty = Convert.ToDecimal(gvData.Rows(counter).Cells("quantity").Value)
-                UOM = Convert.ToString(gvData.Rows(counter).Cells("uom").Value)
-                NoOfInitialDelivery = Convert.ToString(gvData.Rows(counter).Cells("noOfInitialDelivery").Value)
-                ECINo = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
-                ECIDestination = Convert.ToString(gvData.Rows(counter).Cells("eciDescription").Value).TrimStart.TrimEnd
-                Remarks = Convert.ToString(gvData.Rows(counter).Cells("remarks").Value).TrimStart.TrimEnd
-                LCSID = Convert.ToString(gvData.Rows(counter).Cells("recordId").Value).TrimStart.TrimEnd
-                CSVFileName = Convert.ToString(gvData.Rows(counter).Cells("CSVFileName").Value).TrimStart.TrimEnd
-                DateUploadedToFSIB = Convert.ToDateTime(gvData.Rows(counter).Cells("dateUploaded").Value)
-                CustomerCode = Convert.ToString(gvData.Rows(counter).Cells("customer").Value)
-
-                Slipknot.addParameter("parHeaderID", PLID)
-                Slipknot.addParameter("parPONumber", PONumber)
-                Slipknot.addParameter("parDescription", Activity)
-                Slipknot.addParameter("parCustomerPartNumber", PartNo)
-                Slipknot.addParameter("parNetWeight", NETWeight)
-                Slipknot.addParameter("parGrossWeight", GrossWeight)
-                Slipknot.addParameter("parM3", M3)
-                Slipknot.addParameter("parL", PLLength)
-                Slipknot.addParameter("parW", PLWidth)
-                Slipknot.addParameter("parH", PLHeight)
-                Slipknot.addParameter("parLotNumber", LotNo)
-
-                If chkEnablePalletNo.Checked Then
-
-                    PalletNo = Convert.ToString(mcbPalletNo.SelectedValue)
-                    PalletNoYear = Convert.ToString(mcbPalletNo.EditorControl.CurrentRow.Cells("fldYear").Value)
-                    PalletID = Convert.ToString(ddPalletType.SelectedValue)
-
-                Else
-
-                    PalletNo = Nothing
-                    PalletNoYear = Nothing
-                    PalletID = Nothing
-
-                End If
-
-                Slipknot.addParameter("parContainerID", ddBoxType.SelectedValue)
-                Slipknot.addParameter("parQty", Qty)
-                Slipknot.addParameter("parUOM", UOM)
-                Slipknot.addParameter("parContainerPalletNumber", setMaxContainerPalletNo(PLID, PONumber, PartNo) + 1)
-                Slipknot.addParameter("parTimesDelivered", NoOfInitialDelivery)
-                Slipknot.addParameter("parECINumber", ECINo)
-                Slipknot.addParameter("parECIDescription", ECIDestination)
-                Slipknot.addParameter("parRemarks", Remarks)
-                Slipknot.addParameter("parLCSID", LCSID)
-                Slipknot.addParameter("parCSVFileName", CSVFileName)
-                Slipknot.addParameter("parDateUploadedToFSIB", DateUploadedToFSIB)
-                Slipknot.addParameter("parCustCode", CustomerCode)
-                Slipknot.addParameter("parEmpAdded", globalVariables.currentUser("fldUsername"))
-                Slipknot.addParameter("parDateAdded", Now)
-
-                '    Dim success As Boolean = Slipknot.dbAED("SP_InsertItemPL2")
-
-                '    If success Then
-                '        lineStat = "OK"
-                '    Else
-                '        lineStat = "NG"
-                '    End If
-
-            End If
-
-            'Dim percent As Double = counter / gvData.Rows.Count * 100
-            'lineNo = counter
-            'RadProgressBarElement1.Text = "Saving..."
-            'bwSave.ReportProgress(Convert.ToInt32(percent))
-            'Threading.Thread.Sleep(20)
-
-        Next
-
-    End Sub
-
     Private Sub bwSave_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwSave.DoWork
 
         For counter As Integer = 0 To gvData.Rows.Count - 1
 
             PLID = txtId.Text
+            rowType = Convert.ToString(gvData.Rows(counter).Cells("type").Value)
             PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
             Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
             PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
@@ -631,7 +543,9 @@ Public Class frmImportItemPL
 
             End If
 
-            Dim success As Boolean = KillSwitch.addItemPL(PLID,
+            Dim success As Boolean = KillSwitch.addItemPL(
+                                        PLID,
+                                        rowType,
                                         PONumber,
                                         Activity,
                                         PartNo,

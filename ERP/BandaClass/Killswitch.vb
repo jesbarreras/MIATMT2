@@ -3864,6 +3864,7 @@ Public Class KillSwitch
     End Function
 
     Shared Function addItemPL(ByVal parHeaderID As Integer,
+                              ByVal parType As String,
                               ByVal parPONumber As String,
                               ByVal parDescription As String,
                               ByVal parCustomerPartNumber As String,
@@ -3903,6 +3904,7 @@ Public Class KillSwitch
                                  tblItemPL 
                                  (
 		                            fldHeaderID, 
+                                    fldType,
 		                            fldPONumber, 
                                     fldDescription,
                                     fldCustomerPartNumber,
@@ -3934,6 +3936,7 @@ Public Class KillSwitch
 		                            VALUES 
 		                            (
 		                            @fldHeaderID, 
+                                    @fldType,
 		                            @fldPONumber, 
                                     @fldDescription,
                                     @fldCustomerPartNumber,
@@ -3964,6 +3967,7 @@ Public Class KillSwitch
                                    )"
 
             myCmd.Parameters.AddWithValue("@fldHeaderID", parHeaderID)
+            myCmd.Parameters.AddWithValue("@fldType", parType)
             myCmd.Parameters.AddWithValue("@fldPONumber", parPONumber.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldDescription", parDescription.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldCustomerPartNumber", parCustomerPartNumber.TrimStart.TrimEnd)
