@@ -75,29 +75,11 @@ Public Class FrmPONumber
 
             frmImportItemPL.gvData.SelectedRows(i).Cells("PONumber").Value = mcbPONo.SelectedValue
 
-            'If validateItem(Convert.ToString(frmImportItemPL.gvData.SelectedRows(i).Cells("partNo").Value)) = False Then
-
-            '    If Convert.ToString(frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value) = "This LCS is not for customer " & frmImportItemPL.txtCustomer.Text & "" Then
-            '        frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value = frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value & ", " & "This part number is not excluded on PO number " & mcbPONo.SelectedValue & ""
-            '    Else
-            '        frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value = "This part number is not excluded on PO number " & mcbPONo.SelectedValue & ""
-            '    End If
-
-            'Else
-            '    frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value = String.Empty
-            'End If
-
-            'If frmImportItemPL.gvData.SelectedRows(i).Cells("warning").Value = String.Empty Then
-            '    frmImportItemPL.gvData.SelectedRows(i).Cells("status").Value = String.Empty
-            'Else
-            '    frmImportItemPL.gvData.SelectedRows(i).Cells("status").Value = "NG"
-            'End If
-
         Next
 
         For Each row As GridViewRowInfo In frmImportItemPL.gvData.Rows
 
-            Dim warning As String = frmImportItemPL.validateItemOnPaste(Convert.ToString(row.Cells("partNo").Value), Convert.ToString(row.Cells("PONumber").Value), Convert.ToString(row.Cells("customer").Value))
+            Dim warning As String = frmImportItemPL.validateItemOnPaste(Convert.ToString(row.Cells("type").Value), Convert.ToString(row.Cells("partNo").Value), Convert.ToString(row.Cells("PONumber").Value), Convert.ToString(row.Cells("customer").Value))
 
             row.Cells("warning").Value = warning
 

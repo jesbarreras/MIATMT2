@@ -256,7 +256,9 @@ Public Class frmImportItemPL
                                                    .uom = T0.Item(10),
                                                    .noOfInitialDelivery = T0.Item(11),
                                                    .eciNo = T0.Item(12),
-                                                   .eciDescription = T0.Item(13)
+                                                   .eciDescription = T0.Item(13),
+                                                   .warning = validateItemOnPaste(.type, .partNo, "", txtCustomer.Text),
+                                                   .status = If(.warning = String.Empty, String.Empty, "NG")
                                                  }).ToList
 
                 gvData.DataSource = joinResult
@@ -779,7 +781,7 @@ Public Class frmImportItemPL
 
         validateItemOnPaste = Nothing
 
-        If type = "NORMAL" Then
+        If type = "NORMAL" And cbtgCustom.ToggleState = Enumerations.ToggleState.Off Then
 
             Dim row As DataRow = Nothing
 
@@ -813,6 +815,41 @@ Public Class frmImportItemPL
                 Exit Function
 
             End If
+
+        ElseIf type = "NORMAL" And cbtgCustom.ToggleState = Enumerations.ToggleState.On Then
+
+            Dim row As DataRow = Nothing
+
+            row = Slipknot.rowSelectManual("SELECT fldId FROM tblItemMasterPerCustomer WHERE (fldCustomerPartNo = '" & customerPartNo & "' OR fldPartLevel = '" & customerPartNo & "') AND fldCustomerCode = '" & txtCustomer.Text & "' ")
+
+            If row Is Nothing Then
+
+                validateItemOnPaste = "Customer Part No. not found in Masterlist"
+
+                Return validateItemOnPaste
+                Exit Function
+
+            End If
+
+            row = Slipknot.rowSelectManual("SELECT T0.fldId FROM tblPOD T0 WHERE T0.fldCustomerPartNo = '" & customerPartNo & "' AND T0.fldPONo = '" & poNo & "' ")
+
+            If row Is Nothing Then
+
+                validateItemOnPaste = "No Purchase Order (PO) exits for this Part Number"
+
+                Return validateItemOnPaste
+                Exit Function
+
+            End If
+
+            'If txtCustomer.Text <> customerCode Then
+
+            '    validateItemOnPaste = "Wrong customer"
+
+            '    Return validateItemOnPaste
+            '    Exit Function
+
+            'End If
 
         End If
 
