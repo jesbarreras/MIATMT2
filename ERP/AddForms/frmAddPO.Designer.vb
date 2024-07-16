@@ -89,6 +89,8 @@ Partial Class frmAddPO
         Me.cbbPaste = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDeleteRow = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbUpload = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -98,8 +100,6 @@ Partial Class frmAddPO
         Me.txtID = New Telerik.WinControls.UI.RadTextBox()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
-        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
@@ -787,7 +787,7 @@ Partial Class frmAddPO
         Me.RadCommandBar1.Location = New System.Drawing.Point(414, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(821, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(821, 83)
         Me.RadCommandBar1.TabIndex = 31
         '
         'CommandBarRowElement1
@@ -870,6 +870,21 @@ Partial Class frmAddPO
         Me.cbbUpload.Text = "Submit"
         Me.cbbUpload.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
+        'CommandBarSeparator2
+        '
+        Me.CommandBarSeparator2.DisplayName = "Separator 2"
+        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
+        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'cbbExportData
+        '
+        Me.cbbExportData.DisplayName = "Export Data"
+        Me.cbbExportData.DrawText = True
+        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
+        Me.cbbExportData.Name = "cbbExportData"
+        Me.cbbExportData.Text = "Export Data"
+        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
@@ -925,13 +940,13 @@ Partial Class frmAddPO
         '
         Me.gvData.Controls.Add(Me.txtID)
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(414, 58)
+        Me.gvData.Location = New System.Drawing.Point(414, 83)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition5
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(821, 858)
+        Me.gvData.Size = New System.Drawing.Size(821, 833)
         Me.gvData.TabIndex = 33
         '
         'txtID
@@ -948,22 +963,6 @@ Partial Class frmAddPO
         '
         'bwLoadData
         '
-        '
-        'CommandBarSeparator2
-        '
-        Me.CommandBarSeparator2.DisplayName = "Separator 2"
-        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
-        Me.CommandBarSeparator2.Text = ""
-        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
-        '
-        'cbbExportData
-        '
-        Me.cbbExportData.DisplayName = "Export Data"
-        Me.cbbExportData.DrawText = True
-        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
-        Me.cbbExportData.Name = "cbbExportData"
-        Me.cbbExportData.Text = "Export Data"
-        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'frmAddPO
         '

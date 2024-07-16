@@ -58,6 +58,8 @@ Partial Class frmAddPackingList
         Me.cbbAddItems = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDeleteRow = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -67,8 +69,6 @@ Partial Class frmAddPackingList
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
-        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
@@ -430,6 +430,21 @@ Partial Class frmAddPackingList
         Me.cbbEdit.Text = "Edit"
         Me.cbbEdit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
+        'CommandBarSeparator2
+        '
+        Me.CommandBarSeparator2.DisplayName = "Separator 2"
+        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
+        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'cbbExportData
+        '
+        Me.cbbExportData.DisplayName = "Export Data"
+        Me.cbbExportData.DrawText = True
+        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
+        Me.cbbExportData.Name = "cbbExportData"
+        Me.cbbExportData.Text = "Export Data"
+        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
@@ -503,22 +518,6 @@ Partial Class frmAddPackingList
         '
         'bwLoadData
         '
-        '
-        'CommandBarSeparator2
-        '
-        Me.CommandBarSeparator2.DisplayName = "Separator 2"
-        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
-        Me.CommandBarSeparator2.Text = ""
-        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
-        '
-        'cbbExportData
-        '
-        Me.cbbExportData.DisplayName = "Export Data"
-        Me.cbbExportData.DrawText = True
-        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
-        Me.cbbExportData.Name = "cbbExportData"
-        Me.cbbExportData.Text = "Export Data"
-        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'frmAddPackingList
         '

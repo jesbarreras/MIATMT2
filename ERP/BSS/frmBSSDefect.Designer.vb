@@ -22,6 +22,7 @@ Partial Class FrmBSSDefect
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmBSSDefect))
         Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
@@ -31,10 +32,18 @@ Partial Class FrmBSSDefect
         Dim RadListDataItem4 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmBSSDefect))
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbAdd = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbAddProcess = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbExport = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwDelete = New System.ComponentModel.BackgroundWorker()
         Me.panelMore = New Telerik.WinControls.UI.RadPanel()
@@ -56,15 +65,8 @@ Partial Class FrmBSSDefect
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbAdd = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbAddProcess = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbExport = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
-        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -101,7 +103,7 @@ Partial Class FrmBSSDefect
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 106)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(944, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(944, 58)
         Me.RadCommandBar1.TabIndex = 14
         '
         'CommandBarRowElement1
@@ -123,278 +125,6 @@ Partial Class FrmBSSDefect
         Me.CommandBarStripElement1.StretchHorizontally = True
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.UseCompatibleTextRendering = False
-        '
-        'gvData
-        '
-        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 187)
-        '
-        '
-        '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
-        Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(944, 355)
-        Me.gvData.TabIndex = 15
-        '
-        'bwDelete
-        '
-        Me.bwDelete.WorkerReportsProgress = True
-        '
-        'panelMore
-        '
-        Me.panelMore.AutoScroll = True
-        Me.panelMore.BackColor = System.Drawing.Color.LightGray
-        Me.panelMore.Controls.Add(Me.mcbTitle)
-        Me.panelMore.Controls.Add(Me.RadLabel2)
-        Me.panelMore.Controls.Add(Me.mcbProcess)
-        Me.panelMore.Controls.Add(Me.RadLabel3)
-        Me.panelMore.Controls.Add(Me.txtMainID)
-        Me.panelMore.Controls.Add(Me.txtPOSPID)
-        Me.panelMore.Controls.Add(Me.ddlDefectCategory)
-        Me.panelMore.Controls.Add(Me.RadLabel11)
-        Me.panelMore.Controls.Add(Me.seDefect)
-        Me.panelMore.Controls.Add(Me.RadLabel15)
-        Me.panelMore.Controls.Add(Me.mcbAssemblyProcessName)
-        Me.panelMore.Controls.Add(Me.ddlProgDefect)
-        Me.panelMore.Controls.Add(Me.RadLabel1)
-        Me.panelMore.Dock = System.Windows.Forms.DockStyle.Top
-        Me.panelMore.Location = New System.Drawing.Point(0, 0)
-        Me.panelMore.Name = "panelMore"
-        Me.panelMore.Size = New System.Drawing.Size(944, 106)
-        Me.panelMore.TabIndex = 12
-        Me.panelMore.ThemeName = "Office2007Black"
-        '
-        'mcbTitle
-        '
-        '
-        'mcbTitle.NestedRadGridView
-        '
-        Me.mcbTitle.EditorControl.BackColor = System.Drawing.SystemColors.Window
-        Me.mcbTitle.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.mcbTitle.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.mcbTitle.EditorControl.Location = New System.Drawing.Point(0, 0)
-        '
-        '
-        '
-        Me.mcbTitle.EditorControl.MasterTemplate.AllowAddNewRow = False
-        Me.mcbTitle.EditorControl.MasterTemplate.AllowCellContextMenu = False
-        Me.mcbTitle.EditorControl.MasterTemplate.AllowColumnChooser = False
-        Me.mcbTitle.EditorControl.MasterTemplate.EnableGrouping = False
-        Me.mcbTitle.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbTitle.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
-        Me.mcbTitle.EditorControl.Name = "NestedRadGridView"
-        Me.mcbTitle.EditorControl.ReadOnly = True
-        Me.mcbTitle.EditorControl.ShowGroupPanel = False
-        Me.mcbTitle.EditorControl.Size = New System.Drawing.Size(240, 150)
-        Me.mcbTitle.EditorControl.TabIndex = 0
-        Me.mcbTitle.Enabled = False
-        Me.mcbTitle.Location = New System.Drawing.Point(504, 16)
-        Me.mcbTitle.Name = "mcbTitle"
-        Me.mcbTitle.NullText = "-- Select Title --"
-        Me.mcbTitle.Size = New System.Drawing.Size(398, 20)
-        Me.mcbTitle.TabIndex = 89
-        Me.mcbTitle.TabStop = False
-        '
-        'RadLabel2
-        '
-        Me.RadLabel2.Location = New System.Drawing.Point(468, 16)
-        Me.RadLabel2.Name = "RadLabel2"
-        Me.RadLabel2.Size = New System.Drawing.Size(30, 18)
-        Me.RadLabel2.TabIndex = 88
-        Me.RadLabel2.Text = "Title:"
-        '
-        'mcbProcess
-        '
-        '
-        'mcbProcess.NestedRadGridView
-        '
-        Me.mcbProcess.EditorControl.BackColor = System.Drawing.SystemColors.Window
-        Me.mcbProcess.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.mcbProcess.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.mcbProcess.EditorControl.Location = New System.Drawing.Point(0, 0)
-        '
-        '
-        '
-        Me.mcbProcess.EditorControl.MasterTemplate.AllowAddNewRow = False
-        Me.mcbProcess.EditorControl.MasterTemplate.AllowCellContextMenu = False
-        Me.mcbProcess.EditorControl.MasterTemplate.AllowColumnChooser = False
-        Me.mcbProcess.EditorControl.MasterTemplate.EnableGrouping = False
-        Me.mcbProcess.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbProcess.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition3
-        Me.mcbProcess.EditorControl.Name = "NestedRadGridView"
-        Me.mcbProcess.EditorControl.ReadOnly = True
-        Me.mcbProcess.EditorControl.ShowGroupPanel = False
-        Me.mcbProcess.EditorControl.Size = New System.Drawing.Size(240, 150)
-        Me.mcbProcess.EditorControl.TabIndex = 0
-        Me.mcbProcess.Enabled = False
-        Me.mcbProcess.Location = New System.Drawing.Point(504, 42)
-        Me.mcbProcess.Name = "mcbProcess"
-        Me.mcbProcess.NullText = "-- Select Main Process --"
-        Me.mcbProcess.Size = New System.Drawing.Size(246, 20)
-        Me.mcbProcess.TabIndex = 87
-        Me.mcbProcess.TabStop = False
-        '
-        'RadLabel3
-        '
-        Me.RadLabel3.Location = New System.Drawing.Point(425, 43)
-        Me.RadLabel3.Name = "RadLabel3"
-        Me.RadLabel3.Size = New System.Drawing.Size(75, 18)
-        Me.RadLabel3.TabIndex = 90
-        Me.RadLabel3.Text = "Main Process:"
-        '
-        'txtMainID
-        '
-        Me.txtMainID.Location = New System.Drawing.Point(891, 54)
-        Me.txtMainID.Name = "txtMainID"
-        Me.txtMainID.Size = New System.Drawing.Size(50, 20)
-        Me.txtMainID.TabIndex = 86
-        Me.txtMainID.Visible = False
-        '
-        'txtPOSPID
-        '
-        Me.txtPOSPID.Location = New System.Drawing.Point(891, 80)
-        Me.txtPOSPID.Name = "txtPOSPID"
-        Me.txtPOSPID.Size = New System.Drawing.Size(50, 20)
-        Me.txtPOSPID.TabIndex = 85
-        Me.txtPOSPID.Visible = False
-        '
-        'ddlDefectCategory
-        '
-        Me.ddlDefectCategory.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem1.Text = "MAN"
-        RadListDataItem2.Text = "MACHINE"
-        RadListDataItem3.Text = "MATERIAL"
-        RadListDataItem4.Text = "OTHER"
-        Me.ddlDefectCategory.Items.Add(RadListDataItem1)
-        Me.ddlDefectCategory.Items.Add(RadListDataItem2)
-        Me.ddlDefectCategory.Items.Add(RadListDataItem3)
-        Me.ddlDefectCategory.Items.Add(RadListDataItem4)
-        Me.ddlDefectCategory.Location = New System.Drawing.Point(269, 68)
-        Me.ddlDefectCategory.Name = "ddlDefectCategory"
-        Me.ddlDefectCategory.NullText = "---Defect Category---"
-        Me.ddlDefectCategory.Size = New System.Drawing.Size(150, 20)
-        Me.ddlDefectCategory.TabIndex = 15
-        '
-        'RadLabel11
-        '
-        Me.RadLabel11.Location = New System.Drawing.Point(120, 69)
-        Me.RadLabel11.Name = "RadLabel11"
-        Me.RadLabel11.Size = New System.Drawing.Size(41, 18)
-        Me.RadLabel11.TabIndex = 83
-        Me.RadLabel11.Text = "Defect:"
-        '
-        'seDefect
-        '
-        Me.seDefect.DecimalPlaces = 2
-        Me.seDefect.EnableNullValueInput = True
-        Me.seDefect.Location = New System.Drawing.Point(165, 68)
-        Me.seDefect.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
-        Me.seDefect.Name = "seDefect"
-        Me.seDefect.ShowUpDownButtons = False
-        Me.seDefect.Size = New System.Drawing.Size(88, 20)
-        Me.seDefect.TabIndex = 14
-        Me.seDefect.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
-        Me.seDefect.ThousandsSeparator = True
-        '
-        'RadLabel15
-        '
-        Me.RadLabel15.Location = New System.Drawing.Point(29, 18)
-        Me.RadLabel15.Name = "RadLabel15"
-        Me.RadLabel15.Size = New System.Drawing.Size(130, 18)
-        Me.RadLabel15.TabIndex = 64
-        Me.RadLabel15.Text = "Assembly Process Name:"
-        '
-        'mcbAssemblyProcessName
-        '
-        '
-        'mcbAssemblyProcessName.NestedRadGridView
-        '
-        Me.mcbAssemblyProcessName.EditorControl.BackColor = System.Drawing.SystemColors.Window
-        Me.mcbAssemblyProcessName.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.mcbAssemblyProcessName.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.mcbAssemblyProcessName.EditorControl.Location = New System.Drawing.Point(0, 0)
-        '
-        '
-        '
-        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.AllowAddNewRow = False
-        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.AllowCellContextMenu = False
-        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.AllowColumnChooser = False
-        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.EnableGrouping = False
-        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition4
-        Me.mcbAssemblyProcessName.EditorControl.Name = "NestedRadGridView"
-        Me.mcbAssemblyProcessName.EditorControl.ReadOnly = True
-        Me.mcbAssemblyProcessName.EditorControl.ShowGroupPanel = False
-        Me.mcbAssemblyProcessName.EditorControl.Size = New System.Drawing.Size(240, 150)
-        Me.mcbAssemblyProcessName.EditorControl.TabIndex = 0
-        Me.mcbAssemblyProcessName.Location = New System.Drawing.Point(165, 16)
-        Me.mcbAssemblyProcessName.Name = "mcbAssemblyProcessName"
-        Me.mcbAssemblyProcessName.NullText = "-- Select Assembly Process Name --"
-        Me.mcbAssemblyProcessName.Size = New System.Drawing.Size(254, 20)
-        Me.mcbAssemblyProcessName.TabIndex = 12
-        Me.mcbAssemblyProcessName.TabStop = False
-        '
-        'ddlProgDefect
-        '
-        '
-        'ddlProgDefect.NestedRadGridView
-        '
-        Me.ddlProgDefect.EditorControl.BackColor = System.Drawing.SystemColors.Window
-        Me.ddlProgDefect.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ddlProgDefect.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.ddlProgDefect.EditorControl.Location = New System.Drawing.Point(0, 0)
-        '
-        '
-        '
-        Me.ddlProgDefect.EditorControl.MasterTemplate.AllowAddNewRow = False
-        Me.ddlProgDefect.EditorControl.MasterTemplate.AllowCellContextMenu = False
-        Me.ddlProgDefect.EditorControl.MasterTemplate.AllowColumnChooser = False
-        Me.ddlProgDefect.EditorControl.MasterTemplate.EnableGrouping = False
-        Me.ddlProgDefect.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.ddlProgDefect.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition5
-        Me.ddlProgDefect.EditorControl.Name = "NestedRadGridView"
-        Me.ddlProgDefect.EditorControl.ReadOnly = True
-        Me.ddlProgDefect.EditorControl.ShowGroupPanel = False
-        Me.ddlProgDefect.EditorControl.Size = New System.Drawing.Size(240, 150)
-        Me.ddlProgDefect.EditorControl.TabIndex = 0
-        Me.ddlProgDefect.Location = New System.Drawing.Point(165, 42)
-        Me.ddlProgDefect.Name = "ddlProgDefect"
-        Me.ddlProgDefect.NullText = "-- Progress Defects --"
-        Me.ddlProgDefect.Size = New System.Drawing.Size(254, 20)
-        Me.ddlProgDefect.TabIndex = 13
-        Me.ddlProgDefect.TabStop = False
-        '
-        'RadLabel1
-        '
-        Me.RadLabel1.Location = New System.Drawing.Point(67, 42)
-        Me.RadLabel1.Name = "RadLabel1"
-        Me.RadLabel1.Size = New System.Drawing.Size(92, 18)
-        Me.RadLabel1.TabIndex = 57
-        Me.RadLabel1.Text = "Progress Defects:"
-        '
-        'RadStatusStrip1
-        '
-        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 542)
-        Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(944, 26)
-        Me.RadStatusStrip1.TabIndex = 13
-        '
-        'RadLabelElement1
-        '
-        Me.RadLabelElement1.Name = "RadLabelElement1"
-        Me.RadStatusStrip1.SetSpring(Me.RadLabelElement1, False)
-        Me.RadLabelElement1.Text = "Number of Record(s):"
-        Me.RadLabelElement1.TextWrap = True
-        Me.RadLabelElement1.UseCompatibleTextRendering = False
-        '
-        'leCountRec
-        '
-        Me.leCountRec.Name = "leCountRec"
-        Me.RadStatusStrip1.SetSpring(Me.leCountRec, True)
-        Me.leCountRec.Text = "0"
-        Me.leCountRec.TextWrap = True
-        Me.leCountRec.UseCompatibleTextRendering = False
         '
         'cbbRefresh
         '
@@ -505,6 +235,296 @@ Partial Class FrmBSSDefect
         Me.miEnableGrouping.Text = "Enable Grouping"
         Me.miEnableGrouping.UseCompatibleTextRendering = False
         '
+        'gvData
+        '
+        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.gvData.Location = New System.Drawing.Point(0, 164)
+        '
+        '
+        '
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.gvData.Name = "gvData"
+        Me.gvData.Size = New System.Drawing.Size(944, 380)
+        Me.gvData.TabIndex = 15
+        '
+        'bwDelete
+        '
+        Me.bwDelete.WorkerReportsProgress = True
+        '
+        'panelMore
+        '
+        Me.panelMore.AutoScroll = True
+        Me.panelMore.BackColor = System.Drawing.Color.LightGray
+        Me.panelMore.Controls.Add(Me.mcbTitle)
+        Me.panelMore.Controls.Add(Me.RadLabel2)
+        Me.panelMore.Controls.Add(Me.mcbProcess)
+        Me.panelMore.Controls.Add(Me.RadLabel3)
+        Me.panelMore.Controls.Add(Me.txtMainID)
+        Me.panelMore.Controls.Add(Me.txtPOSPID)
+        Me.panelMore.Controls.Add(Me.ddlDefectCategory)
+        Me.panelMore.Controls.Add(Me.RadLabel11)
+        Me.panelMore.Controls.Add(Me.seDefect)
+        Me.panelMore.Controls.Add(Me.RadLabel15)
+        Me.panelMore.Controls.Add(Me.mcbAssemblyProcessName)
+        Me.panelMore.Controls.Add(Me.ddlProgDefect)
+        Me.panelMore.Controls.Add(Me.RadLabel1)
+        Me.panelMore.Dock = System.Windows.Forms.DockStyle.Top
+        Me.panelMore.Location = New System.Drawing.Point(0, 0)
+        Me.panelMore.Name = "panelMore"
+        Me.panelMore.Size = New System.Drawing.Size(944, 106)
+        Me.panelMore.TabIndex = 12
+        Me.panelMore.ThemeName = "Office2007Black"
+        '
+        'mcbTitle
+        '
+        '
+        'mcbTitle.NestedRadGridView
+        '
+        Me.mcbTitle.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.mcbTitle.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.mcbTitle.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.mcbTitle.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.mcbTitle.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.mcbTitle.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.mcbTitle.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.mcbTitle.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.mcbTitle.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.mcbTitle.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.mcbTitle.EditorControl.Name = "NestedRadGridView"
+        Me.mcbTitle.EditorControl.ReadOnly = True
+        Me.mcbTitle.EditorControl.ShowGroupPanel = False
+        Me.mcbTitle.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.mcbTitle.EditorControl.TabIndex = 0
+        Me.mcbTitle.Enabled = False
+        Me.mcbTitle.Location = New System.Drawing.Point(504, 16)
+        Me.mcbTitle.Name = "mcbTitle"
+        Me.mcbTitle.NullText = "-- Select Title --"
+        Me.mcbTitle.Size = New System.Drawing.Size(398, 24)
+        Me.mcbTitle.TabIndex = 89
+        Me.mcbTitle.TabStop = False
+        '
+        'RadLabel2
+        '
+        Me.RadLabel2.Location = New System.Drawing.Point(468, 16)
+        Me.RadLabel2.Name = "RadLabel2"
+        Me.RadLabel2.Size = New System.Drawing.Size(30, 18)
+        Me.RadLabel2.TabIndex = 88
+        Me.RadLabel2.Text = "Title:"
+        '
+        'mcbProcess
+        '
+        '
+        'mcbProcess.NestedRadGridView
+        '
+        Me.mcbProcess.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.mcbProcess.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.mcbProcess.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.mcbProcess.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.mcbProcess.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.mcbProcess.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.mcbProcess.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.mcbProcess.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.mcbProcess.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.mcbProcess.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition3
+        Me.mcbProcess.EditorControl.Name = "NestedRadGridView"
+        Me.mcbProcess.EditorControl.ReadOnly = True
+        Me.mcbProcess.EditorControl.ShowGroupPanel = False
+        Me.mcbProcess.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.mcbProcess.EditorControl.TabIndex = 0
+        Me.mcbProcess.Enabled = False
+        Me.mcbProcess.Location = New System.Drawing.Point(504, 42)
+        Me.mcbProcess.Name = "mcbProcess"
+        Me.mcbProcess.NullText = "-- Select Main Process --"
+        Me.mcbProcess.Size = New System.Drawing.Size(246, 24)
+        Me.mcbProcess.TabIndex = 87
+        Me.mcbProcess.TabStop = False
+        '
+        'RadLabel3
+        '
+        Me.RadLabel3.Location = New System.Drawing.Point(425, 43)
+        Me.RadLabel3.Name = "RadLabel3"
+        Me.RadLabel3.Size = New System.Drawing.Size(75, 18)
+        Me.RadLabel3.TabIndex = 90
+        Me.RadLabel3.Text = "Main Process:"
+        '
+        'txtMainID
+        '
+        Me.txtMainID.Location = New System.Drawing.Point(891, 54)
+        Me.txtMainID.Name = "txtMainID"
+        Me.txtMainID.Size = New System.Drawing.Size(50, 24)
+        Me.txtMainID.TabIndex = 86
+        Me.txtMainID.Visible = False
+        '
+        'txtPOSPID
+        '
+        Me.txtPOSPID.Location = New System.Drawing.Point(891, 80)
+        Me.txtPOSPID.Name = "txtPOSPID"
+        Me.txtPOSPID.Size = New System.Drawing.Size(50, 24)
+        Me.txtPOSPID.TabIndex = 85
+        Me.txtPOSPID.Visible = False
+        '
+        'ddlDefectCategory
+        '
+        Me.ddlDefectCategory.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        RadListDataItem1.Text = "MAN"
+        RadListDataItem2.Text = "MACHINE"
+        RadListDataItem3.Text = "MATERIAL"
+        RadListDataItem4.Text = "OTHER"
+        Me.ddlDefectCategory.Items.Add(RadListDataItem1)
+        Me.ddlDefectCategory.Items.Add(RadListDataItem2)
+        Me.ddlDefectCategory.Items.Add(RadListDataItem3)
+        Me.ddlDefectCategory.Items.Add(RadListDataItem4)
+        Me.ddlDefectCategory.Location = New System.Drawing.Point(269, 68)
+        Me.ddlDefectCategory.Name = "ddlDefectCategory"
+        Me.ddlDefectCategory.NullText = "---Defect Category---"
+        Me.ddlDefectCategory.Size = New System.Drawing.Size(150, 24)
+        Me.ddlDefectCategory.TabIndex = 15
+        '
+        'RadLabel11
+        '
+        Me.RadLabel11.Location = New System.Drawing.Point(120, 69)
+        Me.RadLabel11.Name = "RadLabel11"
+        Me.RadLabel11.Size = New System.Drawing.Size(41, 18)
+        Me.RadLabel11.TabIndex = 83
+        Me.RadLabel11.Text = "Defect:"
+        '
+        'seDefect
+        '
+        Me.seDefect.DecimalPlaces = 2
+        Me.seDefect.EnableNullValueInput = True
+        Me.seDefect.Location = New System.Drawing.Point(165, 68)
+        Me.seDefect.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
+        Me.seDefect.Name = "seDefect"
+        Me.seDefect.ShowUpDownButtons = False
+        Me.seDefect.Size = New System.Drawing.Size(88, 24)
+        Me.seDefect.TabIndex = 14
+        Me.seDefect.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
+        Me.seDefect.ThousandsSeparator = True
+        '
+        'RadLabel15
+        '
+        Me.RadLabel15.Location = New System.Drawing.Point(29, 18)
+        Me.RadLabel15.Name = "RadLabel15"
+        Me.RadLabel15.Size = New System.Drawing.Size(130, 18)
+        Me.RadLabel15.TabIndex = 64
+        Me.RadLabel15.Text = "Assembly Process Name:"
+        '
+        'mcbAssemblyProcessName
+        '
+        '
+        'mcbAssemblyProcessName.NestedRadGridView
+        '
+        Me.mcbAssemblyProcessName.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.mcbAssemblyProcessName.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.mcbAssemblyProcessName.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.mcbAssemblyProcessName.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.mcbAssemblyProcessName.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition4
+        Me.mcbAssemblyProcessName.EditorControl.Name = "NestedRadGridView"
+        Me.mcbAssemblyProcessName.EditorControl.ReadOnly = True
+        Me.mcbAssemblyProcessName.EditorControl.ShowGroupPanel = False
+        Me.mcbAssemblyProcessName.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.mcbAssemblyProcessName.EditorControl.TabIndex = 0
+        Me.mcbAssemblyProcessName.Location = New System.Drawing.Point(165, 16)
+        Me.mcbAssemblyProcessName.Name = "mcbAssemblyProcessName"
+        Me.mcbAssemblyProcessName.NullText = "-- Select Assembly Process Name --"
+        Me.mcbAssemblyProcessName.Size = New System.Drawing.Size(254, 24)
+        Me.mcbAssemblyProcessName.TabIndex = 12
+        Me.mcbAssemblyProcessName.TabStop = False
+        '
+        'ddlProgDefect
+        '
+        '
+        'ddlProgDefect.NestedRadGridView
+        '
+        Me.ddlProgDefect.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.ddlProgDefect.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ddlProgDefect.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.ddlProgDefect.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.ddlProgDefect.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.ddlProgDefect.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.ddlProgDefect.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.ddlProgDefect.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.ddlProgDefect.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.ddlProgDefect.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition5
+        Me.ddlProgDefect.EditorControl.Name = "NestedRadGridView"
+        Me.ddlProgDefect.EditorControl.ReadOnly = True
+        Me.ddlProgDefect.EditorControl.ShowGroupPanel = False
+        Me.ddlProgDefect.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.ddlProgDefect.EditorControl.TabIndex = 0
+        Me.ddlProgDefect.Location = New System.Drawing.Point(165, 42)
+        Me.ddlProgDefect.Name = "ddlProgDefect"
+        Me.ddlProgDefect.NullText = "-- Progress Defects --"
+        Me.ddlProgDefect.Size = New System.Drawing.Size(254, 24)
+        Me.ddlProgDefect.TabIndex = 13
+        Me.ddlProgDefect.TabStop = False
+        '
+        'RadLabel1
+        '
+        Me.RadLabel1.Location = New System.Drawing.Point(67, 42)
+        Me.RadLabel1.Name = "RadLabel1"
+        Me.RadLabel1.Size = New System.Drawing.Size(92, 18)
+        Me.RadLabel1.TabIndex = 57
+        Me.RadLabel1.Text = "Progress Defects:"
+        '
+        'RadStatusStrip1
+        '
+        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadProgressBarElement1})
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 544)
+        Me.RadStatusStrip1.Name = "RadStatusStrip1"
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(944, 24)
+        Me.RadStatusStrip1.TabIndex = 13
+        '
+        'RadLabelElement1
+        '
+        Me.RadLabelElement1.Name = "RadLabelElement1"
+        Me.RadStatusStrip1.SetSpring(Me.RadLabelElement1, False)
+        Me.RadLabelElement1.Text = "Number of Record(s):"
+        Me.RadLabelElement1.TextWrap = True
+        Me.RadLabelElement1.UseCompatibleTextRendering = False
+        '
+        'leCountRec
+        '
+        Me.leCountRec.Name = "leCountRec"
+        Me.RadStatusStrip1.SetSpring(Me.leCountRec, True)
+        Me.leCountRec.Text = "0"
+        Me.leCountRec.TextWrap = True
+        Me.leCountRec.UseCompatibleTextRendering = False
+        '
+        'RadProgressBarElement1
+        '
+        Me.RadProgressBarElement1.AutoSize = False
+        Me.RadProgressBarElement1.Bounds = New System.Drawing.Rectangle(0, 0, 100, 18)
+        Me.RadProgressBarElement1.Name = "RadProgressBarElement1"
+        Me.RadProgressBarElement1.SeparatorColor1 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor2 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor3 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor4 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorGradientAngle = 0
+        Me.RadProgressBarElement1.SeparatorGradientPercentage1 = 0.4!
+        Me.RadProgressBarElement1.SeparatorGradientPercentage2 = 0.6!
+        Me.RadProgressBarElement1.SeparatorNumberOfColors = 2
+        Me.RadStatusStrip1.SetSpring(Me.RadProgressBarElement1, False)
+        Me.RadProgressBarElement1.StepWidth = 14
+        Me.RadProgressBarElement1.SweepAngle = 90
+        Me.RadProgressBarElement1.Text = ""
+        '
         'FrmBSSDefect
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -515,10 +535,6 @@ Partial Class FrmBSSDefect
         Me.Controls.Add(Me.panelMore)
         Me.Controls.Add(Me.RadStatusStrip1)
         Me.Name = "FrmBSSDefect"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.Text = "BSS DEFECT"
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
@@ -586,5 +602,7 @@ Partial Class FrmBSSDefect
     Friend WithEvents RadLabel2 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents mcbProcess As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents RadLabel3 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
+    Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
 End Class
 
