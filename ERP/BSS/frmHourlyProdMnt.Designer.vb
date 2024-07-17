@@ -69,6 +69,7 @@ Partial Class FrmHourlyProdMnt
         Me.RadLabel17 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel19 = New Telerik.WinControls.UI.RadLabel()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         CType(Me.txtMainID, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtPOSPID, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -140,7 +141,7 @@ Partial Class FrmHourlyProdMnt
         '
         'RadStatusStrip1
         '
-        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec})
+        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadProgressBarElement1})
         Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 541)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
         Me.RadStatusStrip1.Size = New System.Drawing.Size(947, 24)
@@ -566,6 +567,24 @@ Partial Class FrmHourlyProdMnt
         Me.RadLabel19.TabIndex = 108
         Me.RadLabel19.Text = "Time From:"
         '
+        'RadProgressBarElement1
+        '
+        Me.RadProgressBarElement1.AutoSize = False
+        Me.RadProgressBarElement1.Bounds = New System.Drawing.Rectangle(0, 0, 100, 18)
+        Me.RadProgressBarElement1.Name = "RadProgressBarElement1"
+        Me.RadProgressBarElement1.SeparatorColor1 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor2 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor3 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor4 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorGradientAngle = 0
+        Me.RadProgressBarElement1.SeparatorGradientPercentage1 = 0.4!
+        Me.RadProgressBarElement1.SeparatorGradientPercentage2 = 0.6!
+        Me.RadProgressBarElement1.SeparatorNumberOfColors = 2
+        Me.RadStatusStrip1.SetSpring(Me.RadProgressBarElement1, False)
+        Me.RadProgressBarElement1.StepWidth = 14
+        Me.RadProgressBarElement1.SweepAngle = 90
+        Me.RadProgressBarElement1.Text = ""
+        '
         'FrmHourlyProdMnt
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -659,5 +678,6 @@ Partial Class FrmHourlyProdMnt
     Friend WithEvents mcbProcess As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents RadLabel4 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents SaveFileDialog1 As SaveFileDialog
+    Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
 End Class
 

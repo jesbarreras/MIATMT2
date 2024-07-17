@@ -45,6 +45,8 @@ Partial Class FrmProdOutputGroupProc
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.RadLabelElement2 = New Telerik.WinControls.UI.RadLabelElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -58,7 +60,7 @@ Partial Class FrmProdOutputGroupProc
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(945, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(945, 58)
         Me.RadCommandBar1.TabIndex = 11
         '
         'CommandBarRowElement1
@@ -233,10 +235,10 @@ Partial Class FrmProdOutputGroupProc
         '
         'RadStatusStrip1
         '
-        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.RadLabelElement2})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 480)
+        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.RadLabelElement2, Me.RadProgressBarElement1})
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 482)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(945, 26)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(945, 24)
         Me.RadStatusStrip1.TabIndex = 12
         '
         'RadLabelElement1
@@ -249,21 +251,39 @@ Partial Class FrmProdOutputGroupProc
         'RadLabelElement2
         '
         Me.RadLabelElement2.Name = "RadLabelElement2"
-        Me.RadStatusStrip1.SetSpring(Me.RadLabelElement2, False)
+        Me.RadStatusStrip1.SetSpring(Me.RadLabelElement2, True)
         Me.RadLabelElement2.Text = "0"
         Me.RadLabelElement2.TextWrap = True
         '
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 81)
+        Me.gvData.Location = New System.Drawing.Point(0, 58)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(945, 425)
+        Me.gvData.Size = New System.Drawing.Size(945, 448)
         Me.gvData.TabIndex = 13
+        '
+        'RadProgressBarElement1
+        '
+        Me.RadProgressBarElement1.AutoSize = False
+        Me.RadProgressBarElement1.Bounds = New System.Drawing.Rectangle(0, 0, 100, 18)
+        Me.RadProgressBarElement1.Name = "RadProgressBarElement1"
+        Me.RadProgressBarElement1.SeparatorColor1 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor2 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor3 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor4 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorGradientAngle = 0
+        Me.RadProgressBarElement1.SeparatorGradientPercentage1 = 0.4!
+        Me.RadProgressBarElement1.SeparatorGradientPercentage2 = 0.6!
+        Me.RadProgressBarElement1.SeparatorNumberOfColors = 2
+        Me.RadStatusStrip1.SetSpring(Me.RadProgressBarElement1, False)
+        Me.RadProgressBarElement1.StepWidth = 14
+        Me.RadProgressBarElement1.SweepAngle = 90
+        Me.RadProgressBarElement1.Text = ""
         '
         'FrmProdOutputGroupProc
         '
@@ -274,10 +294,6 @@ Partial Class FrmProdOutputGroupProc
         Me.Controls.Add(Me.gvData)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Name = "FrmProdOutputGroupProc"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Production Output Group Process"
@@ -312,5 +328,7 @@ Partial Class FrmProdOutputGroupProc
     Friend WithEvents cbHPO As Telerik.WinControls.UI.CommandBarDropDownButton
     Friend WithEvents cbRMWorkProcess As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbOtherDetails As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
+    Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
 End Class
 

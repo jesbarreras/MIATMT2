@@ -581,7 +581,7 @@ Public Class frmProdOutputGroup
             Dim spreadStreamExport As GridViewSpreadStreamExport = New GridViewSpreadStreamExport(gvData)
             spreadStreamExport.HiddenColumnOption = HiddenOption.DoNotExport
             spreadStreamExport.HiddenRowOption = HiddenOption.DoNotExport
-            spreadStreamExport.ExportVisualSettings = True
+            spreadStreamExport.ExportVisualSettings = My.Settings.setExportVisualSettings
             spreadStreamExport.RunExport(SaveFileDialog1.FileName, New SpreadStreamExportRenderer())
             RadMessageBox.SetThemeName(Me.gvData.ThemeName)
             RadMessageBox.Show(Me, "export success", "info", MessageBoxButtons.OK, RadMessageIcon.Info)

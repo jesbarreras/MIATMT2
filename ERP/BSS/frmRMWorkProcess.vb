@@ -1,5 +1,8 @@
-﻿Imports Telerik.WinControls
+﻿Imports System.ComponentModel
+Imports Telerik.WinControls
+Imports Telerik.WinControls.Export
 Imports Telerik.WinControls.UI
+Imports Telerik.WinControls.UI.Export
 
 Public Class FrmRMWorkProcess
     Private Sub FrmRMWorkProcess_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -217,15 +220,14 @@ Public Class FrmRMWorkProcess
                 'ElseIf (mcbProcess.Text = "POST PROCESS ASSEMBLY (AFTER OVEN)") Then
             ElseIf (txtPCode.Text = "P033") Then
                 If Slipknot.IsFormOpen(FrmAddBSSLotNoAfterOven) Then
-                        FrmAddBSSLotNoAfterOven.Focus()
-                    Else
-                        FrmAddBSSLotNoAfterOven.Show(Me)
-                        FrmAddBSSLotNoAfterOven.txtRMID.Text = gvData.CurrentRow.Cells("fldRMID").Value
-
-                        FrmAddBSSLotNoAfterOven.txtTime.Text = gvData.CurrentRow.Cells("fldTime").Value.ToString
-                        FrmAddBSSLotNoAfterOven.txtTrayNo.Text = gvData.CurrentRow.Cells("fldTrayNo").Value.ToString
-                    End If
+                    FrmAddBSSLotNoAfterOven.Focus()
+                Else
+                    FrmAddBSSLotNoAfterOven.Show(Me)
+                    FrmAddBSSLotNoAfterOven.txtRMID.Text = gvData.CurrentRow.Cells("fldRMID").Value
+                    FrmAddBSSLotNoAfterOven.txtTime.Text = gvData.CurrentRow.Cells("fldTime").Value.ToString
+                    FrmAddBSSLotNoAfterOven.txtTrayNo.Text = gvData.CurrentRow.Cells("fldTrayNo").Value.ToString
                 End If
+            End If
             Else
             RadMessageBox.Show("No Record found!", "Info", MessageBoxButtons.OK, RadMessageIcon.Error)
         End If
@@ -245,7 +247,7 @@ Public Class FrmRMWorkProcess
         End Try
 
     End Sub
-    Private Sub gvRm_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvRm.CellFormatting
+    Private Sub gvRm_CellFormatting(sender As Object, e As Telerik.WinControls.UI.CellFormattingEventArgs) Handles gvRm.CellFormatting
         If e.CellElement.ColumnInfo.FieldName = "fldPCBValidityDate" Then
             If e.CellElement.Value = #0001-01-01# Then
                 e.CellElement.ForeColor = Color.Transparent
@@ -316,5 +318,37 @@ Public Class FrmRMWorkProcess
             FrmBSSEditRMWorkProcess.rtpTime.Value = gvData.CurrentRow.Cells("fldTime").Value.ToString
             FrmBSSEditRMWorkProcess.ShowDialog(Me)
         End If
+    End Sub
+
+    Private Sub cbbExport_Click(sender As Object, e As EventArgs) Handles cbbExport.Click
+
+        If gvData.ChildRows.Count > 0 Then
+
+            Dim spreadStreamExport As New GridViewSpreadStreamExport(Me.gvData)
+            spreadStreamExport.HiddenColumnOption = HiddenOption.DoNotExport
+            spreadStreamExport.HiddenRowOption = HiddenOption.DoNotExport
+            spreadStreamExport.ExportVisualSettings = My.Settings.setExportVisualSettings
+
+            SaveFileDialog1.Filter = "Excel files (*.xlsx)|*.xlsx|All files (*.*)|*.*"
+            SaveFileDialog1.FilterIndex = 1
+            SaveFileDialog1.RestoreDirectory = True
+
+            If SaveFileDialog1.ShowDialog = DialogResult.OK Then
+                AddHandler spreadStreamExport.AsyncExportProgressChanged, AddressOf SpreadStreamExport_AsyncExportProgressChanged
+                AddHandler spreadStreamExport.AsyncExportCompleted, AddressOf SpreadStreamExport_AsyncExportCompleted
+                spreadStreamExport.RunExportAsync(SaveFileDialog1.FileName, New SpreadStreamExportRenderer())
+            End If
+
+        End If
+
+    End Sub
+
+    Private Sub SpreadStreamExport_AsyncExportCompleted(ByVal sender As Object, ByVal e As AsyncCompletedEventArgs)
+        RadMessageBox.Show("Export Completed", "INFORMATION", MessageBoxButtons.OK, RadMessageIcon.Info)
+    End Sub
+
+    Private Sub SpreadStreamExport_AsyncExportProgressChanged(ByVal sender As Object, ByVal e As ProgressChangedEventArgs)
+        RadProgressBarElement1.Text = e.ProgressPercentage & "%"
+        RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
 End Class
