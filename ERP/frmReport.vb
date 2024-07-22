@@ -174,6 +174,22 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
+        ElseIf reportType = "110" Then
+
+            Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
+
+            Me.Text = "Packing List"
+
+            instanceReportSource.Parameters.Add("parHeaderId", publicText)
+            instanceReportSource.ReportDocument = New MIA.rptPLOthers_MIA
+
+            ReportViewer1.ReportSource = instanceReportSource
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
 
         Else
 

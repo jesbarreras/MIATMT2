@@ -108,12 +108,13 @@ Public Class frmPL
         Dim status As New GridViewTextBoxColumn("Status")
         status.FieldName = "status"
         status.MinWidth = 70
+        status.IsVisible = False
         status.TextAlignment = ContentAlignment.MiddleCenter
         gvData.Columns.Add(status)
 
         Dim fldName As New GridViewComboBoxColumn("Name")
         fldName.FieldName = "fldName"
-        fldName.MinWidth = 200
+        fldName.MinWidth = 300
         fldName.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDown
         fldName.ReadOnly = True
         gvData.Columns.Add(fldName)
@@ -442,5 +443,20 @@ Public Class frmPL
     Private Sub SpreadStreamExport_AsyncExportProgressChanged(ByVal sender As Object, ByVal e As ProgressChangedEventArgs)
         RadProgressBarElement1.Text = e.ProgressPercentage & "%"
         RadProgressBarElement1.Value1 = e.ProgressPercentage
+    End Sub
+
+    Private Sub miOthers_Click(sender As Object, e As EventArgs) Handles miOthers.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            publicText = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+
+            reportType = "110"
+
+            Dim frm As New FrmReport
+            frm.Show()
+
+        End If
+
     End Sub
 End Class

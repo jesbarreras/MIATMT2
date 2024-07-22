@@ -405,15 +405,15 @@
     <Reference Include="WindowsBase">
       <Private>True</Private>
     </Reference>
-    <Reference Include="Telerik.Reporting, Version=18.1.24.514, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
+    <Reference Include="Telerik.Reporting, Version=18.1.24.709, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
       <HintPath>C:\Program Files (x86)\Progress\Telerik Reporting 2024 Q2\bin\Telerik.Reporting.dll</HintPath>
       <SpecificVersion>True</SpecificVersion>
     </Reference>
-    <Reference Include="Telerik.Reporting.Services.HttpClient, Version=18.1.24.514, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
+    <Reference Include="Telerik.Reporting.Services.HttpClient, Version=18.1.24.709, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
       <HintPath>C:\Program Files (x86)\Progress\Telerik Reporting 2024 Q2\bin\Telerik.Reporting.Services.HttpClient.dll</HintPath>
       <SpecificVersion>True</SpecificVersion>
     </Reference>
-    <Reference Include="Telerik.ReportViewer.WinForms, Version=18.1.24.514, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
+    <Reference Include="Telerik.ReportViewer.WinForms, Version=18.1.24.709, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
       <HintPath>C:\Program Files (x86)\Progress\Telerik Reporting 2024 Q2\bin\Telerik.ReportViewer.WinForms.dll</HintPath>
       <SpecificVersion>True</SpecificVersion>
     </Reference>

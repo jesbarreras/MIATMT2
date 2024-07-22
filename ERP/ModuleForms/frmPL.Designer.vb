@@ -77,6 +77,10 @@ Partial Class frmPL
         Me.RadLabel4 = New Telerik.WinControls.UI.RadLabel()
         Me.txtContainer = New Telerik.WinControls.UI.RadTextBox()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.miOthers = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenuSeparatorItem1 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
+        Me.RadMenuItem2 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenuItem3 = New Telerik.WinControls.UI.RadMenuItem()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -169,13 +173,13 @@ Partial Class frmPL
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 206)
+        Me.gvData.Location = New System.Drawing.Point(0, 181)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1118, 335)
+        Me.gvData.Size = New System.Drawing.Size(1118, 360)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
@@ -184,7 +188,7 @@ Partial Class frmPL
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 127)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1118, 79)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1118, 54)
         Me.RadCommandBar1.TabIndex = 3
         '
         'CommandBarRowElement1
@@ -277,6 +281,7 @@ Partial Class frmPL
         Me.cbddViewPL.DisplayName = "View Packing List"
         Me.cbddViewPL.DrawText = True
         Me.cbddViewPL.Image = CType(resources.GetObject("cbddViewPL.Image"), System.Drawing.Image)
+        Me.cbddViewPL.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miOthers, Me.RadMenuSeparatorItem1, Me.RadMenuItem2, Me.RadMenuItem3})
         Me.cbddViewPL.Name = "cbddViewPL"
         Me.cbddViewPL.Text = "View Packing List"
         Me.cbddViewPL.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
@@ -548,9 +553,30 @@ Partial Class frmPL
         Me.txtContainer.Size = New System.Drawing.Size(241, 24)
         Me.txtContainer.TabIndex = 36
         '
+        'miOthers
+        '
+        Me.miOthers.Name = "miOthers"
+        Me.miOthers.Text = "Other Customers (Non-FAS)"
+        '
+        'RadMenuSeparatorItem1
+        '
+        Me.RadMenuSeparatorItem1.Name = "RadMenuSeparatorItem1"
+        Me.RadMenuSeparatorItem1.Text = "RadMenuSeparatorItem1"
+        Me.RadMenuSeparatorItem1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'RadMenuItem2
+        '
+        Me.RadMenuItem2.Name = "RadMenuItem2"
+        Me.RadMenuItem2.Text = "RadMenuItem2"
+        '
+        'RadMenuItem3
+        '
+        Me.RadMenuItem3.Name = "RadMenuItem3"
+        Me.RadMenuItem3.Text = "RadMenuItem3"
+        '
         'frmPL
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1118, 565)
         Me.Controls.Add(Me.gvData)
@@ -641,5 +667,9 @@ Partial Class frmPL
     Friend WithEvents CommandBarSeparator5 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbbExportData As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents SaveFileDialog1 As SaveFileDialog
+    Friend WithEvents miOthers As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents RadMenuSeparatorItem1 As Telerik.WinControls.UI.RadMenuSeparatorItem
+    Friend WithEvents RadMenuItem2 As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents RadMenuItem3 As Telerik.WinControls.UI.RadMenuItem
 End Class
 
