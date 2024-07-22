@@ -185,8 +185,9 @@ Partial Class frmAddPO
         Me.RadCollapsiblePanel1.Dock = System.Windows.Forms.DockStyle.Left
         Me.RadCollapsiblePanel1.ExpandDirection = Telerik.WinControls.UI.RadDirection.Right
         Me.RadCollapsiblePanel1.Location = New System.Drawing.Point(0, 0)
+        Me.RadCollapsiblePanel1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadCollapsiblePanel1.Name = "RadCollapsiblePanel1"
-        Me.RadCollapsiblePanel1.OwnerBoundsCache = New System.Drawing.Rectangle(0, 0, 398, 919)
+        Me.RadCollapsiblePanel1.OwnerBoundsCache = New System.Drawing.Rectangle(0, 0, 621, 1410)
         '
         'RadCollapsiblePanel1.PanelContainer
         '
@@ -215,8 +216,9 @@ Partial Class frmAddPO
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel6)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel4)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtVendor)
-        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(389, 938)
-        Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(414, 940)
+        Me.RadCollapsiblePanel1.PanelContainer.Margin = New System.Windows.Forms.Padding(21)
+        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(405, 1185)
+        Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(430, 1187)
         Me.RadCollapsiblePanel1.TabIndex = 30
         '
         'RadGroupBox3
@@ -224,18 +226,21 @@ Partial Class frmAddPO
         Me.RadGroupBox3.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
         Me.RadGroupBox3.Controls.Add(Me.RadLabel24)
         Me.RadGroupBox3.Controls.Add(Me.ddCurrencyChecking)
-        Me.RadGroupBox3.HeaderMargin = New System.Windows.Forms.Padding(1)
+        Me.RadGroupBox3.HeaderMargin = New System.Windows.Forms.Padding(2)
         Me.RadGroupBox3.HeaderText = "FOR CHECKING (User to FAS)"
-        Me.RadGroupBox3.Location = New System.Drawing.Point(10, 780)
+        Me.RadGroupBox3.Location = New System.Drawing.Point(4, 919)
+        Me.RadGroupBox3.Margin = New System.Windows.Forms.Padding(4)
         Me.RadGroupBox3.Name = "RadGroupBox3"
-        Me.RadGroupBox3.Size = New System.Drawing.Size(358, 62)
+        Me.RadGroupBox3.Padding = New System.Windows.Forms.Padding(3, 27, 3, 3)
+        Me.RadGroupBox3.Size = New System.Drawing.Size(381, 67)
         Me.RadGroupBox3.TabIndex = 12
         Me.RadGroupBox3.Text = "FOR CHECKING (User to FAS)"
         '
         'RadLabel24
         '
         Me.RadLabel24.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel24.Location = New System.Drawing.Point(49, 28)
+        Me.RadLabel24.Location = New System.Drawing.Point(23, 35)
+        Me.RadLabel24.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel24.Name = "RadLabel24"
         Me.RadLabel24.Size = New System.Drawing.Size(53, 18)
         Me.RadLabel24.TabIndex = 26
@@ -243,17 +248,21 @@ Partial Class frmAddPO
         '
         'ddCurrencyChecking
         '
+        Me.ddCurrencyChecking.DropDownHeight = 159
         Me.ddCurrencyChecking.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        Me.ddCurrencyChecking.Location = New System.Drawing.Point(105, 25)
+        Me.ddCurrencyChecking.ItemHeight = 36
+        Me.ddCurrencyChecking.Location = New System.Drawing.Point(107, 31)
+        Me.ddCurrencyChecking.Margin = New System.Windows.Forms.Padding(4)
         Me.ddCurrencyChecking.Name = "ddCurrencyChecking"
-        Me.ddCurrencyChecking.Size = New System.Drawing.Size(241, 24)
+        Me.ddCurrencyChecking.Size = New System.Drawing.Size(255, 24)
         Me.ddCurrencyChecking.TabIndex = 0
         '
         'lblLabel
         '
         Me.lblLabel.BackColor = System.Drawing.Color.Transparent
         Me.lblLabel.Font = New System.Drawing.Font("Segoe UI", 16.0!, System.Drawing.FontStyle.Bold)
-        Me.lblLabel.Location = New System.Drawing.Point(3, 4)
+        Me.lblLabel.Location = New System.Drawing.Point(4, 6)
+        Me.lblLabel.Margin = New System.Windows.Forms.Padding(4)
         Me.lblLabel.Name = "lblLabel"
         Me.lblLabel.Size = New System.Drawing.Size(94, 33)
         Me.lblLabel.TabIndex = 29
@@ -276,11 +285,13 @@ Partial Class frmAddPO
         Me.RadGroupBox2.Controls.Add(Me.mcbPIC2)
         Me.RadGroupBox2.Controls.Add(Me.txtCompName2)
         Me.RadGroupBox2.Controls.Add(Me.RadLabel22)
-        Me.RadGroupBox2.HeaderMargin = New System.Windows.Forms.Padding(1)
+        Me.RadGroupBox2.HeaderMargin = New System.Windows.Forms.Padding(2)
         Me.RadGroupBox2.HeaderText = "BUYER:"
-        Me.RadGroupBox2.Location = New System.Drawing.Point(10, 538)
+        Me.RadGroupBox2.Location = New System.Drawing.Point(4, 632)
+        Me.RadGroupBox2.Margin = New System.Windows.Forms.Padding(4)
         Me.RadGroupBox2.Name = "RadGroupBox2"
-        Me.RadGroupBox2.Size = New System.Drawing.Size(358, 236)
+        Me.RadGroupBox2.Padding = New System.Windows.Forms.Padding(3, 27, 3, 3)
+        Me.RadGroupBox2.Size = New System.Drawing.Size(381, 279)
         Me.RadGroupBox2.TabIndex = 11
         Me.RadGroupBox2.Text = "BUYER:"
         '
@@ -307,16 +318,18 @@ Partial Class frmAddPO
         Me.mcbBuyer.EditorControl.ShowGroupPanel = False
         Me.mcbBuyer.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbBuyer.EditorControl.TabIndex = 0
-        Me.mcbBuyer.Location = New System.Drawing.Point(106, 24)
+        Me.mcbBuyer.Location = New System.Drawing.Point(108, 31)
+        Me.mcbBuyer.Margin = New System.Windows.Forms.Padding(4)
         Me.mcbBuyer.Name = "mcbBuyer"
-        Me.mcbBuyer.Size = New System.Drawing.Size(241, 24)
+        Me.mcbBuyer.Size = New System.Drawing.Size(254, 24)
         Me.mcbBuyer.TabIndex = 0
         Me.mcbBuyer.TabStop = False
         '
         'RadLabel25
         '
         Me.RadLabel25.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel25.Location = New System.Drawing.Point(43, 30)
+        Me.RadLabel25.Location = New System.Drawing.Point(43, 34)
+        Me.RadLabel25.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel25.Name = "RadLabel25"
         Me.RadLabel25.Size = New System.Drawing.Size(57, 18)
         Me.RadLabel25.TabIndex = 21
@@ -324,16 +337,18 @@ Partial Class frmAddPO
         '
         'txtFaxNo2
         '
-        Me.txtFaxNo2.Location = New System.Drawing.Point(106, 204)
+        Me.txtFaxNo2.Location = New System.Drawing.Point(108, 222)
+        Me.txtFaxNo2.Margin = New System.Windows.Forms.Padding(4)
         Me.txtFaxNo2.Name = "txtFaxNo2"
         Me.txtFaxNo2.ReadOnly = True
-        Me.txtFaxNo2.Size = New System.Drawing.Size(241, 24)
+        Me.txtFaxNo2.Size = New System.Drawing.Size(254, 24)
         Me.txtFaxNo2.TabIndex = 6
         '
         'RadLabel17
         '
         Me.RadLabel17.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel17.Location = New System.Drawing.Point(54, 207)
+        Me.RadLabel17.Location = New System.Drawing.Point(58, 225)
+        Me.RadLabel17.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel17.Name = "RadLabel17"
         Me.RadLabel17.Size = New System.Drawing.Size(46, 18)
         Me.RadLabel17.TabIndex = 19
@@ -341,16 +356,18 @@ Partial Class frmAddPO
         '
         'txtTelNo2
         '
-        Me.txtTelNo2.Location = New System.Drawing.Point(106, 174)
+        Me.txtTelNo2.Location = New System.Drawing.Point(108, 190)
+        Me.txtTelNo2.Margin = New System.Windows.Forms.Padding(4)
         Me.txtTelNo2.Name = "txtTelNo2"
         Me.txtTelNo2.ReadOnly = True
-        Me.txtTelNo2.Size = New System.Drawing.Size(241, 24)
+        Me.txtTelNo2.Size = New System.Drawing.Size(254, 24)
         Me.txtTelNo2.TabIndex = 5
         '
         'RadLabel18
         '
         Me.RadLabel18.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel18.Location = New System.Drawing.Point(56, 177)
+        Me.RadLabel18.Location = New System.Drawing.Point(58, 193)
+        Me.RadLabel18.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel18.Name = "RadLabel18"
         Me.RadLabel18.Size = New System.Drawing.Size(44, 18)
         Me.RadLabel18.TabIndex = 17
@@ -358,16 +375,18 @@ Partial Class frmAddPO
         '
         'txtAddress2
         '
-        Me.txtAddress2.Location = New System.Drawing.Point(106, 144)
+        Me.txtAddress2.Location = New System.Drawing.Point(108, 158)
+        Me.txtAddress2.Margin = New System.Windows.Forms.Padding(4)
         Me.txtAddress2.Name = "txtAddress2"
         Me.txtAddress2.ReadOnly = True
-        Me.txtAddress2.Size = New System.Drawing.Size(241, 24)
+        Me.txtAddress2.Size = New System.Drawing.Size(254, 24)
         Me.txtAddress2.TabIndex = 4
         '
         'RadLabel19
         '
         Me.RadLabel19.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel19.Location = New System.Drawing.Point(52, 147)
+        Me.RadLabel19.Location = New System.Drawing.Point(53, 161)
+        Me.RadLabel19.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel19.Name = "RadLabel19"
         Me.RadLabel19.Size = New System.Drawing.Size(49, 18)
         Me.RadLabel19.TabIndex = 15
@@ -375,16 +394,18 @@ Partial Class frmAddPO
         '
         'txtDept2
         '
-        Me.txtDept2.Location = New System.Drawing.Point(106, 114)
+        Me.txtDept2.Location = New System.Drawing.Point(108, 126)
+        Me.txtDept2.Margin = New System.Windows.Forms.Padding(4)
         Me.txtDept2.Name = "txtDept2"
         Me.txtDept2.ReadOnly = True
-        Me.txtDept2.Size = New System.Drawing.Size(241, 24)
+        Me.txtDept2.Size = New System.Drawing.Size(254, 24)
         Me.txtDept2.TabIndex = 3
         '
         'RadLabel20
         '
         Me.RadLabel20.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel20.Location = New System.Drawing.Point(32, 117)
+        Me.RadLabel20.Location = New System.Drawing.Point(31, 129)
+        Me.RadLabel20.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel20.Name = "RadLabel20"
         Me.RadLabel20.Size = New System.Drawing.Size(69, 18)
         Me.RadLabel20.TabIndex = 13
@@ -393,7 +414,8 @@ Partial Class frmAddPO
         'RadLabel21
         '
         Me.RadLabel21.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel21.Location = New System.Drawing.Point(75, 87)
+        Me.RadLabel21.Location = New System.Drawing.Point(75, 98)
+        Me.RadLabel21.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel21.Name = "RadLabel21"
         Me.RadLabel21.Size = New System.Drawing.Size(25, 18)
         Me.RadLabel21.TabIndex = 11
@@ -422,24 +444,27 @@ Partial Class frmAddPO
         Me.mcbPIC2.EditorControl.ShowGroupPanel = False
         Me.mcbPIC2.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbPIC2.EditorControl.TabIndex = 0
-        Me.mcbPIC2.Location = New System.Drawing.Point(106, 84)
+        Me.mcbPIC2.Location = New System.Drawing.Point(108, 95)
+        Me.mcbPIC2.Margin = New System.Windows.Forms.Padding(4)
         Me.mcbPIC2.Name = "mcbPIC2"
-        Me.mcbPIC2.Size = New System.Drawing.Size(241, 24)
+        Me.mcbPIC2.Size = New System.Drawing.Size(254, 24)
         Me.mcbPIC2.TabIndex = 2
         Me.mcbPIC2.TabStop = False
         '
         'txtCompName2
         '
-        Me.txtCompName2.Location = New System.Drawing.Point(106, 54)
+        Me.txtCompName2.Location = New System.Drawing.Point(108, 63)
+        Me.txtCompName2.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCompName2.Name = "txtCompName2"
         Me.txtCompName2.ReadOnly = True
-        Me.txtCompName2.Size = New System.Drawing.Size(243, 24)
+        Me.txtCompName2.Size = New System.Drawing.Size(256, 24)
         Me.txtCompName2.TabIndex = 1
         '
         'RadLabel22
         '
         Me.RadLabel22.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel22.Location = New System.Drawing.Point(11, 57)
+        Me.RadLabel22.Location = New System.Drawing.Point(11, 66)
+        Me.RadLabel22.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel22.Name = "RadLabel22"
         Me.RadLabel22.Size = New System.Drawing.Size(89, 18)
         Me.RadLabel22.TabIndex = 4
@@ -447,9 +472,10 @@ Partial Class frmAddPO
         '
         'txtPONo
         '
-        Me.txtPONo.Location = New System.Drawing.Point(116, 46)
+        Me.txtPONo.Location = New System.Drawing.Point(112, 57)
+        Me.txtPONo.Margin = New System.Windows.Forms.Padding(4)
         Me.txtPONo.Name = "txtPONo"
-        Me.txtPONo.Size = New System.Drawing.Size(241, 24)
+        Me.txtPONo.Size = New System.Drawing.Size(254, 24)
         Me.txtPONo.TabIndex = 0
         '
         'RadGroupBox1
@@ -467,26 +493,30 @@ Partial Class frmAddPO
         Me.RadGroupBox1.Controls.Add(Me.mcbPIC1)
         Me.RadGroupBox1.Controls.Add(Me.txtCompName1)
         Me.RadGroupBox1.Controls.Add(Me.RadLabel11)
-        Me.RadGroupBox1.HeaderMargin = New System.Windows.Forms.Padding(1)
+        Me.RadGroupBox1.HeaderMargin = New System.Windows.Forms.Padding(2)
         Me.RadGroupBox1.HeaderText = "SHIP TO:"
-        Me.RadGroupBox1.Location = New System.Drawing.Point(10, 325)
+        Me.RadGroupBox1.Location = New System.Drawing.Point(4, 388)
+        Me.RadGroupBox1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadGroupBox1.Name = "RadGroupBox1"
-        Me.RadGroupBox1.Size = New System.Drawing.Size(358, 207)
+        Me.RadGroupBox1.Padding = New System.Windows.Forms.Padding(3, 27, 3, 3)
+        Me.RadGroupBox1.Size = New System.Drawing.Size(381, 236)
         Me.RadGroupBox1.TabIndex = 10
         Me.RadGroupBox1.Text = "SHIP TO:"
         '
         'txtFaxNo1
         '
-        Me.txtFaxNo1.Location = New System.Drawing.Point(106, 171)
+        Me.txtFaxNo1.Location = New System.Drawing.Point(108, 190)
+        Me.txtFaxNo1.Margin = New System.Windows.Forms.Padding(4)
         Me.txtFaxNo1.Name = "txtFaxNo1"
         Me.txtFaxNo1.ReadOnly = True
-        Me.txtFaxNo1.Size = New System.Drawing.Size(240, 24)
+        Me.txtFaxNo1.Size = New System.Drawing.Size(254, 24)
         Me.txtFaxNo1.TabIndex = 5
         '
         'RadLabel16
         '
         Me.RadLabel16.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel16.Location = New System.Drawing.Point(54, 174)
+        Me.RadLabel16.Location = New System.Drawing.Point(53, 194)
+        Me.RadLabel16.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel16.Name = "RadLabel16"
         Me.RadLabel16.Size = New System.Drawing.Size(46, 18)
         Me.RadLabel16.TabIndex = 19
@@ -494,16 +524,18 @@ Partial Class frmAddPO
         '
         'txtTelNo1
         '
-        Me.txtTelNo1.Location = New System.Drawing.Point(106, 141)
+        Me.txtTelNo1.Location = New System.Drawing.Point(108, 158)
+        Me.txtTelNo1.Margin = New System.Windows.Forms.Padding(4)
         Me.txtTelNo1.Name = "txtTelNo1"
         Me.txtTelNo1.ReadOnly = True
-        Me.txtTelNo1.Size = New System.Drawing.Size(240, 24)
+        Me.txtTelNo1.Size = New System.Drawing.Size(254, 24)
         Me.txtTelNo1.TabIndex = 4
         '
         'RadLabel15
         '
         Me.RadLabel15.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel15.Location = New System.Drawing.Point(56, 144)
+        Me.RadLabel15.Location = New System.Drawing.Point(55, 162)
+        Me.RadLabel15.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel15.Name = "RadLabel15"
         Me.RadLabel15.Size = New System.Drawing.Size(44, 18)
         Me.RadLabel15.TabIndex = 17
@@ -511,16 +543,18 @@ Partial Class frmAddPO
         '
         'txtAddress1
         '
-        Me.txtAddress1.Location = New System.Drawing.Point(105, 111)
+        Me.txtAddress1.Location = New System.Drawing.Point(108, 126)
+        Me.txtAddress1.Margin = New System.Windows.Forms.Padding(4)
         Me.txtAddress1.Name = "txtAddress1"
         Me.txtAddress1.ReadOnly = True
-        Me.txtAddress1.Size = New System.Drawing.Size(241, 24)
+        Me.txtAddress1.Size = New System.Drawing.Size(256, 24)
         Me.txtAddress1.TabIndex = 3
         '
         'RadLabel14
         '
         Me.RadLabel14.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel14.Location = New System.Drawing.Point(51, 114)
+        Me.RadLabel14.Location = New System.Drawing.Point(51, 130)
+        Me.RadLabel14.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel14.Name = "RadLabel14"
         Me.RadLabel14.Size = New System.Drawing.Size(49, 18)
         Me.RadLabel14.TabIndex = 15
@@ -528,16 +562,18 @@ Partial Class frmAddPO
         '
         'txtDept1
         '
-        Me.txtDept1.Location = New System.Drawing.Point(105, 81)
+        Me.txtDept1.Location = New System.Drawing.Point(108, 94)
+        Me.txtDept1.Margin = New System.Windows.Forms.Padding(4)
         Me.txtDept1.Name = "txtDept1"
         Me.txtDept1.ReadOnly = True
-        Me.txtDept1.Size = New System.Drawing.Size(241, 24)
+        Me.txtDept1.Size = New System.Drawing.Size(256, 24)
         Me.txtDept1.TabIndex = 2
         '
         'RadLabel13
         '
         Me.RadLabel13.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel13.Location = New System.Drawing.Point(31, 84)
+        Me.RadLabel13.Location = New System.Drawing.Point(30, 98)
+        Me.RadLabel13.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel13.Name = "RadLabel13"
         Me.RadLabel13.Size = New System.Drawing.Size(69, 18)
         Me.RadLabel13.TabIndex = 13
@@ -546,7 +582,8 @@ Partial Class frmAddPO
         'RadLabel12
         '
         Me.RadLabel12.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel12.Location = New System.Drawing.Point(74, 54)
+        Me.RadLabel12.Location = New System.Drawing.Point(74, 67)
+        Me.RadLabel12.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel12.Name = "RadLabel12"
         Me.RadLabel12.Size = New System.Drawing.Size(25, 18)
         Me.RadLabel12.TabIndex = 11
@@ -575,23 +612,26 @@ Partial Class frmAddPO
         Me.mcbPIC1.EditorControl.ShowGroupPanel = False
         Me.mcbPIC1.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbPIC1.EditorControl.TabIndex = 0
-        Me.mcbPIC1.Location = New System.Drawing.Point(105, 51)
+        Me.mcbPIC1.Location = New System.Drawing.Point(107, 63)
+        Me.mcbPIC1.Margin = New System.Windows.Forms.Padding(4)
         Me.mcbPIC1.Name = "mcbPIC1"
-        Me.mcbPIC1.Size = New System.Drawing.Size(241, 24)
+        Me.mcbPIC1.Size = New System.Drawing.Size(256, 24)
         Me.mcbPIC1.TabIndex = 1
         Me.mcbPIC1.TabStop = False
         '
         'txtCompName1
         '
-        Me.txtCompName1.Location = New System.Drawing.Point(105, 21)
+        Me.txtCompName1.Location = New System.Drawing.Point(108, 31)
+        Me.txtCompName1.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCompName1.Name = "txtCompName1"
-        Me.txtCompName1.Size = New System.Drawing.Size(241, 24)
+        Me.txtCompName1.Size = New System.Drawing.Size(256, 24)
         Me.txtCompName1.TabIndex = 0
         '
         'RadLabel11
         '
         Me.RadLabel11.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel11.Location = New System.Drawing.Point(10, 24)
+        Me.RadLabel11.Location = New System.Drawing.Point(11, 35)
+        Me.RadLabel11.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel11.Name = "RadLabel11"
         Me.RadLabel11.Size = New System.Drawing.Size(89, 18)
         Me.RadLabel11.TabIndex = 4
@@ -600,7 +640,8 @@ Partial Class frmAddPO
         'RadLabel5
         '
         Me.RadLabel5.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel5.Location = New System.Drawing.Point(43, 50)
+        Me.RadLabel5.Location = New System.Drawing.Point(36, 60)
+        Me.RadLabel5.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel5.Name = "RadLabel5"
         Me.RadLabel5.Size = New System.Drawing.Size(68, 18)
         Me.RadLabel5.TabIndex = 2
@@ -629,23 +670,26 @@ Partial Class frmAddPO
         Me.mcbCustomer.EditorControl.ShowGroupPanel = False
         Me.mcbCustomer.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbCustomer.EditorControl.TabIndex = 0
-        Me.mcbCustomer.Location = New System.Drawing.Point(116, 72)
+        Me.mcbCustomer.Location = New System.Drawing.Point(112, 89)
+        Me.mcbCustomer.Margin = New System.Windows.Forms.Padding(4)
         Me.mcbCustomer.Name = "mcbCustomer"
-        Me.mcbCustomer.Size = New System.Drawing.Size(241, 24)
+        Me.mcbCustomer.Size = New System.Drawing.Size(254, 24)
         Me.mcbCustomer.TabIndex = 1
         Me.mcbCustomer.TabStop = False
         '
         'txtNote
         '
-        Me.txtNote.Location = New System.Drawing.Point(116, 286)
+        Me.txtNote.Location = New System.Drawing.Point(112, 345)
+        Me.txtNote.Margin = New System.Windows.Forms.Padding(4)
         Me.txtNote.Name = "txtNote"
-        Me.txtNote.Size = New System.Drawing.Size(241, 24)
+        Me.txtNote.Size = New System.Drawing.Size(254, 24)
         Me.txtNote.TabIndex = 9
         '
         'RadLabel8
         '
         Me.RadLabel8.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel8.Location = New System.Drawing.Point(53, 78)
+        Me.RadLabel8.Location = New System.Drawing.Point(47, 93)
+        Me.RadLabel8.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel8.Name = "RadLabel8"
         Me.RadLabel8.Size = New System.Drawing.Size(57, 18)
         Me.RadLabel8.TabIndex = 9
@@ -654,7 +698,8 @@ Partial Class frmAddPO
         'RadLabel10
         '
         Me.RadLabel10.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel10.Location = New System.Drawing.Point(76, 289)
+        Me.RadLabel10.Location = New System.Drawing.Point(70, 349)
+        Me.RadLabel10.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel10.Name = "RadLabel10"
         Me.RadLabel10.Size = New System.Drawing.Size(34, 18)
         Me.RadLabel10.TabIndex = 25
@@ -663,9 +708,10 @@ Partial Class frmAddPO
         'dtpIssuedDate
         '
         Me.dtpIssuedDate.CalendarSize = New System.Drawing.Size(290, 320)
-        Me.dtpIssuedDate.Location = New System.Drawing.Point(116, 99)
+        Me.dtpIssuedDate.Location = New System.Drawing.Point(112, 121)
+        Me.dtpIssuedDate.Margin = New System.Windows.Forms.Padding(4)
         Me.dtpIssuedDate.Name = "dtpIssuedDate"
-        Me.dtpIssuedDate.Size = New System.Drawing.Size(241, 24)
+        Me.dtpIssuedDate.Size = New System.Drawing.Size(254, 24)
         Me.dtpIssuedDate.TabIndex = 2
         Me.dtpIssuedDate.TabStop = False
         Me.dtpIssuedDate.Text = "Wednesday, June 26, 2024"
@@ -674,7 +720,8 @@ Partial Class frmAddPO
         'RadLabel9
         '
         Me.RadLabel9.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel9.Location = New System.Drawing.Point(60, 262)
+        Me.RadLabel9.Location = New System.Drawing.Point(51, 317)
+        Me.RadLabel9.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel9.Name = "RadLabel9"
         Me.RadLabel9.Size = New System.Drawing.Size(53, 18)
         Me.RadLabel9.TabIndex = 24
@@ -683,7 +730,8 @@ Partial Class frmAddPO
         'RadLabel1
         '
         Me.RadLabel1.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel1.Location = New System.Drawing.Point(43, 102)
+        Me.RadLabel1.Location = New System.Drawing.Point(37, 124)
+        Me.RadLabel1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(67, 18)
         Me.RadLabel1.TabIndex = 12
@@ -691,16 +739,20 @@ Partial Class frmAddPO
         '
         'ddCurrency
         '
+        Me.ddCurrency.DropDownHeight = 159
         Me.ddCurrency.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        Me.ddCurrency.Location = New System.Drawing.Point(116, 259)
+        Me.ddCurrency.ItemHeight = 36
+        Me.ddCurrency.Location = New System.Drawing.Point(112, 313)
+        Me.ddCurrency.Margin = New System.Windows.Forms.Padding(4)
         Me.ddCurrency.Name = "ddCurrency"
-        Me.ddCurrency.Size = New System.Drawing.Size(241, 24)
+        Me.ddCurrency.Size = New System.Drawing.Size(254, 24)
         Me.ddCurrency.TabIndex = 8
         '
         'RadLabel2
         '
         Me.RadLabel2.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel2.Location = New System.Drawing.Point(44, 127)
+        Me.RadLabel2.Location = New System.Drawing.Point(38, 156)
+        Me.RadLabel2.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel2.Name = "RadLabel2"
         Me.RadLabel2.Size = New System.Drawing.Size(66, 18)
         Me.RadLabel2.TabIndex = 13
@@ -708,22 +760,25 @@ Partial Class frmAddPO
         '
         'txtPaymentTerms
         '
-        Me.txtPaymentTerms.Location = New System.Drawing.Point(116, 232)
+        Me.txtPaymentTerms.Location = New System.Drawing.Point(112, 281)
+        Me.txtPaymentTerms.Margin = New System.Windows.Forms.Padding(4)
         Me.txtPaymentTerms.Name = "txtPaymentTerms"
-        Me.txtPaymentTerms.Size = New System.Drawing.Size(241, 24)
+        Me.txtPaymentTerms.Size = New System.Drawing.Size(254, 24)
         Me.txtPaymentTerms.TabIndex = 7
         '
         'txtDestination
         '
-        Me.txtDestination.Location = New System.Drawing.Point(116, 125)
+        Me.txtDestination.Location = New System.Drawing.Point(112, 153)
+        Me.txtDestination.Margin = New System.Windows.Forms.Padding(4)
         Me.txtDestination.Name = "txtDestination"
-        Me.txtDestination.Size = New System.Drawing.Size(241, 24)
+        Me.txtDestination.Size = New System.Drawing.Size(254, 24)
         Me.txtDestination.TabIndex = 3
         '
         'RadLabel7
         '
         Me.RadLabel7.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel7.Location = New System.Drawing.Point(27, 235)
+        Me.RadLabel7.Location = New System.Drawing.Point(18, 284)
+        Me.RadLabel7.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel7.Name = "RadLabel7"
         Me.RadLabel7.Size = New System.Drawing.Size(86, 18)
         Me.RadLabel7.TabIndex = 21
@@ -732,9 +787,10 @@ Partial Class frmAddPO
         'dtpETA
         '
         Me.dtpETA.CalendarSize = New System.Drawing.Size(290, 320)
-        Me.dtpETA.Location = New System.Drawing.Point(116, 152)
+        Me.dtpETA.Location = New System.Drawing.Point(112, 185)
+        Me.dtpETA.Margin = New System.Windows.Forms.Padding(4)
         Me.dtpETA.Name = "dtpETA"
-        Me.dtpETA.Size = New System.Drawing.Size(241, 24)
+        Me.dtpETA.Size = New System.Drawing.Size(254, 24)
         Me.dtpETA.TabIndex = 4
         Me.dtpETA.TabStop = False
         Me.dtpETA.Text = "Wednesday, June 26, 2024"
@@ -742,15 +798,17 @@ Partial Class frmAddPO
         '
         'txtTradeTerms
         '
-        Me.txtTradeTerms.Location = New System.Drawing.Point(116, 205)
+        Me.txtTradeTerms.Location = New System.Drawing.Point(112, 249)
+        Me.txtTradeTerms.Margin = New System.Windows.Forms.Padding(4)
         Me.txtTradeTerms.Name = "txtTradeTerms"
-        Me.txtTradeTerms.Size = New System.Drawing.Size(241, 24)
+        Me.txtTradeTerms.Size = New System.Drawing.Size(254, 24)
         Me.txtTradeTerms.TabIndex = 6
         '
         'RadLabel3
         '
         Me.RadLabel3.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel3.Location = New System.Drawing.Point(82, 156)
+        Me.RadLabel3.Location = New System.Drawing.Point(76, 189)
+        Me.RadLabel3.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel3.Name = "RadLabel3"
         Me.RadLabel3.Size = New System.Drawing.Size(28, 18)
         Me.RadLabel3.TabIndex = 16
@@ -759,7 +817,8 @@ Partial Class frmAddPO
         'RadLabel6
         '
         Me.RadLabel6.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel6.Location = New System.Drawing.Point(40, 209)
+        Me.RadLabel6.Location = New System.Drawing.Point(34, 253)
+        Me.RadLabel6.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel6.Name = "RadLabel6"
         Me.RadLabel6.Size = New System.Drawing.Size(70, 18)
         Me.RadLabel6.TabIndex = 19
@@ -768,7 +827,8 @@ Partial Class frmAddPO
         'RadLabel4
         '
         Me.RadLabel4.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel4.Location = New System.Drawing.Point(46, 182)
+        Me.RadLabel4.Location = New System.Drawing.Point(39, 221)
+        Me.RadLabel4.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel4.Name = "RadLabel4"
         Me.RadLabel4.Size = New System.Drawing.Size(65, 18)
         Me.RadLabel4.TabIndex = 17
@@ -776,24 +836,26 @@ Partial Class frmAddPO
         '
         'txtVendor
         '
-        Me.txtVendor.Location = New System.Drawing.Point(116, 179)
+        Me.txtVendor.Location = New System.Drawing.Point(112, 217)
+        Me.txtVendor.Margin = New System.Windows.Forms.Padding(4)
         Me.txtVendor.Name = "txtVendor"
-        Me.txtVendor.Size = New System.Drawing.Size(241, 24)
+        Me.txtVendor.Size = New System.Drawing.Size(254, 24)
         Me.txtVendor.TabIndex = 5
         '
         'RadCommandBar1
         '
         Me.RadCommandBar1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadCommandBar1.Location = New System.Drawing.Point(414, 0)
+        Me.RadCommandBar1.Location = New System.Drawing.Point(430, 0)
+        Me.RadCommandBar1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(821, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1146, 58)
         Me.RadCommandBar1.TabIndex = 31
         '
         'CommandBarRowElement1
         '
         Me.CommandBarRowElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.CommandBarRowElement1.MinSize = New System.Drawing.Size(25, 25)
+        Me.CommandBarRowElement1.MinSize = New System.Drawing.Size(38, 38)
         Me.CommandBarRowElement1.Name = "CommandBarRowElement1"
         Me.CommandBarRowElement1.Strips.AddRange(New Telerik.WinControls.UI.CommandBarStripElement() {Me.CommandBarStripElement1})
         Me.CommandBarRowElement1.Text = ""
@@ -806,6 +868,8 @@ Partial Class frmAddPO
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
         Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbPaste, Me.cbbDeleteRow, Me.cbbUpload, Me.CommandBarSeparator2, Me.cbbExportData})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
+        Me.CommandBarStripElement1.OverflowMenuMaxSize = New System.Drawing.Size(405, 0)
+        Me.CommandBarStripElement1.OverflowMenuMinSize = New System.Drawing.Size(75, 38)
         Me.CommandBarStripElement1.StretchHorizontally = True
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.UseCompatibleTextRendering = False
@@ -888,9 +952,10 @@ Partial Class frmAddPO
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(414, 916)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(430, 1163)
+        Me.RadStatusStrip1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(821, 24)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(1146, 24)
         Me.RadStatusStrip1.TabIndex = 32
         '
         'RadLabelElement1
@@ -940,20 +1005,22 @@ Partial Class frmAddPO
         '
         Me.gvData.Controls.Add(Me.txtID)
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(414, 83)
+        Me.gvData.Location = New System.Drawing.Point(430, 58)
+        Me.gvData.Margin = New System.Windows.Forms.Padding(4)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition5
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(821, 833)
+        Me.gvData.Size = New System.Drawing.Size(1146, 1105)
         Me.gvData.TabIndex = 33
         '
         'txtID
         '
-        Me.txtID.Location = New System.Drawing.Point(110, 64)
+        Me.txtID.Location = New System.Drawing.Point(165, 96)
+        Me.txtID.Margin = New System.Windows.Forms.Padding(4)
         Me.txtID.Name = "txtID"
-        Me.txtID.Size = New System.Drawing.Size(74, 24)
+        Me.txtID.Size = New System.Drawing.Size(111, 24)
         Me.txtID.TabIndex = 0
         Me.txtID.Visible = False
         '
@@ -966,9 +1033,9 @@ Partial Class frmAddPO
         '
         'frmAddPO
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1235, 940)
+        Me.ClientSize = New System.Drawing.Size(1576, 1187)
         Me.Controls.Add(Me.gvData)
         Me.Controls.Add(Me.RadStatusStrip1)
         Me.Controls.Add(Me.RadCommandBar1)

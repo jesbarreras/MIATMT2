@@ -1,4 +1,7 @@
 ﻿Imports System.IO
+Imports System.Runtime.InteropServices
+Imports MIA.FrmReport
+Imports Telerik.Reporting.Interfaces.DpiConstants
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Public Class FrmLogin
@@ -7,8 +10,9 @@ Public Class FrmLogin
     End Sub
 
     Private Sub FrmLogin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
         RadMessageBox.ThemeName = "Breeze"
+
+        SetProcessDpiAwareness(_Process_DPI_Awareness.Process_DPI_Unaware)
 
         Dim frm As RadForm
 
@@ -109,5 +113,15 @@ Public Class FrmLogin
     Private Sub FrmLogin_Shown(sender As Object, e As EventArgs) Handles Me.Shown
         txtUsername.Focus()
     End Sub
+
+    <DllImport("shcore.dll")>
+    Shared Function SetProcessDpiAwareness(ByVal value As _Process_DPI_Awareness) As Integer
+    End Function
+
+    Public Enum _Process_DPI_Awareness
+        Process_DPI_Unaware = 0
+        Process_System_DPI_Aware = 1
+        Process_Per_Monitor_DPI_Aware = 2
+    End Enum
 
 End Class

@@ -146,29 +146,29 @@ Partial Class frmBase
         Me.CommandBarLabel1 = New Telerik.WinControls.UI.CommandBarLabel()
         Me.bwFormOpener = New System.ComponentModel.BackgroundWorker()
         Me.miFile = New Telerik.WinControls.UI.RadMenuItem()
-        Me.RadMenuSeparatorItem1 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
-        Me.miView = New Telerik.WinControls.UI.RadMenuItem()
-        Me.RadMenuItem2 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.RadMenuSeparatorItem2 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
-        Me.RadMenu2 = New Telerik.WinControls.UI.RadMenu()
-        Me.RadMenuItem1 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.RadMenuSeparatorItem3 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
-        Me.RadMenuItem3 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.RadMenuItem4 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miChangePassword2 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miLogout2 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miQuit = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miCascade2 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miTileVertical2 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miTileHorizontal2 = New Telerik.WinControls.UI.RadMenuItem()
         Me.miChangePassword = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenuSeparatorItem1 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
         Me.miLogOut = New Telerik.WinControls.UI.RadMenuItem()
         Me.miExit = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miView = New Telerik.WinControls.UI.RadMenuItem()
         Me.miCascade = New Telerik.WinControls.UI.RadMenuItem()
         Me.miTileHorizontal = New Telerik.WinControls.UI.RadMenuItem()
         Me.miTileVertical = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenuItem2 = New Telerik.WinControls.UI.RadMenuItem()
         Me.miViewHelp = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenuSeparatorItem2 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
         Me.miAboutMIA = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenu2 = New Telerik.WinControls.UI.RadMenu()
+        Me.RadMenuItem1 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miChangePassword2 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenuSeparatorItem3 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
+        Me.miLogout2 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miQuit = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenuItem3 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miCascade2 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miTileVertical2 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miTileHorizontal2 = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenuItem4 = New Telerik.WinControls.UI.RadMenuItem()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -191,17 +191,17 @@ Partial Class frmBase
         Me.RadCollapsiblePanel1.AnimationType = Telerik.WinControls.UI.CollapsiblePanelAnimationType.Slide
         Me.RadCollapsiblePanel1.Dock = System.Windows.Forms.DockStyle.Left
         Me.RadCollapsiblePanel1.ExpandDirection = Telerik.WinControls.UI.RadDirection.Right
-        Me.RadCollapsiblePanel1.Location = New System.Drawing.Point(0, 64)
-        Me.RadCollapsiblePanel1.Margin = New System.Windows.Forms.Padding(5)
+        Me.RadCollapsiblePanel1.Location = New System.Drawing.Point(0, 84)
+        Me.RadCollapsiblePanel1.Margin = New System.Windows.Forms.Padding(8)
         Me.RadCollapsiblePanel1.Name = "RadCollapsiblePanel1"
-        Me.RadCollapsiblePanel1.OwnerBoundsCache = New System.Drawing.Rectangle(0, 70, 312, 660)
+        Me.RadCollapsiblePanel1.OwnerBoundsCache = New System.Drawing.Rectangle(0, 96, 342, 854)
         '
         'RadCollapsiblePanel1.PanelContainer
         '
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadPageView1)
-        Me.RadCollapsiblePanel1.PanelContainer.Margin = New System.Windows.Forms.Padding(30)
-        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(200, 567)
-        Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(228, 569)
+        Me.RadCollapsiblePanel1.PanelContainer.Margin = New System.Windows.Forms.Padding(230)
+        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(249, 766)
+        Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(274, 768)
         Me.RadCollapsiblePanel1.TabIndex = 2
         Me.RadCollapsiblePanel1.ThemeName = "Crystal"
         Me.RadCollapsiblePanel1.Visible = False
@@ -213,10 +213,10 @@ Partial Class frmBase
         Me.RadPageView1.DefaultPage = Me.RadPageViewPage1
         Me.RadPageView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPageView1.Location = New System.Drawing.Point(0, 0)
-        Me.RadPageView1.Margin = New System.Windows.Forms.Padding(5)
+        Me.RadPageView1.Margin = New System.Windows.Forms.Padding(8)
         Me.RadPageView1.Name = "RadPageView1"
         Me.RadPageView1.SelectedPage = Me.RadPageViewPage1
-        Me.RadPageView1.Size = New System.Drawing.Size(200, 567)
+        Me.RadPageView1.Size = New System.Drawing.Size(249, 766)
         Me.RadPageView1.TabIndex = 1
         Me.RadPageView1.ThemeName = "Breeze"
         CType(Me.RadPageView1.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).StripButtons = Telerik.WinControls.UI.StripViewButtons.None
@@ -225,11 +225,11 @@ Partial Class frmBase
         'RadPageViewPage1
         '
         Me.RadPageViewPage1.Controls.Add(Me.treeModules)
-        Me.RadPageViewPage1.ItemSize = New System.Drawing.SizeF(85.0!, 24.0!)
-        Me.RadPageViewPage1.Location = New System.Drawing.Point(10, 33)
-        Me.RadPageViewPage1.Margin = New System.Windows.Forms.Padding(48)
+        Me.RadPageViewPage1.ItemSize = New System.Drawing.SizeF(111.0!, 26.0!)
+        Me.RadPageViewPage1.Location = New System.Drawing.Point(8, 33)
+        Me.RadPageViewPage1.Margin = New System.Windows.Forms.Padding(546)
         Me.RadPageViewPage1.Name = "RadPageViewPage1"
-        Me.RadPageViewPage1.Size = New System.Drawing.Size(179, 523)
+        Me.RadPageViewPage1.Size = New System.Drawing.Size(233, 725)
         Me.RadPageViewPage1.Text = "Modules"
         Me.RadPageViewPage1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter
         '
@@ -240,10 +240,10 @@ Partial Class frmBase
         Me.treeModules.Dock = System.Windows.Forms.DockStyle.Fill
         Me.treeModules.Font = New System.Drawing.Font("Segoe UI", 8.25!)
         Me.treeModules.ForeColor = System.Drawing.Color.FromArgb(CType(CType(80, Byte), Integer), CType(CType(80, Byte), Integer), CType(CType(80, Byte), Integer))
-        Me.treeModules.ItemHeight = 31
-        Me.treeModules.LineWidth = 1.5625!
+        Me.treeModules.ItemHeight = 28
+        Me.treeModules.LineWidth = 2.34375!
         Me.treeModules.Location = New System.Drawing.Point(0, 0)
-        Me.treeModules.Margin = New System.Windows.Forms.Padding(5)
+        Me.treeModules.Margin = New System.Windows.Forms.Padding(8)
         Me.treeModules.Name = "treeModules"
         RadTreeNode1.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         RadTreeNode1.Name = "nodeAdministration"
@@ -386,19 +386,19 @@ Partial Class frmBase
         RadTreeNode43.Text = "Labels"
         Me.treeModules.Nodes.AddRange(New Telerik.WinControls.UI.RadTreeNode() {RadTreeNode1, RadTreeNode5, RadTreeNode9, RadTreeNode12, RadTreeNode17, RadTreeNode24, RadTreeNode36, RadTreeNode39, RadTreeNode43})
         Me.treeModules.RightToLeft = System.Windows.Forms.RightToLeft.No
-        Me.treeModules.Size = New System.Drawing.Size(179, 523)
+        Me.treeModules.Size = New System.Drawing.Size(233, 725)
         Me.treeModules.SpacingBetweenNodes = -1
         Me.treeModules.TabIndex = 0
         Me.treeModules.ThemeName = "VisualStudio2012Dark"
         Me.treeModules.ToggleMode = Telerik.WinControls.UI.ToggleMode.SingleClick
-        Me.treeModules.TreeIndent = 25
+        Me.treeModules.TreeIndent = 37
         CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).ShowExpandCollapse = True
-        CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).ItemHeight = 31
+        CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).ItemHeight = 28
         CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).ShowLines = False
         CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).ShowRootLines = True
         CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).LineColor = System.Drawing.Color.Gray
-        CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).LineWidth = 1.5625!
-        CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).TreeIndent = 25
+        CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).LineWidth = 2.34375!
+        CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).TreeIndent = 37
         CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).FullRowSelect = True
         CType(Me.treeModules.GetChildAt(0), Telerik.WinControls.UI.RadTreeViewElement).NodeSpacing = -1
         CType(Me.treeModules.GetChildAt(0).GetChildAt(0), Telerik.WinControls.UI.RadTreeViewVirtualizedContainer).ClipDrawing = True
@@ -406,11 +406,11 @@ Partial Class frmBase
         'RadPageViewPage2
         '
         Me.RadPageViewPage2.Controls.Add(Me.tvMasterData)
-        Me.RadPageViewPage2.ItemSize = New System.Drawing.SizeF(102.0!, 24.0!)
-        Me.RadPageViewPage2.Location = New System.Drawing.Point(10, 33)
-        Me.RadPageViewPage2.Margin = New System.Windows.Forms.Padding(48)
+        Me.RadPageViewPage2.ItemSize = New System.Drawing.SizeF(130.0!, 26.0!)
+        Me.RadPageViewPage2.Location = New System.Drawing.Point(8, 33)
+        Me.RadPageViewPage2.Margin = New System.Windows.Forms.Padding(546)
         Me.RadPageViewPage2.Name = "RadPageViewPage2"
-        Me.RadPageViewPage2.Size = New System.Drawing.Size(180, 472)
+        Me.RadPageViewPage2.Size = New System.Drawing.Size(233, 744)
         Me.RadPageViewPage2.Text = "Master Data"
         Me.RadPageViewPage2.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter
         '
@@ -529,7 +529,7 @@ Partial Class frmBase
         RadTreeNode90.Text = "Calendar Days Count"
         Me.tvMasterData.Nodes.AddRange(New Telerik.WinControls.UI.RadTreeNode() {RadTreeNode53, RadTreeNode69, RadTreeNode70, RadTreeNode71, RadTreeNode72, RadTreeNode73, RadTreeNode74, RadTreeNode75, RadTreeNode76, RadTreeNode77, RadTreeNode78, RadTreeNode79, RadTreeNode80, RadTreeNode81, RadTreeNode82, RadTreeNode83, RadTreeNode84, RadTreeNode85, RadTreeNode86, RadTreeNode87, RadTreeNode88, RadTreeNode89, RadTreeNode90})
         Me.tvMasterData.RightToLeft = System.Windows.Forms.RightToLeft.No
-        Me.tvMasterData.Size = New System.Drawing.Size(180, 472)
+        Me.tvMasterData.Size = New System.Drawing.Size(233, 744)
         Me.tvMasterData.TabIndex = 0
         Me.tvMasterData.ThemeName = "VisualStudio2012Dark"
         Me.tvMasterData.ToggleMode = Telerik.WinControls.UI.ToggleMode.SingleClick
@@ -539,10 +539,10 @@ Partial Class frmBase
         '
         Me.RadStatusStrip1.ForeColor = System.Drawing.Color.Black
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leUsername, Me.CommandBarSeparator1, Me.RadLabelElement3, Me.leUserType, Me.CommandBarSeparator2, Me.RadLabelElement5, Me.leDatabase})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 633)
-        Me.RadStatusStrip1.Margin = New System.Windows.Forms.Padding(5)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 852)
+        Me.RadStatusStrip1.Margin = New System.Windows.Forms.Padding(8)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(1075, 24)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(1563, 26)
         Me.RadStatusStrip1.TabIndex = 3
         Me.RadStatusStrip1.ThemeName = "Crystal"
         Me.RadStatusStrip1.Visible = False
@@ -611,23 +611,25 @@ Partial Class frmBase
         '
         Me.baseCommandBar.Dock = System.Windows.Forms.DockStyle.Top
         Me.baseCommandBar.Location = New System.Drawing.Point(0, 25)
-        Me.baseCommandBar.Margin = New System.Windows.Forms.Padding(5)
+        Me.baseCommandBar.Margin = New System.Windows.Forms.Padding(8)
         Me.baseCommandBar.Name = "baseCommandBar"
         Me.baseCommandBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.baseCommandBar.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.baseCommandBar.Size = New System.Drawing.Size(1075, 39)
+        Me.baseCommandBar.Size = New System.Drawing.Size(1563, 59)
         Me.baseCommandBar.TabIndex = 5
         Me.baseCommandBar.ThemeName = "Crystal"
         Me.baseCommandBar.Visible = False
         '
         'CommandBarRowElement1
         '
-        Me.CommandBarRowElement1.MinSize = New System.Drawing.Size(39, 39)
+        Me.CommandBarRowElement1.AutoSize = True
+        Me.CommandBarRowElement1.MinSize = New System.Drawing.Size(59, 59)
         Me.CommandBarRowElement1.Name = "CommandBarRowElement1"
         Me.CommandBarRowElement1.Strips.AddRange(New Telerik.WinControls.UI.CommandBarStripElement() {Me.CommandBarStripElement1})
         '
         'CommandBarStripElement1
         '
+        Me.CommandBarStripElement1.AutoSize = True
         Me.CommandBarStripElement1.DisplayName = "CommandBarStripElement1"
         Me.CommandBarStripElement1.DrawImage = True
         Me.CommandBarStripElement1.EnableFocusBorderAnimation = True
@@ -640,8 +642,8 @@ Partial Class frmBase
         Me.CommandBarStripElement1.OverflowButton.DrawBorder = True
         Me.CommandBarStripElement1.OverflowButton.DrawImage = False
         Me.CommandBarStripElement1.OverflowButton.Visibility = Telerik.WinControls.ElementVisibility.Hidden
-        Me.CommandBarStripElement1.OverflowMenuMaxSize = New System.Drawing.Size(422, 0)
-        Me.CommandBarStripElement1.OverflowMenuMinSize = New System.Drawing.Size(78, 39)
+        Me.CommandBarStripElement1.OverflowMenuMaxSize = New System.Drawing.Size(633, 0)
+        Me.CommandBarStripElement1.OverflowMenuMinSize = New System.Drawing.Size(117, 58)
         Me.CommandBarStripElement1.RightToLeft = True
         Me.CommandBarStripElement1.StretchHorizontally = True
         CType(Me.CommandBarStripElement1.GetChildAt(2), Telerik.WinControls.UI.RadCommandBarOverflowButton).DrawBorder = True
@@ -656,7 +658,7 @@ Partial Class frmBase
         Me.cbhSearch.Bounds = New System.Drawing.Rectangle(0, 0, 300, 24)
         Me.cbhSearch.DisplayName = "CommandBarHostItem1"
         Me.cbhSearch.Name = "cbhSearch"
-        Me.cbhSearch.PositionOffset = New System.Drawing.SizeF(0!, 5.0!)
+        Me.cbhSearch.PositionOffset = New System.Drawing.SizeF(0!, 15.0!)
         Me.cbhSearch.RightToLeft = False
         Me.cbhSearch.Text = "CommandBarHostItem1"
         '
@@ -664,13 +666,13 @@ Partial Class frmBase
         '
         Me.cddTheme.DisplayName = "CommandBarDropDownList1"
         Me.cddTheme.DropDownAnimationEnabled = True
-        Me.cddTheme.DropDownHeight = 166
+        Me.cddTheme.DropDownHeight = 249
         Me.cddTheme.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem1.Text = "Dark"
         RadListDataItem2.Text = "Light"
         Me.cddTheme.Items.Add(RadListDataItem1)
         Me.cddTheme.Items.Add(RadListDataItem2)
-        Me.cddTheme.Margin = New System.Windows.Forms.Padding(1, 0, 5, 0)
+        Me.cddTheme.Margin = New System.Windows.Forms.Padding(2, 0, 8, 0)
         Me.cddTheme.Name = "cddTheme"
         Me.cddTheme.RightToLeft = False
         Me.cddTheme.Text = ""
@@ -693,104 +695,17 @@ Partial Class frmBase
         Me.miFile.Name = "miFile"
         Me.miFile.Text = "File"
         '
-        'RadMenuSeparatorItem1
-        '
-        Me.RadMenuSeparatorItem1.Name = "RadMenuSeparatorItem1"
-        Me.RadMenuSeparatorItem1.Text = "RadMenuSeparatorItem1"
-        Me.RadMenuSeparatorItem1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'miView
-        '
-        Me.miView.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miCascade, Me.miTileHorizontal, Me.miTileVertical})
-        Me.miView.Name = "miView"
-        Me.miView.Text = "View"
-        '
-        'RadMenuItem2
-        '
-        Me.RadMenuItem2.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miViewHelp, Me.RadMenuSeparatorItem2, Me.miAboutMIA})
-        Me.RadMenuItem2.Name = "RadMenuItem2"
-        Me.RadMenuItem2.Text = "Help"
-        '
-        'RadMenuSeparatorItem2
-        '
-        Me.RadMenuSeparatorItem2.Name = "RadMenuSeparatorItem2"
-        Me.RadMenuSeparatorItem2.Text = "RadMenuSeparatorItem2"
-        Me.RadMenuSeparatorItem2.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'RadMenu2
-        '
-        Me.RadMenu2.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadMenuItem1, Me.RadMenuItem3, Me.RadMenuItem4})
-        Me.RadMenu2.Location = New System.Drawing.Point(0, 0)
-        Me.RadMenu2.Margin = New System.Windows.Forms.Padding(4)
-        Me.RadMenu2.Name = "RadMenu2"
-        Me.RadMenu2.Size = New System.Drawing.Size(1075, 25)
-        Me.RadMenu2.TabIndex = 7
-        Me.RadMenu2.Visible = False
-        '
-        'RadMenuItem1
-        '
-        Me.RadMenuItem1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miChangePassword2, Me.RadMenuSeparatorItem3, Me.miLogout2, Me.miQuit})
-        Me.RadMenuItem1.Name = "RadMenuItem1"
-        Me.RadMenuItem1.Text = "File"
-        '
-        'RadMenuSeparatorItem3
-        '
-        Me.RadMenuSeparatorItem3.Name = "RadMenuSeparatorItem3"
-        Me.RadMenuSeparatorItem3.Text = "RadMenuSeparatorItem3"
-        Me.RadMenuSeparatorItem3.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'RadMenuItem3
-        '
-        Me.RadMenuItem3.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miCascade2, Me.miTileVertical2, Me.miTileHorizontal2})
-        Me.RadMenuItem3.Name = "RadMenuItem3"
-        Me.RadMenuItem3.Text = "View"
-        '
-        'RadMenuItem4
-        '
-        Me.RadMenuItem4.Name = "RadMenuItem4"
-        Me.RadMenuItem4.Text = "Help"
-        '
-        'miChangePassword2
-        '
-        Me.miChangePassword2.Image = CType(resources.GetObject("miChangePassword2.Image"), System.Drawing.Image)
-        Me.miChangePassword2.Name = "miChangePassword2"
-        Me.miChangePassword2.Text = "Change Password"
-        '
-        'miLogout2
-        '
-        Me.miLogout2.Image = CType(resources.GetObject("miLogout2.Image"), System.Drawing.Image)
-        Me.miLogout2.Name = "miLogout2"
-        Me.miLogout2.Text = "Logout"
-        '
-        'miQuit
-        '
-        Me.miQuit.Image = CType(resources.GetObject("miQuit.Image"), System.Drawing.Image)
-        Me.miQuit.Name = "miQuit"
-        Me.miQuit.Text = "Quit"
-        '
-        'miCascade2
-        '
-        Me.miCascade2.Image = CType(resources.GetObject("miCascade2.Image"), System.Drawing.Image)
-        Me.miCascade2.Name = "miCascade2"
-        Me.miCascade2.Text = "Cascade"
-        '
-        'miTileVertical2
-        '
-        Me.miTileVertical2.Image = CType(resources.GetObject("miTileVertical2.Image"), System.Drawing.Image)
-        Me.miTileVertical2.Name = "miTileVertical2"
-        Me.miTileVertical2.Text = "Tile Vertical"
-        '
-        'miTileHorizontal2
-        '
-        Me.miTileHorizontal2.Image = CType(resources.GetObject("miTileHorizontal2.Image"), System.Drawing.Image)
-        Me.miTileHorizontal2.Name = "miTileHorizontal2"
-        Me.miTileHorizontal2.Text = "Tile Horizontal"
-        '
         'miChangePassword
         '
         Me.miChangePassword.Image = CType(resources.GetObject("miChangePassword.Image"), System.Drawing.Image)
         Me.miChangePassword.Name = "miChangePassword"
         Me.miChangePassword.Text = "Change Password"
+        '
+        'RadMenuSeparatorItem1
+        '
+        Me.RadMenuSeparatorItem1.Name = "RadMenuSeparatorItem1"
+        Me.RadMenuSeparatorItem1.Text = "RadMenuSeparatorItem1"
+        Me.RadMenuSeparatorItem1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
         '
         'miLogOut
         '
@@ -803,6 +718,12 @@ Partial Class frmBase
         Me.miExit.Image = CType(resources.GetObject("miExit.Image"), System.Drawing.Image)
         Me.miExit.Name = "miExit"
         Me.miExit.Text = "Exit"
+        '
+        'miView
+        '
+        Me.miView.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miCascade, Me.miTileHorizontal, Me.miTileVertical})
+        Me.miView.Name = "miView"
+        Me.miView.Text = "View"
         '
         'miCascade
         '
@@ -822,11 +743,23 @@ Partial Class frmBase
         Me.miTileVertical.Name = "miTileVertical"
         Me.miTileVertical.Text = "Tile Vertical"
         '
+        'RadMenuItem2
+        '
+        Me.RadMenuItem2.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miViewHelp, Me.RadMenuSeparatorItem2, Me.miAboutMIA})
+        Me.RadMenuItem2.Name = "RadMenuItem2"
+        Me.RadMenuItem2.Text = "Help"
+        '
         'miViewHelp
         '
         Me.miViewHelp.Image = CType(resources.GetObject("miViewHelp.Image"), System.Drawing.Image)
         Me.miViewHelp.Name = "miViewHelp"
         Me.miViewHelp.Text = "View Help"
+        '
+        'RadMenuSeparatorItem2
+        '
+        Me.RadMenuSeparatorItem2.Name = "RadMenuSeparatorItem2"
+        Me.RadMenuSeparatorItem2.Text = "RadMenuSeparatorItem2"
+        Me.RadMenuSeparatorItem2.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
         '
         'miAboutMIA
         '
@@ -834,11 +767,80 @@ Partial Class frmBase
         Me.miAboutMIA.Name = "miAboutMIA"
         Me.miAboutMIA.Text = "About MIA"
         '
+        'RadMenu2
+        '
+        Me.RadMenu2.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadMenuItem1, Me.RadMenuItem3, Me.RadMenuItem4})
+        Me.RadMenu2.Location = New System.Drawing.Point(0, 0)
+        Me.RadMenu2.Margin = New System.Windows.Forms.Padding(6)
+        Me.RadMenu2.Name = "RadMenu2"
+        Me.RadMenu2.Size = New System.Drawing.Size(1563, 25)
+        Me.RadMenu2.TabIndex = 7
+        Me.RadMenu2.Visible = False
+        '
+        'RadMenuItem1
+        '
+        Me.RadMenuItem1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miChangePassword2, Me.RadMenuSeparatorItem3, Me.miLogout2, Me.miQuit})
+        Me.RadMenuItem1.Name = "RadMenuItem1"
+        Me.RadMenuItem1.Text = "File"
+        '
+        'miChangePassword2
+        '
+        Me.miChangePassword2.Image = CType(resources.GetObject("miChangePassword2.Image"), System.Drawing.Image)
+        Me.miChangePassword2.Name = "miChangePassword2"
+        Me.miChangePassword2.Text = "Change Password"
+        '
+        'RadMenuSeparatorItem3
+        '
+        Me.RadMenuSeparatorItem3.Name = "RadMenuSeparatorItem3"
+        Me.RadMenuSeparatorItem3.Text = "RadMenuSeparatorItem3"
+        Me.RadMenuSeparatorItem3.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'miLogout2
+        '
+        Me.miLogout2.Image = CType(resources.GetObject("miLogout2.Image"), System.Drawing.Image)
+        Me.miLogout2.Name = "miLogout2"
+        Me.miLogout2.Text = "Logout"
+        '
+        'miQuit
+        '
+        Me.miQuit.Image = CType(resources.GetObject("miQuit.Image"), System.Drawing.Image)
+        Me.miQuit.Name = "miQuit"
+        Me.miQuit.Text = "Quit"
+        '
+        'RadMenuItem3
+        '
+        Me.RadMenuItem3.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miCascade2, Me.miTileVertical2, Me.miTileHorizontal2})
+        Me.RadMenuItem3.Name = "RadMenuItem3"
+        Me.RadMenuItem3.Text = "View"
+        '
+        'miCascade2
+        '
+        Me.miCascade2.Image = CType(resources.GetObject("miCascade2.Image"), System.Drawing.Image)
+        Me.miCascade2.Name = "miCascade2"
+        Me.miCascade2.Text = "Cascade"
+        '
+        'miTileVertical2
+        '
+        Me.miTileVertical2.Image = CType(resources.GetObject("miTileVertical2.Image"), System.Drawing.Image)
+        Me.miTileVertical2.Name = "miTileVertical2"
+        Me.miTileVertical2.Text = "Tile Vertical"
+        '
+        'miTileHorizontal2
+        '
+        Me.miTileHorizontal2.Image = CType(resources.GetObject("miTileHorizontal2.Image"), System.Drawing.Image)
+        Me.miTileHorizontal2.Name = "miTileHorizontal2"
+        Me.miTileHorizontal2.Text = "Tile Horizontal"
+        '
+        'RadMenuItem4
+        '
+        Me.RadMenuItem4.Name = "RadMenuItem4"
+        Me.RadMenuItem4.Text = "Help"
+        '
         'frmBase
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1075, 657)
+        Me.ClientSize = New System.Drawing.Size(1563, 878)
         Me.Controls.Add(Me.RadCollapsiblePanel1)
         Me.Controls.Add(Me.baseCommandBar)
         Me.Controls.Add(Me.RadMenu2)

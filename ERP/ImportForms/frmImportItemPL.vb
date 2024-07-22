@@ -58,10 +58,9 @@ Public Class frmImportItemPL
         PONumber.ReadOnly = True
         gvData.Columns.Add(PONumber)
 
-        Dim category As New GridViewComboBoxColumn("Activity")
-        category.FieldName = "activity"
+        Dim category As New GridViewTextBoxColumn("Category")
+        category.FieldName = "category"
         category.Width = 100
-        category.DataSource = New [String]() {"RM", "WP", "NCV", "For Repair", "For Return", "Replacement", "Others"}
         gvData.Columns.Add(category)
 
         Dim customer As New GridViewTextBoxColumn("Customer Code")
@@ -84,7 +83,7 @@ Public Class frmImportItemPL
 
         Dim partName As New GridViewTextBoxColumn("Part Name")
         partName.FieldName = "partName"
-        partName.Width = 160
+        partName.Width = 210
         partName.ReadOnly = True
         gvData.Columns.Add(partName)
 
@@ -140,6 +139,13 @@ Public Class frmImportItemPL
         fldBoxType.IsVisible = False
         fldBoxType.ReadOnly = True
         gvData.Columns.Add(fldBoxType)
+
+        Dim fldNoOfBox As New GridViewTextBoxColumn("No. of Box")
+        fldNoOfBox.FieldName = "noOfBox"
+        fldNoOfBox.Width = 70
+        fldNoOfBox.IsVisible = False
+        fldNoOfBox.ReadOnly = True
+        gvData.Columns.Add(fldNoOfBox)
 
         Dim fldNetWeight As New GridViewDecimalColumn("Net Weight")
         fldNetWeight.FieldName = "netWeight"
@@ -204,6 +210,7 @@ Public Class frmImportItemPL
         warning.ReadOnly = True
         gvData.Columns.Add(warning)
 
+        gvData.ReadOnly = True
         gvData.EnableCustomSorting = False
         gvData.EnableSorting = False
         gvData.AllowAddNewRow = False
@@ -252,11 +259,19 @@ Public Class frmImportItemPL
                                                    .type = T0.Item(0),
                                                    .PONumber = T0.Item(1),
                                                    .partNo = T0.Item(2),
+                                                   .partName = getPartNameFromMaster(.partNo),
+                                                   .note = getModelCodeFromMaster(txtCustomer.Text, .partNo),
+                                                   .category = GetActivity(.partNo),
+                                                   .customer = txtCustomer.Text,
+                                                   .customerName = getCustomerName(.customer),
                                                    .quantity = T0.Item(3),
-                                                   .uom = T0.Item(10),
-                                                   .noOfInitialDelivery = T0.Item(11),
-                                                   .eciNo = T0.Item(12),
-                                                   .eciDescription = T0.Item(13),
+                                                   .noOfBox = T0.Item(4),
+                                                   .lotNo = T0.Item(5),
+                                                   .uom = T0.Item(6),
+                                                   .noOfInitialDelivery = T0.Item(7),
+                                                   .eciNo = T0.Item(8),
+                                                   .eciDescription = T0.Item(9),
+                                                   .boxType = ddBoxType.Text,
                                                    .warning = validateItemOnPaste(.type, .partNo, .PONumber, txtCustomer.Text),
                                                    .status = If(.warning = String.Empty, String.Empty, "NG")
                                                  }).ToList
@@ -342,9 +357,9 @@ Public Class frmImportItemPL
     End Function
 
 
-    Private Function GetPartName(ByVal id As String) As String
+    Private Function GetPartNameFromScannedCSV(ByVal id As String) As String
 
-        GetPartName = Nothing
+        GetPartNameFromScannedCSV = Nothing
         LotNo = Nothing
         Note = Nothing
 
@@ -353,12 +368,40 @@ Public Class frmImportItemPL
         Dim row As DataRow = Slipknot.rowSelectManual_LCS("SELECT fldPartname, fldNote, fldLotNo FROM tblLotContainerFSIB WHERE fldId = '" & id & "' LIMIT 1")
 
         If row IsNot Nothing Then
-            GetPartName = Convert.ToString(row.Item("fldPartname"))
+            GetPartNameFromScannedCSV = Convert.ToString(row.Item("fldPartname"))
             Note = Convert.ToString(row.Item("fldNote"))
             LotNo = Convert.ToString(row.Item("fldLotNo"))
         End If
 
-        Return GetPartName
+        Return GetPartNameFromScannedCSV
+    End Function
+
+    Private Function getPartNameFromMaster(ByVal customerPartNo As String) As String
+
+        getPartNameFromMaster = Nothing
+
+        Dim row As DataRow = Slipknot.rowSelectManual("SELECT 
+                                                           (SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = tblItemMasterPerCustomer.fldItemCode) AS partName 
+                                                       FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = '" & customerPartNo & "' LIMIT 1 ")
+
+        If row IsNot Nothing Then
+            getPartNameFromMaster = Convert.ToString(row.Item("partName"))
+        End If
+
+        Return getPartNameFromMaster
+    End Function
+
+    Private Function getModelCodeFromMaster(ByVal customerCode As String, ByVal customerPartNo As String) As String
+
+        getModelCodeFromMaster = Nothing
+
+        Dim row As DataRow = Slipknot.rowSelectManual("SELECT fldModelCode FROM tblItemMasterPerCustomer WHERE fldCustomerCode = '" & customerCode & "' AND fldCustomerPartNo = '" & customerPartNo & "' ")
+
+        If row IsNot Nothing Then
+            getModelCodeFromMaster = Convert.ToString(row.Item("fldModelCode"))
+        End If
+
+        Return getModelCodeFromMaster
     End Function
 
     Private Function GetActivity(ByVal customerPartNo As String) As String
@@ -494,6 +537,7 @@ Public Class frmImportItemPL
 
     Private PartNo As String
     Private PartName As String
+    Private ModelCode As String
 
     Private Qty As Decimal
     Private SumQty As Decimal
@@ -510,8 +554,10 @@ Public Class frmImportItemPL
             PLID = txtId.Text
             rowType = Convert.ToString(gvData.Rows(counter).Cells("type").Value)
             PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
-            Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
+            Activity = Convert.ToString(gvData.Rows(counter).Cells("category").Value)
             PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
+            PartName = Convert.ToString(gvData.Rows(counter).Cells("partName").Value)
+            ModelCode = Convert.ToString(gvData.Rows(counter).Cells("ModelCode").Value)
 
             If Convert.ToString(gvData.Rows(counter).Cells("netWeight").Value).TrimStart.TrimEnd = String.Empty Then
                 NETWeight = 0
@@ -593,6 +639,8 @@ Public Class frmImportItemPL
                                         PONumber,
                                         Activity,
                                         PartNo,
+                                        PartName,
+                                        ModelCode,
                                         NETWeight,
                                         GrossWeight,
                                         M3,
@@ -627,8 +675,10 @@ Public Class frmImportItemPL
             PLID = txtId.Text
             rowType = Convert.ToString(gvData.Rows(counter).Cells("type").Value)
             PONumber = Convert.ToString(gvData.Rows(counter).Cells("PONumber").Value)
-            Activity = Convert.ToString(gvData.Rows(counter).Cells("activity").Value)
+            Activity = Convert.ToString(gvData.Rows(counter).Cells("category").Value)
             PartNo = Convert.ToString(gvData.Rows(counter).Cells("partNo").Value)
+            PartName = Convert.ToString(gvData.Rows(counter).Cells("partName").Value)
+            ModelCode = Convert.ToString(gvData.Rows(counter).Cells("note").Value)
 
             If Convert.ToString(gvData.Rows(counter).Cells("netWeight").Value).TrimStart.TrimEnd = String.Empty Then
                 NETWeight = 0
@@ -710,6 +760,8 @@ Public Class frmImportItemPL
                                         PONumber,
                                         Activity,
                                         PartNo,
+                                        PartName,
+                                        ModelCode,
                                         NETWeight,
                                         GrossWeight,
                                         M3,
@@ -999,7 +1051,7 @@ Public Class frmImportItemPL
                               .recordId = T0("Column3"),
                               .quantity = T0("Column5"),
                               .dateUploaded = T0("Column6"),
-                              .partName = GetPartName(.recordId),
+                              .partName = GetPartNameFromScannedCSV(.recordId),
                               .lotNo = LotNo,
                               .note = Note,
                               .activity = GetActivity(.partNo),
@@ -1392,4 +1444,20 @@ Public Class frmImportItemPL
         End If
 
     End Sub
+
+    'Private Function getCategory(ByVal customerPartNo As String) As String
+
+    '    getCategory = Nothing
+
+    '    Dim row As DataRow = Slipknot.rowSelectManual("SELECT 
+    '                                                       (SELECT fldCategory FROM tblItemMasterData WHERE fldItemCode = tblItemMasterPerCustomer.fldItemCode) AS category 
+    '                                                   FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = '" & customerPartNo & "' LIMIT 1")
+
+    '    If row IsNot Nothing Then
+    '        getCategory = Convert.ToString(row.Item("category"))
+    '    End If
+
+    '    Return getCategory
+    'End Function
+
 End Class

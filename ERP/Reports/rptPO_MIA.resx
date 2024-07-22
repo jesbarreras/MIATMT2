@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="dsPO.SelectCommand" xml:space="preserve">
+    <value>SELECT
+T0.fldPONo,
+T0.fldCustomer,
+T0.fldIssuedDate,
+T0.fldDestination,
+T0.fldETA,
+T0.fldVendorPIC,
+T0.fldTradeTerms,
+T0.fldPaymentTerms,
+T0.fldVendorCurrency,
+T0.fldNote,
+T0.fldCompCode1,
+T0.fldCompName1,
+T0.fldPIC1,
+T0.fldDesignation1,
+T0.fldDept1,
+T0.fldGroup1,
+T0.fldAddress1,
+T0.fldTelNo1,
+T0.fldFaxNo1,
+T0.fldCompCode2,
+T0.fldCompName2,
+T0.fldPIC2,
+T0.fldDesignation2,
+T0.fldDept2,
+T0.fldGroup2,
+T0.fldAddress2,
+T0.fldTelNo2,
+T0.fldFaxNo2,
+T0.fldCheckCurrency,
+(SELECT fldSignature FROM tblContactPersons WHERE CONCAT(fldFirstName,' ', fldLastName) = T0.fldPIC2 LIMIT 1) AS signature,
+(SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = T0.fldCustomer) AS customer,
+(SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = T0.fldCompCode1) AS compCode1,
+(SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = T0.fldCompCode2) AS compCode2
+FROM
+tblPOH T0
+WHERE
+T0.fldPONo = @parPONo;
+</value>
+  </data>
+  <data name="dsPOItems.SelectCommand" xml:space="preserve">
+    <value>SELECT
+X.fldPONo,
+X.fldPONo,
+X.fldItemNo,
+X.fldCustomerPartNo,
+X.fldUnitPrice1,
+X.fldUnitPrice2,
+X.fldStdLot,
+X.fldQty,
+X.fldRemarks,
+X.itemCode,
+(SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = X.itemCode) AS partname,
+(SELECT fldDescription FROM tblItemMasterData WHERE fldItemCode = X.itemCode) AS description
+FROM
+(
+	SELECT
+	T0.fldPONo,
+	T0.fldItemNo,
+	T0.fldCustomerPartNo,
+	T0.fldUnitPrice1,
+	T0.fldUnitPrice2,
+	T0.fldStdLot,
+	T0.fldQty,
+	T0.fldRemarks,
+	IF(
+	   (SELECT fldItemCode FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = T0.fldCustomerPartNo AND fldCustomerCode = T1.fldCustomer LIMIT 1) IS NOT NULL, 
+           (SELECT fldItemCode FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = T0.fldCustomerPartNo AND fldCustomerCode = T1.fldCustomer LIMIT 1),
+	  IF((SELECT fldItemCode FROM tblItemMasterPerCustomer WHERE fldPartLevel = T0.fldCustomerPartNo AND fldCustomerCode = T1.fldCustomer LIMIT 1) IS NOT NULL, (SELECT fldItemCode FROM tblItemMasterPerCustomer WHERE fldPartLevel = T0.fldCustomerPartNo AND fldCustomerCode = T1.fldCustomer LIMIT 1),'')) AS itemCode
+	FROM
+	tblPOD T0
+	LEFT JOIN tblPOH T1 ON T0.fldPONo = T1.fldPONo
+	WHERE
+	T0.fldPONo = @parPONo
+) X</value>
+  </data>
+  <data name="TextBox7.Value" xml:space="preserve">
+    <value>PAYMENT: {ToUpper(Fields.fldPaymentTerms)}
+CURRENCY: {IIf(Fields.fldVendorCurrency = "JPY", "JAPANESE YEN", IIf(Fields.fldVendorCurrency = "USD", "US DOLLAR", IIf(Fields.fldVendorCurrency = "PHP", "PHILIPPINE PESO", "")))}</value>
+  </data>
+  <metadata name="$this.Zoom" type="System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>2</value>
+  </metadata>
+</root>

@@ -1,5 +1,6 @@
 ﻿Imports System
 Imports System.Data
+Imports System.Runtime.InteropServices
 Imports Telerik.Reporting
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
@@ -16,6 +17,8 @@ Public Class FrmReport
     Private Sub FrmReport_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
+
+        SetProcessDpiAwareness(_Process_DPI_Awareness.Process_DPI_Unaware)
 
         Dim reportServerURI As String = Nothing
         Dim reportServerUser As String = Nothing
@@ -147,6 +150,22 @@ Public Class FrmReport
 
             Me.Text = "FFC Lot Control"
             instanceReportSource.ReportDocument = New MIA.rptLot3
+
+            ReportViewer1.ReportSource = instanceReportSource
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
+        ElseIf reportType = "109" Then
+
+            Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
+
+            Me.Text = "Purchase Order"
+
+            instanceReportSource.Parameters.Add("parPONo", publicText)
+            instanceReportSource.ReportDocument = New MIA.rptPO_MIA
 
             ReportViewer1.ReportSource = instanceReportSource
             ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
@@ -567,10 +586,11 @@ Public Class FrmReport
 
                     ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
-                Case "PO_MIA"
+                    'temp - report server
+                    'Case "PO_MIA"
 
-                    uriReportSource.Uri = "MIA/rptPO_MIA"
-                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+                    '    uriReportSource.Uri = "MIA/rptPO_MIA"
+                    '    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
             End Select
 
@@ -760,5 +780,14 @@ Public Class FrmReport
 
     End Sub
 
+    <DllImport("shcore.dll")>
+    Shared Function SetProcessDpiAwareness(ByVal value As _Process_DPI_Awareness) As Integer
+    End Function
+
+    Public Enum _Process_DPI_Awareness
+        Process_DPI_Unaware = 0
+        Process_System_DPI_Aware = 1
+        Process_Per_Monitor_DPI_Aware = 2
+    End Enum
 End Class
 

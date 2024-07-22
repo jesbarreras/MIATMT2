@@ -108,10 +108,9 @@ Public Class frmAddPackingList
         fldPONumber.ReadOnly = True
         gvData.Columns.Add(fldPONumber)
 
-        Dim category As New GridViewComboBoxColumn("Activity")
-        category.FieldName = "activity"
+        Dim category As New GridViewTextBoxColumn("Activity")
+        category.FieldName = "fldDescription"
         category.Width = 100
-        category.DataSource = New [String]() {"RM", "WP", "NCV", "For Repair", "For Return", "Replacement", "Others"}
         gvData.Columns.Add(category)
 
         Dim customer As New GridViewTextBoxColumn("Customer")
@@ -127,17 +126,17 @@ Public Class frmAddPackingList
         fldCustomerPartNumber.ReadOnly = True
         gvData.Columns.Add(fldCustomerPartNumber)
 
-        Dim partName As New GridViewTextBoxColumn("Part Name")
-        partName.FieldName = "partName"
-        partName.Width = 200
-        partName.ReadOnly = True
-        gvData.Columns.Add(partName)
+        Dim fldPartName As New GridViewTextBoxColumn("Part Name")
+        fldPartName.FieldName = "fldPartName"
+        fldPartName.Width = 200
+        fldPartName.ReadOnly = True
+        gvData.Columns.Add(fldPartName)
 
-        Dim note As New GridViewTextBoxColumn("Note")
-        note.FieldName = "note"
-        note.Width = 80
-        note.ReadOnly = True
-        gvData.Columns.Add(note)
+        Dim fldModelCode As New GridViewTextBoxColumn("Note")
+        fldModelCode.FieldName = "fldModelCode"
+        fldModelCode.Width = 80
+        fldModelCode.ReadOnly = True
+        gvData.Columns.Add(fldModelCode)
 
         Dim fldLotNumber As New GridViewTextBoxColumn("Lot No.")
         fldLotNumber.FieldName = "fldLotNumber"
@@ -222,10 +221,9 @@ Public Class frmAddPackingList
         fldH.ReadOnly = True
         gvData.Columns.Add(fldH)
 
-        Dim fldNoOfInitialDelivery As New GridViewComboBoxColumn("No. of Initial Delivery")
+        Dim fldNoOfInitialDelivery As New GridViewTextBoxColumn("No. of Initial Delivery")
         fldNoOfInitialDelivery.FieldName = "noOfInitialDelivery"
         fldNoOfInitialDelivery.Width = 180
-        fldNoOfInitialDelivery.DataSource = New String() {"INITIAL", "2ND", "3RD"}
         gvData.Columns.Add(fldNoOfInitialDelivery)
 
         Dim fldECINumber As New GridViewTextBoxColumn("ECI No.")
@@ -237,6 +235,11 @@ Public Class frmAddPackingList
         fldECIDescription.FieldName = "fldECIDescription"
         fldECIDescription.Width = 180
         gvData.Columns.Add(fldECIDescription)
+
+        Dim palletNo As New GridViewTextBoxColumn("Pallet No.")
+        palletNo.FieldName = "palletNo"
+        palletNo.Width = 110
+        gvData.Columns.Add(palletNo)
 
         Dim fldRemarks As New GridViewTextBoxColumn("Remarks")
         fldRemarks.FieldName = "fldRemarks"
@@ -411,6 +414,8 @@ Public Class frmAddPackingList
                                           T0.fldDescription,
                                           T0.fldItemID,
                                           T0.fldCustomerPartNumber,
+                                          T0.fldPartName,
+                                          T0.fldModelCode,
                                           T0.fldQtyPerBoxID,
                                           T0.fldNetWeight,
                                           T0.fldGrossWeight,
@@ -437,7 +442,7 @@ Public Class frmAddPackingList
                                           T0.fldCustCode,
                                           T0.fldEmpAdded,
                                           T0.fldDateAdded,
-                                          (SELECT (SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = tblItemMasterPerCustomer.fldItemCode LIMIT 1) FROM tblItemMasterPerCustomer WHERE fldCustomerPartNumber = T0.fldCustomerPartNumber OR fldPartLevel = T0.fldCustomerPartNumber LIMIT 1) AS partname
+                                          CONCAT(T0.fldPalletNumber, ' / ', T0.fldPalletNumberYear) AS palletNo
                                           FROM tblItemPL T0 WHERE fldHeaderID = '" & txtID.Text & "'                                                         
                                           ")
 

@@ -2100,6 +2100,18 @@
     <Compile Include="Reports\rptLotExport.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports\rptPLOthers_MIA.Designer.vb">
+      <DependentUpon>rptPLOthers_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptPLOthers_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptPO_MIA.designer.vb">
+      <DependentUpon>rptPO_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptPO_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Reports\rptResinInfoLabel.designer.vb">
       <DependentUpon>rptResinInfoLabel.vb</DependentUpon>
     </Compile>
@@ -3379,6 +3391,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptLotExport.resx">
       <DependentUpon>rptLotExport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptPLOthers_MIA.resx">
+      <DependentUpon>rptPLOthers_MIA.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptPO_MIA.resx">
+      <DependentUpon>rptPO_MIA.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptResinInfoLabel.resx">
       <DependentUpon>rptResinInfoLabel.vb</DependentUpon>

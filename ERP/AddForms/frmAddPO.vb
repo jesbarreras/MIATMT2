@@ -1029,4 +1029,5 @@ Public Class frmAddPO
         RadProgressBarElement1.Text = e.ProgressPercentage & "%"
         RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
+
 End Class

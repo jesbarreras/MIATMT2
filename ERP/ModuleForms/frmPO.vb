@@ -338,9 +338,17 @@ Public Class FrmPO
 
         If gvData.SelectedRows.Count > 0 Then
 
-            Slipknot.addReportParameter("parPONo", Convert.ToString(gvData.CurrentRow.Cells("fldPONo").Value))
+            'temp - Report Server
+            'Slipknot.addReportParameter("parPONo", Convert.ToString(gvData.CurrentRow.Cells("fldPONo").Value))
 
-            reportType = "PO_MIA"
+            'reportType = "PO_MIA"
+
+            'Dim frm As New FrmReport
+            'frm.Show()
+
+            publicText = Convert.ToString(gvData.CurrentRow.Cells("fldPONo").Value)
+
+            reportType = "109"
 
             Dim frm As New FrmReport
             frm.Show()

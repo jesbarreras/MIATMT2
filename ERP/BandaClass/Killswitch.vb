@@ -3869,6 +3869,8 @@ Public Class KillSwitch
                               ByVal parPONumber As String,
                               ByVal parDescription As String,
                               ByVal parCustomerPartNumber As String,
+                              ByVal parPartName As String,
+                              ByVal parModelCode As String,
                               ByVal parNetWeight As String,
                               ByVal parGrossWeight As String,
                               ByVal parM3 As String,
@@ -3909,6 +3911,8 @@ Public Class KillSwitch
 		                            fldPONumber, 
                                     fldDescription,
                                     fldCustomerPartNumber,
+                                    fldPartName,
+                                    fldModelCode,
 		                            fldNetWeight,
 		                            fldGrossWeight,
                                     fldM3,
@@ -3941,6 +3945,8 @@ Public Class KillSwitch
 		                            @fldPONumber, 
                                     @fldDescription,
                                     @fldCustomerPartNumber,
+                                    @fldPartName,
+                                    @fldModelCode,
 		                            @fldNetWeight,
 		                            @fldGrossWeight,
                                     @fldM3,
@@ -3972,6 +3978,8 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldPONumber", parPONumber.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldDescription", parDescription.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldCustomerPartNumber", parCustomerPartNumber.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPartName", parPartName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldModelCode", parModelCode.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldNetWeight", parNetWeight)
             myCmd.Parameters.AddWithValue("@fldGrossWeight", parGrossWeight)
             myCmd.Parameters.AddWithValue("@fldM3", parM3)
