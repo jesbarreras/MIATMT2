@@ -190,6 +190,54 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
+        ElseIf reportType = "111" Then
+
+            Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
+
+            Me.Text = "Packing List"
+
+            instanceReportSource.Parameters.Add("parHeaderId", publicText)
+            instanceReportSource.ReportDocument = New MIA.rptPLFASDetailed_MIA
+
+            ReportViewer1.ReportSource = instanceReportSource
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
+        ElseIf reportType = "112" Then
+
+            Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
+
+            Me.Text = "Packing List"
+
+            instanceReportSource.Parameters.Add("parHeaderId", publicText)
+            instanceReportSource.ReportDocument = New MIA.rptPLFASSummary_MIA
+
+            ReportViewer1.ReportSource = instanceReportSource
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
+        ElseIf reportType = "113" Then
+
+            Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
+
+            Me.Text = "Packing List"
+
+            instanceReportSource.Parameters.Add("parHeaderId", publicText)
+            instanceReportSource.ReportDocument = New MIA.rptPLFASGrandTotal_MIA
+
+            ReportViewer1.ReportSource = instanceReportSource
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
 
         Else
 

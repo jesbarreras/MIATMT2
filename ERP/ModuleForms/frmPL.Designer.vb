@@ -49,6 +49,11 @@ Partial Class frmPL
         Me.cbbItems = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbddViewPL = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miOthers = New Telerik.WinControls.UI.RadMenuItem()
+        Me.RadMenuSeparatorItem1 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
+        Me.miFASDetailed = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miFASSummary = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miFASGrandTotal = New Telerik.WinControls.UI.RadMenuItem()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
@@ -77,10 +82,6 @@ Partial Class frmPL
         Me.RadLabel4 = New Telerik.WinControls.UI.RadLabel()
         Me.txtContainer = New Telerik.WinControls.UI.RadTextBox()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.miOthers = New Telerik.WinControls.UI.RadMenuItem()
-        Me.RadMenuSeparatorItem1 = New Telerik.WinControls.UI.RadMenuSeparatorItem()
-        Me.RadMenuItem2 = New Telerik.WinControls.UI.RadMenuItem()
-        Me.RadMenuItem3 = New Telerik.WinControls.UI.RadMenuItem()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -281,10 +282,36 @@ Partial Class frmPL
         Me.cbddViewPL.DisplayName = "View Packing List"
         Me.cbddViewPL.DrawText = True
         Me.cbddViewPL.Image = CType(resources.GetObject("cbddViewPL.Image"), System.Drawing.Image)
-        Me.cbddViewPL.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miOthers, Me.RadMenuSeparatorItem1, Me.RadMenuItem2, Me.RadMenuItem3})
+        Me.cbddViewPL.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miOthers, Me.RadMenuSeparatorItem1, Me.miFASDetailed, Me.miFASSummary, Me.miFASGrandTotal})
         Me.cbddViewPL.Name = "cbddViewPL"
         Me.cbddViewPL.Text = "View Packing List"
         Me.cbddViewPL.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'miOthers
+        '
+        Me.miOthers.Name = "miOthers"
+        Me.miOthers.Text = "Other Customers (Non-FAS)"
+        '
+        'RadMenuSeparatorItem1
+        '
+        Me.RadMenuSeparatorItem1.Name = "RadMenuSeparatorItem1"
+        Me.RadMenuSeparatorItem1.Text = "RadMenuSeparatorItem1"
+        Me.RadMenuSeparatorItem1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'miFASDetailed
+        '
+        Me.miFASDetailed.Name = "miFASDetailed"
+        Me.miFASDetailed.Text = "FAS Detailed"
+        '
+        'miFASSummary
+        '
+        Me.miFASSummary.Name = "miFASSummary"
+        Me.miFASSummary.Text = "FAS Summry"
+        '
+        'miFASGrandTotal
+        '
+        Me.miFASGrandTotal.Name = "miFASGrandTotal"
+        Me.miFASGrandTotal.Text = "FAS Grand Total"
         '
         'CommandBarSeparator3
         '
@@ -553,27 +580,6 @@ Partial Class frmPL
         Me.txtContainer.Size = New System.Drawing.Size(241, 24)
         Me.txtContainer.TabIndex = 36
         '
-        'miOthers
-        '
-        Me.miOthers.Name = "miOthers"
-        Me.miOthers.Text = "Other Customers (Non-FAS)"
-        '
-        'RadMenuSeparatorItem1
-        '
-        Me.RadMenuSeparatorItem1.Name = "RadMenuSeparatorItem1"
-        Me.RadMenuSeparatorItem1.Text = "RadMenuSeparatorItem1"
-        Me.RadMenuSeparatorItem1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'RadMenuItem2
-        '
-        Me.RadMenuItem2.Name = "RadMenuItem2"
-        Me.RadMenuItem2.Text = "RadMenuItem2"
-        '
-        'RadMenuItem3
-        '
-        Me.RadMenuItem3.Name = "RadMenuItem3"
-        Me.RadMenuItem3.Text = "RadMenuItem3"
-        '
         'frmPL
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
@@ -669,7 +675,8 @@ Partial Class frmPL
     Friend WithEvents SaveFileDialog1 As SaveFileDialog
     Friend WithEvents miOthers As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents RadMenuSeparatorItem1 As Telerik.WinControls.UI.RadMenuSeparatorItem
-    Friend WithEvents RadMenuItem2 As Telerik.WinControls.UI.RadMenuItem
-    Friend WithEvents RadMenuItem3 As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents miFASDetailed As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents miFASSummary As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents miFASGrandTotal As Telerik.WinControls.UI.RadMenuItem
 End Class
 

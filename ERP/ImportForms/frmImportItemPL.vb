@@ -1052,6 +1052,7 @@ Public Class frmImportItemPL
                               .quantity = T0("Column5"),
                               .dateUploaded = T0("Column6"),
                               .partName = GetPartNameFromScannedCSV(.recordId),
+                              .category = GetActivity(.partNo),
                               .lotNo = LotNo,
                               .note = Note,
                               .activity = GetActivity(.partNo),

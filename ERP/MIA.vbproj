@@ -2100,6 +2100,24 @@
     <Compile Include="Reports\rptLotExport.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports\rptPLFASDetailed_MIA.designer.vb">
+      <DependentUpon>rptPLFASDetailed_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptPLFASDetailed_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptPLFASGrandTotal_MIA.designer.vb">
+      <DependentUpon>rptPLFASGrandTotal_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptPLFASGrandTotal_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptPLFASSummary_MIA.designer.vb">
+      <DependentUpon>rptPLFASSummary_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptPLFASSummary_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Reports\rptPLOthers_MIA.Designer.vb">
       <DependentUpon>rptPLOthers_MIA.vb</DependentUpon>
     </Compile>
@@ -3391,6 +3409,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptLotExport.resx">
       <DependentUpon>rptLotExport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptPLFASDetailed_MIA.resx">
+      <DependentUpon>rptPLFASDetailed_MIA.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptPLFASGrandTotal_MIA.resx">
+      <DependentUpon>rptPLFASGrandTotal_MIA.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptPLFASSummary_MIA.resx">
+      <DependentUpon>rptPLFASSummary_MIA.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptPLOthers_MIA.resx">
       <DependentUpon>rptPLOthers_MIA.vb</DependentUpon>

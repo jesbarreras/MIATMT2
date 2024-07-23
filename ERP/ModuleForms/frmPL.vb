@@ -114,7 +114,7 @@ Public Class frmPL
 
         Dim fldName As New GridViewComboBoxColumn("Name")
         fldName.FieldName = "fldName"
-        fldName.MinWidth = 300
+        fldName.MinWidth = 400
         fldName.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDown
         fldName.ReadOnly = True
         gvData.Columns.Add(fldName)
@@ -452,6 +452,79 @@ Public Class frmPL
             publicText = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
 
             reportType = "110"
+
+            Dim frm As New FrmReport
+            frm.Show()
+
+        End If
+
+    End Sub
+
+    Private Sub miFASDetailed_Click(sender As Object, e As EventArgs) Handles miFASDetailed.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            publicText = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+
+            reportType = "111"
+
+            Dim frm As New FrmReport
+            frm.Show()
+
+        End If
+
+    End Sub
+
+    Private Sub gvData_SelectionChanged(sender As Object, e As EventArgs) Handles gvData.SelectionChanged
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            Dim customer As String = Convert.ToString(gvData.CurrentRow.Cells("customer").Value)
+
+            If customer = "FAS" Then
+
+                miOthers.Enabled = False
+
+                miFASDetailed.Enabled = True
+                miFASSummary.Enabled = True
+                miFASGrandTotal.Enabled = True
+
+            Else
+
+                miOthers.Enabled = True
+
+                miFASDetailed.Enabled = False
+                miFASSummary.Enabled = False
+                miFASGrandTotal.Enabled = False
+
+            End If
+
+        End If
+
+    End Sub
+
+    Private Sub miFASSummary_Click(sender As Object, e As EventArgs) Handles miFASSummary.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            publicText = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+
+            reportType = "112"
+
+            Dim frm As New FrmReport
+            frm.Show()
+
+        End If
+
+    End Sub
+
+    Private Sub miFASGrandTotal_Click(sender As Object, e As EventArgs) Handles miFASGrandTotal.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            publicText = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+
+            reportType = "113"
 
             Dim frm As New FrmReport
             frm.Show()
