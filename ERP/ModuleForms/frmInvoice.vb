@@ -14,12 +14,23 @@ Public Class FrmInvoice
 
     Private myData As DataTable = Nothing
 
+    Private dtpFrom As New RadDateTimePicker
+    Private dtpTo As New RadDateTimePicker
     Private Sub FrmInvoice_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
 
-        dtDateFrom.Value = New Date(Now.Year, Now.Month, 1)
-        dtDateTo.Value = New Date(Now.Year, Now.Month, DateTime.DaysInMonth(Now.Year, Now.Month))
+        cbhFrom.HostedItem = dtpFrom.DateTimePickerElement
+        cbhTo.HostedItem = dtpTo.DateTimePickerElement
+
+        dtpFrom.Format = DateTimePickerFormat.Custom
+        dtpFrom.CustomFormat = "MMM dd, yyyy"
+
+        dtpTo.Format = DateTimePickerFormat.Custom
+        dtpTo.CustomFormat = "MMM dd, yyyy"
+
+        dtpFrom.Value = New Date(Now.Year, Now.Month, 1)
+        dtpTo.Value = New Date(Now.Year, Now.Month, DateTime.DaysInMonth(Now.Year, Now.Month))
 
         SetUpColumns()
 
@@ -37,13 +48,20 @@ Public Class FrmInvoice
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAddInvoice.Click
 
-        Dim createForm As New FrmCreateInvoice
-        createForm.ShowDialog(Me)
-        If createForm.Saved Then
-            If bwLoadData.IsBusy = False Then
-                bwLoadData.RunWorkerAsync()
-            End If
+        If Slipknot.IsFormOpen(FrmCreateInvoice) Then
+            FrmCreateInvoice.Focus()
+        Else
+            FrmCreateInvoice.Show(Me)
         End If
+
+
+        'Dim createForm As New FrmCreateInvoice
+        'createForm.ShowDialog(Me)
+        'If createForm.Saved Then
+        '    If bwLoadData.IsBusy = False Then
+        '        bwLoadData.RunWorkerAsync()
+        '    End If
+        'End If
 
     End Sub
 
@@ -92,8 +110,8 @@ Public Class FrmInvoice
 
     Private Function DTInvoice() As DataTable
 
-        Slipknot.addParameter("parDateFrom", dtDateFrom.Value)
-        Slipknot.addParameter("parDateTo", dtDateTo.Value)
+        Slipknot.addParameter("parDateFrom", dtpFrom.Value)
+        Slipknot.addParameter("parDateTo", dtpTo.Value)
         dtAllInvoice = Slipknot.dbSelect("SP_P_SelectInvoiceByDate")
         dtEmployee = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo, fldEmpLastName, fldEmpFirstName, fldEmpMiddleName, fldEmpSuffix FROM tblEmployee")
 

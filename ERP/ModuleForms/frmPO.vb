@@ -28,12 +28,12 @@ Public Class FrmPO
 
         Dim fldPONo As New GridViewTextBoxColumn("PO Number")
         fldPONo.FieldName = "fldPONo"
-        fldPONo.Width = 110
+        fldPONo.Width = 150
         gvData.Columns.Add(fldPONo)
 
         Dim customer As New GridViewTextBoxColumn("Customer")
         customer.FieldName = "customer"
-        customer.Width = 100
+        customer.Width = 110
         gvData.Columns.Add(customer)
 
         Dim fldIssuedDate As New GridViewDateTimeColumn("Issued Date")

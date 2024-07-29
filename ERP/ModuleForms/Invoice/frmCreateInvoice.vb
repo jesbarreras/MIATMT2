@@ -18,10 +18,7 @@ Public Class FrmCreateInvoice
 
         numInvoiceNo.Value = GetMaxInvoiceNo() + 1
 
-        LoadCustomerDropDown(mcbCustomer)
-        LoadCustomerRefDropDown(mcbSoldTo)
-        LoadCustomerRefDropDown(mcbShippedTo)
-        LoadFreightConditionDropDown(mcbFreightCondition)
+        'LoadFreightConditionDropDown(mcbFreightCondition)
         LoadPreparedByDropDown(mcbPreparedBy)
         LoadCheckedByDropDown(mcbCheckedBy)
         LoadNotedByDropDown(mcbNotedBy)
@@ -34,9 +31,9 @@ Public Class FrmCreateInvoice
         dtATDFEAP.Value = Today
         dtATDManila.Value = Today
         dtATACustomer.Value = Today
-        dtSailingOnOrAbout.Value = Today
+        'dtSailingOnOrAbout.Value = Today
 
-        drpCurrency.SelectedIndex = drpCurrency.FindStringExact("JPY")
+        'drpCurrency.SelectedIndex = drpCurrency.FindStringExact("JPY")
 
     End Sub
 
@@ -98,88 +95,88 @@ Public Class FrmCreateInvoice
 
     'End Sub
 
-    Private Sub btnCreateInvoice_Click(sender As Object, e As EventArgs) Handles btnCreateInvoice.Click
+    Private Sub btnCreateInvoice_Click(sender As Object, e As EventArgs)
 
 
-        Try
+        'Try
 
-            If Not HasDuplicateInvoiceNo(numInvoiceNo.Value) Then
+        '    If Not HasDuplicateInvoiceNo(numInvoiceNo.Value) Then
 
-                Dim notNullList As String = String.Empty
+        '        Dim notNullList As String = String.Empty
 
-                notNullList &= IIf(String.IsNullOrWhiteSpace(mcbCustomer.SelectedValue), Environment.NewLine & "Customer", "")
-                notNullList &= IIf(String.IsNullOrWhiteSpace(drpActivity.Text), Environment.NewLine & "Activity", "")
-                notNullList &= IIf(String.IsNullOrWhiteSpace(mcbSoldTo.SelectedValue), Environment.NewLine & "Sold To", "")
-                notNullList &= IIf(String.IsNullOrWhiteSpace(mcbShippedTo.SelectedValue), Environment.NewLine & "Shipped To", "")
-                notNullList &= IIf(String.IsNullOrWhiteSpace(drpCurrency.Text), Environment.NewLine & "Currency", "")
-                notNullList &= IIf(String.IsNullOrWhiteSpace(drpInvoiceUOM.Text), Environment.NewLine & "Invoice UOM", "")
-                notNullList &= IIf(String.IsNullOrWhiteSpace(mcbPreparedBy.SelectedValue), Environment.NewLine & "Prepared By", "")
-                notNullList &= IIf(String.IsNullOrWhiteSpace(mcbCheckedBy.SelectedValue), Environment.NewLine & "Checked By", "")
-                notNullList &= IIf(String.IsNullOrWhiteSpace(mcbNotedBy.SelectedValue), Environment.NewLine & "Noted By", "")
-                notNullList &= IIf(String.IsNullOrWhiteSpace(mcbApprovedBy.SelectedValue), Environment.NewLine & "Approved By", "")
-                notNullList &= IIf(String.IsNullOrWhiteSpace(mcbBIRReference.SelectedValue), Environment.NewLine & "BIR Reference", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(mcbCustomer.SelectedValue), Environment.NewLine & "Customer", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(drpActivity.Text), Environment.NewLine & "Activity", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(mcbSoldTo.SelectedValue), Environment.NewLine & "Sold To", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(mcbShippedTo.SelectedValue), Environment.NewLine & "Shipped To", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(drpCurrency.Text), Environment.NewLine & "Currency", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(drpInvoiceUOM.Text), Environment.NewLine & "Invoice UOM", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(mcbPreparedBy.SelectedValue), Environment.NewLine & "Prepared By", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(mcbCheckedBy.SelectedValue), Environment.NewLine & "Checked By", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(mcbNotedBy.SelectedValue), Environment.NewLine & "Noted By", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(mcbApprovedBy.SelectedValue), Environment.NewLine & "Approved By", "")
+        '        notNullList &= IIf(String.IsNullOrWhiteSpace(mcbBIRReference.SelectedValue), Environment.NewLine & "BIR Reference", "")
 
-                If String.IsNullOrWhiteSpace(notNullList) Then
+        '        If String.IsNullOrWhiteSpace(notNullList) Then
 
-                    Dim confirmResult As DialogResult = RadMessageBox.Show(Me, "Please confirm to create Invoice with invoice no. " & numInvoiceNo.Value, "SAVING",
-                                                               MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
-                    If confirmResult = DialogResult.Yes Then
+        '            Dim confirmResult As DialogResult = RadMessageBox.Show(Me, "Please confirm to create Invoice with invoice no. " & numInvoiceNo.Value, "SAVING",
+        '                                                       MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2)
+        '            If confirmResult = DialogResult.Yes Then
 
-                        Slipknot.addParameter("parInvoiceNo", numInvoiceNo.Value)
-                        Slipknot.addParameter("parCustomer", IIf(Not String.IsNullOrWhiteSpace(mcbCustomer.SelectedValue), mcbCustomer.SelectedValue, ""))
-                        Slipknot.addParameter("parActivity", drpActivity.Text)
-                        Slipknot.addParameter("parDescription", Regex.Replace(Trim(txtDescription.Text), "\s+", " "))
-                        Slipknot.addParameter("parInvoiceDate", dtInvoiceDate.Value)
-                        Slipknot.addParameter("parETDFEAP", IIf(cbETDFEAP.Checked, dtETDFEAP.Value, New Date(1, 1, 1)))
-                        Slipknot.addParameter("parATDFEAP", IIf(cbATDFEAP.Checked, dtATDFEAP.Value, New Date(1, 1, 1)))
-                        Slipknot.addParameter("parETDManila", IIf(cbETDManila.Checked, dtETDManila.Value, New Date(1, 1, 1)))
-                        Slipknot.addParameter("parATDManila", IIf(cbATDManila.Checked, dtATDManila.Value, New Date(1, 1, 1)))
-                        Slipknot.addParameter("parATACustomer", IIf(cbATACustomer.Checked, dtATACustomer.Value, New Date(1, 1, 1)))
-                        Slipknot.addParameter("parDRNo", Regex.Replace(Trim(txtDRNo.Text), "\s+", " "))
-                        Slipknot.addParameter("parPONo", Regex.Replace(Trim(txtPONo.Text), "\s+", " "))
-                        Slipknot.addParameter("parPCNo", Regex.Replace(Trim(txtPCNo.Text), "\s+", " "))
-                        Slipknot.addParameter("parSoldTo", IIf(Not String.IsNullOrWhiteSpace(mcbSoldTo.SelectedValue), mcbSoldTo.SelectedValue, 0))
-                        Slipknot.addParameter("parShippedTo", IIf(Not String.IsNullOrWhiteSpace(mcbShippedTo.SelectedValue), mcbShippedTo.SelectedValue, 0))
-                        Slipknot.addParameter("parTerms", Regex.Replace(Trim(txtTerms.Text), "\s+", " "))
-                        Slipknot.addParameter("parCurrency", drpCurrency.Text)
-                        Slipknot.addParameter("parForex", numForex.Value)
-                        Slipknot.addParameter("parForexUSD", numForexUSD.Value)
-                        Slipknot.addParameter("parShipVia", Regex.Replace(Trim(drpShipVia.Text), "\s+", " "))
-                        Slipknot.addParameter("parSailingOnOrAbout", dtSailingOnOrAbout.Value)
-                        Slipknot.addParameter("parFreightTerms", Regex.Replace(Trim(txtFreightTerms.Text), "\s+", " "))
-                        Slipknot.addParameter("parFreightCondition", mcbFreightCondition.Text)
-                        Slipknot.addParameter("parNoOfPackages", Regex.Replace(Trim(txtNoOfPackages.Text), "\s+", " "))
-                        Slipknot.addParameter("parRemarks", Regex.Replace(Trim(txtRemarks.Text), "\s+", " "))
-                        Slipknot.addParameter("parInvoiceUOM", drpInvoiceUOM.Text)
-                        Slipknot.addParameter("parPreparedBy", IIf(Not String.IsNullOrWhiteSpace(mcbPreparedBy.SelectedValue), mcbPreparedBy.SelectedValue, ""))
-                        Slipknot.addParameter("parCheckedBy", IIf(Not String.IsNullOrWhiteSpace(mcbCheckedBy.SelectedValue), mcbCheckedBy.SelectedValue, ""))
-                        Slipknot.addParameter("parNotedBy", IIf(Not String.IsNullOrWhiteSpace(mcbNotedBy.SelectedValue), mcbNotedBy.SelectedValue, ""))
-                        Slipknot.addParameter("parApprovedBy", IIf(Not String.IsNullOrWhiteSpace(mcbApprovedBy.SelectedValue), mcbApprovedBy.SelectedValue, ""))
-                        Slipknot.addParameter("parBIRReferenceID", IIf(Not String.IsNullOrWhiteSpace(mcbBIRReference.SelectedValue), mcbBIRReference.SelectedValue, 0))
-                        Slipknot.addParameter("parAddedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
-                        If Slipknot.dbAED("SP_P_InsertInvoice") Then
-                            RadMessageBox.Show("Invoice successfully created.", "INFORMATION", MessageBoxButtons.OK, RadMessageIcon.Info)
-                            Saved = True
-                            Me.Close()
-                        End If
+        '                Slipknot.addParameter("parInvoiceNo", numInvoiceNo.Value)
+        '                Slipknot.addParameter("parCustomer", IIf(Not String.IsNullOrWhiteSpace(mcbCustomer.SelectedValue), mcbCustomer.SelectedValue, ""))
+        '                Slipknot.addParameter("parActivity", drpActivity.Text)
+        '                Slipknot.addParameter("parDescription", Regex.Replace(Trim(txtDescription.Text), "\s+", " "))
+        '                Slipknot.addParameter("parInvoiceDate", dtInvoiceDate.Value)
+        '                Slipknot.addParameter("parETDFEAP", IIf(cbETDFEAP.Checked, dtETDFEAP.Value, New Date(1, 1, 1)))
+        '                Slipknot.addParameter("parATDFEAP", IIf(cbATDFEAP.Checked, dtATDFEAP.Value, New Date(1, 1, 1)))
+        '                Slipknot.addParameter("parETDManila", IIf(cbETDManila.Checked, dtETDManila.Value, New Date(1, 1, 1)))
+        '                Slipknot.addParameter("parATDManila", IIf(cbATDManila.Checked, dtATDManila.Value, New Date(1, 1, 1)))
+        '                Slipknot.addParameter("parATACustomer", IIf(cbATACustomer.Checked, dtATACustomer.Value, New Date(1, 1, 1)))
+        '                Slipknot.addParameter("parDRNo", Regex.Replace(Trim(txtDRNo.Text), "\s+", " "))
+        '                Slipknot.addParameter("parPONo", Regex.Replace(Trim(txtPONo.Text), "\s+", " "))
+        '                Slipknot.addParameter("parPCNo", Regex.Replace(Trim(txtPCNo.Text), "\s+", " "))
+        '                Slipknot.addParameter("parSoldTo", IIf(Not String.IsNullOrWhiteSpace(mcbSoldTo.SelectedValue), mcbSoldTo.SelectedValue, 0))
+        '                Slipknot.addParameter("parShippedTo", IIf(Not String.IsNullOrWhiteSpace(mcbShippedTo.SelectedValue), mcbShippedTo.SelectedValue, 0))
+        '                Slipknot.addParameter("parTerms", Regex.Replace(Trim(txtTerms.Text), "\s+", " "))
+        '                Slipknot.addParameter("parCurrency", drpCurrency.Text)
+        '                Slipknot.addParameter("parForex", numForex.Value)
+        '                Slipknot.addParameter("parForexUSD", numForexUSD.Value)
+        '                Slipknot.addParameter("parShipVia", Regex.Replace(Trim(drpShipVia.Text), "\s+", " "))
+        '                Slipknot.addParameter("parSailingOnOrAbout", dtSailingOnOrAbout.Value)
+        '                Slipknot.addParameter("parFreightTerms", Regex.Replace(Trim(txtFreightTerms.Text), "\s+", " "))
+        '                Slipknot.addParameter("parFreightCondition", mcbFreightCondition.Text)
+        '                Slipknot.addParameter("parNoOfPackages", Regex.Replace(Trim(txtNoOfPackages.Text), "\s+", " "))
+        '                Slipknot.addParameter("parRemarks", Regex.Replace(Trim(txtRemarks.Text), "\s+", " "))
+        '                Slipknot.addParameter("parInvoiceUOM", drpInvoiceUOM.Text)
+        '                Slipknot.addParameter("parPreparedBy", IIf(Not String.IsNullOrWhiteSpace(mcbPreparedBy.SelectedValue), mcbPreparedBy.SelectedValue, ""))
+        '                Slipknot.addParameter("parCheckedBy", IIf(Not String.IsNullOrWhiteSpace(mcbCheckedBy.SelectedValue), mcbCheckedBy.SelectedValue, ""))
+        '                Slipknot.addParameter("parNotedBy", IIf(Not String.IsNullOrWhiteSpace(mcbNotedBy.SelectedValue), mcbNotedBy.SelectedValue, ""))
+        '                Slipknot.addParameter("parApprovedBy", IIf(Not String.IsNullOrWhiteSpace(mcbApprovedBy.SelectedValue), mcbApprovedBy.SelectedValue, ""))
+        '                Slipknot.addParameter("parBIRReferenceID", IIf(Not String.IsNullOrWhiteSpace(mcbBIRReference.SelectedValue), mcbBIRReference.SelectedValue, 0))
+        '                Slipknot.addParameter("parAddedBy", Regex.Replace(Trim(currentUser.Item("fldUsername")), "\s+", " "))
+        '                If Slipknot.dbAED("SP_P_InsertInvoice") Then
+        '                    RadMessageBox.Show("Invoice successfully created.", "INFORMATION", MessageBoxButtons.OK, RadMessageIcon.Info)
+        '                    Saved = True
+        '                    Me.Close()
+        '                End If
 
-                    End If
+        '            End If
 
-                Else
+        '        Else
 
-                    RadMessageBox.Show("The following field/s are required:" & Environment.NewLine & notNullList, "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+        '            RadMessageBox.Show("The following field/s are required:" & Environment.NewLine & notNullList, "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
-                End If
+        '        End If
 
-            Else
+        '    Else
 
-                RadMessageBox.Show("Invoice No. has duplicate entry", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+        '        RadMessageBox.Show("Invoice No. has duplicate entry", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
-            End If
+        '    End If
 
-        Catch ex As Exception
-            RadMessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-        End Try
+        'Catch ex As Exception
+        '    RadMessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+        'End Try
 
     End Sub
 
@@ -550,4 +547,23 @@ Public Class FrmCreateInvoice
 
     End Sub
 
+    Private Sub chkShipTo_Click(sender As Object, e As EventArgs) Handles chkShipTo.Click
+
+        If chkShipTo.Checked Then
+            panelShipTo.Enabled = False
+        Else
+            panelShipTo.Enabled = True
+        End If
+
+    End Sub
+
+    Private Sub chkSoldTo_Click(sender As Object, e As EventArgs) Handles chkSoldTo.Click
+
+        If chkSoldTo.Checked Then
+            panelSoldTo.Enabled = False
+        Else
+            panelSoldTo.Enabled = True
+        End If
+
+    End Sub
 End Class

@@ -4118,6 +4118,11 @@ Public Class KillSwitch
 
             myCmd.ExecuteNonQuery()
 
+            myCmd.CommandText = "DELETE FROM tblPalletNoPerPL WHERE fldPLID = @fldPLID"
+            myCmd.Parameters.AddWithValue("@fldPLID", id)
+
+            myCmd.ExecuteNonQuery()
+
             conn.Close()
         Catch ex As Exception
             success = False

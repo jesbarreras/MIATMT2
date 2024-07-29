@@ -326,7 +326,7 @@ Public Class frmPL
 
             Dim id As Integer = Me.gvData.SelectedRows(0).Cells("fldID").Value
 
-            If RadMessageBox.Show(Me, "Please confirm to delete packing list.", "Warning", MessageBoxButtons.YesNo, RadMessageIcon.Question, MessageBoxDefaultButton.Button2) Then
+            If RadMessageBox.Show("Please confirm to delete packing list.", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 
                 KillSwitch.deleteHeaderPL(id)
 

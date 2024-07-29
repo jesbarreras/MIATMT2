@@ -217,8 +217,8 @@ Partial Class frmAddPO
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel4)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtVendor)
         Me.RadCollapsiblePanel1.PanelContainer.Margin = New System.Windows.Forms.Padding(21)
-        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(405, 1185)
-        Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(430, 1187)
+        Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(405, 1017)
+        Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(430, 1019)
         Me.RadCollapsiblePanel1.TabIndex = 30
         '
         'RadGroupBox3
@@ -849,7 +849,7 @@ Partial Class frmAddPO
         Me.RadCommandBar1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1146, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(973, 58)
         Me.RadCommandBar1.TabIndex = 31
         '
         'CommandBarRowElement1
@@ -952,10 +952,10 @@ Partial Class frmAddPO
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(430, 1163)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(430, 995)
         Me.RadStatusStrip1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(1146, 24)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(973, 24)
         Me.RadStatusStrip1.TabIndex = 32
         '
         'RadLabelElement1
@@ -1012,7 +1012,7 @@ Partial Class frmAddPO
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition5
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1146, 1105)
+        Me.gvData.Size = New System.Drawing.Size(973, 937)
         Me.gvData.TabIndex = 33
         '
         'txtID
@@ -1035,7 +1035,7 @@ Partial Class frmAddPO
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1576, 1187)
+        Me.ClientSize = New System.Drawing.Size(1403, 1019)
         Me.Controls.Add(Me.gvData)
         Me.Controls.Add(Me.RadStatusStrip1)
         Me.Controls.Add(Me.RadCommandBar1)

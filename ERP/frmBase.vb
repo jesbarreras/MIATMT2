@@ -1107,7 +1107,6 @@ Public Class frmBase
         treeModules.Nodes("nodeMRP").Image = My.Resources.plan
         treeModules.Nodes("nodeCapacityPlanning").Image = My.Resources.sketch_s
         treeModules.Nodes("nodeLabels").Image = My.Resources.qr_code_s
-        treeModules.Nodes("nodeShipment").Image = My.Resources.delivery
         treeModules.Nodes("nodeProduction").Image = My.Resources.product_s
         treeModules.Nodes("nodeReports").Image = My.Resources.prescription_s
 
@@ -1119,9 +1118,14 @@ Public Class frmBase
         treeModules.Nodes("nodeFinance").Nodes("nodeProcessAllocation").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeBOM").Nodes("nodeBOMProvider").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeBOM").Nodes("nodeCostTable").Image = My.Resources.folder__1___1_
+        treeModules.Nodes("nodeMRP").Nodes("nodeShipmentCalendar").Image = My.Resources.folder__1___1_
+        treeModules.Nodes("nodeMRP").Nodes("nodeDemandSource").Image = My.Resources.folder__1___1_
+        treeModules.Nodes("nodeMRP").Nodes("nodeShiftRequirements").Image = My.Resources.folder__1___1_
+        treeModules.Nodes("nodeMRP").Nodes("nodePO").Image = My.Resources.folder__1___1_
+        treeModules.Nodes("nodeMRP").Nodes("nodePL").Image = My.Resources.folder__1___1_
+        treeModules.Nodes("nodeMRP").Nodes("nodeInvoice").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeActualGroupAssignment").Image = My.Resources.folder__1___1_
-        'treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeLongTermForecast").Image = My.Resources.folder__1___1_
-        treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeInvoice").Image = My.Resources.folder__1___1_
+        'treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeLongTermForecast").Image = My.Resources.folder__1___1_        
         treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeBudgetReference").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeProductionPlanning").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeCapacityPlanning").Nodes("nodeCapacityForecast").Image = My.Resources.folder__1___1_
