@@ -743,6 +743,7 @@ Public Class FrmInvoice
     End Sub
 
     Private Sub cbbAddFromPL_Click(sender As Object, e As EventArgs) Handles cbbAddFromPL.Click
+
         'If gvData.SelectedRows.Count > 0 Then
 
         '    If Slipknot.IsFormOpen(FrmAddPL) Then
@@ -755,6 +756,7 @@ Public Class FrmInvoice
         '    End If
 
         'End If
+
     End Sub
 
     Private Sub cbbPriceSource_Click(sender As Object, e As EventArgs) Handles cbbPriceSource.Click

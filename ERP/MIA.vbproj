@@ -2148,6 +2148,12 @@
     <Compile Include="Reports\rptTPOKanban.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="ucCreateInvoice.Designer.vb">
+      <DependentUpon>ucCreateInvoice.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ucCreateInvoice.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="ucEditIMDailyReport2.Designer.vb">
       <DependentUpon>ucEditIMDailyReport2.vb</DependentUpon>
     </Compile>
@@ -3433,6 +3439,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptTPOKanban.resx">
       <DependentUpon>rptTPOKanban.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucCreateInvoice.resx">
+      <DependentUpon>ucCreateInvoice.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ucEditIMDailyReport2.resx">
       <DependentUpon>ucEditIMDailyReport2.vb</DependentUpon>
