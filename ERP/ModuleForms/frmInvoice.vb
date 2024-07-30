@@ -759,18 +759,18 @@ Public Class FrmInvoice
 
     Private Sub cbbAddFromPL_Click(sender As Object, e As EventArgs) Handles cbbAddFromPL.Click
 
-        'If gvData.SelectedRows.Count > 0 Then
+        If gvData.SelectedRows.Count > 0 Then
 
-        '    If Slipknot.IsFormOpen(FrmAddPL) Then
-        '        FrmAddPL.Focus()
-        '    Else
-        '        FrmAddPL.txtInvHeaderID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldID").Value)
-        '        FrmAddPL.txtInvoiceNo.Text = Convert.ToString(gvData.CurrentRow.Cells("fldInvoiceNo").Value)
-        '        FrmAddPL.txtCustomer.Text = Convert.ToString(gvData.CurrentRow.Cells("fldCustomerName").Value)
-        '        FrmAddPL.Show(Me)
-        '    End If
+            If Slipknot.IsFormOpen(frmAddPLtoInv) Then
+                frmAddPLtoInv.Focus()
+            Else
+                frmAddPLtoInv.txtInvHeaderID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldID").Value)
+                frmAddPLtoInv.txtInvoiceNo.Text = Convert.ToString(gvData.CurrentRow.Cells("fldInvoiceNo").Value)
+                frmAddPLtoInv.txtCustomer.Text = Convert.ToString(gvData.CurrentRow.Cells("fldCustomerName").Value)
+                frmAddPLtoInv.Show(Me)
+            End If
 
-        'End If
+        End If
 
     End Sub
 

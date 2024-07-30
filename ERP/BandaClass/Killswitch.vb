@@ -4498,10 +4498,24 @@ Public Class KillSwitch
 
     End Function
 
-    Shared Function addInvoiceItem(ByVal fldInvoiceID As Integer,
+    Shared Function addInvoiceItem(ByVal fldInvoiceID As String,
                                    ByVal fldReferenceNo As String,
-                                   byval fldModel As String,
-
+                                   ByVal fldCustomerPartNo As String,
+                                   ByVal fldPartNo As String,
+                                   ByVal fldPartName As String,
+                                   ByVal fldQuantity As Decimal,
+                                   ByVal fldUnitPrice As Decimal,
+                                   ByVal fldUnit As String,
+                                   ByVal fldDescription As String,
+                                   ByVal fldModelCode As String,
+                                   ByVal fldNetWeight As Decimal,
+                                   ByVal fldGrossWeight As Decimal,
+                                   ByVal fldM3 As Double,
+                                   ByVal fldL As Double,
+                                   ByVal fldW As Double,
+                                   ByVal fldH As Double,
+                                   ByVal fldNoOfBox As Integer,
+                                   ByVal fldLotNumber As String
                                    ) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
@@ -4511,18 +4525,76 @@ Public Class KillSwitch
             conn.Open()
             myCmd.Connection = conn
 
-            myCmd.CommandText = "DELETE
-                                 FROM
-                                 tblItemPL                                 
-                                 WHERE
-                                 fldId = @fldId"
+            myCmd.CommandText = "INSERT INTO
+                                 tblActual
+                                 (
+                                    fldInvoiceID,
+                                    fldReferenceNo,                                   
+                                    fldCustomerPartNo,
+                                    fldPartNo,
+                                    fldPartName,
+                                    fldQuantity,
+                                    fldUnitPrice,
+                                    fldUnit,
+                                    fldDescription,
+                                    fldModelCode,
+                                    fldNetWeight,
+                                    fldGrossWeight,
+                                    fldM3,
+                                    fldL,
+                                    fldW,
+                                    fldH,
+                                    fldNoOfBox,
+                                    fldLotNumber,
+                                    fldDateAdded,
+                                    fldAddedBy
+                                 )
+                                 VALUES
+                                 (
+                                    @fldInvoiceID,
+                                    @fldReferenceNo,                                    
+                                    @fldCustomerPartNo,
+                                    @fldPartNo,
+                                    @fldPartName,
+                                    @fldQuantity,
+                                    @fldUnitPrice,
+                                    @fldUnit,
+                                    @fldDescription,
+                                    @fldModelCode,
+                                    @fldNetWeight,
+                                    @fldGrossWeight,
+                                    @fldM3,
+                                    @fldL,
+                                    @fldW,
+                                    @fldH,
+                                    @fldNoOfBox,
+                                    @fldLotNumber,
+                                    @fldDateAdded,
+                                    @fldAddedBy
+                                 )"
 
-            myCmd.Parameters.AddWithValue("@fldId", id)
+            myCmd.Parameters.AddWithValue("@fldInvoiceID", fldInvoiceID)
+            myCmd.Parameters.AddWithValue("@fldReferenceNo", fldReferenceNo)
+            myCmd.Parameters.AddWithValue("@fldCustomerPartNo", fldCustomerPartNo)
+            myCmd.Parameters.AddWithValue("@fldPartNo", fldPartNo)
+            myCmd.Parameters.AddWithValue("@fldPartName", fldPartName)
+            myCmd.Parameters.AddWithValue("@fldQuantity", fldQuantity)
+            myCmd.Parameters.AddWithValue("@fldUnitPrice", fldUnitPrice)
+            myCmd.Parameters.AddWithValue("@fldUnit", fldUnit)
+            myCmd.Parameters.AddWithValue("@fldDescription", fldDescription)
+            myCmd.Parameters.AddWithValue("@fldModelCode", fldModelCode)
+            myCmd.Parameters.AddWithValue("@fldNetWeight", fldNetWeight)
+            myCmd.Parameters.AddWithValue("@fldGrossWeight", fldGrossWeight)
+            myCmd.Parameters.AddWithValue("@fldM3", fldM3)
+            myCmd.Parameters.AddWithValue("@fldL", fldL)
+            myCmd.Parameters.AddWithValue("@fldW", fldW)
+            myCmd.Parameters.AddWithValue("@fldH", fldH)
+            myCmd.Parameters.AddWithValue("@fldNoOfBox", fldNoOfBox)
+            myCmd.Parameters.AddWithValue("@fldLotNumber", fldLotNumber)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", globalVariables.currentUser("fldUsername"))
 
             myCmd.ExecuteNonQuery()
-
-            minusUsedQtyInPO(poNo, customerPartNo, qty)
-
             conn.Close()
         Catch ex As Exception
             success = False

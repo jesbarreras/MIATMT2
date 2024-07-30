@@ -125,6 +125,13 @@ Public Class ucCreateInvoice
         fldQty.TextAlignment = ContentAlignment.MiddleCenter
         gvData.Columns.Add(fldQty)
 
+        Dim fldNoOfBox As New GridViewDecimalColumn("No. of Box")
+        fldNoOfBox.FieldName = "fldNoOfBox"
+        fldNoOfBox.Width = 80
+        fldNoOfBox.ReadOnly = True
+        fldNoOfBox.TextAlignment = ContentAlignment.MiddleCenter
+        gvData.Columns.Add(fldNoOfBox)
+
         Dim fldCSVFileName As New GridViewTextBoxColumn("CSV File Name")
         fldCSVFileName.FieldName = "fldCSVFileName"
         fldCSVFileName.Width = 160
@@ -868,8 +875,9 @@ Public Class ucCreateInvoice
                                           T0.fldCustCode,
                                           T0.fldEmpAdded,
                                           T0.fldDateAdded,
-                                          CONCAT(T0.fldPalletNumber, ' / ', T0.fldPalletNumberYear) AS palletNo
-                                          FROM tblItemPL T0 WHERE fldHeaderID = '" & Convert.ToString(mcbPackingList.SelectedValue) & "'                                                         
+                                          CONCAT(T0.fldPalletNumber, ' / ', T0.fldPalletNumberYear) AS palletNo                                          
+                                          FROM tblItemPL T0
+                                          WHERE fldHeaderID = '" & Convert.ToString(mcbPackingList.SelectedValue) & "'                                                         
                                           ")
 
     End Sub
@@ -1348,7 +1356,7 @@ Public Class ucCreateInvoice
                 etaCustomer = Nothing
             End If
 
-            KillSwitch.addInvoiceHeader(mcbPackingList.SelectedValue,
+            If KillSwitch.addInvoiceHeader(mcbPackingList.SelectedValue,
                                         seInvoiceNo.Value,
                                         dtpInvoiceDate.Value,
                                         chkTriangularTrade.Checked,
@@ -1391,7 +1399,11 @@ Public Class ucCreateInvoice
                                         mcbNotedBy.SelectedValue,
                                         mcbApprovedBy.SelectedValue,
                                         mcbBIRReference.SelectedValue,
-                                        accountNo)
+                                        accountNo) Then
+
+                bwSave.RunWorkerAsync()
+
+            End If
 
         End If
 
@@ -1527,6 +1539,8 @@ Public Class ucCreateInvoice
 
     Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click
 
+        'test()
+
         If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
             Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
             Me.gvData.SelectedRows.CopyTo(rows, 0)
@@ -1538,13 +1552,9 @@ Public Class ucCreateInvoice
 
     End Sub
 
-    Private lineNo As Integer
-    Private lineStat As String
-
-    Private Sub bwSave_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwSave.DoWork
+    Private Sub test()
 
         Dim fldReferenceNo As String
-        Dim fldModel As String
         Dim fldCustomerPartNo As String
         Dim fldPartNo As String
         Dim fldPartName As String
@@ -1564,10 +1574,106 @@ Public Class ucCreateInvoice
 
         For counter As Integer = 0 To gvData.Rows.Count - 1
 
+            fldReferenceNo = Convert.ToString(gvData.Rows(counter).Cells("fldPONumber").Value)
+            fldCustomerPartNo = Convert.ToString(gvData.Rows(counter).Cells("fldCustomerPartNumber").Value)
+            fldPartName = Convert.ToString(gvData.Rows(counter).Cells("fldPartName").Value)
+            fldQuantity = Convert.ToDecimal(gvData.Rows(counter).Cells("fldQty").Value)
+            fldUnit = Convert.ToString(gvData.Rows(counter).Cells("fldUOM").Value)
+            fldDescription = Convert.ToString(gvData.Rows(counter).Cells("fldDescription").Value)
+            fldModelCode = Convert.ToString(gvData.Rows(counter).Cells("fldModelCode").Value)
+            fldNetWeight = Convert.ToDouble(gvData.Rows(counter).Cells("fldNetWeight").Value)
+            fldGrossWeight = Convert.ToDouble(gvData.Rows(counter).Cells("fldGrossWeight").Value)
+            fldM3 = Convert.ToDouble(gvData.Rows(counter).Cells("fldM3").Value)
+            fldL = Convert.ToDouble(gvData.Rows(counter).Cells("fldL").Value)
+            fldW = Convert.ToDouble(gvData.Rows(counter).Cells("fldW").Value)
+            fldH = Convert.ToDouble(gvData.Rows(counter).Cells("fldH").Value)
+            fldNoOfBox = Convert.ToInt32(gvData.Rows(counter).Cells("fldNoOfBox").Value)
+            fldLotNumber = Convert.ToString(gvData.Rows(counter).Cells("fldLotNumber").Value)
 
+            fldPartNo = Slapshock.getItemCode(fldCustomerPartNo, Convert.ToString(mcbCustomer1.EditorControl.CurrentRow.Cells("fldCustomerName").Value))
+            fldUnitPrice = Slapshock.getUnitPrice(fldCustomerPartNo)
 
+            'If KillSwitch.addInvoiceItem(FrmCreateInvoice.txtId.Text, fldReferenceNo, fldCustomerPartNo, fldPartNo, fldPartName, fldQuantity, fldUnitPrice, fldUnit, fldDescription, fldModelCode, fldNetWeight, fldGrossWeight, fldM3, fldL, fldW, fldH, fldNoOfBox, fldLotNumber) Then
+            '    lineStat = "OK"
+            'Else
+            '    lineStat = "NG"
 
-            If KillSwitch.addPOItem(txtPONo.Text, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks) Then
+            'End If
+
+            'Dim percent As Double = counter / gvData.Rows.Count * 100
+            'lineNo = counter
+            'RadProgressBarElement1.Text = "Saving..."
+            'bwSave.ReportProgress(Convert.ToInt32(percent))
+            'Threading.Thread.Sleep(50)
+
+        Next
+
+    End Sub
+
+    Private lineNo As Integer
+    Private lineStat As String
+
+    Private Sub bwSave_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwSave.DoWork
+
+        aedType = 1
+
+        Dim fldReferenceNo As String
+        Dim fldCustomerPartNo As String
+        Dim fldPartNo As String
+        Dim fldPartName As String
+        Dim fldQuantity As Decimal
+        Dim fldUnitPrice As Decimal
+        Dim fldUnit As String
+        Dim fldDescription As String
+        Dim fldModelCode As String
+        Dim fldNetWeight As Decimal
+        Dim fldGrossWeight As Decimal
+        Dim fldM3 As Double
+        Dim fldL As Double
+        Dim fldW As Double
+        Dim fldH As Double
+        Dim fldNoOfBox As Integer
+        Dim fldLotNumber As String
+
+        For counter As Integer = 0 To gvData.Rows.Count - 1
+
+            fldReferenceNo = Convert.ToString(gvData.Rows(counter).Cells("fldPONumber").Value)
+            fldCustomerPartNo = Convert.ToString(gvData.Rows(counter).Cells("fldCustomerPartNumber").Value)
+            fldPartName = Convert.ToString(gvData.Rows(counter).Cells("fldPartName").Value)
+            fldQuantity = Convert.ToDecimal(gvData.Rows(counter).Cells("fldQty").Value)
+            fldUnit = Convert.ToString(gvData.Rows(counter).Cells("fldUOM").Value)
+            fldDescription = Convert.ToString(gvData.Rows(counter).Cells("fldDescription").Value)
+            fldModelCode = Convert.ToString(gvData.Rows(counter).Cells("fldModelCode").Value)
+            fldNetWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("fldNetWeight").Value)
+            fldGrossWeight = Convert.ToDecimal(gvData.Rows(counter).Cells("fldGrossWeight").Value)
+            fldM3 = Convert.ToDouble(gvData.Rows(counter).Cells("fldM3").Value)
+            fldL = Convert.ToDouble(gvData.Rows(counter).Cells("fldL").Value)
+            fldW = Convert.ToDouble(gvData.Rows(counter).Cells("fldW").Value)
+            fldH = Convert.ToDouble(gvData.Rows(counter).Cells("fldH").Value)
+            fldNoOfBox = Convert.ToInt32(gvData.Rows(counter).Cells("fldNoOfBox").Value)
+            fldLotNumber = Convert.ToString(gvData.Rows(counter).Cells("fldLotNumber").Value)
+
+            fldPartNo = Slapshock.getItemCode(fldCustomerPartNo, Convert.ToString(mcbCustomer1.EditorControl.CurrentRow.Cells("fldCustomerName").Value))
+            fldUnitPrice = Slapshock.getUnitPrice(fldCustomerPartNo)
+
+            If KillSwitch.addInvoiceItem(seInvoiceNo.Value,
+                                         fldReferenceNo,
+                                         fldCustomerPartNo,
+                                         fldPartNo,
+                                         fldPartName,
+                                         fldQuantity,
+                                         fldUnitPrice,
+                                         fldUnit,
+                                         fldDescription,
+                                         fldModelCode,
+                                         fldNetWeight,
+                                         fldGrossWeight,
+                                         fldM3,
+                                         fldL,
+                                         fldW,
+                                         fldH,
+                                         fldNoOfBox,
+                                         fldLotNumber) Then
                 lineStat = "OK"
             Else
                 lineStat = "NG"
@@ -1596,4 +1702,24 @@ Public Class ucCreateInvoice
         RadProgressBarElement1.Value1 = 100
         RadProgressBarElement1.Text = "Done"
     End Sub
+
+    Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvData.CellFormatting
+
+        If (e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "OK") Then
+            e.CellElement.DrawFill = True
+            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+            e.CellElement.BackColor = Color.LimeGreen
+            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+        ElseIf e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "NG" Then
+            e.CellElement.DrawFill = True
+            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+            e.CellElement.BackColor = Color.Red
+            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+        Else
+            e.CellElement.DrawFill = False
+            e.CellElement.BackColor = DefaultBackColor
+        End If
+
+    End Sub
+
 End Class
