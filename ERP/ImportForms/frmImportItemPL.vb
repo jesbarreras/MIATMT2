@@ -1229,7 +1229,7 @@ Public Class frmImportItemPL
                                                              fldPalletNo, 
                                                              fldYear, 
                                                              CONCAT(fldPalletNo, ' / ' , fldYear) AS palletNoYear,
-                                                             IF((SELECT fldID FROM tblItemPL WHERE fldPalletNumber = tblPalletNoPerPL.fldPalletNo AND fldPalletNumberYear = tblPalletNoPerPL.fldYear LIMIT 1) IS NULL, 0, 1) AS used
+                                                             IF((SELECT fldID FROM tblItemPL WHERE fldPalletNumber = tblPalletNoPerPL.fldPalletNo AND fldPalletNumberYear = tblPalletNoPerPL.fldYear AND fldHeaderID = '" & txtId.Text & "' LIMIT 1) IS NULL, 0, 1) AS used
                                                              FROM 
                                                              tblPalletNoPerPL 
                                                              WHERE 

@@ -23,22 +23,37 @@ Partial Class FrmCreateInvoice
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmCreateInvoice))
+        Me.txtId = New Telerik.WinControls.UI.RadTextBox()
+        CType(Me.txtId, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
+        '
+        'txtId
+        '
+        Me.txtId.Location = New System.Drawing.Point(102, 45)
+        Me.txtId.Name = "txtId"
+        Me.txtId.Size = New System.Drawing.Size(100, 24)
+        Me.txtId.TabIndex = 0
+        Me.txtId.Visible = False
         '
         'FrmCreateInvoice
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1567, 1187)
+        Me.Controls.Add(Me.txtId)
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "FrmCreateInvoice"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent
         Me.Text = "Create Invoice"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
+        CType(Me.txtId, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
+
+    Friend WithEvents txtId As Telerik.WinControls.UI.RadTextBox
 End Class
 

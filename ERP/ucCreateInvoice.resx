@@ -142,29 +142,6 @@
         AAAASUVORK5CYII=
 </value>
   </data>
-  <data name="cbbPaste.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAA+tJREFUWEe1l21sE3Ucx+/ufw9dH9fB6gazs7iRyaDZXGlhT2yTZmPLSLbQsbGM
-        hcHKkGAMImpI3CuiJsYXkuArNAMzWWAKuOk0I2ygJmDCTNRkL0z0lfpioKCID22//nvXm0c9utvafZNP
-        7nq5+32/9/s/pMcsIDPP85cIIVF6Di0cIT/T407K8inLYjnlC2yOjV+ewrUvZ+a5MHkVDaHdMY7j/qK3
-        eZS701NBliQOmwThjiTwd1UEQYiNTU5hZvY7vDM8Ap8/gN59/fLvN86MYm3ZxqjAk/uJ++/whJsjHPcV
-        rRdSyhqURZIulnkK0BesxN5glczjq/PQ3tEpm8WJm4fD+2G323F65Dw+m/kGXYcHQYcIbZvL5Gd7n9qE
-        QLEHNMQ9WnaVUt2A6Fv8ObCtFi+FmmS2+dZDkkw4NzaBK9dvynT19CLb6YTZYsGHk9PytRNDZ+H1V+JR
-        1wo801ovP9tZ7cMjdutvtOxepboB0db9/XTzFrlAEzV3Fz6GobPn5t9eJf7mV2/cfODa26NjKA3UwGG1
-        ys93VW9EvsP2Oy07oFQ3IG0A79oihA8eesAkFde/nsXuY6+CTkgcol1IO0BHjQ+CICLU1Y09/ftT0tO3
-        D1tb27Gq0IPCPFdmOhAn3FiNmtIibCpZY4hWvxdH2oPpB6gocuNA83+TcSmkFcCVbUN3nV+3sMpzbUHU
-        b/DAnSsiz8n/D5eDQBLYmFli7ltEZs6Wxf5ALSoUp4dIDdBUUYpntzfoGqs0lpeg1svhi7dEzJySUnNS
-        kLdts4n9hx6Dspme1ADPJ8YxFRsKbTh9TEBs2mQIWh7vvr4GNjMX4Thml+KYJDWAOzcHe7ZW6hqrlLot
-        GH55cQFu3SjH5yNPIMdOIlYTd1Rx1Wgxc2CpAaKzPnz70XqsdvFRh5l9k15nZfO4ljNAlZdHS50DR/vz
-        ZLq3r5BD5TrIiOJOtZwBfrog4bUBHi/sStBBcGALA5Fn/kjYLz3ApVdEnDwsGGaITt7IxyK+P86mHyA6
-        ZcKRTh47G4hh+poJfn0/QwGSW22YiRQB8p0O9NQHdI1VtB0ItxI0+jnDtNcS/DKaIsDBljpdUy3aDkyf
-        EOVzo1ykcyZlB/QMk9EGuPepCbfHJcPcnVhgCPQMk9EOQXkxJ69po2RbWdw+n8EOLIl0O7BOEyDj+4Ce
-        YTIlBeb5IcjYPpD8t/xhvLijEcX5pswPgd6HiR6hqifhXinivcEM7wNUup9myfCE3OI5JqJ2IM19IP71
-        tHg5LMzxthoOP36gv9YXYm5IwGALXZJZzCeJkovWyoIcZlzgmQg9113vqWBZJuY0M9P0fB3DMMy/AF49
-        vNW8OTcAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="cbbDeleteRow.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAA
@@ -222,4 +199,10 @@
         VaVIp/sHh+xfATse9PsAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="bwLoadData.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <metadata name="bwSave.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>137, 17</value>
+  </metadata>
 </root>

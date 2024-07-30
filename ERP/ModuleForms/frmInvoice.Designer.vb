@@ -35,7 +35,7 @@ Partial Class FrmInvoice
         Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbAddInvoice = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbAddItem = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbEditInvoice = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbAddFromPL = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
@@ -95,7 +95,7 @@ Partial Class FrmInvoice
         '
         Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.CommandBarLabel1, Me.cbhFrom, Me.CommandBarLabel2, Me.cbhTo, Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddInvoice, Me.cbbAddItem, Me.cbbAddFromPL, Me.cbbDelete, Me.CommandBarSeparator2, Me.cbUploaderTemplate, Me.CommandBarSeparator5, Me.cbbReport, Me.CommandBarSeparator3, Me.cbddOptions, Me.cbbPriceSource, Me.cbbViewPriceSource})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.CommandBarLabel1, Me.cbhFrom, Me.CommandBarLabel2, Me.cbhTo, Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddInvoice, Me.cbbEditInvoice, Me.cbbAddFromPL, Me.cbbDelete, Me.CommandBarSeparator2, Me.cbUploaderTemplate, Me.CommandBarSeparator5, Me.cbbReport, Me.CommandBarSeparator3, Me.cbddOptions, Me.cbbPriceSource, Me.cbbViewPriceSource})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
@@ -166,19 +166,19 @@ Partial Class FrmInvoice
         Me.cbbAddInvoice.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbAddInvoice.UseCompatibleTextRendering = False
         '
-        'cbbAddItem
+        'cbbEditInvoice
         '
-        Me.cbbAddItem.AutoSize = False
-        Me.cbbAddItem.Bounds = New System.Drawing.Rectangle(0, 0, 110, 52)
-        Me.cbbAddItem.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbAddItem.DisplayName = "Add / Upload Items"
-        Me.cbbAddItem.DrawText = True
-        Me.cbbAddItem.Image = CType(resources.GetObject("cbbAddItem.Image"), System.Drawing.Image)
-        Me.cbbAddItem.Name = "cbbAddItem"
-        Me.cbbAddItem.Text = "Add / Upload Items"
-        Me.cbbAddItem.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbAddItem.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbAddItem.UseCompatibleTextRendering = False
+        Me.cbbEditInvoice.AutoSize = False
+        Me.cbbEditInvoice.Bounds = New System.Drawing.Rectangle(0, 0, 110, 52)
+        Me.cbbEditInvoice.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbEditInvoice.DisplayName = "Edit Invoice"
+        Me.cbbEditInvoice.DrawText = True
+        Me.cbbEditInvoice.Image = CType(resources.GetObject("cbbEditInvoice.Image"), System.Drawing.Image)
+        Me.cbbEditInvoice.Name = "cbbEditInvoice"
+        Me.cbbEditInvoice.Text = "Edit Invoice"
+        Me.cbbEditInvoice.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbEditInvoice.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbEditInvoice.UseCompatibleTextRendering = False
         '
         'cbbAddFromPL
         '
@@ -471,7 +471,7 @@ Partial Class FrmInvoice
     Friend WithEvents cbbRefresh As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator1 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbbAddInvoice As Telerik.WinControls.UI.CommandBarButton
-    Friend WithEvents cbbAddItem As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents cbbEditInvoice As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbDelete As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator2 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbUploaderTemplate As Telerik.WinControls.UI.CommandBarButton

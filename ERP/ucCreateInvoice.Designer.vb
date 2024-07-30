@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class ucCreateInvoice
     Inherits System.Windows.Forms.UserControl
 
     'UserControl overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,38 +20,33 @@ Partial Class ucCreateInvoice
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition14 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition15 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition16 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition17 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition18 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition19 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition20 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition21 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition22 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim RadListDataItem10 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem11 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem12 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem4 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem5 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim TableViewDefinition7 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition8 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition9 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim RadListDataItem6 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem7 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem8 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem9 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem10 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem11 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem12 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem13 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem14 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim TableViewDefinition10 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition11 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition12 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition23 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition24 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition25 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ucCreateInvoice))
-        Dim TableViewDefinition13 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition26 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
-        Me.chkBankAccount = New Telerik.WinControls.UI.RadCheckBox()
+        Me.chkTriangularTrade = New Telerik.WinControls.UI.RadCheckBox()
         Me.panelBankAccount = New Telerik.WinControls.UI.RadGroupBox()
         Me.txtSwiftCode = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel36 = New Telerik.WinControls.UI.RadLabel()
@@ -94,27 +89,23 @@ Partial Class ucCreateInvoice
         Me.RadLabel8 = New Telerik.WinControls.UI.RadLabel()
         Me.mcbApprovedBy = New Telerik.WinControls.UI.RadMultiColumnComboBox()
         Me.chkATACustomer = New Telerik.WinControls.UI.RadCheckBox()
-        Me.ddActivity = New Telerik.WinControls.UI.RadDropDownList()
         Me.mcbNotedBy = New Telerik.WinControls.UI.RadMultiColumnComboBox()
         Me.txtNoOfPackages = New Telerik.WinControls.UI.RadTextBox()
         Me.mcbCheckedBy = New Telerik.WinControls.UI.RadMultiColumnComboBox()
-        Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
         Me.lblNoOfPackages = New Telerik.WinControls.UI.RadLabel()
         Me.txtPCNo = New Telerik.WinControls.UI.RadTextBox()
         Me.mcbPreparedBy = New Telerik.WinControls.UI.RadMultiColumnComboBox()
         Me.ddInvoiceUOM = New Telerik.WinControls.UI.RadDropDownList()
         Me.lblPreparedBy = New Telerik.WinControls.UI.RadLabel()
-        Me.chkATDFEAP = New Telerik.WinControls.UI.RadCheckBox()
+        Me.chkETDFEAP = New Telerik.WinControls.UI.RadCheckBox()
         Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel28 = New Telerik.WinControls.UI.RadLabel()
         Me.lblCheckedBy = New Telerik.WinControls.UI.RadLabel()
-        Me.chkSoldTo = New Telerik.WinControls.UI.RadCheckBox()
         Me.lblApprovedBy = New Telerik.WinControls.UI.RadLabel()
         Me.ddShipVia = New Telerik.WinControls.UI.RadDropDownList()
         Me.lblNotedBy = New Telerik.WinControls.UI.RadLabel()
         Me.chkETDManila = New Telerik.WinControls.UI.RadCheckBox()
-        Me.dtpOnOrAbout = New Telerik.WinControls.UI.RadDateTimePicker()
-        Me.chkShipTo = New Telerik.WinControls.UI.RadCheckBox()
+        Me.dtpSailOnOrAbout = New Telerik.WinControls.UI.RadDateTimePicker()
         Me.ddCurrency = New Telerik.WinControls.UI.RadDropDownList()
         Me.RadLabel27 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel2 = New Telerik.WinControls.UI.RadLabel()
@@ -152,7 +143,7 @@ Partial Class ucCreateInvoice
         Me.RadLabel20 = New Telerik.WinControls.UI.RadLabel()
         Me.dtpETDManila = New Telerik.WinControls.UI.RadDateTimePicker()
         Me.txtPaymentTerms = New Telerik.WinControls.UI.RadTextBox()
-        Me.dtpATDFEAP = New Telerik.WinControls.UI.RadDateTimePicker()
+        Me.dtpETDFEAP = New Telerik.WinControls.UI.RadDateTimePicker()
         Me.lblETDManila = New Telerik.WinControls.UI.RadLabel()
         Me.lblATACustomer = New Telerik.WinControls.UI.RadLabel()
         Me.dtpATACustomer = New Telerik.WinControls.UI.RadDateTimePicker()
@@ -165,7 +156,6 @@ Partial Class ucCreateInvoice
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
         Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbPaste = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDeleteRow = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbUpload = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
@@ -176,10 +166,12 @@ Partial Class ucCreateInvoice
         Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
+        Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
+        Me.bwSave = New System.ComponentModel.BackgroundWorker()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
-        CType(Me.chkBankAccount, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.chkTriangularTrade, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.panelBankAccount, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.panelBankAccount.SuspendLayout()
         CType(Me.txtSwiftCode, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -236,7 +228,6 @@ Partial Class ucCreateInvoice
         CType(Me.mcbApprovedBy.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbApprovedBy.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.chkATACustomer, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.ddActivity, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbNotedBy, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbNotedBy.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbNotedBy.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -244,7 +235,6 @@ Partial Class ucCreateInvoice
         CType(Me.mcbCheckedBy, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbCheckedBy.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbCheckedBy.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lblNoOfPackages, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtPCNo, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbPreparedBy, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -252,17 +242,15 @@ Partial Class ucCreateInvoice
         CType(Me.mcbPreparedBy.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ddInvoiceUOM, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lblPreparedBy, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkATDFEAP, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.chkETDFEAP, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel28, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lblCheckedBy, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkSoldTo, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lblApprovedBy, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ddShipVia, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lblNotedBy, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.chkETDManila, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.dtpOnOrAbout, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkShipTo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dtpSailOnOrAbout, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ddCurrency, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel27, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -307,7 +295,7 @@ Partial Class ucCreateInvoice
         CType(Me.RadLabel20, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.dtpETDManila, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtPaymentTerms, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.dtpATDFEAP, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dtpETDFEAP, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lblETDManila, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lblATACustomer, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.dtpATACustomer, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -337,7 +325,7 @@ Partial Class ucCreateInvoice
         'RadCollapsiblePanel1.PanelContainer
         '
         Me.RadCollapsiblePanel1.PanelContainer.BackColor = System.Drawing.Color.WhiteSmoke
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.chkBankAccount)
+        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.chkTriangularTrade)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.panelBankAccount)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.seNoOfDays)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel30)
@@ -354,27 +342,23 @@ Partial Class ucCreateInvoice
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.panelSoldTo)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.mcbApprovedBy)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.chkATACustomer)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.ddActivity)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.mcbNotedBy)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtNoOfPackages)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.mcbCheckedBy)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel10)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblNoOfPackages)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtPCNo)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.mcbPreparedBy)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.ddInvoiceUOM)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblPreparedBy)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.chkATDFEAP)
+        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.chkETDFEAP)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel5)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel28)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblCheckedBy)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.chkSoldTo)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblApprovedBy)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.ddShipVia)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblNotedBy)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.chkETDManila)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.dtpOnOrAbout)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.chkShipTo)
+        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.dtpSailOnOrAbout)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.ddCurrency)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel27)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel2)
@@ -398,7 +382,7 @@ Partial Class ucCreateInvoice
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel20)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.dtpETDManila)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtPaymentTerms)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.dtpATDFEAP)
+        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.dtpETDFEAP)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblETDManila)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblATACustomer)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.dtpATACustomer)
@@ -411,13 +395,13 @@ Partial Class ucCreateInvoice
         Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(455, 1567)
         Me.RadCollapsiblePanel1.TabIndex = 32
         '
-        'chkBankAccount
+        'chkTriangularTrade
         '
-        Me.chkBankAccount.Location = New System.Drawing.Point(8, 1299)
-        Me.chkBankAccount.Name = "chkBankAccount"
-        Me.chkBankAccount.Size = New System.Drawing.Size(110, 18)
-        Me.chkBankAccount.TabIndex = 37
-        Me.chkBankAccount.Text = "BANK ACCOUNT:"
+        Me.chkTriangularTrade.Location = New System.Drawing.Point(116, 124)
+        Me.chkTriangularTrade.Name = "chkTriangularTrade"
+        Me.chkTriangularTrade.Size = New System.Drawing.Size(105, 18)
+        Me.chkTriangularTrade.TabIndex = 71
+        Me.chkTriangularTrade.Text = "Triangular Trade"
         '
         'panelBankAccount
         '
@@ -436,17 +420,18 @@ Partial Class ucCreateInvoice
         Me.panelBankAccount.Controls.Add(Me.RadLabel31)
         Me.panelBankAccount.Enabled = False
         Me.panelBankAccount.HeaderMargin = New System.Windows.Forms.Padding(2)
-        Me.panelBankAccount.HeaderText = ""
-        Me.panelBankAccount.Location = New System.Drawing.Point(8, 1324)
+        Me.panelBankAccount.HeaderText = "BANK ACCOUNT:"
+        Me.panelBankAccount.Location = New System.Drawing.Point(8, 1283)
         Me.panelBankAccount.Margin = New System.Windows.Forms.Padding(4)
         Me.panelBankAccount.Name = "panelBankAccount"
         Me.panelBankAccount.Padding = New System.Windows.Forms.Padding(3, 27, 3, 3)
-        Me.panelBankAccount.Size = New System.Drawing.Size(381, 175)
+        Me.panelBankAccount.Size = New System.Drawing.Size(381, 196)
         Me.panelBankAccount.TabIndex = 38
+        Me.panelBankAccount.Text = "BANK ACCOUNT:"
         '
         'txtSwiftCode
         '
-        Me.txtSwiftCode.Location = New System.Drawing.Point(110, 143)
+        Me.txtSwiftCode.Location = New System.Drawing.Point(110, 165)
         Me.txtSwiftCode.Name = "txtSwiftCode"
         Me.txtSwiftCode.ReadOnly = True
         Me.txtSwiftCode.Size = New System.Drawing.Size(252, 24)
@@ -455,7 +440,7 @@ Partial Class ucCreateInvoice
         'RadLabel36
         '
         Me.RadLabel36.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel36.Location = New System.Drawing.Point(44, 146)
+        Me.RadLabel36.Location = New System.Drawing.Point(44, 168)
         Me.RadLabel36.Name = "RadLabel36"
         Me.RadLabel36.Size = New System.Drawing.Size(62, 18)
         Me.RadLabel36.TabIndex = 38
@@ -463,7 +448,7 @@ Partial Class ucCreateInvoice
         '
         'txtBankAddress
         '
-        Me.txtBankAddress.Location = New System.Drawing.Point(110, 116)
+        Me.txtBankAddress.Location = New System.Drawing.Point(110, 138)
         Me.txtBankAddress.Name = "txtBankAddress"
         Me.txtBankAddress.ReadOnly = True
         Me.txtBankAddress.Size = New System.Drawing.Size(252, 24)
@@ -472,7 +457,7 @@ Partial Class ucCreateInvoice
         'RadLabel35
         '
         Me.RadLabel35.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel35.Location = New System.Drawing.Point(29, 119)
+        Me.RadLabel35.Location = New System.Drawing.Point(29, 141)
         Me.RadLabel35.Name = "RadLabel35"
         Me.RadLabel35.Size = New System.Drawing.Size(76, 18)
         Me.RadLabel35.TabIndex = 36
@@ -480,7 +465,7 @@ Partial Class ucCreateInvoice
         '
         'txtBankBranch
         '
-        Me.txtBankBranch.Location = New System.Drawing.Point(110, 89)
+        Me.txtBankBranch.Location = New System.Drawing.Point(110, 111)
         Me.txtBankBranch.Name = "txtBankBranch"
         Me.txtBankBranch.ReadOnly = True
         Me.txtBankBranch.Size = New System.Drawing.Size(252, 24)
@@ -489,7 +474,7 @@ Partial Class ucCreateInvoice
         'RadLabel34
         '
         Me.RadLabel34.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel34.Location = New System.Drawing.Point(36, 92)
+        Me.RadLabel34.Location = New System.Drawing.Point(36, 114)
         Me.RadLabel34.Name = "RadLabel34"
         Me.RadLabel34.Size = New System.Drawing.Size(70, 18)
         Me.RadLabel34.TabIndex = 34
@@ -497,7 +482,7 @@ Partial Class ucCreateInvoice
         '
         'txtBankName
         '
-        Me.txtBankName.Location = New System.Drawing.Point(110, 62)
+        Me.txtBankName.Location = New System.Drawing.Point(110, 84)
         Me.txtBankName.Name = "txtBankName"
         Me.txtBankName.ReadOnly = True
         Me.txtBankName.Size = New System.Drawing.Size(252, 24)
@@ -506,7 +491,7 @@ Partial Class ucCreateInvoice
         'RadLabel33
         '
         Me.RadLabel33.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel33.Location = New System.Drawing.Point(40, 65)
+        Me.RadLabel33.Location = New System.Drawing.Point(40, 87)
         Me.RadLabel33.Name = "RadLabel33"
         Me.RadLabel33.Size = New System.Drawing.Size(66, 18)
         Me.RadLabel33.TabIndex = 32
@@ -514,7 +499,7 @@ Partial Class ucCreateInvoice
         '
         'txtAccountName
         '
-        Me.txtAccountName.Location = New System.Drawing.Point(110, 36)
+        Me.txtAccountName.Location = New System.Drawing.Point(110, 58)
         Me.txtAccountName.Name = "txtAccountName"
         Me.txtAccountName.ReadOnly = True
         Me.txtAccountName.Size = New System.Drawing.Size(252, 24)
@@ -523,7 +508,7 @@ Partial Class ucCreateInvoice
         'RadLabel32
         '
         Me.RadLabel32.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel32.Location = New System.Drawing.Point(22, 39)
+        Me.RadLabel32.Location = New System.Drawing.Point(22, 61)
         Me.RadLabel32.Name = "RadLabel32"
         Me.RadLabel32.Size = New System.Drawing.Size(83, 18)
         Me.RadLabel32.TabIndex = 30
@@ -546,13 +531,13 @@ Partial Class ucCreateInvoice
         Me.mcbAccountNo.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbAccountNo.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbAccountNo.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbAccountNo.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.mcbAccountNo.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition14
         Me.mcbAccountNo.EditorControl.Name = "NestedRadGridView"
         Me.mcbAccountNo.EditorControl.ReadOnly = True
         Me.mcbAccountNo.EditorControl.ShowGroupPanel = False
         Me.mcbAccountNo.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbAccountNo.EditorControl.TabIndex = 0
-        Me.mcbAccountNo.Location = New System.Drawing.Point(110, 10)
+        Me.mcbAccountNo.Location = New System.Drawing.Point(110, 32)
         Me.mcbAccountNo.Name = "mcbAccountNo"
         Me.mcbAccountNo.Size = New System.Drawing.Size(252, 24)
         Me.mcbAccountNo.TabIndex = 0
@@ -560,7 +545,7 @@ Partial Class ucCreateInvoice
         '
         'RadLabel31
         '
-        Me.RadLabel31.Location = New System.Drawing.Point(38, 12)
+        Me.RadLabel31.Location = New System.Drawing.Point(38, 34)
         Me.RadLabel31.Name = "RadLabel31"
         Me.RadLabel31.Size = New System.Drawing.Size(70, 18)
         Me.RadLabel31.TabIndex = 28
@@ -569,7 +554,7 @@ Partial Class ucCreateInvoice
         'seNoOfDays
         '
         Me.seNoOfDays.DecimalPlaces = 4
-        Me.seNoOfDays.Location = New System.Drawing.Point(119, 890)
+        Me.seNoOfDays.Location = New System.Drawing.Point(120, 897)
         Me.seNoOfDays.Maximum = New Decimal(New Integer() {1215752191, 23, 0, 0})
         Me.seNoOfDays.Name = "seNoOfDays"
         Me.seNoOfDays.ShowUpDownButtons = False
@@ -579,7 +564,7 @@ Partial Class ucCreateInvoice
         '
         'RadLabel30
         '
-        Me.RadLabel30.Location = New System.Drawing.Point(53, 893)
+        Me.RadLabel30.Location = New System.Drawing.Point(54, 900)
         Me.RadLabel30.Name = "RadLabel30"
         Me.RadLabel30.Size = New System.Drawing.Size(64, 18)
         Me.RadLabel30.TabIndex = 70
@@ -587,7 +572,7 @@ Partial Class ucCreateInvoice
         '
         'chkETACustomer
         '
-        Me.chkETACustomer.Location = New System.Drawing.Point(377, 689)
+        Me.chkETACustomer.Location = New System.Drawing.Point(378, 695)
         Me.chkETACustomer.Name = "chkETACustomer"
         Me.chkETACustomer.Size = New System.Drawing.Size(18, 18)
         Me.chkETACustomer.TabIndex = 14
@@ -595,7 +580,7 @@ Partial Class ucCreateInvoice
         'RadLabel29
         '
         Me.RadLabel29.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.RadLabel29.Location = New System.Drawing.Point(35, 689)
+        Me.RadLabel29.Location = New System.Drawing.Point(36, 696)
         Me.RadLabel29.Name = "RadLabel29"
         Me.RadLabel29.Size = New System.Drawing.Size(79, 18)
         Me.RadLabel29.TabIndex = 67
@@ -607,7 +592,7 @@ Partial Class ucCreateInvoice
         Me.dtpETACustomer.CustomFormat = "MMM dd, yyyy"
         Me.dtpETACustomer.Enabled = False
         Me.dtpETACustomer.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpETACustomer.Location = New System.Drawing.Point(119, 686)
+        Me.dtpETACustomer.Location = New System.Drawing.Point(120, 693)
         Me.dtpETACustomer.Name = "dtpETACustomer"
         Me.dtpETACustomer.Size = New System.Drawing.Size(252, 24)
         Me.dtpETACustomer.TabIndex = 15
@@ -618,7 +603,7 @@ Partial Class ucCreateInvoice
         'RadLabel22
         '
         Me.RadLabel22.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel22.Location = New System.Drawing.Point(43, 842)
+        Me.RadLabel22.Location = New System.Drawing.Point(44, 849)
         Me.RadLabel22.Name = "RadLabel22"
         Me.RadLabel22.Size = New System.Drawing.Size(70, 18)
         Me.RadLabel22.TabIndex = 65
@@ -641,13 +626,13 @@ Partial Class ucCreateInvoice
         Me.mcbFreightCondition.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbFreightCondition.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbFreightCondition.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbFreightCondition.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.mcbFreightCondition.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition15
         Me.mcbFreightCondition.EditorControl.Name = "NestedRadGridView"
         Me.mcbFreightCondition.EditorControl.ReadOnly = True
         Me.mcbFreightCondition.EditorControl.ShowGroupPanel = False
         Me.mcbFreightCondition.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbFreightCondition.EditorControl.TabIndex = 0
-        Me.mcbFreightCondition.Location = New System.Drawing.Point(119, 864)
+        Me.mcbFreightCondition.Location = New System.Drawing.Point(120, 871)
         Me.mcbFreightCondition.Name = "mcbFreightCondition"
         Me.mcbFreightCondition.Size = New System.Drawing.Size(252, 24)
         Me.mcbFreightCondition.TabIndex = 22
@@ -655,7 +640,7 @@ Partial Class ucCreateInvoice
         '
         'RadLabel18
         '
-        Me.RadLabel18.Location = New System.Drawing.Point(20, 868)
+        Me.RadLabel18.Location = New System.Drawing.Point(21, 875)
         Me.RadLabel18.Name = "RadLabel18"
         Me.RadLabel18.Size = New System.Drawing.Size(96, 18)
         Me.RadLabel18.TabIndex = 48
@@ -663,14 +648,14 @@ Partial Class ucCreateInvoice
         '
         'txtTradeTerms
         '
-        Me.txtTradeTerms.Location = New System.Drawing.Point(119, 838)
+        Me.txtTradeTerms.Location = New System.Drawing.Point(120, 845)
         Me.txtTradeTerms.Name = "txtTradeTerms"
         Me.txtTradeTerms.Size = New System.Drawing.Size(252, 24)
         Me.txtTradeTerms.TabIndex = 21
         '
         'txtPackingStyle
         '
-        Me.txtPackingStyle.Location = New System.Drawing.Point(118, 1100)
+        Me.txtPackingStyle.Location = New System.Drawing.Point(119, 1107)
         Me.txtPackingStyle.Name = "txtPackingStyle"
         Me.txtPackingStyle.Size = New System.Drawing.Size(252, 24)
         Me.txtPackingStyle.TabIndex = 31
@@ -678,7 +663,7 @@ Partial Class ucCreateInvoice
         'RadLabel9
         '
         Me.RadLabel9.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel9.Location = New System.Drawing.Point(38, 1103)
+        Me.RadLabel9.Location = New System.Drawing.Point(39, 1110)
         Me.RadLabel9.Name = "RadLabel9"
         Me.RadLabel9.Size = New System.Drawing.Size(75, 18)
         Me.RadLabel9.TabIndex = 61
@@ -701,13 +686,13 @@ Partial Class ucCreateInvoice
         Me.mcbBIRReference.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbBIRReference.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbBIRReference.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbBIRReference.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition3
+        Me.mcbBIRReference.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition16
         Me.mcbBIRReference.EditorControl.Name = "NestedRadGridView"
         Me.mcbBIRReference.EditorControl.ReadOnly = True
         Me.mcbBIRReference.EditorControl.ShowGroupPanel = False
         Me.mcbBIRReference.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbBIRReference.EditorControl.TabIndex = 0
-        Me.mcbBIRReference.Location = New System.Drawing.Point(118, 1256)
+        Me.mcbBIRReference.Location = New System.Drawing.Point(119, 1252)
         Me.mcbBIRReference.Name = "mcbBIRReference"
         Me.mcbBIRReference.Size = New System.Drawing.Size(252, 24)
         Me.mcbBIRReference.TabIndex = 36
@@ -730,20 +715,20 @@ Partial Class ucCreateInvoice
         Me.panelSoldTo.Controls.Add(Me.mcbPIC2)
         Me.panelSoldTo.Controls.Add(Me.txtCompName2)
         Me.panelSoldTo.Controls.Add(Me.RadLabel8)
-        Me.panelSoldTo.Enabled = False
         Me.panelSoldTo.HeaderMargin = New System.Windows.Forms.Padding(2)
-        Me.panelSoldTo.HeaderText = ""
-        Me.panelSoldTo.Location = New System.Drawing.Point(8, 382)
+        Me.panelSoldTo.HeaderText = "SOLD TO:"
+        Me.panelSoldTo.Location = New System.Drawing.Point(8, 387)
         Me.panelSoldTo.Margin = New System.Windows.Forms.Padding(4)
         Me.panelSoldTo.Name = "panelSoldTo"
         Me.panelSoldTo.Padding = New System.Windows.Forms.Padding(3, 27, 3, 3)
-        Me.panelSoldTo.Size = New System.Drawing.Size(381, 194)
+        Me.panelSoldTo.Size = New System.Drawing.Size(381, 221)
         Me.panelSoldTo.TabIndex = 6
+        Me.panelSoldTo.Text = "SOLD TO:"
         '
         'RadLabel37
         '
         Me.RadLabel37.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel37.Location = New System.Drawing.Point(49, 10)
+        Me.RadLabel37.Location = New System.Drawing.Point(49, 28)
         Me.RadLabel37.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel37.Name = "RadLabel37"
         Me.RadLabel37.Size = New System.Drawing.Size(57, 18)
@@ -767,13 +752,13 @@ Partial Class ucCreateInvoice
         Me.mcbCustomer2.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbCustomer2.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbCustomer2.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCustomer2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition4
+        Me.mcbCustomer2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition17
         Me.mcbCustomer2.EditorControl.Name = "NestedRadGridView"
         Me.mcbCustomer2.EditorControl.ReadOnly = True
         Me.mcbCustomer2.EditorControl.ShowGroupPanel = False
         Me.mcbCustomer2.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbCustomer2.EditorControl.TabIndex = 0
-        Me.mcbCustomer2.Location = New System.Drawing.Point(109, 7)
+        Me.mcbCustomer2.Location = New System.Drawing.Point(109, 25)
         Me.mcbCustomer2.Margin = New System.Windows.Forms.Padding(4)
         Me.mcbCustomer2.Name = "mcbCustomer2"
         Me.mcbCustomer2.Size = New System.Drawing.Size(254, 24)
@@ -782,7 +767,7 @@ Partial Class ucCreateInvoice
         '
         'txtFaxNo2
         '
-        Me.txtFaxNo2.Location = New System.Drawing.Point(109, 163)
+        Me.txtFaxNo2.Location = New System.Drawing.Point(109, 181)
         Me.txtFaxNo2.Margin = New System.Windows.Forms.Padding(4)
         Me.txtFaxNo2.Name = "txtFaxNo2"
         Me.txtFaxNo2.ReadOnly = True
@@ -792,7 +777,7 @@ Partial Class ucCreateInvoice
         'RadLabel1
         '
         Me.RadLabel1.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel1.Location = New System.Drawing.Point(58, 167)
+        Me.RadLabel1.Location = New System.Drawing.Point(58, 185)
         Me.RadLabel1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(46, 18)
@@ -801,7 +786,7 @@ Partial Class ucCreateInvoice
         '
         'txtTelNo2
         '
-        Me.txtTelNo2.Location = New System.Drawing.Point(109, 137)
+        Me.txtTelNo2.Location = New System.Drawing.Point(109, 155)
         Me.txtTelNo2.Margin = New System.Windows.Forms.Padding(4)
         Me.txtTelNo2.Name = "txtTelNo2"
         Me.txtTelNo2.ReadOnly = True
@@ -811,7 +796,7 @@ Partial Class ucCreateInvoice
         'RadLabel3
         '
         Me.RadLabel3.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel3.Location = New System.Drawing.Point(60, 141)
+        Me.RadLabel3.Location = New System.Drawing.Point(60, 159)
         Me.RadLabel3.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel3.Name = "RadLabel3"
         Me.RadLabel3.Size = New System.Drawing.Size(44, 18)
@@ -820,7 +805,7 @@ Partial Class ucCreateInvoice
         '
         'txtAddress2
         '
-        Me.txtAddress2.Location = New System.Drawing.Point(109, 111)
+        Me.txtAddress2.Location = New System.Drawing.Point(109, 129)
         Me.txtAddress2.Margin = New System.Windows.Forms.Padding(4)
         Me.txtAddress2.Name = "txtAddress2"
         Me.txtAddress2.ReadOnly = True
@@ -830,7 +815,7 @@ Partial Class ucCreateInvoice
         'RadLabel4
         '
         Me.RadLabel4.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel4.Location = New System.Drawing.Point(56, 115)
+        Me.RadLabel4.Location = New System.Drawing.Point(56, 133)
         Me.RadLabel4.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel4.Name = "RadLabel4"
         Me.RadLabel4.Size = New System.Drawing.Size(49, 18)
@@ -839,7 +824,7 @@ Partial Class ucCreateInvoice
         '
         'txtDept2
         '
-        Me.txtDept2.Location = New System.Drawing.Point(109, 85)
+        Me.txtDept2.Location = New System.Drawing.Point(109, 103)
         Me.txtDept2.Margin = New System.Windows.Forms.Padding(4)
         Me.txtDept2.Name = "txtDept2"
         Me.txtDept2.ReadOnly = True
@@ -849,7 +834,7 @@ Partial Class ucCreateInvoice
         'RadLabel6
         '
         Me.RadLabel6.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel6.Location = New System.Drawing.Point(35, 89)
+        Me.RadLabel6.Location = New System.Drawing.Point(35, 107)
         Me.RadLabel6.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel6.Name = "RadLabel6"
         Me.RadLabel6.Size = New System.Drawing.Size(69, 18)
@@ -859,7 +844,7 @@ Partial Class ucCreateInvoice
         'RadLabel7
         '
         Me.RadLabel7.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel7.Location = New System.Drawing.Point(79, 63)
+        Me.RadLabel7.Location = New System.Drawing.Point(79, 81)
         Me.RadLabel7.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel7.Name = "RadLabel7"
         Me.RadLabel7.Size = New System.Drawing.Size(25, 18)
@@ -883,13 +868,13 @@ Partial Class ucCreateInvoice
         Me.mcbPIC2.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPIC2.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPIC2.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPIC2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition5
+        Me.mcbPIC2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition18
         Me.mcbPIC2.EditorControl.Name = "NestedRadGridView"
         Me.mcbPIC2.EditorControl.ReadOnly = True
         Me.mcbPIC2.EditorControl.ShowGroupPanel = False
         Me.mcbPIC2.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbPIC2.EditorControl.TabIndex = 0
-        Me.mcbPIC2.Location = New System.Drawing.Point(109, 59)
+        Me.mcbPIC2.Location = New System.Drawing.Point(109, 77)
         Me.mcbPIC2.Margin = New System.Windows.Forms.Padding(4)
         Me.mcbPIC2.Name = "mcbPIC2"
         Me.mcbPIC2.Size = New System.Drawing.Size(254, 24)
@@ -898,7 +883,7 @@ Partial Class ucCreateInvoice
         '
         'txtCompName2
         '
-        Me.txtCompName2.Location = New System.Drawing.Point(109, 33)
+        Me.txtCompName2.Location = New System.Drawing.Point(109, 51)
         Me.txtCompName2.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCompName2.Name = "txtCompName2"
         Me.txtCompName2.ReadOnly = True
@@ -908,7 +893,7 @@ Partial Class ucCreateInvoice
         'RadLabel8
         '
         Me.RadLabel8.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel8.Location = New System.Drawing.Point(16, 37)
+        Me.RadLabel8.Location = New System.Drawing.Point(16, 55)
         Me.RadLabel8.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel8.Name = "RadLabel8"
         Me.RadLabel8.Size = New System.Drawing.Size(89, 18)
@@ -932,13 +917,13 @@ Partial Class ucCreateInvoice
         Me.mcbApprovedBy.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbApprovedBy.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbApprovedBy.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbApprovedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition6
+        Me.mcbApprovedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition19
         Me.mcbApprovedBy.EditorControl.Name = "NestedRadGridView"
         Me.mcbApprovedBy.EditorControl.ReadOnly = True
         Me.mcbApprovedBy.EditorControl.ShowGroupPanel = False
         Me.mcbApprovedBy.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbApprovedBy.EditorControl.TabIndex = 0
-        Me.mcbApprovedBy.Location = New System.Drawing.Point(118, 1230)
+        Me.mcbApprovedBy.Location = New System.Drawing.Point(119, 1226)
         Me.mcbApprovedBy.Name = "mcbApprovedBy"
         Me.mcbApprovedBy.Size = New System.Drawing.Size(252, 24)
         Me.mcbApprovedBy.TabIndex = 35
@@ -946,28 +931,10 @@ Partial Class ucCreateInvoice
         '
         'chkATACustomer
         '
-        Me.chkATACustomer.Location = New System.Drawing.Point(377, 663)
+        Me.chkATACustomer.Location = New System.Drawing.Point(378, 669)
         Me.chkATACustomer.Name = "chkATACustomer"
         Me.chkATACustomer.Size = New System.Drawing.Size(18, 18)
         Me.chkATACustomer.TabIndex = 12
-        '
-        'ddActivity
-        '
-        Me.ddActivity.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem1.Text = "SRC"
-        RadListDataItem2.Text = "BSS"
-        RadListDataItem3.Text = "Warehousing"
-        RadListDataItem4.Text = "FFC Manufacturing"
-        RadListDataItem5.Text = "Other Activity"
-        Me.ddActivity.Items.Add(RadListDataItem1)
-        Me.ddActivity.Items.Add(RadListDataItem2)
-        Me.ddActivity.Items.Add(RadListDataItem3)
-        Me.ddActivity.Items.Add(RadListDataItem4)
-        Me.ddActivity.Items.Add(RadListDataItem5)
-        Me.ddActivity.Location = New System.Drawing.Point(118, 582)
-        Me.ddActivity.Name = "ddActivity"
-        Me.ddActivity.Size = New System.Drawing.Size(253, 24)
-        Me.ddActivity.TabIndex = 7
         '
         'mcbNotedBy
         '
@@ -986,13 +953,13 @@ Partial Class ucCreateInvoice
         Me.mcbNotedBy.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbNotedBy.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbNotedBy.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbNotedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition7
+        Me.mcbNotedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition20
         Me.mcbNotedBy.EditorControl.Name = "NestedRadGridView"
         Me.mcbNotedBy.EditorControl.ReadOnly = True
         Me.mcbNotedBy.EditorControl.ShowGroupPanel = False
         Me.mcbNotedBy.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbNotedBy.EditorControl.TabIndex = 0
-        Me.mcbNotedBy.Location = New System.Drawing.Point(118, 1204)
+        Me.mcbNotedBy.Location = New System.Drawing.Point(119, 1200)
         Me.mcbNotedBy.Name = "mcbNotedBy"
         Me.mcbNotedBy.Size = New System.Drawing.Size(252, 24)
         Me.mcbNotedBy.TabIndex = 34
@@ -1000,7 +967,7 @@ Partial Class ucCreateInvoice
         '
         'txtNoOfPackages
         '
-        Me.txtNoOfPackages.Location = New System.Drawing.Point(118, 1074)
+        Me.txtNoOfPackages.Location = New System.Drawing.Point(119, 1081)
         Me.txtNoOfPackages.Name = "txtNoOfPackages"
         Me.txtNoOfPackages.Size = New System.Drawing.Size(252, 24)
         Me.txtNoOfPackages.TabIndex = 30
@@ -1022,30 +989,22 @@ Partial Class ucCreateInvoice
         Me.mcbCheckedBy.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbCheckedBy.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbCheckedBy.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCheckedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition8
+        Me.mcbCheckedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition21
         Me.mcbCheckedBy.EditorControl.Name = "NestedRadGridView"
         Me.mcbCheckedBy.EditorControl.ReadOnly = True
         Me.mcbCheckedBy.EditorControl.ShowGroupPanel = False
         Me.mcbCheckedBy.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbCheckedBy.EditorControl.TabIndex = 0
-        Me.mcbCheckedBy.Location = New System.Drawing.Point(118, 1178)
+        Me.mcbCheckedBy.Location = New System.Drawing.Point(119, 1174)
         Me.mcbCheckedBy.Name = "mcbCheckedBy"
         Me.mcbCheckedBy.Size = New System.Drawing.Size(252, 24)
         Me.mcbCheckedBy.TabIndex = 33
         Me.mcbCheckedBy.TabStop = False
         '
-        'RadLabel10
-        '
-        Me.RadLabel10.Location = New System.Drawing.Point(69, 585)
-        Me.RadLabel10.Name = "RadLabel10"
-        Me.RadLabel10.Size = New System.Drawing.Size(45, 18)
-        Me.RadLabel10.TabIndex = 35
-        Me.RadLabel10.Text = "Activity:"
-        '
         'lblNoOfPackages
         '
         Me.lblNoOfPackages.BackColor = System.Drawing.Color.Transparent
-        Me.lblNoOfPackages.Location = New System.Drawing.Point(26, 1076)
+        Me.lblNoOfPackages.Location = New System.Drawing.Point(27, 1083)
         Me.lblNoOfPackages.Name = "lblNoOfPackages"
         Me.lblNoOfPackages.Size = New System.Drawing.Size(88, 18)
         Me.lblNoOfPackages.TabIndex = 0
@@ -1053,7 +1012,7 @@ Partial Class ucCreateInvoice
         '
         'txtPCNo
         '
-        Me.txtPCNo.Location = New System.Drawing.Point(119, 761)
+        Me.txtPCNo.Location = New System.Drawing.Point(120, 768)
         Me.txtPCNo.Multiline = True
         Me.txtPCNo.Name = "txtPCNo"
         '
@@ -1080,13 +1039,13 @@ Partial Class ucCreateInvoice
         Me.mcbPreparedBy.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPreparedBy.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPreparedBy.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPreparedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition9
+        Me.mcbPreparedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition22
         Me.mcbPreparedBy.EditorControl.Name = "NestedRadGridView"
         Me.mcbPreparedBy.EditorControl.ReadOnly = True
         Me.mcbPreparedBy.EditorControl.ShowGroupPanel = False
         Me.mcbPreparedBy.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbPreparedBy.EditorControl.TabIndex = 0
-        Me.mcbPreparedBy.Location = New System.Drawing.Point(118, 1152)
+        Me.mcbPreparedBy.Location = New System.Drawing.Point(119, 1148)
         Me.mcbPreparedBy.Name = "mcbPreparedBy"
         Me.mcbPreparedBy.Size = New System.Drawing.Size(252, 24)
         Me.mcbPreparedBy.TabIndex = 32
@@ -1095,35 +1054,35 @@ Partial Class ucCreateInvoice
         'ddInvoiceUOM
         '
         Me.ddInvoiceUOM.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem6.Text = "PC"
-        RadListDataItem7.Text = "KG"
-        RadListDataItem8.Text = "M"
-        Me.ddInvoiceUOM.Items.Add(RadListDataItem6)
-        Me.ddInvoiceUOM.Items.Add(RadListDataItem7)
-        Me.ddInvoiceUOM.Items.Add(RadListDataItem8)
-        Me.ddInvoiceUOM.Location = New System.Drawing.Point(118, 1047)
+        RadListDataItem10.Text = "PC"
+        RadListDataItem11.Text = "KG"
+        RadListDataItem12.Text = "M"
+        Me.ddInvoiceUOM.Items.Add(RadListDataItem10)
+        Me.ddInvoiceUOM.Items.Add(RadListDataItem11)
+        Me.ddInvoiceUOM.Items.Add(RadListDataItem12)
+        Me.ddInvoiceUOM.Location = New System.Drawing.Point(119, 1054)
         Me.ddInvoiceUOM.Name = "ddInvoiceUOM"
         Me.ddInvoiceUOM.Size = New System.Drawing.Size(252, 24)
         Me.ddInvoiceUOM.TabIndex = 29
         '
         'lblPreparedBy
         '
-        Me.lblPreparedBy.Location = New System.Drawing.Point(46, 1154)
+        Me.lblPreparedBy.Location = New System.Drawing.Point(47, 1150)
         Me.lblPreparedBy.Name = "lblPreparedBy"
         Me.lblPreparedBy.Size = New System.Drawing.Size(69, 18)
         Me.lblPreparedBy.TabIndex = 0
         Me.lblPreparedBy.Text = "Prepared By:"
         '
-        'chkATDFEAP
+        'chkETDFEAP
         '
-        Me.chkATDFEAP.Location = New System.Drawing.Point(377, 637)
-        Me.chkATDFEAP.Name = "chkATDFEAP"
-        Me.chkATDFEAP.Size = New System.Drawing.Size(18, 18)
-        Me.chkATDFEAP.TabIndex = 10
+        Me.chkETDFEAP.Location = New System.Drawing.Point(378, 643)
+        Me.chkETDFEAP.Name = "chkETDFEAP"
+        Me.chkETDFEAP.Size = New System.Drawing.Size(18, 18)
+        Me.chkETDFEAP.TabIndex = 10
         '
         'RadLabel5
         '
-        Me.RadLabel5.Location = New System.Drawing.Point(37, 1258)
+        Me.RadLabel5.Location = New System.Drawing.Point(38, 1254)
         Me.RadLabel5.Name = "RadLabel5"
         Me.RadLabel5.Size = New System.Drawing.Size(78, 18)
         Me.RadLabel5.TabIndex = 0
@@ -1132,7 +1091,7 @@ Partial Class ucCreateInvoice
         'RadLabel28
         '
         Me.RadLabel28.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.RadLabel28.Location = New System.Drawing.Point(5, 1023)
+        Me.RadLabel28.Location = New System.Drawing.Point(6, 1030)
         Me.RadLabel28.Name = "RadLabel28"
         Me.RadLabel28.Size = New System.Drawing.Size(109, 18)
         Me.RadLabel28.TabIndex = 46
@@ -1140,23 +1099,15 @@ Partial Class ucCreateInvoice
         '
         'lblCheckedBy
         '
-        Me.lblCheckedBy.Location = New System.Drawing.Point(48, 1180)
+        Me.lblCheckedBy.Location = New System.Drawing.Point(49, 1176)
         Me.lblCheckedBy.Name = "lblCheckedBy"
         Me.lblCheckedBy.Size = New System.Drawing.Size(67, 18)
         Me.lblCheckedBy.TabIndex = 0
         Me.lblCheckedBy.Text = "Checked By:"
         '
-        'chkSoldTo
-        '
-        Me.chkSoldTo.Location = New System.Drawing.Point(8, 357)
-        Me.chkSoldTo.Name = "chkSoldTo"
-        Me.chkSoldTo.Size = New System.Drawing.Size(71, 18)
-        Me.chkSoldTo.TabIndex = 5
-        Me.chkSoldTo.Text = "SOLD TO:"
-        '
         'lblApprovedBy
         '
-        Me.lblApprovedBy.Location = New System.Drawing.Point(42, 1232)
+        Me.lblApprovedBy.Location = New System.Drawing.Point(43, 1228)
         Me.lblApprovedBy.Name = "lblApprovedBy"
         Me.lblApprovedBy.Size = New System.Drawing.Size(73, 18)
         Me.lblApprovedBy.TabIndex = 0
@@ -1165,19 +1116,19 @@ Partial Class ucCreateInvoice
         'ddShipVia
         '
         Me.ddShipVia.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem10.Text = "AIRFREIGHT"
-        RadListDataItem11.Text = "SEAFREIGHT"
-        Me.ddShipVia.Items.Add(RadListDataItem9)
-        Me.ddShipVia.Items.Add(RadListDataItem10)
-        Me.ddShipVia.Items.Add(RadListDataItem11)
-        Me.ddShipVia.Location = New System.Drawing.Point(119, 994)
+        RadListDataItem2.Text = "AIRFREIGHT"
+        RadListDataItem3.Text = "SEAFREIGHT"
+        Me.ddShipVia.Items.Add(RadListDataItem1)
+        Me.ddShipVia.Items.Add(RadListDataItem2)
+        Me.ddShipVia.Items.Add(RadListDataItem3)
+        Me.ddShipVia.Location = New System.Drawing.Point(120, 1001)
         Me.ddShipVia.Name = "ddShipVia"
         Me.ddShipVia.Size = New System.Drawing.Size(252, 24)
         Me.ddShipVia.TabIndex = 27
         '
         'lblNotedBy
         '
-        Me.lblNotedBy.Location = New System.Drawing.Point(59, 1206)
+        Me.lblNotedBy.Location = New System.Drawing.Point(60, 1202)
         Me.lblNotedBy.Name = "lblNotedBy"
         Me.lblNotedBy.Size = New System.Drawing.Size(55, 18)
         Me.lblNotedBy.TabIndex = 0
@@ -1185,42 +1136,34 @@ Partial Class ucCreateInvoice
         '
         'chkETDManila
         '
-        Me.chkETDManila.Location = New System.Drawing.Point(377, 611)
+        Me.chkETDManila.Location = New System.Drawing.Point(378, 617)
         Me.chkETDManila.Name = "chkETDManila"
         Me.chkETDManila.Size = New System.Drawing.Size(18, 18)
         Me.chkETDManila.TabIndex = 8
         '
-        'dtpOnOrAbout
+        'dtpSailOnOrAbout
         '
-        Me.dtpOnOrAbout.CalendarSize = New System.Drawing.Size(290, 320)
-        Me.dtpOnOrAbout.CustomFormat = "MMM dd, yyyy"
-        Me.dtpOnOrAbout.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpOnOrAbout.Location = New System.Drawing.Point(118, 1021)
-        Me.dtpOnOrAbout.Name = "dtpOnOrAbout"
-        Me.dtpOnOrAbout.Size = New System.Drawing.Size(252, 24)
-        Me.dtpOnOrAbout.TabIndex = 28
-        Me.dtpOnOrAbout.TabStop = False
-        Me.dtpOnOrAbout.Text = "Aug 25, 2020"
-        Me.dtpOnOrAbout.Value = New Date(2020, 8, 25, 10, 11, 53, 631)
-        '
-        'chkShipTo
-        '
-        Me.chkShipTo.Location = New System.Drawing.Point(8, 120)
-        Me.chkShipTo.Name = "chkShipTo"
-        Me.chkShipTo.Size = New System.Drawing.Size(136, 18)
-        Me.chkShipTo.TabIndex = 3
-        Me.chkShipTo.Text = "SHIP TO / DELIVER TO:"
+        Me.dtpSailOnOrAbout.CalendarSize = New System.Drawing.Size(290, 320)
+        Me.dtpSailOnOrAbout.CustomFormat = "MMM dd, yyyy"
+        Me.dtpSailOnOrAbout.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+        Me.dtpSailOnOrAbout.Location = New System.Drawing.Point(119, 1028)
+        Me.dtpSailOnOrAbout.Name = "dtpSailOnOrAbout"
+        Me.dtpSailOnOrAbout.Size = New System.Drawing.Size(252, 24)
+        Me.dtpSailOnOrAbout.TabIndex = 28
+        Me.dtpSailOnOrAbout.TabStop = False
+        Me.dtpSailOnOrAbout.Text = "Aug 25, 2020"
+        Me.dtpSailOnOrAbout.Value = New Date(2020, 8, 25, 10, 11, 53, 631)
         '
         'ddCurrency
         '
         Me.ddCurrency.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem12.Text = "PHP"
-        RadListDataItem13.Text = "JPY"
-        RadListDataItem14.Text = "USD"
-        Me.ddCurrency.Items.Add(RadListDataItem12)
-        Me.ddCurrency.Items.Add(RadListDataItem13)
-        Me.ddCurrency.Items.Add(RadListDataItem14)
-        Me.ddCurrency.Location = New System.Drawing.Point(119, 916)
+        RadListDataItem4.Text = "PHP"
+        RadListDataItem5.Text = "JPY"
+        RadListDataItem6.Text = "USD"
+        Me.ddCurrency.Items.Add(RadListDataItem4)
+        Me.ddCurrency.Items.Add(RadListDataItem5)
+        Me.ddCurrency.Items.Add(RadListDataItem6)
+        Me.ddCurrency.Location = New System.Drawing.Point(120, 923)
         Me.ddCurrency.Name = "ddCurrency"
         Me.ddCurrency.Size = New System.Drawing.Size(252, 24)
         Me.ddCurrency.TabIndex = 24
@@ -1228,7 +1171,7 @@ Partial Class ucCreateInvoice
         'RadLabel27
         '
         Me.RadLabel27.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel27.Location = New System.Drawing.Point(44, 997)
+        Me.RadLabel27.Location = New System.Drawing.Point(45, 1004)
         Me.RadLabel27.Name = "RadLabel27"
         Me.RadLabel27.Size = New System.Drawing.Size(68, 18)
         Me.RadLabel27.TabIndex = 38
@@ -1247,7 +1190,7 @@ Partial Class ucCreateInvoice
         'RadLabel17
         '
         Me.RadLabel17.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel17.Location = New System.Drawing.Point(62, 919)
+        Me.RadLabel17.Location = New System.Drawing.Point(63, 926)
         Me.RadLabel17.Name = "RadLabel17"
         Me.RadLabel17.Size = New System.Drawing.Size(53, 18)
         Me.RadLabel17.TabIndex = 47
@@ -1270,7 +1213,7 @@ Partial Class ucCreateInvoice
         Me.mcbPackingList.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPackingList.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPackingList.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPackingList.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition10
+        Me.mcbPackingList.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition23
         Me.mcbPackingList.EditorControl.Name = "NestedRadGridView"
         Me.mcbPackingList.EditorControl.ReadOnly = True
         Me.mcbPackingList.EditorControl.ShowGroupPanel = False
@@ -1286,7 +1229,7 @@ Partial Class ucCreateInvoice
         'RadLabel26
         '
         Me.RadLabel26.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel26.Location = New System.Drawing.Point(38, 814)
+        Me.RadLabel26.Location = New System.Drawing.Point(39, 821)
         Me.RadLabel26.Name = "RadLabel26"
         Me.RadLabel26.Size = New System.Drawing.Size(77, 18)
         Me.RadLabel26.TabIndex = 39
@@ -1299,14 +1242,14 @@ Partial Class ucCreateInvoice
         Me.lblLabel.Location = New System.Drawing.Point(4, 6)
         Me.lblLabel.Margin = New System.Windows.Forms.Padding(4)
         Me.lblLabel.Name = "lblLabel"
-        Me.lblLabel.Size = New System.Drawing.Size(94, 33)
+        Me.lblLabel.Size = New System.Drawing.Size(139, 33)
         Me.lblLabel.TabIndex = 29
-        Me.lblLabel.Text = "Add PO:"
+        Me.lblLabel.Text = "Add Invoice:"
         '
         'seForexUSD
         '
         Me.seForexUSD.DecimalPlaces = 4
-        Me.seForexUSD.Location = New System.Drawing.Point(119, 968)
+        Me.seForexUSD.Location = New System.Drawing.Point(120, 975)
         Me.seForexUSD.Maximum = New Decimal(New Integer() {1215752191, 23, 0, 0})
         Me.seForexUSD.Name = "seForexUSD"
         Me.seForexUSD.ShowUpDownButtons = False
@@ -1331,20 +1274,20 @@ Partial Class ucCreateInvoice
         Me.panelShipTo.Controls.Add(Me.mcbPIC1)
         Me.panelShipTo.Controls.Add(Me.txtCompName1)
         Me.panelShipTo.Controls.Add(Me.RadLabel11)
-        Me.panelShipTo.Enabled = False
         Me.panelShipTo.HeaderMargin = New System.Windows.Forms.Padding(2)
-        Me.panelShipTo.HeaderText = ""
-        Me.panelShipTo.Location = New System.Drawing.Point(8, 145)
+        Me.panelShipTo.HeaderText = "SHIP TO / DELIVER TO:"
+        Me.panelShipTo.Location = New System.Drawing.Point(8, 166)
         Me.panelShipTo.Margin = New System.Windows.Forms.Padding(4)
         Me.panelShipTo.Name = "panelShipTo"
         Me.panelShipTo.Padding = New System.Windows.Forms.Padding(3, 27, 3, 3)
-        Me.panelShipTo.Size = New System.Drawing.Size(381, 199)
+        Me.panelShipTo.Size = New System.Drawing.Size(381, 213)
         Me.panelShipTo.TabIndex = 4
+        Me.panelShipTo.Text = "SHIP TO / DELIVER TO:"
         '
         'RadLabel38
         '
         Me.RadLabel38.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel38.Location = New System.Drawing.Point(50, 11)
+        Me.RadLabel38.Location = New System.Drawing.Point(50, 29)
         Me.RadLabel38.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel38.Name = "RadLabel38"
         Me.RadLabel38.Size = New System.Drawing.Size(57, 18)
@@ -1368,13 +1311,13 @@ Partial Class ucCreateInvoice
         Me.mcbCustomer1.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbCustomer1.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbCustomer1.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCustomer1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition11
+        Me.mcbCustomer1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition24
         Me.mcbCustomer1.EditorControl.Name = "NestedRadGridView"
         Me.mcbCustomer1.EditorControl.ReadOnly = True
         Me.mcbCustomer1.EditorControl.ShowGroupPanel = False
         Me.mcbCustomer1.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbCustomer1.EditorControl.TabIndex = 0
-        Me.mcbCustomer1.Location = New System.Drawing.Point(110, 8)
+        Me.mcbCustomer1.Location = New System.Drawing.Point(110, 26)
         Me.mcbCustomer1.Margin = New System.Windows.Forms.Padding(4)
         Me.mcbCustomer1.Name = "mcbCustomer1"
         Me.mcbCustomer1.Size = New System.Drawing.Size(254, 24)
@@ -1383,7 +1326,7 @@ Partial Class ucCreateInvoice
         '
         'txtFaxNo1
         '
-        Me.txtFaxNo1.Location = New System.Drawing.Point(110, 164)
+        Me.txtFaxNo1.Location = New System.Drawing.Point(110, 182)
         Me.txtFaxNo1.Margin = New System.Windows.Forms.Padding(4)
         Me.txtFaxNo1.Name = "txtFaxNo1"
         Me.txtFaxNo1.ReadOnly = True
@@ -1393,7 +1336,7 @@ Partial Class ucCreateInvoice
         'RadLabel16
         '
         Me.RadLabel16.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel16.Location = New System.Drawing.Point(58, 168)
+        Me.RadLabel16.Location = New System.Drawing.Point(58, 186)
         Me.RadLabel16.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel16.Name = "RadLabel16"
         Me.RadLabel16.Size = New System.Drawing.Size(46, 18)
@@ -1402,7 +1345,7 @@ Partial Class ucCreateInvoice
         '
         'txtTelNo1
         '
-        Me.txtTelNo1.Location = New System.Drawing.Point(110, 138)
+        Me.txtTelNo1.Location = New System.Drawing.Point(110, 156)
         Me.txtTelNo1.Margin = New System.Windows.Forms.Padding(4)
         Me.txtTelNo1.Name = "txtTelNo1"
         Me.txtTelNo1.ReadOnly = True
@@ -1412,7 +1355,7 @@ Partial Class ucCreateInvoice
         'RadLabel15
         '
         Me.RadLabel15.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel15.Location = New System.Drawing.Point(60, 142)
+        Me.RadLabel15.Location = New System.Drawing.Point(60, 160)
         Me.RadLabel15.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel15.Name = "RadLabel15"
         Me.RadLabel15.Size = New System.Drawing.Size(44, 18)
@@ -1421,7 +1364,7 @@ Partial Class ucCreateInvoice
         '
         'txtAddress1
         '
-        Me.txtAddress1.Location = New System.Drawing.Point(110, 112)
+        Me.txtAddress1.Location = New System.Drawing.Point(110, 130)
         Me.txtAddress1.Margin = New System.Windows.Forms.Padding(4)
         Me.txtAddress1.Name = "txtAddress1"
         Me.txtAddress1.ReadOnly = True
@@ -1431,7 +1374,7 @@ Partial Class ucCreateInvoice
         'RadLabel14
         '
         Me.RadLabel14.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel14.Location = New System.Drawing.Point(56, 116)
+        Me.RadLabel14.Location = New System.Drawing.Point(56, 134)
         Me.RadLabel14.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel14.Name = "RadLabel14"
         Me.RadLabel14.Size = New System.Drawing.Size(49, 18)
@@ -1440,7 +1383,7 @@ Partial Class ucCreateInvoice
         '
         'txtDept1
         '
-        Me.txtDept1.Location = New System.Drawing.Point(110, 86)
+        Me.txtDept1.Location = New System.Drawing.Point(110, 104)
         Me.txtDept1.Margin = New System.Windows.Forms.Padding(4)
         Me.txtDept1.Name = "txtDept1"
         Me.txtDept1.ReadOnly = True
@@ -1450,7 +1393,7 @@ Partial Class ucCreateInvoice
         'RadLabel13
         '
         Me.RadLabel13.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel13.Location = New System.Drawing.Point(35, 90)
+        Me.RadLabel13.Location = New System.Drawing.Point(35, 108)
         Me.RadLabel13.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel13.Name = "RadLabel13"
         Me.RadLabel13.Size = New System.Drawing.Size(69, 18)
@@ -1460,7 +1403,7 @@ Partial Class ucCreateInvoice
         'RadLabel12
         '
         Me.RadLabel12.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel12.Location = New System.Drawing.Point(79, 64)
+        Me.RadLabel12.Location = New System.Drawing.Point(79, 82)
         Me.RadLabel12.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel12.Name = "RadLabel12"
         Me.RadLabel12.Size = New System.Drawing.Size(25, 18)
@@ -1484,13 +1427,13 @@ Partial Class ucCreateInvoice
         Me.mcbPIC1.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPIC1.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPIC1.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPIC1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition12
+        Me.mcbPIC1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition25
         Me.mcbPIC1.EditorControl.Name = "NestedRadGridView"
         Me.mcbPIC1.EditorControl.ReadOnly = True
         Me.mcbPIC1.EditorControl.ShowGroupPanel = False
         Me.mcbPIC1.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbPIC1.EditorControl.TabIndex = 0
-        Me.mcbPIC1.Location = New System.Drawing.Point(110, 60)
+        Me.mcbPIC1.Location = New System.Drawing.Point(110, 78)
         Me.mcbPIC1.Margin = New System.Windows.Forms.Padding(4)
         Me.mcbPIC1.Name = "mcbPIC1"
         Me.mcbPIC1.Size = New System.Drawing.Size(254, 24)
@@ -1499,7 +1442,7 @@ Partial Class ucCreateInvoice
         '
         'txtCompName1
         '
-        Me.txtCompName1.Location = New System.Drawing.Point(110, 34)
+        Me.txtCompName1.Location = New System.Drawing.Point(110, 52)
         Me.txtCompName1.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCompName1.Name = "txtCompName1"
         Me.txtCompName1.ReadOnly = True
@@ -1509,7 +1452,7 @@ Partial Class ucCreateInvoice
         'RadLabel11
         '
         Me.RadLabel11.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel11.Location = New System.Drawing.Point(16, 38)
+        Me.RadLabel11.Location = New System.Drawing.Point(16, 56)
         Me.RadLabel11.Margin = New System.Windows.Forms.Padding(4)
         Me.RadLabel11.Name = "RadLabel11"
         Me.RadLabel11.Size = New System.Drawing.Size(89, 18)
@@ -1519,7 +1462,7 @@ Partial Class ucCreateInvoice
         'RadLabel25
         '
         Me.RadLabel25.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel25.Location = New System.Drawing.Point(41, 1049)
+        Me.RadLabel25.Location = New System.Drawing.Point(42, 1056)
         Me.RadLabel25.Name = "RadLabel25"
         Me.RadLabel25.Size = New System.Drawing.Size(74, 18)
         Me.RadLabel25.TabIndex = 40
@@ -1538,7 +1481,7 @@ Partial Class ucCreateInvoice
         'seForexJPY
         '
         Me.seForexJPY.DecimalPlaces = 4
-        Me.seForexJPY.Location = New System.Drawing.Point(119, 942)
+        Me.seForexJPY.Location = New System.Drawing.Point(120, 949)
         Me.seForexJPY.Maximum = New Decimal(New Integer() {1215752191, 23, 0, 0})
         Me.seForexJPY.Name = "seForexJPY"
         Me.seForexJPY.ShowUpDownButtons = False
@@ -1557,7 +1500,7 @@ Partial Class ucCreateInvoice
         '
         'txtFreightTerms
         '
-        Me.txtFreightTerms.Location = New System.Drawing.Point(119, 812)
+        Me.txtFreightTerms.Location = New System.Drawing.Point(120, 819)
         Me.txtFreightTerms.Name = "txtFreightTerms"
         Me.txtFreightTerms.Size = New System.Drawing.Size(252, 24)
         Me.txtFreightTerms.TabIndex = 20
@@ -1586,7 +1529,7 @@ Partial Class ucCreateInvoice
         '
         'RadLabel24
         '
-        Me.RadLabel24.Location = New System.Drawing.Point(73, 764)
+        Me.RadLabel24.Location = New System.Drawing.Point(74, 771)
         Me.RadLabel24.Name = "RadLabel24"
         Me.RadLabel24.Size = New System.Drawing.Size(43, 18)
         Me.RadLabel24.TabIndex = 41
@@ -1594,7 +1537,7 @@ Partial Class ucCreateInvoice
         '
         'RadLabel19
         '
-        Me.RadLabel19.Location = New System.Drawing.Point(46, 971)
+        Me.RadLabel19.Location = New System.Drawing.Point(47, 978)
         Me.RadLabel19.Name = "RadLabel19"
         Me.RadLabel19.Size = New System.Drawing.Size(68, 18)
         Me.RadLabel19.TabIndex = 45
@@ -1602,7 +1545,7 @@ Partial Class ucCreateInvoice
         '
         'RadLabel23
         '
-        Me.RadLabel23.Location = New System.Drawing.Point(29, 789)
+        Me.RadLabel23.Location = New System.Drawing.Point(30, 796)
         Me.RadLabel23.Name = "RadLabel23"
         Me.RadLabel23.Size = New System.Drawing.Size(86, 18)
         Me.RadLabel23.TabIndex = 42
@@ -1611,15 +1554,15 @@ Partial Class ucCreateInvoice
         'lblATDFEAP
         '
         Me.lblATDFEAP.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblATDFEAP.Location = New System.Drawing.Point(58, 637)
+        Me.lblATDFEAP.Location = New System.Drawing.Point(59, 644)
         Me.lblATDFEAP.Name = "lblATDFEAP"
-        Me.lblATDFEAP.Size = New System.Drawing.Size(58, 18)
+        Me.lblATDFEAP.Size = New System.Drawing.Size(56, 18)
         Me.lblATDFEAP.TabIndex = 0
-        Me.lblATDFEAP.Text = "ATD FEAP:"
+        Me.lblATDFEAP.Text = "ETD FEAP:"
         '
         'RadLabel20
         '
-        Me.RadLabel20.Location = New System.Drawing.Point(53, 945)
+        Me.RadLabel20.Location = New System.Drawing.Point(54, 952)
         Me.RadLabel20.Name = "RadLabel20"
         Me.RadLabel20.Size = New System.Drawing.Size(62, 18)
         Me.RadLabel20.TabIndex = 37
@@ -1631,7 +1574,7 @@ Partial Class ucCreateInvoice
         Me.dtpETDManila.CustomFormat = "MMM dd, yyyy"
         Me.dtpETDManila.Enabled = False
         Me.dtpETDManila.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpETDManila.Location = New System.Drawing.Point(119, 608)
+        Me.dtpETDManila.Location = New System.Drawing.Point(120, 615)
         Me.dtpETDManila.Name = "dtpETDManila"
         Me.dtpETDManila.Size = New System.Drawing.Size(252, 24)
         Me.dtpETDManila.TabIndex = 9
@@ -1641,7 +1584,7 @@ Partial Class ucCreateInvoice
         '
         'txtPaymentTerms
         '
-        Me.txtPaymentTerms.Location = New System.Drawing.Point(119, 786)
+        Me.txtPaymentTerms.Location = New System.Drawing.Point(120, 793)
         Me.txtPaymentTerms.Multiline = True
         Me.txtPaymentTerms.Name = "txtPaymentTerms"
         '
@@ -1651,24 +1594,24 @@ Partial Class ucCreateInvoice
         Me.txtPaymentTerms.Size = New System.Drawing.Size(252, 24)
         Me.txtPaymentTerms.TabIndex = 19
         '
-        'dtpATDFEAP
+        'dtpETDFEAP
         '
-        Me.dtpATDFEAP.CalendarSize = New System.Drawing.Size(290, 320)
-        Me.dtpATDFEAP.CustomFormat = "MMM dd, yyyy"
-        Me.dtpATDFEAP.Enabled = False
-        Me.dtpATDFEAP.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpATDFEAP.Location = New System.Drawing.Point(119, 634)
-        Me.dtpATDFEAP.Name = "dtpATDFEAP"
-        Me.dtpATDFEAP.Size = New System.Drawing.Size(252, 24)
-        Me.dtpATDFEAP.TabIndex = 11
-        Me.dtpATDFEAP.TabStop = False
-        Me.dtpATDFEAP.Text = "Aug 25, 2020"
-        Me.dtpATDFEAP.Value = New Date(2020, 8, 25, 10, 11, 53, 631)
+        Me.dtpETDFEAP.CalendarSize = New System.Drawing.Size(290, 320)
+        Me.dtpETDFEAP.CustomFormat = "MMM dd, yyyy"
+        Me.dtpETDFEAP.Enabled = False
+        Me.dtpETDFEAP.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+        Me.dtpETDFEAP.Location = New System.Drawing.Point(120, 641)
+        Me.dtpETDFEAP.Name = "dtpETDFEAP"
+        Me.dtpETDFEAP.Size = New System.Drawing.Size(252, 24)
+        Me.dtpETDFEAP.TabIndex = 11
+        Me.dtpETDFEAP.TabStop = False
+        Me.dtpETDFEAP.Text = "Aug 25, 2020"
+        Me.dtpETDFEAP.Value = New Date(2020, 8, 25, 10, 11, 53, 631)
         '
         'lblETDManila
         '
         Me.lblETDManila.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblETDManila.Location = New System.Drawing.Point(60, 611)
+        Me.lblETDManila.Location = New System.Drawing.Point(61, 618)
         Me.lblETDManila.Name = "lblETDManila"
         Me.lblETDManila.Size = New System.Drawing.Size(55, 18)
         Me.lblETDManila.TabIndex = 0
@@ -1677,7 +1620,7 @@ Partial Class ucCreateInvoice
         'lblATACustomer
         '
         Me.lblATACustomer.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblATACustomer.Location = New System.Drawing.Point(35, 663)
+        Me.lblATACustomer.Location = New System.Drawing.Point(36, 670)
         Me.lblATACustomer.Name = "lblATACustomer"
         Me.lblATACustomer.Size = New System.Drawing.Size(81, 18)
         Me.lblATACustomer.TabIndex = 0
@@ -1689,7 +1632,7 @@ Partial Class ucCreateInvoice
         Me.dtpATACustomer.CustomFormat = "MMM dd, yyyy"
         Me.dtpATACustomer.Enabled = False
         Me.dtpATACustomer.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpATACustomer.Location = New System.Drawing.Point(119, 660)
+        Me.dtpATACustomer.Location = New System.Drawing.Point(120, 667)
         Me.dtpATACustomer.Name = "dtpATACustomer"
         Me.dtpATACustomer.Size = New System.Drawing.Size(252, 24)
         Me.dtpATACustomer.TabIndex = 13
@@ -1700,7 +1643,7 @@ Partial Class ucCreateInvoice
         'lblDRNo
         '
         Me.lblDRNo.BackColor = System.Drawing.Color.Transparent
-        Me.lblDRNo.Location = New System.Drawing.Point(74, 713)
+        Me.lblDRNo.Location = New System.Drawing.Point(75, 720)
         Me.lblDRNo.Name = "lblDRNo"
         Me.lblDRNo.Size = New System.Drawing.Size(42, 18)
         Me.lblDRNo.TabIndex = 0
@@ -1708,7 +1651,7 @@ Partial Class ucCreateInvoice
         '
         'lblPONo
         '
-        Me.lblPONo.Location = New System.Drawing.Point(72, 739)
+        Me.lblPONo.Location = New System.Drawing.Point(73, 746)
         Me.lblPONo.Name = "lblPONo"
         Me.lblPONo.Size = New System.Drawing.Size(44, 18)
         Me.lblPONo.TabIndex = 0
@@ -1716,14 +1659,14 @@ Partial Class ucCreateInvoice
         '
         'txtDRNo
         '
-        Me.txtDRNo.Location = New System.Drawing.Point(119, 710)
+        Me.txtDRNo.Location = New System.Drawing.Point(120, 717)
         Me.txtDRNo.Name = "txtDRNo"
         Me.txtDRNo.Size = New System.Drawing.Size(252, 24)
         Me.txtDRNo.TabIndex = 16
         '
         'txtPONo
         '
-        Me.txtPONo.Location = New System.Drawing.Point(119, 736)
+        Me.txtPONo.Location = New System.Drawing.Point(120, 743)
         Me.txtPONo.Multiline = True
         Me.txtPONo.Name = "txtPONo"
         '
@@ -1757,7 +1700,7 @@ Partial Class ucCreateInvoice
         '
         Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbPaste, Me.cbbDeleteRow, Me.cbbUpload, Me.CommandBarSeparator2, Me.cbbExportData})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbDeleteRow, Me.cbbUpload, Me.CommandBarSeparator2, Me.cbbExportData})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.OverflowMenuMaxSize = New System.Drawing.Size(405, 0)
         Me.CommandBarStripElement1.OverflowMenuMinSize = New System.Drawing.Size(75, 38)
@@ -1787,19 +1730,6 @@ Partial Class ucCreateInvoice
         Me.CommandBarSeparator1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarSeparator1.UseCompatibleTextRendering = False
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
-        '
-        'cbbPaste
-        '
-        Me.cbbPaste.AutoSize = True
-        Me.cbbPaste.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbPaste.DisplayName = "Paste Data"
-        Me.cbbPaste.DrawText = True
-        Me.cbbPaste.Image = CType(resources.GetObject("cbbPaste.Image"), System.Drawing.Image)
-        Me.cbbPaste.Name = "cbbPaste"
-        Me.cbbPaste.Text = "Paste Data"
-        Me.cbbPaste.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbPaste.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbPaste.UseCompatibleTextRendering = False
         '
         'cbbDeleteRow
         '
@@ -1911,10 +1841,17 @@ Partial Class ucCreateInvoice
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition13
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition26
         Me.gvData.Name = "gvData"
         Me.gvData.Size = New System.Drawing.Size(691, 1485)
         Me.gvData.TabIndex = 35
+        '
+        'bwLoadData
+        '
+        '
+        'bwSave
+        '
+        Me.bwSave.WorkerReportsProgress = True
         '
         'ucCreateInvoice
         '
@@ -1930,7 +1867,7 @@ Partial Class ucCreateInvoice
         Me.RadCollapsiblePanel1.PanelContainer.PerformLayout()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadCollapsiblePanel1.ResumeLayout(False)
-        CType(Me.chkBankAccount, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.chkTriangularTrade, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.panelBankAccount, System.ComponentModel.ISupportInitialize).EndInit()
         Me.panelBankAccount.ResumeLayout(False)
         Me.panelBankAccount.PerformLayout()
@@ -1989,7 +1926,6 @@ Partial Class ucCreateInvoice
         CType(Me.mcbApprovedBy.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbApprovedBy, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.chkATACustomer, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.ddActivity, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbNotedBy.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbNotedBy.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbNotedBy, System.ComponentModel.ISupportInitialize).EndInit()
@@ -1997,7 +1933,6 @@ Partial Class ucCreateInvoice
         CType(Me.mcbCheckedBy.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbCheckedBy.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbCheckedBy, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lblNoOfPackages, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtPCNo, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbPreparedBy.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
@@ -2005,17 +1940,15 @@ Partial Class ucCreateInvoice
         CType(Me.mcbPreparedBy, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ddInvoiceUOM, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lblPreparedBy, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkATDFEAP, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.chkETDFEAP, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel28, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lblCheckedBy, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkSoldTo, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lblApprovedBy, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ddShipVia, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lblNotedBy, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.chkETDManila, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.dtpOnOrAbout, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkShipTo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dtpSailOnOrAbout, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ddCurrency, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel27, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).EndInit()
@@ -2061,7 +1994,7 @@ Partial Class ucCreateInvoice
         CType(Me.RadLabel20, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.dtpETDManila, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtPaymentTerms, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.dtpATDFEAP, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dtpETDFEAP, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lblETDManila, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lblATACustomer, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.dtpATACustomer, System.ComponentModel.ISupportInitialize).EndInit()
@@ -2096,25 +2029,21 @@ Partial Class ucCreateInvoice
     Friend WithEvents RadLabel8 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents mcbApprovedBy As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents chkATACustomer As Telerik.WinControls.UI.RadCheckBox
-    Friend WithEvents ddActivity As Telerik.WinControls.UI.RadDropDownList
     Friend WithEvents mcbNotedBy As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents mcbCheckedBy As Telerik.WinControls.UI.RadMultiColumnComboBox
-    Friend WithEvents RadLabel10 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents txtPCNo As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents mcbPreparedBy As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents ddInvoiceUOM As Telerik.WinControls.UI.RadDropDownList
     Friend WithEvents lblPreparedBy As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents chkATDFEAP As Telerik.WinControls.UI.RadCheckBox
+    Friend WithEvents chkETDFEAP As Telerik.WinControls.UI.RadCheckBox
     Friend WithEvents RadLabel5 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadLabel28 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents lblCheckedBy As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents chkSoldTo As Telerik.WinControls.UI.RadCheckBox
     Friend WithEvents lblApprovedBy As Telerik.WinControls.UI.RadLabel
     Friend WithEvents ddShipVia As Telerik.WinControls.UI.RadDropDownList
     Friend WithEvents lblNotedBy As Telerik.WinControls.UI.RadLabel
     Friend WithEvents chkETDManila As Telerik.WinControls.UI.RadCheckBox
-    Friend WithEvents dtpOnOrAbout As Telerik.WinControls.UI.RadDateTimePicker
-    Friend WithEvents chkShipTo As Telerik.WinControls.UI.RadCheckBox
+    Friend WithEvents dtpSailOnOrAbout As Telerik.WinControls.UI.RadDateTimePicker
     Friend WithEvents ddCurrency As Telerik.WinControls.UI.RadDropDownList
     Friend WithEvents RadLabel27 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadLabel2 As Telerik.WinControls.UI.RadLabel
@@ -2151,7 +2080,7 @@ Partial Class ucCreateInvoice
     Friend WithEvents RadLabel20 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents dtpETDManila As Telerik.WinControls.UI.RadDateTimePicker
     Friend WithEvents txtPaymentTerms As Telerik.WinControls.UI.RadTextBox
-    Friend WithEvents dtpATDFEAP As Telerik.WinControls.UI.RadDateTimePicker
+    Friend WithEvents dtpETDFEAP As Telerik.WinControls.UI.RadDateTimePicker
     Friend WithEvents lblETDManila As Telerik.WinControls.UI.RadLabel
     Friend WithEvents lblATACustomer As Telerik.WinControls.UI.RadLabel
     Friend WithEvents dtpATACustomer As Telerik.WinControls.UI.RadDateTimePicker
@@ -2168,7 +2097,6 @@ Partial Class ucCreateInvoice
     Friend WithEvents chkETACustomer As Telerik.WinControls.UI.RadCheckBox
     Friend WithEvents RadLabel29 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents dtpETACustomer As Telerik.WinControls.UI.RadDateTimePicker
-    Friend WithEvents chkBankAccount As Telerik.WinControls.UI.RadCheckBox
     Friend WithEvents panelBankAccount As Telerik.WinControls.UI.RadGroupBox
     Friend WithEvents seNoOfDays As Telerik.WinControls.UI.RadSpinEditor
     Friend WithEvents RadLabel30 As Telerik.WinControls.UI.RadLabel
@@ -2193,7 +2121,6 @@ Partial Class ucCreateInvoice
     Friend WithEvents CommandBarStripElement1 As Telerik.WinControls.UI.CommandBarStripElement
     Friend WithEvents cbbRefresh As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator1 As Telerik.WinControls.UI.CommandBarSeparator
-    Friend WithEvents cbbPaste As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbDeleteRow As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbUpload As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator2 As Telerik.WinControls.UI.CommandBarSeparator
@@ -2204,4 +2131,7 @@ Partial Class ucCreateInvoice
     Friend WithEvents CommandBarSeparator4 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
     Friend WithEvents gvData As Telerik.WinControls.UI.RadGridView
+    Friend WithEvents chkTriangularTrade As Telerik.WinControls.UI.RadCheckBox
+    Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
+    Friend WithEvents bwSave As System.ComponentModel.BackgroundWorker
 End Class

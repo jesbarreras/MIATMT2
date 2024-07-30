@@ -9,8 +9,8 @@ Public Class FrmInvoice
 
     'Private dbMIA As New DB(My.Settings.setServerHost, My.Settings.setDBName, My.Settings.setDBUID, My.Settings.setDBPWD)
     'Private dbHRMSlive As New DB("192.168.191.252", "dbHRMSlive", My.Settings.setDBUID, My.Settings.setDBPWD)
-    Private dtAllInvoice As DataTable = Nothing
-    Private dtEmployee As DataTable = Nothing
+    'Private dtAllInvoice As DataTable = Nothing
+    'Private dtEmployee As DataTable = Nothing
 
     Private myData As DataTable = Nothing
 
@@ -67,18 +67,20 @@ Public Class FrmInvoice
 
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
 
-        If Not bwLoadData.CancellationPending Then
+        myData = Slipknot.dbSelectManual("SELECT * FROM tblInvoice T0 WHERE T0.fldInvoiceDate BETWEEN '" & dtpFrom.Value.ToString("yyyy-MM-dd") & "' AND '" & dtpTo.Value.ToString("yyyy-MM-dd") & "'")
 
-            myData = DTInvoice()
+        'If Not bwLoadData.CancellationPending Then
 
-            bwLoadData.ReportProgress(100)
-            Threading.Thread.Sleep(delay)
+        '    myData = DTInvoice()
 
-        Else
+        '    bwLoadData.ReportProgress(100)
+        '    Threading.Thread.Sleep(delay)
 
-            e.Cancel = True
+        'Else
 
-        End If
+        '    e.Cancel = True
+
+        'End If
 
     End Sub
 
@@ -98,132 +100,145 @@ Public Class FrmInvoice
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
 
-        If Not e.Cancelled Then
+        gvData.DataSource = myData
 
-            gvData.DataSource = myData
-            gvData.BestFitColumns()
-            leCountRec.Text = gvData.Rows.Count
+        'If Not e.Cancelled Then
 
-        End If
+        '    gvData.DataSource = myData
+        '    gvData.BestFitColumns()
+        '    leCountRec.Text = gvData.Rows.Count
+
+        'End If
 
     End Sub
 
-    Private Function DTInvoice() As DataTable
+    'Private Function DTInvoice() As DataTable
 
-        Slipknot.addParameter("parDateFrom", dtpFrom.Value)
-        Slipknot.addParameter("parDateTo", dtpTo.Value)
-        dtAllInvoice = Slipknot.dbSelect("SP_P_SelectInvoiceByDate")
-        dtEmployee = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo, fldEmpLastName, fldEmpFirstName, fldEmpMiddleName, fldEmpSuffix FROM tblEmployee")
+    '    Slipknot.addParameter("parDateFrom", dtpFrom.Value)
+    '    Slipknot.addParameter("parDateTo", dtpTo.Value)
+    '    dtAllInvoice = Slipknot.dbSelect("SP_P_SelectInvoiceByDate")
+    '    dtEmployee = Slipknot.dbSelectEmp_Sql("SELECT fldEmpNo, fldEmpLastName, fldEmpFirstName, fldEmpMiddleName, fldEmpSuffix FROM tblEmployee")
 
-        Dim dtMyInvoice = (
-            From T0 In dtAllInvoice.AsEnumerable()
-            Group Join T1 In dtEmployee.AsEnumerable()
-                On T0.Field(Of String)("fldPreparedBy") Equals T1.Field(Of String)("fldEmpNo")
-                Into gT1 = Group
-            From T1 In gT1.DefaultIfEmpty
-            Group Join T2 In dtEmployee.AsEnumerable()
-                On T0.Field(Of String)("fldCheckedBy") Equals T2.Field(Of String)("fldEmpNo")
-                Into gT2 = Group
-            From T2 In gT2.DefaultIfEmpty
-            Group Join T3 In dtEmployee.AsEnumerable()
-                On T0.Field(Of String)("fldNotedBy") Equals T3.Field(Of String)("fldEmpNo")
-                Into gT3 = Group
-            From T3 In gT3.DefaultIfEmpty
-            Group Join T4 In dtEmployee.AsEnumerable()
-                On T0.Field(Of String)("fldApprovedBy") Equals T4.Field(Of String)("fldEmpNo")
-                Into gT4 = Group
-            From T4 In gT4.DefaultIfEmpty
-            Select New With
-                {
-                    .fldID = T0.Field(Of Int64)("fldID"),
-                    .fldInvoiceNo = T0.Field(Of Int64)("fldInvoiceNo"),
-                    .fldCustomer = T0.Field(Of String)("fldCustomer"),
-                    .fldCustomerName = T0.Field(Of String)("fldCustomerName"),
-                    .fldActivity = T0.Field(Of String)("fldActivity"),
-                    .fldDescription = T0.Field(Of String)("fldDescription"),
-                    .fldInvoiceDate = T0.Field(Of Date)("fldInvoiceDate"),
-                    .fldETDFEAP = T0.Field(Of Date)("fldETDFEAP"),
-                    .fldATDFEAP = T0.Field(Of Date)("fldATDFEAP"),
-                    .fldETDManila = T0.Field(Of Date)("fldETDManila"),
-                    .fldATDManila = T0.Field(Of Date)("fldATDManila"),
-                    .fldATACustomer = T0.Field(Of Date)("fldATACustomer"),
-                    .fldDRNo = T0.Field(Of String)("fldDRNo"),
-                    .fldPONo = T0.Field(Of String)("fldPONo"),
-                    .fldPCNo = T0.Field(Of String)("fldPCNo"),
-                    .fldSoldTo = T0.Field(Of Int64)("fldSoldTo"),
-                    .fldSoldToName = T0.Field(Of String)("fldSoldToName"),
-                    .fldShippedTo = T0.Field(Of Int64)("fldShippedTo"),
-                    .fldShippedToName = T0.Field(Of String)("fldShippedToName"),
-                    .fldTerms = T0.Field(Of String)("fldTerms"),
-                    .fldCurrency = T0.Field(Of String)("fldCurrency"),
-                    .fldForex = T0.Field(Of Decimal)("fldForex"),
-                    .fldForexUSD = T0.Field(Of Decimal)("fldForexUSD"),
-                    .fldShipVia = T0.Field(Of String)("fldShipVia"),
-                    .fldSailingOnOrAbout = T0.Field(Of Date)("fldSailingOnOrAbout"),
-                    .fldFreightTerms = T0.Field(Of String)("fldFreightTerms"),
-                    .fldFreightCondition = T0.Field(Of String)("fldFreightCondition"),
-                    .fldNoOfPackages = T0.Field(Of String)("fldNoOfPackages"),
-                    .fldRemarks = T0.Field(Of String)("fldRemarks"),
-                    .fldInvoiceUOM = T0.Field(Of String)("fldInvoiceUOM"),
-                    .fldPreparedBy = Regex.Replace(
-                        String.Concat(
-                            T1?.Field(Of String)("fldEmpLastName"), " ",
-                            T1?.Field(Of String)("fldEmpSuffix"), ", ",
-                            T1?.Field(Of String)("fldEmpFirstName"), " ",
-                            T1?.Field(Of String)("fldEmpMiddleName")
-                        ),
-                        "\s+",
-                        " "
-                    ),
-                    .fldCheckedBy = Regex.Replace(
-                        String.Concat(
-                            T2?.Field(Of String)("fldEmpLastName"), " ",
-                            T2?.Field(Of String)("fldEmpSuffix"), ", ",
-                            T2?.Field(Of String)("fldEmpFirstName"), " ",
-                            T2?.Field(Of String)("fldEmpMiddleName")
-                        ),
-                        "\s+",
-                        " "
-                    ),
-                    .fldNotedBy = Regex.Replace(
-                        String.Concat(
-                            T3?.Field(Of String)("fldEmpLastName"), " ",
-                            T3?.Field(Of String)("fldEmpSuffix"), ", ",
-                            T3?.Field(Of String)("fldEmpFirstName"), " ",
-                            T3?.Field(Of String)("fldEmpMiddleName")
-                        ),
-                        "\s+",
-                        " "
-                    ),
-                    .fldApprovedBy = Regex.Replace(
-                        String.Concat(
-                            T4?.Field(Of String)("fldEmpLastName"), " ",
-                            T4?.Field(Of String)("fldEmpSuffix"), ", ",
-                            T4?.Field(Of String)("fldEmpFirstName"), " ",
-                            T4?.Field(Of String)("fldEmpMiddleName")
-                        ),
-                        "\s+",
-                        " "
-                    ),
-                    .fldBIRReferenceID = T0.Field(Of Int64)("fldShippedTo"),
-                    .fldBIRPermitNo = T0.Field(Of String)("fldBIRPermitNo")
-                }
-        ).ToList()
+    '    Dim dtMyInvoice = (
+    '        From T0 In dtAllInvoice.AsEnumerable()
+    '        Group Join T1 In dtEmployee.AsEnumerable()
+    '            On T0.Field(Of String)("fldPreparedBy") Equals T1.Field(Of String)("fldEmpNo")
+    '            Into gT1 = Group
+    '        From T1 In gT1.DefaultIfEmpty
+    '        Group Join T2 In dtEmployee.AsEnumerable()
+    '            On T0.Field(Of String)("fldCheckedBy") Equals T2.Field(Of String)("fldEmpNo")
+    '            Into gT2 = Group
+    '        From T2 In gT2.DefaultIfEmpty
+    '        Group Join T3 In dtEmployee.AsEnumerable()
+    '            On T0.Field(Of String)("fldNotedBy") Equals T3.Field(Of String)("fldEmpNo")
+    '            Into gT3 = Group
+    '        From T3 In gT3.DefaultIfEmpty
+    '        Group Join T4 In dtEmployee.AsEnumerable()
+    '            On T0.Field(Of String)("fldApprovedBy") Equals T4.Field(Of String)("fldEmpNo")
+    '            Into gT4 = Group
+    '        From T4 In gT4.DefaultIfEmpty
+    '        Select New With
+    '            {
+    '                .fldID = T0.Field(Of Int64)("fldID"),
+    '                .fldInvoiceNo = T0.Field(Of Int64)("fldInvoiceNo"),
+    '                .fldCustomer = T0.Field(Of String)("fldCustomer"),
+    '                .fldCustomerName = T0.Field(Of String)("fldCustomerName"),
+    '                .fldActivity = T0.Field(Of String)("fldActivity"),
+    '                .fldDescription = T0.Field(Of String)("fldDescription"),
+    '                .fldInvoiceDate = T0.Field(Of Date)("fldInvoiceDate"),
+    '                .fldETDFEAP = T0.Field(Of Date)("fldETDFEAP"),
+    '                .fldATDFEAP = T0.Field(Of Date)("fldATDFEAP"),
+    '                .fldETDManila = T0.Field(Of Date)("fldETDManila"),
+    '                .fldATDManila = T0.Field(Of Date)("fldATDManila"),
+    '                .fldATACustomer = T0.Field(Of Date)("fldATACustomer"),
+    '                .fldDRNo = T0.Field(Of String)("fldDRNo"),
+    '                .fldPONo = T0.Field(Of String)("fldPONo"),
+    '                .fldPCNo = T0.Field(Of String)("fldPCNo"),
+    '                .fldSoldTo = T0.Field(Of Int64)("fldSoldTo"),
+    '                .fldSoldToName = T0.Field(Of String)("fldSoldToName"),
+    '                .fldShippedTo = T0.Field(Of Int64)("fldShippedTo"),
+    '                .fldShippedToName = T0.Field(Of String)("fldShippedToName"),
+    '                .fldTerms = T0.Field(Of String)("fldTerms"),
+    '                .fldCurrency = T0.Field(Of String)("fldCurrency"),
+    '                .fldForex = T0.Field(Of Decimal)("fldForex"),
+    '                .fldForexUSD = T0.Field(Of Decimal)("fldForexUSD"),
+    '                .fldShipVia = T0.Field(Of String)("fldShipVia"),
+    '                .fldSailingOnOrAbout = T0.Field(Of Date)("fldSailingOnOrAbout"),
+    '                .fldFreightTerms = T0.Field(Of String)("fldFreightTerms"),
+    '                .fldFreightCondition = T0.Field(Of String)("fldFreightCondition"),
+    '                .fldNoOfPackages = T0.Field(Of String)("fldNoOfPackages"),
+    '                .fldRemarks = T0.Field(Of String)("fldRemarks"),
+    '                .fldInvoiceUOM = T0.Field(Of String)("fldInvoiceUOM"),
+    '                .fldPreparedBy = Regex.Replace(
+    '                    String.Concat(
+    '                        T1?.Field(Of String)("fldEmpLastName"), " ",
+    '                        T1?.Field(Of String)("fldEmpSuffix"), ", ",
+    '                        T1?.Field(Of String)("fldEmpFirstName"), " ",
+    '                        T1?.Field(Of String)("fldEmpMiddleName")
+    '                    ),
+    '                    "\s+",
+    '                    " "
+    '                ),
+    '                .fldCheckedBy = Regex.Replace(
+    '                    String.Concat(
+    '                        T2?.Field(Of String)("fldEmpLastName"), " ",
+    '                        T2?.Field(Of String)("fldEmpSuffix"), ", ",
+    '                        T2?.Field(Of String)("fldEmpFirstName"), " ",
+    '                        T2?.Field(Of String)("fldEmpMiddleName")
+    '                    ),
+    '                    "\s+",
+    '                    " "
+    '                ),
+    '                .fldNotedBy = Regex.Replace(
+    '                    String.Concat(
+    '                        T3?.Field(Of String)("fldEmpLastName"), " ",
+    '                        T3?.Field(Of String)("fldEmpSuffix"), ", ",
+    '                        T3?.Field(Of String)("fldEmpFirstName"), " ",
+    '                        T3?.Field(Of String)("fldEmpMiddleName")
+    '                    ),
+    '                    "\s+",
+    '                    " "
+    '                ),
+    '                .fldApprovedBy = Regex.Replace(
+    '                    String.Concat(
+    '                        T4?.Field(Of String)("fldEmpLastName"), " ",
+    '                        T4?.Field(Of String)("fldEmpSuffix"), ", ",
+    '                        T4?.Field(Of String)("fldEmpFirstName"), " ",
+    '                        T4?.Field(Of String)("fldEmpMiddleName")
+    '                    ),
+    '                    "\s+",
+    '                    " "
+    '                ),
+    '                .fldBIRReferenceID = T0.Field(Of Int64)("fldShippedTo"),
+    '                .fldBIRPermitNo = T0.Field(Of String)("fldBIRPermitNo")
+    '            }
+    '    ).ToList()
 
-        Return ConvertToDatatable(dtMyInvoice)
+    '    Return ConvertToDatatable(dtMyInvoice)
 
-    End Function
+    'End Function
 
-    Private Sub cbbAddItem_Click(sender As Object, e As EventArgs) Handles cbbAddItem.Click
+    Private Sub cbbAddItem_Click(sender As Object, e As EventArgs) Handles cbbEditInvoice.Click
 
         If gvData.SelectedRows.Count > 0 Then
-            Dim invoiceID As Int64 = gvData.CurrentRow.Cells("fldID").Value
-            Dim invoiceNo As Int64 = gvData.CurrentRow.Cells("fldInvoiceNo").Value
-            Dim customer As Int64 = gvData.CurrentRow.Cells("fldCustomer").Value
 
-            Dim uploadForm As New FrmUploadInvoiceItem
-            uploadForm.ShowDialog(invoiceID, invoiceNo, customer)
+            If Slipknot.IsFormOpen(FrmCreateInvoice) Then
+                FrmCreateInvoice.Focus()
+            Else
+                FrmCreateInvoice.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+                FrmCreateInvoice.Show(Me)
+            End If
+
         End If
+
+        'If gvData.SelectedRows.Count > 0 Then
+        '    Dim invoiceID As Int64 = gvData.CurrentRow.Cells("fldID").Value
+        '    Dim invoiceNo As Int64 = gvData.CurrentRow.Cells("fldInvoiceNo").Value
+        '    Dim customer As Int64 = gvData.CurrentRow.Cells("fldCustomer").Value
+
+        '    Dim uploadForm As New FrmUploadInvoiceItem
+        '    uploadForm.ShowDialog(invoiceID, invoiceNo, customer)
+        'End If
 
     End Sub
 
@@ -404,19 +419,19 @@ Public Class FrmInvoice
 
     Private Sub gvData_CellFormatting(sender As Object, e As UI.CellFormattingEventArgs) Handles gvData.CellFormatting
 
-        If e.CellElement.ColumnInfo.FieldName = "fldETDFEAP" OrElse
-            e.CellElement.ColumnInfo.FieldName = "fldETDManila" OrElse
-            e.CellElement.ColumnInfo.FieldName = "fldATDFEAP" OrElse
-            e.CellElement.ColumnInfo.FieldName = "fldATDManila" OrElse
-            e.CellElement.ColumnInfo.FieldName = "fldATACustomer" Then
-            If e.CellElement.Value = #0001-01-01# Then
-                e.CellElement.ForeColor = Color.Transparent
-            Else
-                e.CellElement.ResetValue(LightVisualElement.ForeColorProperty, ValueResetFlags.Local)
-            End If
-        Else
-            e.CellElement.ResetValue(LightVisualElement.ForeColorProperty, ValueResetFlags.Local)
-        End If
+        'If e.CellElement.ColumnInfo.FieldName = "fldETDFEAP" OrElse
+        '    e.CellElement.ColumnInfo.FieldName = "fldETDManila" OrElse
+        '    e.CellElement.ColumnInfo.FieldName = "fldATDFEAP" OrElse
+        '    e.CellElement.ColumnInfo.FieldName = "fldATDManila" OrElse
+        '    e.CellElement.ColumnInfo.FieldName = "fldATACustomer" Then
+        '    If e.CellElement.Value = #0001-01-01# Then
+        '        e.CellElement.ForeColor = Color.Transparent
+        '    Else
+        '        e.CellElement.ResetValue(LightVisualElement.ForeColorProperty, ValueResetFlags.Local)
+        '    End If
+        'Else
+        '    e.CellElement.ResetValue(LightVisualElement.ForeColorProperty, ValueResetFlags.Local)
+        'End If
 
     End Sub
 

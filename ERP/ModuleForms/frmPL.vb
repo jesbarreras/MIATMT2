@@ -370,10 +370,10 @@ Public Class frmPL
 
         If gvData.SelectedRows.Count > 0 Then
 
-            If Slipknot.IsFormOpen(frmAddPackingList) Then
-                frmAddPackingList.Focus()
+            If Slipknot.IsFormOpen(frmAddPL) Then
+                frmAddPL.Focus()
             Else
-                frmAddPackingList.Show(Me)
+                frmAddPL.Show(Me)
             End If
 
             'If Slipknot.IsFormOpen(FrmPackingListD) Then
@@ -402,11 +402,11 @@ Public Class frmPL
 
         If gvData.SelectedRows.Count > 0 Then
 
-            If Slipknot.IsFormOpen(frmAddPackingList) Then
-                frmAddPackingList.Focus()
+            If Slipknot.IsFormOpen(frmAddPL) Then
+                frmAddPL.Focus()
             Else
-                frmAddPackingList.txtID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
-                frmAddPackingList.Show(Me)
+                frmAddPL.txtID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+                frmAddPL.Show(Me)
             End If
 
         End If

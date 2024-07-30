@@ -5,7 +5,7 @@ Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.Export
 Imports Telerik.WinControls.UI
 Imports Telerik.WinControls.UI.Export
-Public Class frmAddPackingList
+Public Class frmAddPL
 
     Private myData As DataTable
     Private Sub FrmEditPO_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -483,4 +483,6 @@ Public Class frmAddPackingList
         RadProgressBarElement1.Text = e.ProgressPercentage & "%"
         RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
+
+
 End Class
