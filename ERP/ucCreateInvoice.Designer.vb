@@ -160,6 +160,9 @@ Partial Class ucCreateInvoice
         Me.cbbUpload = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -168,6 +171,7 @@ Partial Class ucCreateInvoice
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -1683,7 +1687,7 @@ Partial Class ucCreateInvoice
         Me.RadCommandBar1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(691, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(691, 83)
         Me.RadCommandBar1.TabIndex = 33
         '
         'CommandBarRowElement1
@@ -1700,7 +1704,7 @@ Partial Class ucCreateInvoice
         '
         Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbDeleteRow, Me.cbbUpload, Me.CommandBarSeparator2, Me.cbbExportData})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbDeleteRow, Me.cbbUpload, Me.CommandBarSeparator2, Me.cbbExportData, Me.cbbOptions})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.OverflowMenuMaxSize = New System.Drawing.Size(405, 0)
         Me.CommandBarStripElement1.OverflowMenuMinSize = New System.Drawing.Size(75, 38)
@@ -1750,7 +1754,6 @@ Partial Class ucCreateInvoice
         Me.cbbUpload.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbUpload.DisplayName = "Submit"
         Me.cbbUpload.DrawText = True
-        Me.cbbUpload.Enabled = False
         Me.cbbUpload.Image = CType(resources.GetObject("cbbUpload.Image"), System.Drawing.Image)
         Me.cbbUpload.Name = "cbbUpload"
         Me.cbbUpload.Text = "Submit"
@@ -1778,6 +1781,28 @@ Partial Class ucCreateInvoice
         Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         Me.cbbExportData.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbExportData.UseCompatibleTextRendering = False
+        '
+        'cbbOptions
+        '
+        Me.cbbOptions.DisplayName = "Options"
+        Me.cbbOptions.DrawText = True
+        Me.cbbOptions.Image = CType(resources.GetObject("cbbOptions.Image"), System.Drawing.Image)
+        Me.cbbOptions.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miEnableFiltering, Me.miEnableGrouping})
+        Me.cbbOptions.Name = "cbbOptions"
+        Me.cbbOptions.Text = "Options"
+        Me.cbbOptions.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'miEnableFiltering
+        '
+        Me.miEnableFiltering.CheckOnClick = True
+        Me.miEnableFiltering.Name = "miEnableFiltering"
+        Me.miEnableFiltering.Text = "Enable Filtering"
+        '
+        'miEnableGrouping
+        '
+        Me.miEnableGrouping.CheckOnClick = True
+        Me.miEnableGrouping.Name = "miEnableGrouping"
+        Me.miEnableGrouping.Text = "Enable Grouping"
         '
         'RadStatusStrip1
         '
@@ -1837,13 +1862,13 @@ Partial Class ucCreateInvoice
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(455, 58)
+        Me.gvData.Location = New System.Drawing.Point(455, 83)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition13
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(691, 1485)
+        Me.gvData.Size = New System.Drawing.Size(691, 1460)
         Me.gvData.TabIndex = 35
         '
         'bwLoadData
@@ -2134,4 +2159,8 @@ Partial Class ucCreateInvoice
     Friend WithEvents chkTriangularTrade As Telerik.WinControls.UI.RadCheckBox
     Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
     Friend WithEvents bwSave As System.ComponentModel.BackgroundWorker
+    Friend WithEvents cbbOptions As Telerik.WinControls.UI.CommandBarDropDownButton
+    Friend WithEvents miEnableFiltering As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents miEnableGrouping As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
 End Class

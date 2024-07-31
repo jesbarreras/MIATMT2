@@ -603,20 +603,40 @@ Public Class FrmReport
 
                     ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
-                Case "INVOICE"
+                'Case "INVOICE"
+
+                '    Me.ReportViewer1.RefreshReport()
+                '    Me.ReportViewer1.ClearHistory()
+
+                '    Slipknot.addReportParameter("parID", publicText)
+
+                '    If SetInvoiceClassification(publicText) = "EXPORT" Then
+                '        uriReportSource.Uri = "MIA/rptSalesInvoice"
+                '    ElseIf SetInvoiceClassification(publicText) = "LOCAL" Then
+                '        uriReportSource.Uri = "MIA/rptBookInvoiceLocal"
+                '    Else
+                '        RadMessageBox.Show(Me, "No Invoice Classification", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                '    End If
+
+                '    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+                Case "INVOICE-LOCAL"
 
                     Me.ReportViewer1.RefreshReport()
                     Me.ReportViewer1.ClearHistory()
 
                     Slipknot.addReportParameter("parID", publicText)
+                    uriReportSource.Uri = "MIA/rptBookInvoiceLocal"
 
-                    If SetInvoiceClassification(publicText) = "EXPORT" Then
-                        uriReportSource.Uri = "MIA/rptSalesInvoice"
-                    ElseIf SetInvoiceClassification(publicText) = "LOCAL" Then
-                        uriReportSource.Uri = "MIA/rptBookInvoiceLocal"
-                    Else
-                        RadMessageBox.Show(Me, "No Invoice Classification", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-                    End If
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+                Case "INVOICE-EXPORT"
+
+                    Me.ReportViewer1.RefreshReport()
+                    Me.ReportViewer1.ClearHistory()
+
+                    Slipknot.addReportParameter("parID", publicText)
+                    uriReportSource.Uri = "MIA/rptSalesInvoice"
 
                     ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 

@@ -36,18 +36,18 @@ Partial Class FrmInvoice
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbAddInvoice = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbEditInvoice = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbAddFromPL = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbUploaderTemplate = New Telerik.WinControls.UI.CommandBarButton()
-        Me.CommandBarSeparator5 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbReport = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbdReport = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miLocal = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miExport = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miOthers = New Telerik.WinControls.UI.RadMenuItem()
+        Me.cbbPriceSource = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbViewPriceSource = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
-        Me.cbbPriceSource = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbViewPriceSource = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -95,7 +95,7 @@ Partial Class FrmInvoice
         '
         Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.CommandBarLabel1, Me.cbhFrom, Me.CommandBarLabel2, Me.cbhTo, Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddInvoice, Me.cbbEditInvoice, Me.cbbAddFromPL, Me.cbbDelete, Me.CommandBarSeparator2, Me.cbUploaderTemplate, Me.CommandBarSeparator5, Me.cbbReport, Me.CommandBarSeparator3, Me.cbddOptions, Me.cbbPriceSource, Me.cbbViewPriceSource})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.CommandBarLabel1, Me.cbhFrom, Me.CommandBarLabel2, Me.cbhTo, Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddInvoice, Me.cbbEditInvoice, Me.cbbDelete, Me.CommandBarSeparator2, Me.cbbdReport, Me.cbbPriceSource, Me.cbbViewPriceSource, Me.CommandBarSeparator3, Me.cbddOptions})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
@@ -180,17 +180,6 @@ Partial Class FrmInvoice
         Me.cbbEditInvoice.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbEditInvoice.UseCompatibleTextRendering = False
         '
-        'cbbAddFromPL
-        '
-        Me.cbbAddFromPL.AutoSize = False
-        Me.cbbAddFromPL.Bounds = New System.Drawing.Rectangle(0, 0, 150, 52)
-        Me.cbbAddFromPL.DisplayName = "Add Items from Packing List"
-        Me.cbbAddFromPL.DrawText = True
-        Me.cbbAddFromPL.Image = CType(resources.GetObject("cbbAddFromPL.Image"), System.Drawing.Image)
-        Me.cbbAddFromPL.Name = "cbbAddFromPL"
-        Me.cbbAddFromPL.Text = "Add Items from Packing List"
-        Me.cbbAddFromPL.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
         'cbbDelete
         '
         Me.cbbDelete.AutoSize = False
@@ -200,7 +189,7 @@ Partial Class FrmInvoice
         Me.cbbDelete.DrawText = True
         Me.cbbDelete.Image = CType(resources.GetObject("cbbDelete.Image"), System.Drawing.Image)
         Me.cbbDelete.Name = "cbbDelete"
-        Me.cbbDelete.Text = "Delete Record"
+        Me.cbbDelete.Text = "Delete Invoice"
         Me.cbbDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         Me.cbbDelete.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbDelete.UseCompatibleTextRendering = False
@@ -214,50 +203,53 @@ Partial Class FrmInvoice
         Me.CommandBarSeparator2.UseCompatibleTextRendering = False
         Me.CommandBarSeparator2.VisibleInOverflowMenu = False
         '
-        'cbUploaderTemplate
+        'cbbdReport
         '
-        Me.cbUploaderTemplate.AutoSize = False
-        Me.cbUploaderTemplate.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbUploaderTemplate.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbUploaderTemplate.DisplayName = "CommandBarButton1"
-        Me.cbUploaderTemplate.DrawText = True
-        Me.cbUploaderTemplate.Image = CType(resources.GetObject("cbUploaderTemplate.Image"), System.Drawing.Image)
-        Me.cbUploaderTemplate.Name = "cbUploaderTemplate"
-        Me.cbUploaderTemplate.Text = "Template"
-        Me.cbUploaderTemplate.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbUploaderTemplate.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbUploaderTemplate.UseCompatibleTextRendering = False
+        Me.cbbdReport.DisplayName = "Reports"
+        Me.cbbdReport.DrawText = True
+        Me.cbbdReport.Image = CType(resources.GetObject("cbbdReport.Image"), System.Drawing.Image)
+        Me.cbbdReport.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miLocal, Me.miExport, Me.miOthers})
+        Me.cbbdReport.Name = "cbbdReport"
+        Me.cbbdReport.Text = "Reports"
+        Me.cbbdReport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
-        'CommandBarSeparator5
+        'miLocal
         '
-        Me.CommandBarSeparator5.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.CommandBarSeparator5.DisplayName = "CommandBarSeparator5"
-        Me.CommandBarSeparator5.Name = "CommandBarSeparator5"
-        Me.CommandBarSeparator5.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.CommandBarSeparator5.UseCompatibleTextRendering = False
-        Me.CommandBarSeparator5.VisibleInOverflowMenu = False
+        Me.miLocal.Name = "miLocal"
+        Me.miLocal.Text = "Local"
         '
-        'cbbReport
+        'miExport
         '
-        Me.cbbReport.AutoSize = False
-        Me.cbbReport.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbbReport.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbReport.DisplayName = "CommandBarButton1"
-        Me.cbbReport.DrawText = True
-        Me.cbbReport.Image = CType(resources.GetObject("cbbReport.Image"), System.Drawing.Image)
-        Me.cbbReport.Name = "cbbReport"
-        Me.cbbReport.Text = "Report"
-        Me.cbbReport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbReport.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbReport.UseCompatibleTextRendering = False
+        Me.miExport.Name = "miExport"
+        Me.miExport.Text = "Export"
+        '
+        'miOthers
+        '
+        Me.miOthers.Name = "miOthers"
+        Me.miOthers.Text = "Others"
+        '
+        'cbbPriceSource
+        '
+        Me.cbbPriceSource.DisplayName = "Price Source"
+        Me.cbbPriceSource.DrawText = True
+        Me.cbbPriceSource.Image = CType(resources.GetObject("cbbPriceSource.Image"), System.Drawing.Image)
+        Me.cbbPriceSource.Name = "cbbPriceSource"
+        Me.cbbPriceSource.Text = "Import Price Source"
+        Me.cbbPriceSource.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbViewPriceSource
+        '
+        Me.cbbViewPriceSource.DisplayName = "View Price Source"
+        Me.cbbViewPriceSource.DrawText = True
+        Me.cbbViewPriceSource.Image = CType(resources.GetObject("cbbViewPriceSource.Image"), System.Drawing.Image)
+        Me.cbbViewPriceSource.Name = "cbbViewPriceSource"
+        Me.cbbViewPriceSource.Text = "View Price Source"
+        Me.cbbViewPriceSource.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'CommandBarSeparator3
         '
-        Me.CommandBarSeparator3.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarSeparator3.DisplayName = "Separator 3"
         Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
-        Me.CommandBarSeparator3.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.CommandBarSeparator3.UseCompatibleTextRendering = False
         Me.CommandBarSeparator3.VisibleInOverflowMenu = False
         '
         'cbddOptions
@@ -286,24 +278,6 @@ Partial Class FrmInvoice
         Me.miEnableGrouping.CheckOnClick = True
         Me.miEnableGrouping.Name = "miEnableGrouping"
         Me.miEnableGrouping.Text = "Enable Grouping"
-        '
-        'cbbPriceSource
-        '
-        Me.cbbPriceSource.DisplayName = "Price Source"
-        Me.cbbPriceSource.DrawText = True
-        Me.cbbPriceSource.Image = CType(resources.GetObject("cbbPriceSource.Image"), System.Drawing.Image)
-        Me.cbbPriceSource.Name = "cbbPriceSource"
-        Me.cbbPriceSource.Text = "Import Price Source"
-        Me.cbbPriceSource.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbViewPriceSource
-        '
-        Me.cbbViewPriceSource.DisplayName = "View Price Source"
-        Me.cbbViewPriceSource.DrawText = True
-        Me.cbbViewPriceSource.Image = CType(resources.GetObject("cbbViewPriceSource.Image"), System.Drawing.Image)
-        Me.cbbViewPriceSource.Name = "cbbViewPriceSource"
-        Me.cbbViewPriceSource.Text = "View Price Source"
-        Me.cbbViewPriceSource.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'RadStatusStrip1
         '
@@ -387,7 +361,6 @@ Partial Class FrmInvoice
         Me.gvData.MasterTemplate.AllowAddNewRow = False
         Me.gvData.MasterTemplate.AllowDeleteRow = False
         Me.gvData.MasterTemplate.EnableFiltering = True
-        Me.gvData.MasterTemplate.MultiSelect = True
         Me.gvData.MasterTemplate.ShowFilteringRow = False
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
@@ -474,10 +447,6 @@ Partial Class FrmInvoice
     Friend WithEvents cbbEditInvoice As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbDelete As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator2 As Telerik.WinControls.UI.CommandBarSeparator
-    Friend WithEvents cbUploaderTemplate As Telerik.WinControls.UI.CommandBarButton
-    Friend WithEvents CommandBarSeparator5 As Telerik.WinControls.UI.CommandBarSeparator
-    Friend WithEvents cbbReport As Telerik.WinControls.UI.CommandBarButton
-    Friend WithEvents CommandBarSeparator3 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbddOptions As Telerik.WinControls.UI.CommandBarDropDownButton
     Friend WithEvents RadStatusStrip1 As Telerik.WinControls.UI.RadStatusStrip
     Friend WithEvents RadLabelElement1 As Telerik.WinControls.UI.RadLabelElement
@@ -498,12 +467,16 @@ Partial Class FrmInvoice
     Friend WithEvents miGenerateInvoice As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miViewItems As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents CrystalDarkTheme1 As Telerik.WinControls.Themes.CrystalDarkTheme
-    Friend WithEvents cbbAddFromPL As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbPriceSource As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbViewPriceSource As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarLabel1 As Telerik.WinControls.UI.CommandBarLabel
     Friend WithEvents cbhFrom As Telerik.WinControls.UI.CommandBarHostItem
     Friend WithEvents CommandBarLabel2 As Telerik.WinControls.UI.CommandBarLabel
     Friend WithEvents cbhTo As Telerik.WinControls.UI.CommandBarHostItem
+    Friend WithEvents cbbdReport As Telerik.WinControls.UI.CommandBarDropDownButton
+    Friend WithEvents CommandBarSeparator3 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents miLocal As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents miExport As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents miOthers As Telerik.WinControls.UI.RadMenuItem
 End Class
 

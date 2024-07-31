@@ -1,8 +1,9 @@
 ﻿Imports System.ComponentModel
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
+Imports Telerik.WinControls.Export
 Imports Telerik.WinControls.UI
-Imports Telerik.Windows.Documents.Spreadsheet.FormatProviders.TextBased
+Imports Telerik.WinControls.UI.Export
 
 Public Class ucCreateInvoice
 
@@ -39,6 +40,15 @@ Public Class ucCreateInvoice
         readyGrid()
 
         If FrmCreateInvoice.txtId.Text <> String.Empty Then
+
+            mcbPackingList.ReadOnly = True
+            seInvoiceNo.ReadOnly = True
+
+            cbbUpload.Text = "Edit Header"
+
+            CommandBarStripElement1.Items.RemoveAt(0)
+            CommandBarStripElement1.Items.RemoveAt(0)
+            CommandBarStripElement1.Items.RemoveAt(0)
 
             loadData()
 
@@ -556,10 +566,21 @@ Public Class ucCreateInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
-        Slipknot.addParameter("parDepartment", "PC/LOG")
-        Slipknot.addParameter("parSection", "LOG")
-        Slipknot.addParameter("parJobTitle", "LOG-05,LOG-11,LOG-12,LOG-14")
-        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_SP("SP_SelectEmployeeByJobTitlePerSection")
+        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_Sql("SELECT
+                                                                            fldEmpNo, 
+                                                                            TRIM(
+			                                                                    CONCAT(
+				                                                                    fldEmpLastName,
+				                                                                    ' ',
+				                                                                    fldEmpSuffix,
+				                                                                    ', ',
+				                                                                    fldEmpFirstName,
+				                                                                    ' ',
+				                                                                    fldEmpMiddleName
+			                                                                    )
+		                                                                    ) AS fldEmpFullName     
+	                                                                    FROM tblEmployee")
+
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
         mcb.ValueMember = "fldEmpNo"
@@ -573,9 +594,6 @@ Public Class ucCreateInvoice
             .Operator = FilterOperator.Contains
         }
         mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(name)
-
-        mcb.SelectedIndex = -1
-        mcb.Text = String.Empty
 
     End Sub
 
@@ -593,10 +611,20 @@ Public Class ucCreateInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
-        Slipknot.addParameter("parDepartment", "PC/LOG")
-        Slipknot.addParameter("parSection", "LOG")
-        Slipknot.addParameter("parJobTitle", "LOG-01")
-        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_SP("SP_SelectEmployeeByJobTitlePerSection")
+        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_Sql("SELECT
+                                                                            fldEmpNo, 
+                                                                            TRIM(
+			                                                                    CONCAT(
+				                                                                    fldEmpLastName,
+				                                                                    ' ',
+				                                                                    fldEmpSuffix,
+				                                                                    ', ',
+				                                                                    fldEmpFirstName,
+				                                                                    ' ',
+				                                                                    fldEmpMiddleName
+			                                                                    )
+		                                                                    ) AS fldEmpFullName     
+	                                                                    FROM tblEmployee")
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
         mcb.ValueMember = "fldEmpNo"
@@ -610,9 +638,6 @@ Public Class ucCreateInvoice
             .Operator = FilterOperator.Contains
         }
         mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(name)
-
-        'mcb.SelectedIndex = -1
-        'mcb.Text = String.Empty
 
     End Sub
 
@@ -630,10 +655,20 @@ Public Class ucCreateInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
-        Slipknot.addParameter("parDepartment", "PC/LOG")
-        Slipknot.addParameter("parSection", "OA")
-        Slipknot.addParameter("parJobTitle", "PC-01")
-        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_SP("SP_SelectEmployeeByJobTitlePerSection")
+        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_Sql("SELECT
+                                                                            fldEmpNo, 
+                                                                            TRIM(
+			                                                                    CONCAT(
+				                                                                    fldEmpLastName,
+				                                                                    ' ',
+				                                                                    fldEmpSuffix,
+				                                                                    ', ',
+				                                                                    fldEmpFirstName,
+				                                                                    ' ',
+				                                                                    fldEmpMiddleName
+			                                                                    )
+		                                                                    ) AS fldEmpFullName     
+	                                                                    FROM tblEmployee")
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
         mcb.ValueMember = "fldEmpNo"
@@ -647,9 +682,6 @@ Public Class ucCreateInvoice
             .Operator = FilterOperator.Contains
         }
         mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(name)
-
-        'mcb.SelectedIndex = -1
-        'mcb.Text = String.Empty
 
     End Sub
 
@@ -667,10 +699,20 @@ Public Class ucCreateInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
-        Slipknot.addParameter("parDepartment", "PRODALL")
-        Slipknot.addParameter("parSection", "OA")
-        Slipknot.addParameter("parJobTitle", "DIVMNGR-05")
-        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_SP("SP_SelectEmployeeByJobTitlePerSection")
+        Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_Sql("SELECT
+                                                                            fldEmpNo, 
+                                                                            TRIM(
+			                                                                    CONCAT(
+				                                                                    fldEmpLastName,
+				                                                                    ' ',
+				                                                                    fldEmpSuffix,
+				                                                                    ', ',
+				                                                                    fldEmpFirstName,
+				                                                                    ' ',
+				                                                                    fldEmpMiddleName
+			                                                                    )
+		                                                                    ) AS fldEmpFullName     
+	                                                                    FROM tblEmployee")
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
         mcb.ValueMember = "fldEmpNo"
@@ -684,9 +726,6 @@ Public Class ucCreateInvoice
             .Operator = FilterOperator.Contains
         }
         mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(name)
-
-        'mcb.SelectedIndex = -1
-        'mcb.Text = String.Empty
 
     End Sub
 
@@ -729,9 +768,6 @@ Public Class ucCreateInvoice
             .Operator = FilterOperator.Contains
         }
         mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(oermitNo)
-
-        'mcb.SelectedIndex = -1
-        'mcb.Text = String.Empty
 
     End Sub
 
@@ -823,16 +859,20 @@ Public Class ucCreateInvoice
 
     Private Sub mcbPackingList_SelectedIndexChanged(sender As Object, e As EventArgs) Handles mcbPackingList.SelectedIndexChanged
 
-        If mcbPackingList.SelectedIndex <> -1 Then
-            If bwLoadData.IsBusy = False Then
+        If FrmCreateInvoice.txtId.Text = String.Empty Then
 
-                mcbCustomer1.SelectedValue = Convert.ToString(mcbPackingList.EditorControl.CurrentRow.Cells("fldCustomerCode").Value)
+            If mcbPackingList.SelectedIndex <> -1 Then
+                If bwLoadData.IsBusy = False Then
 
-                bwLoadData.RunWorkerAsync()
+                    mcbCustomer1.SelectedValue = Convert.ToString(mcbPackingList.EditorControl.CurrentRow.Cells("fldCustomerCode").Value)
+
+                    bwLoadData.RunWorkerAsync()
+                End If
+            Else
+                mcbCustomer1.SelectedIndex = -1
+                gvData.DataSource = Nothing
             End If
-        Else
-            mcbCustomer1.SelectedIndex = -1
-            gvData.DataSource = Nothing
+
         End If
 
     End Sub
@@ -1192,13 +1232,6 @@ Public Class ucCreateInvoice
 
     Private Sub gvData_RowsChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.RowsChanged
         leCountRec.Text = gvData.ChildRows.Count.ToString
-
-        If gvData.ChildRows.Count > 0 Then
-            cbbUpload.Enabled = True
-        Else
-            cbbUpload.Enabled = False
-        End If
-
     End Sub
 
     Private Sub loadBankAccounts()
@@ -1285,123 +1318,251 @@ Public Class ucCreateInvoice
 
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbUpload.Click
 
-        If mcbPackingList.SelectedIndex = -1 Then
+        If FrmCreateInvoice.txtId.Text = String.Empty Then
 
-            mcbPackingList.Select()
-            RadMessageBox.Show("Invalid packing list", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            Exit Sub
-        End If
+            If mcbPackingList.SelectedIndex = -1 Then
 
-        If seInvoiceNo.Value <= 0 Then
+                mcbPackingList.Select()
+                RadMessageBox.Show("Invalid packing list", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                Exit Sub
+            End If
 
-            seInvoiceNo.Focus()
-            RadMessageBox.Show("Invalid invoice number", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            Exit Sub
-        End If
+            If seInvoiceNo.Value <= 0 Then
 
-        If mcbCustomer1.SelectedIndex = -1 Then
+                seInvoiceNo.Focus()
+                RadMessageBox.Show("Invalid invoice number", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                Exit Sub
+            End If
 
-            mcbCustomer1.Select()
-            RadMessageBox.Show("Invalid shipped to", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            Exit Sub
-        End If
+            If mcbCustomer1.SelectedIndex = -1 Then
 
+                mcbCustomer1.Select()
+                RadMessageBox.Show("Invalid shipped to", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                Exit Sub
+            End If
 
-        If RadMessageBox.Show("Are you sure want to save the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+            If gvData.Rows.Count < 1 Then
+                RadMessageBox.Show("No items to add", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                Exit Sub
+            End If
 
-            Dim soldTo As String = mcbCustomer2.SelectedValue
-            Dim soldToCompName As String = txtCompName2.Text
-            Dim soldToPIC As String = mcbPIC2.SelectedValue
-            Dim soldToDept As String = txtDept2.Text
-            Dim soldToAddress As String = txtAddress2.Text
-            Dim soldToTelNo As String = txtTelNo2.Text
-            Dim soldToFaxNo As String = txtFaxNo2.Text
+            If RadMessageBox.Show("Are you sure want to save the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 
-            Dim etdMnl As Nullable(Of Date) = dtpETDManila.Value
-            Dim etdFeap As Nullable(Of Date) = dtpETDFEAP.Value
-            Dim ataCustomer As Nullable(Of Date) = dtpATACustomer.Value
-            Dim etaCustomer As Nullable(Of Date) = dtpETACustomer.Value
+                cbbRefresh.Enabled = False
+                cbbDeleteRow.Enabled = False
+                cbbUpload.Enabled = False
+                cbbExportData.Enabled = False
+                RadCollapsiblePanel1.Enabled = False
 
-            Dim accountNo As String = mcbAccountNo.SelectedValue
+                Dim soldTo As String = mcbCustomer2.SelectedValue
+                Dim soldToCompName As String = txtCompName2.Text
+                Dim soldToPIC As String = mcbPIC2.SelectedValue
+                Dim soldToDept As String = txtDept2.Text
+                Dim soldToAddress As String = txtAddress2.Text
+                Dim soldToTelNo As String = txtTelNo2.Text
+                Dim soldToFaxNo As String = txtFaxNo2.Text
 
-            If chkTriangularTrade.Checked Then
+                Dim etdMnl As Nullable(Of Date) = dtpETDManila.Value
+                Dim etdFeap As Nullable(Of Date) = dtpETDFEAP.Value
+                Dim ataCustomer As Nullable(Of Date) = dtpATACustomer.Value
+                Dim etaCustomer As Nullable(Of Date) = dtpETACustomer.Value
 
-                soldTo = Nothing
-                soldToCompName = Nothing
-                soldToPIC = Nothing
-                soldToDept = Nothing
-                soldToAddress = Nothing
-                soldToTelNo = Nothing
-                soldToFaxNo = Nothing
+                Dim accountNo As String = mcbAccountNo.SelectedValue
 
-            Else
+                If chkTriangularTrade.Checked Then
 
-                accountNo = Nothing
+                    soldTo = Nothing
+                    soldToCompName = Nothing
+                    soldToPIC = Nothing
+                    soldToDept = Nothing
+                    soldToAddress = Nothing
+                    soldToTelNo = Nothing
+                    soldToFaxNo = Nothing
+
+                Else
+
+                    accountNo = Nothing
+
+                End If
+
+                If chkETDManila.Checked = False Then
+                    etdMnl = Nothing
+                End If
+
+                If chkETDFEAP.Checked = False Then
+                    etdFeap = Nothing
+                End If
+
+                If chkATACustomer.Checked = False Then
+                    ataCustomer = Nothing
+                End If
+
+                If chkETACustomer.Checked = False Then
+                    etaCustomer = Nothing
+                End If
+
+                If KillSwitch.addInvoiceHeader(mcbPackingList.SelectedValue,
+                                            seInvoiceNo.Value,
+                                            dtpInvoiceDate.Value,
+                                            chkTriangularTrade.Checked,
+                                            mcbCustomer1.SelectedValue,
+                                            txtCompName1.Text,
+                                            mcbPIC1.SelectedValue,
+                                            txtDept1.Text,
+                                            txtAddress1.Text,
+                                            txtTelNo1.Text,
+                                            txtFaxNo1.Text,
+                                            soldTo,
+                                            soldToCompName,
+                                            soldToPIC,
+                                            soldToDept,
+                                            soldToAddress,
+                                            soldToTelNo,
+                                            soldToFaxNo,
+                                            etdMnl,
+                                            etdFeap,
+                                            ataCustomer,
+                                            etaCustomer,
+                                            txtDRNo.Text,
+                                            txtPONo.Text,
+                                            txtPCNo.Text,
+                                            txtPaymentTerms.Text,
+                                            txtFreightTerms.Text,
+                                            txtTradeTerms.Text,
+                                            mcbFreightCondition.SelectedValue,
+                                            seNoOfDays.Value,
+                                            ddCurrency.Text,
+                                            seForexJPY.Value,
+                                            seForexUSD.Value,
+                                            ddShipVia.Text,
+                                            dtpSailOnOrAbout.Value,
+                                            ddInvoiceUOM.Text,
+                                            seNoOfDays.Value,
+                                            txtPackingStyle.Text,
+                                            mcbPreparedBy.SelectedValue,
+                                            mcbCheckedBy.SelectedValue,
+                                            mcbNotedBy.SelectedValue,
+                                            mcbApprovedBy.SelectedValue,
+                                            mcbBIRReference.SelectedValue,
+                                            accountNo) Then
+
+                    bwSave.RunWorkerAsync()
+
+                End If
 
             End If
 
-            If chkETDManila.Checked = False Then
-                etdMnl = Nothing
+        Else
+
+            If mcbCustomer1.SelectedIndex = -1 Then
+
+                mcbCustomer1.Select()
+                RadMessageBox.Show("Invalid shipped to", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                Exit Sub
             End If
 
-            If chkETDFEAP.Checked = False Then
-                etdFeap = Nothing
-            End If
+            If RadMessageBox.Show("Are you sure want to save the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 
-            If chkATACustomer.Checked = False Then
-                ataCustomer = Nothing
-            End If
+                cbbRefresh.Enabled = False
+                cbbDeleteRow.Enabled = False
+                cbbUpload.Enabled = False
+                cbbExportData.Enabled = False
+                RadCollapsiblePanel1.Enabled = False
 
-            If chkETACustomer.Checked = False Then
-                etaCustomer = Nothing
-            End If
+                Dim soldTo As String = mcbCustomer2.SelectedValue
+                Dim soldToCompName As String = txtCompName2.Text
+                Dim soldToPIC As String = mcbPIC2.SelectedValue
+                Dim soldToDept As String = txtDept2.Text
+                Dim soldToAddress As String = txtAddress2.Text
+                Dim soldToTelNo As String = txtTelNo2.Text
+                Dim soldToFaxNo As String = txtFaxNo2.Text
 
-            If KillSwitch.addInvoiceHeader(mcbPackingList.SelectedValue,
-                                        seInvoiceNo.Value,
-                                        dtpInvoiceDate.Value,
-                                        chkTriangularTrade.Checked,
-                                        mcbCustomer1.SelectedValue,
-                                        txtCompName1.Text,
-                                        mcbPIC1.SelectedValue,
-                                        txtDept1.Text,
-                                        txtAddress1.Text,
-                                        txtTelNo1.Text,
-                                        txtFaxNo1.Text,
-                                        soldTo,
-                                        soldToCompName,
-                                        soldToPIC,
-                                        soldToDept,
-                                        soldToAddress,
-                                        soldToTelNo,
-                                        soldToFaxNo,
-                                        etdMnl,
-                                        etdFeap,
-                                        ataCustomer,
-                                        etaCustomer,
-                                        txtDRNo.Text,
-                                        txtPONo.Text,
-                                        txtPCNo.Text,
-                                        txtPaymentTerms.Text,
-                                        txtFreightTerms.Text,
-                                        txtTradeTerms.Text,
-                                        mcbFreightCondition.SelectedValue,
-                                        seNoOfDays.Value,
-                                        ddCurrency.Text,
-                                        seForexJPY.Value,
-                                        seForexUSD.Value,
-                                        ddShipVia.Text,
-                                        dtpSailOnOrAbout.Value,
-                                        ddInvoiceUOM.Text,
-                                        seNoOfDays.Value,
-                                        txtPackingStyle.Text,
-                                        mcbPreparedBy.SelectedValue,
-                                        mcbCheckedBy.SelectedValue,
-                                        mcbNotedBy.SelectedValue,
-                                        mcbApprovedBy.SelectedValue,
-                                        mcbBIRReference.SelectedValue,
-                                        accountNo) Then
+                Dim etdMnl As Nullable(Of Date) = dtpETDManila.Value
+                Dim etdFeap As Nullable(Of Date) = dtpETDFEAP.Value
+                Dim ataCustomer As Nullable(Of Date) = dtpATACustomer.Value
+                Dim etaCustomer As Nullable(Of Date) = dtpETACustomer.Value
 
-                bwSave.RunWorkerAsync()
+                Dim accountNo As String = mcbAccountNo.SelectedValue
+
+                If chkTriangularTrade.Checked Then
+
+                    soldTo = Nothing
+                    soldToCompName = Nothing
+                    soldToPIC = Nothing
+                    soldToDept = Nothing
+                    soldToAddress = Nothing
+                    soldToTelNo = Nothing
+                    soldToFaxNo = Nothing
+
+                Else
+
+                    accountNo = Nothing
+
+                End If
+
+                If chkETDManila.Checked = False Then
+                    etdMnl = Nothing
+                End If
+
+                If chkETDFEAP.Checked = False Then
+                    etdFeap = Nothing
+                End If
+
+                If chkATACustomer.Checked = False Then
+                    ataCustomer = Nothing
+                End If
+
+                If chkETACustomer.Checked = False Then
+                    etaCustomer = Nothing
+                End If
+
+                If KillSwitch.editInvoiceHeader(FrmCreateInvoice.txtId.Text,
+                                            dtpInvoiceDate.Value,
+                                            chkTriangularTrade.Checked,
+                                            mcbCustomer1.SelectedValue,
+                                            txtCompName1.Text,
+                                            mcbPIC1.SelectedValue,
+                                            txtDept1.Text,
+                                            txtAddress1.Text,
+                                            txtTelNo1.Text,
+                                            txtFaxNo1.Text,
+                                            soldTo,
+                                            soldToCompName,
+                                            soldToPIC,
+                                            soldToDept,
+                                            soldToAddress,
+                                            soldToTelNo,
+                                            soldToFaxNo,
+                                            etdMnl,
+                                            etdFeap,
+                                            ataCustomer,
+                                            etaCustomer,
+                                            txtDRNo.Text,
+                                            txtPONo.Text,
+                                            txtPCNo.Text,
+                                            txtPaymentTerms.Text,
+                                            txtFreightTerms.Text,
+                                            txtTradeTerms.Text,
+                                            mcbFreightCondition.SelectedValue,
+                                            seNoOfDays.Value,
+                                            ddCurrency.Text,
+                                            seForexJPY.Value,
+                                            seForexUSD.Value,
+                                            ddShipVia.Text,
+                                            dtpSailOnOrAbout.Value,
+                                            ddInvoiceUOM.Text,
+                                            seNoOfDays.Value,
+                                            txtPackingStyle.Text,
+                                            mcbPreparedBy.SelectedValue,
+                                            mcbCheckedBy.SelectedValue,
+                                            mcbNotedBy.SelectedValue,
+                                            mcbApprovedBy.SelectedValue,
+                                            mcbBIRReference.SelectedValue,
+                                            accountNo) Then
+
+                    RadMessageBox.Show("Updated Successfully", "Info", MessageBoxButtons.OK, RadMessageIcon.Info)
+
+                End If
 
             End If
 
@@ -1703,7 +1864,7 @@ Public Class ucCreateInvoice
         RadProgressBarElement1.Text = "Done"
     End Sub
 
-    Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvData.CellFormatting
+    Private Sub gvData_CellFormatting(sender As Object, e As Telerik.WinControls.UI.CellFormattingEventArgs) Handles gvData.CellFormatting
 
         If (e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "OK") Then
             e.CellElement.DrawFill = True
@@ -1722,4 +1883,52 @@ Public Class ucCreateInvoice
 
     End Sub
 
+    Private Sub miEnableFiltering_Click(sender As Object, e As EventArgs) Handles miEnableFiltering.Click
+        If miEnableFiltering.IsChecked Then
+            gvData.ShowFilteringRow = True
+        Else
+            gvData.ShowFilteringRow = False
+        End If
+    End Sub
+
+    Private Sub miEnableGrouping_Click(sender As Object, e As EventArgs) Handles miEnableGrouping.Click
+        If miEnableGrouping.IsChecked Then
+            gvData.ShowGroupPanel = True
+        Else
+            gvData.ShowGroupPanel = False
+        End If
+    End Sub
+
+    Private Sub cbbExportData_Click(sender As Object, e As EventArgs) Handles cbbExportData.Click
+
+        If gvData.ChildRows.Count > 0 Then
+
+            Dim spreadStreamExport As New GridViewSpreadStreamExport(Me.gvData)
+            spreadStreamExport.HiddenColumnOption = HiddenOption.DoNotExport
+            spreadStreamExport.HiddenRowOption = HiddenOption.DoNotExport
+            spreadStreamExport.ExportVisualSettings = My.Settings.setExportVisualSettings
+
+            SaveFileDialog1.Filter = "Excel files (*.xlsx)|*.xlsx|All files (*.*)|*.*"
+            SaveFileDialog1.FilterIndex = 1
+            SaveFileDialog1.RestoreDirectory = True
+
+            If SaveFileDialog1.ShowDialog = DialogResult.OK Then
+                AddHandler spreadStreamExport.AsyncExportProgressChanged, AddressOf SpreadStreamExport_AsyncExportProgressChanged
+                AddHandler spreadStreamExport.AsyncExportCompleted, AddressOf SpreadStreamExport_AsyncExportCompleted
+                spreadStreamExport.RunExportAsync(SaveFileDialog1.FileName, New SpreadStreamExportRenderer())
+            End If
+
+        End If
+
+
+    End Sub
+
+    Private Sub SpreadStreamExport_AsyncExportCompleted(ByVal sender As Object, ByVal e As AsyncCompletedEventArgs)
+        RadMessageBox.Show("Export Completed", "INFORMATION", MessageBoxButtons.OK, RadMessageIcon.Info)
+    End Sub
+
+    Private Sub SpreadStreamExport_AsyncExportProgressChanged(ByVal sender As Object, ByVal e As ProgressChangedEventArgs)
+        RadProgressBarElement1.Text = e.ProgressPercentage & "%"
+        RadProgressBarElement1.Value1 = e.ProgressPercentage
+    End Sub
 End Class
