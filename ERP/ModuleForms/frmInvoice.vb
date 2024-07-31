@@ -559,13 +559,13 @@ Public Class FrmInvoice
 
     Private Sub gvData_ContextMenuOpening(sender As Object, e As ContextMenuOpeningEventArgs) Handles gvData.ContextMenuOpening
 
-        Dim cell As GridDataCellElement = TryCast(e.ContextMenuProvider, GridDataCellElement)
+        'Dim cell As GridDataCellElement = TryCast(e.ContextMenuProvider, GridDataCellElement)
 
-        If cell Is Nothing Then
-            Return
-        End If
+        'If cell Is Nothing Then
+        '    Return
+        'End If
 
-        e.ContextMenu = cmActionChooser.DropDown
+        'e.ContextMenu = cmActionChooser.DropDown
 
     End Sub
 

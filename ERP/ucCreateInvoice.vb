@@ -37,8 +37,6 @@ Public Class ucCreateInvoice
 
         'drpCurrency.SelectedIndex = drpCurrency.FindStringExact("JPY")
 
-        readyGrid()
-
         If FrmCreateInvoice.txtId.Text <> String.Empty Then
 
             mcbPackingList.ReadOnly = True
@@ -50,13 +48,19 @@ Public Class ucCreateInvoice
             CommandBarStripElement1.Items.RemoveAt(0)
             CommandBarStripElement1.Items.RemoveAt(0)
 
+
+            readyGridInvoiceItem()
+
             loadData()
+
+        Else
+            readyGridPL()
 
         End If
 
     End Sub
 
-    Private Sub readyGrid()
+    Private Sub readyGridPL()
 
         Dim fldStatColumn As New GridViewTextBoxColumn("Status")
         fldStatColumn.FieldName = "Status"
@@ -236,6 +240,126 @@ Public Class ucCreateInvoice
         fldWarningColumn.Width = 300
         fldWarningColumn.ReadOnly = True
         gvData.Columns.Add(fldWarningColumn)
+
+        gvData.ReadOnly = True
+        gvData.AllowAddNewRow = False
+        gvData.AllowDeleteRow = False
+        gvData.EnableFiltering = True
+        gvData.ShowFilteringRow = False
+        gvData.ShowGroupPanel = False
+        gvData.MultiSelect = True
+
+        gvData.TableElement.RowHeight = 25
+
+    End Sub
+
+
+    Private Sub readyGridInvoiceItem()
+
+        Dim fldID As New GridViewDecimalColumn("ID")
+        fldID.FieldName = "fldID"
+        fldID.IsVisible = False
+        gvData.Columns.Add(fldID)
+
+        Dim fldReferenceNo As New GridViewTextBoxColumn("Reference No.")
+        fldReferenceNo.FieldName = "fldReferenceNo"
+        fldReferenceNo.Width = 120
+        fldReferenceNo.ReadOnly = True
+        gvData.Columns.Add(fldReferenceNo)
+
+        Dim fldCustomerPartNo As New GridViewTextBoxColumn("Customer Part No.")
+        fldCustomerPartNo.FieldName = "fldCustomerPartNo"
+        fldCustomerPartNo.Width = 140
+        fldCustomerPartNo.ReadOnly = True
+        gvData.Columns.Add(fldCustomerPartNo)
+
+        Dim fldPartNo As New GridViewTextBoxColumn("Part No.")
+        fldPartNo.FieldName = "fldPartNo"
+        fldPartNo.Width = 100
+        gvData.Columns.Add(fldPartNo)
+
+        Dim fldPartName As New GridViewTextBoxColumn("Part Name")
+        fldPartName.FieldName = "fldPartName"
+        fldPartName.Width = 200
+        fldPartName.ReadOnly = True
+        gvData.Columns.Add(fldPartName)
+
+        Dim fldQuantity As New GridViewDecimalColumn("Quantity")
+        fldQuantity.FieldName = "fldQuantity"
+        fldQuantity.Width = 100
+        fldQuantity.ReadOnly = True
+        fldQuantity.TextAlignment = ContentAlignment.MiddleCenter
+        gvData.Columns.Add(fldQuantity)
+
+        Dim fldUnitPrice As New GridViewDecimalColumn("Unit Price")
+        fldUnitPrice.FieldName = "fldUnitPrice"
+        fldUnitPrice.Width = 100
+        fldUnitPrice.ReadOnly = True
+        fldUnitPrice.TextAlignment = ContentAlignment.MiddleCenter
+        gvData.Columns.Add(fldUnitPrice)
+
+        Dim fldUnit As New GridViewTextBoxColumn("Unit")
+        fldUnit.FieldName = "fldUnit"
+        fldUnit.Width = 80
+        gvData.Columns.Add(fldUnit)
+
+        Dim fldDescription As New GridViewTextBoxColumn("Description")
+        fldDescription.FieldName = "fldDescription"
+        fldDescription.Width = 100
+        gvData.Columns.Add(fldDescription)
+
+        Dim fldModelCode As New GridViewTextBoxColumn("Model Code")
+        fldModelCode.FieldName = "fldModelCode"
+        fldModelCode.Width = 100
+        gvData.Columns.Add(fldModelCode)
+
+        Dim fldNetWeight As New GridViewDecimalColumn("Net Weight")
+        fldNetWeight.FieldName = "fldNetWeight"
+        fldNetWeight.Width = 90
+        fldNetWeight.ReadOnly = True
+        gvData.Columns.Add(fldNetWeight)
+
+        Dim fldGrossWeight As New GridViewDecimalColumn("Gross Weight")
+        fldGrossWeight.FieldName = "fldGrossWeight"
+        fldGrossWeight.Width = 100
+        fldGrossWeight.ReadOnly = True
+        gvData.Columns.Add(fldGrossWeight)
+
+        Dim fldM3 As New GridViewDecimalColumn("M3")
+        fldM3.FieldName = "fldM3"
+        fldM3.Width = 70
+        fldM3.ReadOnly = True
+        gvData.Columns.Add(fldM3)
+
+        Dim fldL As New GridViewDecimalColumn("L")
+        fldL.FieldName = "fldL"
+        fldL.Width = 70
+        fldL.ReadOnly = True
+        gvData.Columns.Add(fldL)
+
+        Dim fldW As New GridViewDecimalColumn("W")
+        fldW.FieldName = "fldW"
+        fldW.Width = 70
+        fldW.ReadOnly = True
+        gvData.Columns.Add(fldW)
+
+        Dim fldH As New GridViewDecimalColumn("H")
+        fldH.FieldName = "fldH"
+        fldH.Width = 70
+        fldH.ReadOnly = True
+        gvData.Columns.Add(fldH)
+
+        Dim fldNoOfBox As New GridViewDecimalColumn("No. of Box")
+        fldNoOfBox.FieldName = "fldNoOfBox"
+        fldNoOfBox.Width = 100
+        fldNoOfBox.ReadOnly = True
+        gvData.Columns.Add(fldNoOfBox)
+
+        Dim fldLotNumber As New GridViewTextBoxColumn("Lot No.")
+        fldLotNumber.FieldName = "fldLotNumber"
+        fldLotNumber.Width = 120
+        fldLotNumber.ReadOnly = True
+        gvData.Columns.Add(fldLotNumber)
 
         gvData.ReadOnly = True
         gvData.AllowAddNewRow = False
@@ -1666,6 +1790,10 @@ Public Class ucCreateInvoice
             mcbBIRReference.SelectedValue = Convert.ToString(row.Item("fldBIRReferenceID"))
             mcbAccountNo.SelectedValue = Convert.ToString(row.Item("fldAccountNo"))
 
+            Dim dtItems As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblActual WHERE fldInvoiceID = '" & seInvoiceNo.Value & "'")
+
+            gvData.DataSource = dtItems
+
         End If
 
     End Sub
@@ -1866,19 +1994,23 @@ Public Class ucCreateInvoice
 
     Private Sub gvData_CellFormatting(sender As Object, e As Telerik.WinControls.UI.CellFormattingEventArgs) Handles gvData.CellFormatting
 
-        If (e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "OK") Then
-            e.CellElement.DrawFill = True
-            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
-            e.CellElement.BackColor = Color.LimeGreen
-            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
-        ElseIf e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "NG" Then
-            e.CellElement.DrawFill = True
-            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
-            e.CellElement.BackColor = Color.Red
-            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
-        Else
-            e.CellElement.DrawFill = False
-            e.CellElement.BackColor = DefaultBackColor
+        If FrmCreateInvoice.txtId.Text = String.Empty Then
+
+            If (e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "OK") Then
+                e.CellElement.DrawFill = True
+                e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+                e.CellElement.BackColor = Color.LimeGreen
+                e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+            ElseIf e.CellElement.ColumnInfo.Name = "Status" And Convert.ToString(e.CellElement.RowInfo.Cells("Status").Value) = "NG" Then
+                e.CellElement.DrawFill = True
+                e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+                e.CellElement.BackColor = Color.Red
+                e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+            Else
+                e.CellElement.DrawFill = False
+                e.CellElement.BackColor = DefaultBackColor
+            End If
+
         End If
 
     End Sub
