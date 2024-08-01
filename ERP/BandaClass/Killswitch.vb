@@ -4742,7 +4742,9 @@ Public Class KillSwitch
                                    ByVal fldW As Double,
                                    ByVal fldH As Double,
                                    ByVal fldNoOfBox As Integer,
-                                   ByVal fldLotNumber As String
+                                   ByVal fldLotNumber As String,
+                                   ByVal fldPalletNumber As String,
+                                   ByVal fldPalletNumberYear As String
                                    ) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
@@ -4773,6 +4775,8 @@ Public Class KillSwitch
                                     fldH,
                                     fldNoOfBox,
                                     fldLotNumber,
+                                    fldPalletNumber,
+                                    fldPalletNumberYear,
                                     fldDateAdded,
                                     fldAddedBy
                                  )
@@ -4796,6 +4800,8 @@ Public Class KillSwitch
                                     @fldH,
                                     @fldNoOfBox,
                                     @fldLotNumber,
+                                    @fldPalletNumber,
+                                    @fldPalletNumberYear,
                                     @fldDateAdded,
                                     @fldAddedBy
                                  )"
@@ -4818,6 +4824,8 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldH", fldH)
             myCmd.Parameters.AddWithValue("@fldNoOfBox", fldNoOfBox)
             myCmd.Parameters.AddWithValue("@fldLotNumber", fldLotNumber)
+            myCmd.Parameters.AddWithValue("@fldPalletNumber", fldPalletNumber)
+            myCmd.Parameters.AddWithValue("@fldPalletNumberYear", fldPalletNumberYear)
             myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
             myCmd.Parameters.AddWithValue("@fldAddedBy", globalVariables.currentUser("fldUsername"))
 

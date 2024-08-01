@@ -225,10 +225,15 @@ Public Class ucCreateInvoice
         fldECIDescription.Width = 180
         gvData.Columns.Add(fldECIDescription)
 
-        Dim palletNo As New GridViewTextBoxColumn("Pallet No.")
-        palletNo.FieldName = "palletNo"
-        palletNo.Width = 110
-        gvData.Columns.Add(palletNo)
+        Dim fldPalletNumber As New GridViewTextBoxColumn("Pallet No.")
+        fldPalletNumber.FieldName = "fldPalletNumber"
+        fldPalletNumber.Width = 100
+        gvData.Columns.Add(fldPalletNumber)
+
+        Dim fldPalletNumberYear As New GridViewTextBoxColumn("Pallet No. Year")
+        fldPalletNumberYear.FieldName = "fldPalletNumberYear"
+        fldPalletNumberYear.Width = 120
+        gvData.Columns.Add(fldPalletNumberYear)
 
         Dim fldRemarks As New GridViewTextBoxColumn("Remarks")
         fldRemarks.FieldName = "fldRemarks"
@@ -360,6 +365,16 @@ Public Class ucCreateInvoice
         fldLotNumber.Width = 120
         fldLotNumber.ReadOnly = True
         gvData.Columns.Add(fldLotNumber)
+
+        Dim fldPalletNumber As New GridViewTextBoxColumn("Pallet No.")
+        fldPalletNumber.FieldName = "fldPalletNumber"
+        fldPalletNumber.Width = 100
+        gvData.Columns.Add(fldPalletNumber)
+
+        Dim fldPalletNumberYear As New GridViewTextBoxColumn("Pallet No. Year")
+        fldPalletNumberYear.FieldName = "fldPalletNumberYear"
+        fldPalletNumberYear.Width = 120
+        gvData.Columns.Add(fldPalletNumberYear)
 
         gvData.ReadOnly = True
         gvData.AllowAddNewRow = False
@@ -1923,6 +1938,8 @@ Public Class ucCreateInvoice
         Dim fldH As Double
         Dim fldNoOfBox As Integer
         Dim fldLotNumber As String
+        Dim fldPalletNumber As String
+        Dim fldPalletNumberYear As String
 
         For counter As Integer = 0 To gvData.Rows.Count - 1
 
@@ -1941,6 +1958,8 @@ Public Class ucCreateInvoice
             fldH = Convert.ToDouble(gvData.Rows(counter).Cells("fldH").Value)
             fldNoOfBox = Convert.ToInt32(gvData.Rows(counter).Cells("fldNoOfBox").Value)
             fldLotNumber = Convert.ToString(gvData.Rows(counter).Cells("fldLotNumber").Value)
+            fldPalletNumber = Convert.ToString(gvData.Rows(counter).Cells("fldPalletNumber").Value)
+            fldPalletNumberYear = Convert.ToString(gvData.Rows(counter).Cells("fldPalletNumberYear").Value)
 
             fldPartNo = Slapshock.getItemCode(fldCustomerPartNo, Convert.ToString(mcbCustomer1.EditorControl.CurrentRow.Cells("fldCustomerName").Value))
             fldUnitPrice = Slapshock.getUnitPrice(fldCustomerPartNo)
@@ -1962,7 +1981,9 @@ Public Class ucCreateInvoice
                                          fldW,
                                          fldH,
                                          fldNoOfBox,
-                                         fldLotNumber) Then
+                                         fldLotNumber,
+                                         fldPalletNumber,
+                                         fldPalletNumberYear) Then
                 lineStat = "OK"
             Else
                 lineStat = "NG"
