@@ -58,7 +58,7 @@ Partial Class frmImportCustomerDemand
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 81)
+        Me.gvData.Location = New System.Drawing.Point(0, 83)
         '
         '
         '
@@ -74,7 +74,7 @@ Partial Class frmImportCustomerDemand
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(877, 81)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(877, 83)
         Me.RadCommandBar1.TabIndex = 3
         '
         'RadPanel1
@@ -84,15 +84,16 @@ Partial Class frmImportCustomerDemand
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Right
         Me.RadPanel1.Location = New System.Drawing.Point(688, 0)
         Me.RadPanel1.Name = "RadPanel1"
-        Me.RadPanel1.Size = New System.Drawing.Size(189, 81)
+        Me.RadPanel1.Size = New System.Drawing.Size(189, 83)
         Me.RadPanel1.TabIndex = 46
         '
         'dtpDate
         '
+        Me.dtpDate.CalendarSize = New System.Drawing.Size(290, 320)
         Me.dtpDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
         Me.dtpDate.Location = New System.Drawing.Point(46, 30)
         Me.dtpDate.Name = "dtpDate"
-        Me.dtpDate.Size = New System.Drawing.Size(131, 20)
+        Me.dtpDate.Size = New System.Drawing.Size(131, 24)
         Me.dtpDate.TabIndex = 45
         Me.dtpDate.TabStop = False
         Me.dtpDate.Text = "12/4/2018"
@@ -196,9 +197,9 @@ Partial Class frmImportCustomerDemand
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 426)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 428)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(877, 26)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(877, 24)
         Me.RadStatusStrip1.TabIndex = 4
         '
         'RadLabelElement1
@@ -256,10 +257,6 @@ Partial Class frmImportCustomerDemand
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "frmImportCustomerDemand"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Import Customer Demand"
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()

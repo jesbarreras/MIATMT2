@@ -665,7 +665,7 @@ Partial Class FrmATDailyReport
         Me.lblType.ForeColor = System.Drawing.Color.White
         Me.lblType.Location = New System.Drawing.Point(127, 14)
         Me.lblType.Name = "lblType"
-        Me.lblType.Size = New System.Drawing.Size(35, 17)
+        Me.lblType.Size = New System.Drawing.Size(32, 15)
         Me.lblType.TabIndex = 116
         Me.lblType.Text = "TM -"
         '
@@ -796,7 +796,7 @@ Partial Class FrmATDailyReport
         Me.Label2.ForeColor = System.Drawing.Color.White
         Me.Label2.Location = New System.Drawing.Point(10, 46)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(118, 17)
+        Me.Label2.Size = New System.Drawing.Size(102, 15)
         Me.Label2.TabIndex = 101
         Me.Label2.Text = "Interruption Time:"
         '

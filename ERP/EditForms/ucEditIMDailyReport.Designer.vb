@@ -95,7 +95,7 @@ Partial Class ucEditIMDailyReport
         Me.RadPanel1.ForeColor = System.Drawing.Color.Green
         Me.RadPanel1.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel1.Name = "RadPanel1"
-        Me.RadPanel1.Size = New System.Drawing.Size(1583, 84)
+        Me.RadPanel1.Size = New System.Drawing.Size(1566, 84)
         Me.RadPanel1.TabIndex = 0
         Me.RadPanel1.TextAlignment = System.Drawing.ContentAlignment.TopLeft
         '
@@ -120,7 +120,7 @@ Partial Class ucEditIMDailyReport
         Me.RadPanel2.ForeColor = System.Drawing.Color.Green
         Me.RadPanel2.Location = New System.Drawing.Point(0, 84)
         Me.RadPanel2.Name = "RadPanel2"
-        Me.RadPanel2.Size = New System.Drawing.Size(1583, 312)
+        Me.RadPanel2.Size = New System.Drawing.Size(1566, 312)
         Me.RadPanel2.TabIndex = 1
         Me.RadPanel2.TextAlignment = System.Drawing.ContentAlignment.TopLeft
         '
@@ -133,7 +133,7 @@ Partial Class ucEditIMDailyReport
         '
         Me.gvManpower.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvManpower.Name = "gvManpower"
-        Me.gvManpower.Size = New System.Drawing.Size(1583, 294)
+        Me.gvManpower.Size = New System.Drawing.Size(1566, 294)
         Me.gvManpower.TabIndex = 9
         '
         'RadPanel9
@@ -142,7 +142,7 @@ Partial Class ucEditIMDailyReport
         Me.RadPanel9.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadPanel9.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel9.Name = "RadPanel9"
-        Me.RadPanel9.Size = New System.Drawing.Size(1583, 18)
+        Me.RadPanel9.Size = New System.Drawing.Size(1566, 18)
         Me.RadPanel9.TabIndex = 28
         '
         'RadLabel3
@@ -165,7 +165,7 @@ Partial Class ucEditIMDailyReport
         '
         Me.gvDefects.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvDefects.Name = "gvDefects"
-        Me.gvDefects.Size = New System.Drawing.Size(522, 455)
+        Me.gvDefects.Size = New System.Drawing.Size(517, 455)
         Me.gvDefects.TabIndex = 23
         '
         'RadPanel4
@@ -174,7 +174,7 @@ Partial Class ucEditIMDailyReport
         Me.RadPanel4.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadPanel4.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel4.Name = "RadPanel4"
-        Me.RadPanel4.Size = New System.Drawing.Size(522, 18)
+        Me.RadPanel4.Size = New System.Drawing.Size(517, 18)
         Me.RadPanel4.TabIndex = 24
         '
         'RadLabel13
@@ -194,7 +194,7 @@ Partial Class ucEditIMDailyReport
         Me.RadPanel8.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadPanel8.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel8.Name = "RadPanel8"
-        Me.RadPanel8.Size = New System.Drawing.Size(523, 18)
+        Me.RadPanel8.Size = New System.Drawing.Size(516, 18)
         Me.RadPanel8.TabIndex = 27
         '
         'RadLabel2
@@ -215,7 +215,7 @@ Partial Class ucEditIMDailyReport
         Me.RadPanel5.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadPanel5.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel5.Name = "RadPanel5"
-        Me.RadPanel5.Size = New System.Drawing.Size(522, 18)
+        Me.RadPanel5.Size = New System.Drawing.Size(517, 18)
         Me.RadPanel5.TabIndex = 26
         '
         'RadLabel1
@@ -232,7 +232,7 @@ Partial Class ucEditIMDailyReport
         'btnAddMaterial
         '
         Me.btnAddMaterial.Dock = System.Windows.Forms.DockStyle.Right
-        Me.btnAddMaterial.Location = New System.Drawing.Point(468, 0)
+        Me.btnAddMaterial.Location = New System.Drawing.Point(463, 0)
         Me.btnAddMaterial.Name = "btnAddMaterial"
         Me.btnAddMaterial.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.btnAddMaterial.Size = New System.Drawing.Size(54, 18)
@@ -251,7 +251,7 @@ Partial Class ucEditIMDailyReport
         '
         '
         Me.RadSplitContainer1.RootElement.MinSize = New System.Drawing.Size(25, 25)
-        Me.RadSplitContainer1.Size = New System.Drawing.Size(1583, 473)
+        Me.RadSplitContainer1.Size = New System.Drawing.Size(1566, 473)
         Me.RadSplitContainer1.SplitterWidth = 8
         Me.RadSplitContainer1.TabIndex = 6
         Me.RadSplitContainer1.TabStop = False
@@ -266,7 +266,7 @@ Partial Class ucEditIMDailyReport
         '
         '
         Me.SplitPanel1.RootElement.MinSize = New System.Drawing.Size(25, 25)
-        Me.SplitPanel1.Size = New System.Drawing.Size(522, 473)
+        Me.SplitPanel1.Size = New System.Drawing.Size(517, 473)
         Me.SplitPanel1.TabIndex = 0
         Me.SplitPanel1.TabStop = False
         Me.SplitPanel1.Text = "SplitPanel1"
@@ -274,13 +274,13 @@ Partial Class ucEditIMDailyReport
         'SplitPanel2
         '
         Me.SplitPanel2.Controls.Add(Me.RadPanel5)
-        Me.SplitPanel2.Location = New System.Drawing.Point(530, 0)
+        Me.SplitPanel2.Location = New System.Drawing.Point(525, 0)
         Me.SplitPanel2.Name = "SplitPanel2"
         '
         '
         '
         Me.SplitPanel2.RootElement.MinSize = New System.Drawing.Size(25, 25)
-        Me.SplitPanel2.Size = New System.Drawing.Size(522, 473)
+        Me.SplitPanel2.Size = New System.Drawing.Size(517, 473)
         Me.SplitPanel2.TabIndex = 1
         Me.SplitPanel2.TabStop = False
         Me.SplitPanel2.Text = "SplitPanel2"
@@ -288,13 +288,13 @@ Partial Class ucEditIMDailyReport
         'SplitPanel3
         '
         Me.SplitPanel3.Controls.Add(Me.RadPanel8)
-        Me.SplitPanel3.Location = New System.Drawing.Point(1060, 0)
+        Me.SplitPanel3.Location = New System.Drawing.Point(1050, 0)
         Me.SplitPanel3.Name = "SplitPanel3"
         '
         '
         '
         Me.SplitPanel3.RootElement.MinSize = New System.Drawing.Size(25, 25)
-        Me.SplitPanel3.Size = New System.Drawing.Size(523, 473)
+        Me.SplitPanel3.Size = New System.Drawing.Size(516, 473)
         Me.SplitPanel3.TabIndex = 2
         Me.SplitPanel3.TabStop = False
         Me.SplitPanel3.Text = "SplitPanel3"
@@ -308,7 +308,7 @@ Partial Class ucEditIMDailyReport
         Me.RadPanel10.ForeColor = System.Drawing.Color.Green
         Me.RadPanel10.Location = New System.Drawing.Point(0, 869)
         Me.RadPanel10.Name = "RadPanel10"
-        Me.RadPanel10.Size = New System.Drawing.Size(1583, 1193)
+        Me.RadPanel10.Size = New System.Drawing.Size(1566, 1193)
         Me.RadPanel10.TabIndex = 7
         Me.RadPanel10.TextAlignment = System.Drawing.ContentAlignment.TopLeft
         '
@@ -320,13 +320,13 @@ Partial Class ucEditIMDailyReport
         Me.RadPanel11.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadPanel11.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel11.Name = "RadPanel11"
-        Me.RadPanel11.Size = New System.Drawing.Size(1583, 18)
+        Me.RadPanel11.Size = New System.Drawing.Size(1566, 18)
         Me.RadPanel11.TabIndex = 28
         '
         'btnAddHeader
         '
         Me.btnAddHeader.Dock = System.Windows.Forms.DockStyle.Right
-        Me.btnAddHeader.Location = New System.Drawing.Point(1475, 0)
+        Me.btnAddHeader.Location = New System.Drawing.Point(1458, 0)
         Me.btnAddHeader.Name = "btnAddHeader"
         Me.btnAddHeader.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.btnAddHeader.Size = New System.Drawing.Size(54, 18)
@@ -347,7 +347,7 @@ Partial Class ucEditIMDailyReport
         'btnAddRWLot
         '
         Me.btnAddRWLot.Dock = System.Windows.Forms.DockStyle.Right
-        Me.btnAddRWLot.Location = New System.Drawing.Point(1529, 0)
+        Me.btnAddRWLot.Location = New System.Drawing.Point(1512, 0)
         Me.btnAddRWLot.Name = "btnAddRWLot"
         Me.btnAddRWLot.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.btnAddRWLot.Size = New System.Drawing.Size(54, 18)
@@ -364,7 +364,7 @@ Partial Class ucEditIMDailyReport
         Me.Controls.Add(Me.RadPanel2)
         Me.Controls.Add(Me.RadPanel1)
         Me.Name = "ucEditIMDailyReport"
-        Me.Size = New System.Drawing.Size(1583, 2019)
+        Me.Size = New System.Drawing.Size(1566, 2019)
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadPanel1.ResumeLayout(False)
         Me.RadPanel1.PerformLayout()
