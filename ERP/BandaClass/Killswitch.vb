@@ -3683,7 +3683,7 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function editCustomer(ByVal id As String, ByVal companyName As String, ByVal location As String, ByVal destination As String, ByVal tradeTerms As String, ByVal paymentTerms As String, ByVal businessType As String) As Boolean
+    Shared Function editCustomer(ByVal id As String, ByVal companyName As String, ByVal TIN As String, ByVal location As String, ByVal destination As String, ByVal tradeTerms As String, ByVal paymentTerms As String, ByVal businessType As String) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -3692,9 +3692,10 @@ Public Class KillSwitch
             conn.Open()
             myCmd.Connection = conn
 
-            myCmd.CommandText = "UPDATE tblCustomer SET fldDescription = @fldDescription, fldLocation = @fldLocation, fldDestination = @fldDestination, fldTradeTerms = @fldTradeTerms, fldPaymentTerms = @fldPaymentTerms, fldBusinessType = @fldBusinessType WHERE fldId = @fldId "
+            myCmd.CommandText = "UPDATE tblCustomer SET fldDescription = @fldDescription, fldTIN = @fldTIN, fldLocation = @fldLocation, fldDestination = @fldDestination, fldTradeTerms = @fldTradeTerms, fldPaymentTerms = @fldPaymentTerms, fldBusinessType = @fldBusinessType WHERE fldId = @fldId "
             myCmd.Parameters.AddWithValue("@fldId", id)
             myCmd.Parameters.AddWithValue("@fldDescription", companyName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTIN", TIN.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldLocation", location.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldDestination", destination.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldTradeTerms", tradeTerms.TrimStart.TrimEnd)
@@ -4221,6 +4222,7 @@ Public Class KillSwitch
                                      ByVal customer1 As String,
                                      ByVal compName1 As String,
                                      ByVal PIC1 As String,
+                                     ByVal PIC1Pos As String,
                                      ByVal dept1 As String,
                                      ByVal address1 As String,
                                      ByVal telNo1 As String,
@@ -4228,6 +4230,7 @@ Public Class KillSwitch
                                      ByVal customer2 As String,
                                      ByVal compName2 As String,
                                      ByVal PIC2 As String,
+                                     ByVal PIC2Pos As String,
                                      ByVal dept2 As String,
                                      ByVal address2 As String,
                                      ByVal telNo2 As String,
@@ -4253,9 +4256,17 @@ Public Class KillSwitch
                                      ByVal noOfPackages As String,
                                      ByVal packingStyle As String,
                                      ByVal preparedBy As String,
+                                     ByVal preparedByName As String,
+                                     ByVal preparedByPosition As String,
                                      ByVal checkedBy As String,
+                                     ByVal checkedByName As String,
+                                     ByVal checkedByPosition As String,
                                      ByVal notedBy As String,
+                                     ByVal notedByName As String,
+                                     ByVal notedByPosition As String,
                                      ByVal approvedBy As String,
+                                     ByVal approvedByName As String,
+                                     ByVal approvedByPosition As String,
                                      ByVal BIRReference As String,
                                      ByVal bankAccount As String
                                      ) As Boolean
@@ -4279,6 +4290,7 @@ Public Class KillSwitch
                                     fldShippedTo,
                                     fldShippedToCompName,
                                     fldShippedToPIC,
+                                    fldShippedToPos,
                                     fldShippedToDept,
                                     fldShippedToAddress,
                                     fldShippedToTelNo,
@@ -4286,6 +4298,7 @@ Public Class KillSwitch
                                     fldSoldTo,
                                     fldSoldToCompName,
                                     fldSoldToPIC,
+                                    fldSoldToPos,
                                     fldSoldToDept,
                                     fldSoldToAddress,
                                     fldSoldToTelNo,
@@ -4311,9 +4324,17 @@ Public Class KillSwitch
                                     fldNoOfPackages,
                                     fldPackingStyle,
                                     fldPreparedBy,
+                                    fldPreparedByName,
+                                    fldPreparedByPosition,
                                     fldCheckedBy,
+                                    fldCheckedByName,
+                                    fldCheckedByPosition,
                                     fldNotedBy,
+                                    fldNotedByName,
+                                    fldNotedByPosition,
                                     fldApprovedBy,
+                                    fldApprovedByName,
+                                    fldApprovedByPosition,
                                     fldBIRReferenceID,
                                     fldAccountNo,
                                     fldDateAdded,
@@ -4361,9 +4382,17 @@ Public Class KillSwitch
                                     @fldNoOfPackages,
                                     @fldPackingStyle,
                                     @fldPreparedBy,
+                                    @fldPreparedByName,
+                                    @fldPreparedByPosition,
                                     @fldCheckedBy,
+                                    @fldCheckedByName,
+                                    @fldCheckedByPosition,
                                     @fldNotedBy,
+                                    @fldNotedByName,
+                                    @fldNotedByPosition,
                                     @fldApprovedBy,
+                                    @fldApprovedByName,
+                                    @fldApprovedByPosition,
                                     @fldBIRReferenceID,
                                     @fldAccountNo,
                                     @fldDateAdded,
@@ -4401,6 +4430,12 @@ Public Class KillSwitch
                 myCmd.Parameters.AddWithValue("@fldSoldToPIC", PIC2)
             End If
 
+            If PIC2Pos Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldSoldToPos", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSoldToPos", PIC2Pos)
+            End If
+
             If dept2 Is Nothing Then
                 myCmd.Parameters.AddWithValue("@fldSoldToDept", DBNull.Value)
             Else
@@ -4466,9 +4501,17 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldNoOfPackages", noOfPackages)
             myCmd.Parameters.AddWithValue("@fldPackingStyle", packingStyle.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldPreparedBy", preparedBy)
+            myCmd.Parameters.AddWithValue("@fldPreparedByName", preparedByName)
+            myCmd.Parameters.AddWithValue("@fldPreparedByPosition", preparedByPosition)
             myCmd.Parameters.AddWithValue("@fldCheckedBy", checkedBy)
+            myCmd.Parameters.AddWithValue("@fldCheckedByName", checkedByName)
+            myCmd.Parameters.AddWithValue("@fldCheckedByPosition", checkedByPosition)
             myCmd.Parameters.AddWithValue("@fldNotedBy", notedBy)
+            myCmd.Parameters.AddWithValue("@fldNotedByName", notedByName)
+            myCmd.Parameters.AddWithValue("@fldNotedByPosition", notedByPosition)
             myCmd.Parameters.AddWithValue("@fldApprovedBy", approvedBy)
+            myCmd.Parameters.AddWithValue("@fldApprovedByName", approvedByName)
+            myCmd.Parameters.AddWithValue("@fldApprovedByPosition", approvedByPosition)
             myCmd.Parameters.AddWithValue("@fldBIRReferenceID", BIRReference)
 
             If bankAccount Is Nothing Then
@@ -4504,6 +4547,7 @@ Public Class KillSwitch
                                      ByVal customer1 As String,
                                      ByVal compName1 As String,
                                      ByVal PIC1 As String,
+                                     ByVal PIC1Pos As String,
                                      ByVal dept1 As String,
                                      ByVal address1 As String,
                                      ByVal telNo1 As String,
@@ -4511,6 +4555,7 @@ Public Class KillSwitch
                                      ByVal customer2 As String,
                                      ByVal compName2 As String,
                                      ByVal PIC2 As String,
+                                     ByVal PIC2Pos As String,
                                      ByVal dept2 As String,
                                      ByVal address2 As String,
                                      ByVal telNo2 As String,
@@ -4536,9 +4581,17 @@ Public Class KillSwitch
                                      ByVal noOfPackages As String,
                                      ByVal packingStyle As String,
                                      ByVal preparedBy As String,
+                                     ByVal preparedByName As String,
+                                     ByVal preparedByPosition As String,
                                      ByVal checkedBy As String,
+                                     ByVal checkedByName As String,
+                                     ByVal checkedByPosition As String,
                                      ByVal notedBy As String,
+                                     ByVal notedByName As String,
+                                     ByVal notedByPosition As String,
                                      ByVal approvedBy As String,
+                                     ByVal approvedByName As String,
+                                     ByVal approvedByPosition As String,
                                      ByVal BIRReference As String,
                                      ByVal bankAccount As String
                                      ) As Boolean
@@ -4560,6 +4613,7 @@ Public Class KillSwitch
                                     fldShippedTo = @fldShippedTo,
                                     fldShippedToCompName = @fldShippedToCompName,
                                     fldShippedToPIC = @fldShippedToPIC,
+                                    fldShippedToPos = @fldShippedToPos,
                                     fldShippedToDept = @fldShippedToDept,
                                     fldShippedToAddress = @fldShippedToAddress,
                                     fldShippedToTelNo = @fldShippedToTelNo,
@@ -4567,6 +4621,7 @@ Public Class KillSwitch
                                     fldSoldTo = @fldSoldTo,
                                     fldSoldToCompName = @fldSoldToCompName,
                                     fldSoldToPIC = @fldSoldToPIC,
+                                    fldSoldToPos = @fldSoldToPos,
                                     fldSoldToDept = @fldSoldToDept,
                                     fldSoldToAddress = @fldSoldToAddress,
                                     fldSoldToTelNo = @fldSoldToTelNo,
@@ -4592,9 +4647,17 @@ Public Class KillSwitch
                                     fldNoOfPackages = @fldNoOfPackages,
                                     fldPackingStyle = @fldPackingStyle,
                                     fldPreparedBy = @fldPreparedBy,
+                                    fldPreparedByName = @fldPreparedByName,
+                                    fldPreparedByPosition = @fldPreparedByPosition,
                                     fldCheckedBy = @fldCheckedBy,
+                                    fldCheckedByName = @fldCheckedByName,
+                                    fldCheckedByPosition = @fldCheckedByPosition,
                                     fldNotedBy = @fldNotedBy,
+                                    fldNotedByName = @fldNotedByName,
+                                    fldNotedByPosition = @fldNotedByPosition,
                                     fldApprovedBy = @fldApprovedBy,
+                                    fldApprovedByName = @fldApprovedByName,
+                                    fldApprovedByPosition = @fldApprovedByPosition,
                                     fldBIRReferenceID = @fldBIRReferenceID,
                                     fldAccountNo = @fldAccountNo
                                     WHERE
@@ -4608,6 +4671,7 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldShippedTo", customer1)
             myCmd.Parameters.AddWithValue("@fldShippedToCompName", compName1)
             myCmd.Parameters.AddWithValue("@fldShippedToPIC", PIC1)
+            myCmd.Parameters.AddWithValue("@fldShippedToPos", PIC1Pos)
             myCmd.Parameters.AddWithValue("@fldShippedToDept", dept1)
             myCmd.Parameters.AddWithValue("@fldShippedToAddress", address1)
             myCmd.Parameters.AddWithValue("@fldShippedToTelNo", telNo1)
@@ -4629,6 +4693,12 @@ Public Class KillSwitch
                 myCmd.Parameters.AddWithValue("@fldSoldToPIC", DBNull.Value)
             Else
                 myCmd.Parameters.AddWithValue("@fldSoldToPIC", PIC2)
+            End If
+
+            If PIC2Pos Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldSoldToPos", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSoldToPos", PIC2Pos)
             End If
 
             If dept2 Is Nothing Then
@@ -4696,9 +4766,17 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldNoOfPackages", noOfPackages)
             myCmd.Parameters.AddWithValue("@fldPackingStyle", packingStyle.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldPreparedBy", preparedBy)
+            myCmd.Parameters.AddWithValue("@fldPreparedByName", preparedByName)
+            myCmd.Parameters.AddWithValue("@fldPreparedByPosition", preparedByPosition)
             myCmd.Parameters.AddWithValue("@fldCheckedBy", checkedBy)
+            myCmd.Parameters.AddWithValue("@fldCheckedByName", checkedByName)
+            myCmd.Parameters.AddWithValue("@fldCheckedByPosition", checkedByPosition)
             myCmd.Parameters.AddWithValue("@fldNotedBy", notedBy)
+            myCmd.Parameters.AddWithValue("@fldNotedByName", notedByName)
+            myCmd.Parameters.AddWithValue("@fldNotedByPosition", notedByPosition)
             myCmd.Parameters.AddWithValue("@fldApprovedBy", approvedBy)
+            myCmd.Parameters.AddWithValue("@fldApprovedByName", approvedByName)
+            myCmd.Parameters.AddWithValue("@fldApprovedByPosition", approvedByPosition)
             myCmd.Parameters.AddWithValue("@fldBIRReferenceID", BIRReference)
 
             If bankAccount Is Nothing Then

@@ -38,22 +38,21 @@ Public Class ucCreateInvoice
         'drpCurrency.SelectedIndex = drpCurrency.FindStringExact("JPY")
 
         If FrmCreateInvoice.txtId.Text <> String.Empty Then
-
-            mcbPackingList.ReadOnly = True
-            seInvoiceNo.ReadOnly = True
-
             cbbUpload.Text = "Edit Header"
 
             CommandBarStripElement1.Items.RemoveAt(0)
             CommandBarStripElement1.Items.RemoveAt(0)
             CommandBarStripElement1.Items.RemoveAt(0)
 
-
             readyGridInvoiceItem()
 
             loadData()
 
+            mcbPackingList.ReadOnly = True
+            seInvoiceNo.ReadOnly = True
+
         Else
+
             readyGridPL()
 
         End If
@@ -560,7 +559,7 @@ Public Class ucCreateInvoice
         mcb.MultiColumnComboBoxElement.DropDownWidth = 270
 
         mcb.AutoFilter = True
-        mcb.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcb.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim customerPartNo As New FilterDescriptor With {
             .PropertyName = "fldCustomerName",
@@ -643,7 +642,7 @@ Public Class ucCreateInvoice
         mcb.MultiColumnComboBoxElement.DropDownWidth = 500
 
         mcb.AutoFilter = True
-        mcb.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcb.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim customerName As New FilterDescriptor With {
             .PropertyName = "fldName",
@@ -678,7 +677,7 @@ Public Class ucCreateInvoice
         mcb.MultiColumnComboBoxElement.DropDownWidth = 270
 
         mcb.AutoFilter = True
-        mcb.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcb.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim desc As New FilterDescriptor With {
             .PropertyName = "Descr",
@@ -705,6 +704,12 @@ Public Class ucCreateInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
+        Dim fldEmpJobTitle As New GridViewTextBoxColumn("JOB TITLE") With {
+            .FieldName = "fldEmpJobTitle",
+            .Width = 200
+        }
+        mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpJobTitle)
+
         Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_Sql("SELECT
                                                                             fldEmpNo, 
                                                                             TRIM(
@@ -717,22 +722,25 @@ Public Class ucCreateInvoice
 				                                                                    ' ',
 				                                                                    fldEmpMiddleName
 			                                                                    )
-		                                                                    ) AS fldEmpFullName     
+		                                                                    ) AS fldEmpFullName,
+                                                                            (SELECT fldJobTitle FROM tblJobTitle WHERE fldCode = tblEmployee.fldEmpJobTitle LIMIT 1) AS fldEmpJobTitle
 	                                                                    FROM tblEmployee")
 
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
         mcb.ValueMember = "fldEmpNo"
-        mcb.MultiColumnComboBoxElement.DropDownWidth = 330
+        mcb.MultiColumnComboBoxElement.DropDownWidth = 500
 
         mcb.AutoFilter = True
-        mcb.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcb.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim name As New FilterDescriptor With {
             .PropertyName = "fldEmpFullName",
             .Operator = FilterOperator.Contains
         }
         mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(name)
+
+        mcb.SelectedValue = My.Settings.setInvPreparedBy
 
     End Sub
 
@@ -750,6 +758,12 @@ Public Class ucCreateInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
+        Dim fldEmpJobTitle As New GridViewTextBoxColumn("JOB TITLE") With {
+                 .FieldName = "fldEmpJobTitle",
+                 .Width = 200
+             }
+        mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpJobTitle)
+
         Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_Sql("SELECT
                                                                             fldEmpNo, 
                                                                             TRIM(
@@ -762,7 +776,8 @@ Public Class ucCreateInvoice
 				                                                                    ' ',
 				                                                                    fldEmpMiddleName
 			                                                                    )
-		                                                                    ) AS fldEmpFullName     
+		                                                                    ) AS fldEmpFullName,
+                                                                            (SELECT fldJobTitle FROM tblJobTitle WHERE fldCode = tblEmployee.fldEmpJobTitle LIMIT 1) AS fldEmpJobTitle
 	                                                                    FROM tblEmployee")
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
@@ -770,7 +785,7 @@ Public Class ucCreateInvoice
         mcb.MultiColumnComboBoxElement.DropDownWidth = 330
 
         mcb.AutoFilter = True
-        mcb.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcb.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim name As New FilterDescriptor With {
             .PropertyName = "fldEmpFullName",
@@ -778,6 +793,7 @@ Public Class ucCreateInvoice
         }
         mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(name)
 
+        mcb.SelectedValue = My.Settings.setInvCheckedBy
     End Sub
 
     Private Sub LoadNotedByDropDown(mcb As RadMultiColumnComboBox)
@@ -794,6 +810,12 @@ Public Class ucCreateInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
+        Dim fldEmpJobTitle As New GridViewTextBoxColumn("JOB TITLE") With {
+                 .FieldName = "fldEmpJobTitle",
+                 .Width = 200
+             }
+        mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpJobTitle)
+
         Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_Sql("SELECT
                                                                             fldEmpNo, 
                                                                             TRIM(
@@ -806,7 +828,8 @@ Public Class ucCreateInvoice
 				                                                                    ' ',
 				                                                                    fldEmpMiddleName
 			                                                                    )
-		                                                                    ) AS fldEmpFullName     
+		                                                                    ) AS fldEmpFullName,
+                                                                            (SELECT fldJobTitle FROM tblJobTitle WHERE fldCode = tblEmployee.fldEmpJobTitle LIMIT 1) AS fldEmpJobTitle
 	                                                                    FROM tblEmployee")
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
@@ -814,13 +837,15 @@ Public Class ucCreateInvoice
         mcb.MultiColumnComboBoxElement.DropDownWidth = 330
 
         mcb.AutoFilter = True
-        mcb.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcb.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim name As New FilterDescriptor With {
             .PropertyName = "fldEmpFullName",
             .Operator = FilterOperator.Contains
         }
         mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(name)
+
+        mcb.SelectedValue = My.Settings.setInvNotedBy
 
     End Sub
 
@@ -838,6 +863,12 @@ Public Class ucCreateInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpFullName)
 
+        Dim fldEmpJobTitle As New GridViewTextBoxColumn("JOB TITLE") With {
+                 .FieldName = "fldEmpJobTitle",
+                 .Width = 200
+             }
+        mcb.MultiColumnComboBoxElement.Columns.Add(fldEmpJobTitle)
+
         Dim dtFreightCondition As DataTable = Slipknot.dbSelectEmp_Sql("SELECT
                                                                             fldEmpNo, 
                                                                             TRIM(
@@ -850,7 +881,8 @@ Public Class ucCreateInvoice
 				                                                                    ' ',
 				                                                                    fldEmpMiddleName
 			                                                                    )
-		                                                                    ) AS fldEmpFullName     
+		                                                                    ) AS fldEmpFullName,
+                                                                            (SELECT fldJobTitle FROM tblJobTitle WHERE fldCode = tblEmployee.fldEmpJobTitle LIMIT 1) AS fldEmpJobTitle
 	                                                                    FROM tblEmployee")
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "fldEmpFullName"
@@ -858,13 +890,15 @@ Public Class ucCreateInvoice
         mcb.MultiColumnComboBoxElement.DropDownWidth = 330
 
         mcb.AutoFilter = True
-        mcb.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcb.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim name As New FilterDescriptor With {
             .PropertyName = "fldEmpFullName",
             .Operator = FilterOperator.Contains
         }
         mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(name)
+
+        mcb.SelectedValue = My.Settings.setInvApprovedBy
 
     End Sub
 
@@ -900,7 +934,7 @@ Public Class ucCreateInvoice
         mcb.MultiColumnComboBoxElement.DropDownWidth = 350
 
         mcb.AutoFilter = True
-        mcb.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcb.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim oermitNo As New FilterDescriptor With {
             .PropertyName = "fldPermitNo",
@@ -908,12 +942,14 @@ Public Class ucCreateInvoice
         }
         mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(oermitNo)
 
+        mcb.SelectedValue = My.Settings.setInvBIRRef
+
     End Sub
 
     Private Sub loadPackingList()
 
         Dim dt As DataTable = Slipknot.dbSelectManual("SELECT 
-                                                       T0.fldId, 
+                                                       T0.fldID, 
                                                        T0.fldName,
                                                        T0.fldDestination,
                                                        T0.fldDate,
@@ -924,10 +960,10 @@ Public Class ucCreateInvoice
                                                        (SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = T0.fldCustomerCode LIMIT 1) AS customer
                                                        FROM tblHeaderPL T0")
 
-        Dim fldId As New GridViewTextBoxColumn("ID")
-        fldId.FieldName = "fldId"
-        fldId.IsVisible = False
-        mcbPackingList.MultiColumnComboBoxElement.Columns.Add(fldId)
+        Dim fldID As New GridViewDecimalColumn("ID")
+        fldID.FieldName = "fldID"
+        fldID.IsVisible = True
+        mcbPackingList.MultiColumnComboBoxElement.Columns.Add(fldID)
 
         Dim fldName As New GridViewTextBoxColumn("Packing List Name")
         fldName.FieldName = "fldName"
@@ -980,14 +1016,15 @@ Public Class ucCreateInvoice
 
         mcbPackingList.DataSource = dt
         mcbPackingList.DisplayMember = "fldName"
-        mcbPackingList.ValueMember = "fldId"
+        mcbPackingList.ValueMember = "fldID"
         'mcbPIC1.MultiColumnComboBoxElement.DropDownWidth = 500
+
         mcbPackingList.AutoSizeDropDownToBestFit = True
         mcbPackingList.AutoSizeDropDownColumnMode = BestFitColumnMode.AllCells
         mcbPackingList.AutoSizeDropDownHeight = True
 
         mcbPackingList.AutoFilter = True
-        mcbPackingList.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcbPackingList.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim filterName As New FilterDescriptor()
         filterName.PropertyName = "fldName"
@@ -1104,7 +1141,7 @@ Public Class ucCreateInvoice
         mcbCustomer1.MultiColumnComboBoxElement.DropDownWidth = 300
 
         mcbCustomer1.AutoFilter = True
-        mcbCustomer1.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcbCustomer1.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim filterName As New FilterDescriptor()
         filterName.PropertyName = "fldCustomerName"
@@ -1152,7 +1189,7 @@ Public Class ucCreateInvoice
         mcbCustomer2.MultiColumnComboBoxElement.DropDownWidth = 300
 
         mcbCustomer2.AutoFilter = True
-        mcbCustomer2.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcbCustomer2.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim filterName As New FilterDescriptor()
         filterName.PropertyName = "fldCustomerName"
@@ -1236,7 +1273,7 @@ Public Class ucCreateInvoice
         mcbPIC1.AutoSizeDropDownHeight = True
 
         mcbPIC1.AutoFilter = True
-        mcbPIC1.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcbPIC1.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim filterName As New FilterDescriptor()
         filterName.PropertyName = "contactPerson"
@@ -1295,7 +1332,7 @@ Public Class ucCreateInvoice
         mcbPIC2.AutoSizeDropDownHeight = True
 
         mcbPIC2.AutoFilter = True
-        mcbPIC2.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcbPIC2.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim filterName As New FilterDescriptor()
         filterName.PropertyName = "contactPerson"
@@ -1424,7 +1461,7 @@ Public Class ucCreateInvoice
         mcbAccountNo.MultiColumnComboBoxElement.DropDownWidth = 300
 
         mcbAccountNo.AutoFilter = True
-        mcbAccountNo.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+        mcbAccountNo.AutoCompleteMode = AutoCompleteMode.Suggest
 
         Dim filterName As New FilterDescriptor()
         filterName.PropertyName = "fldAccountNo"
@@ -1456,6 +1493,13 @@ Public Class ucCreateInvoice
     End Sub
 
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbUpload.Click
+
+        My.Settings.setInvPreparedBy = mcbPreparedBy.SelectedValue
+        My.Settings.setInvCheckedBy = mcbCheckedBy.SelectedValue
+        My.Settings.setInvNotedBy = mcbNotedBy.SelectedValue
+        My.Settings.setInvApprovedBy = mcbApprovedBy.SelectedValue
+        My.Settings.setInvBIRRef = mcbBIRReference.SelectedValue
+        My.Settings.Save()
 
         If FrmCreateInvoice.txtId.Text = String.Empty Then
 
@@ -1491,11 +1535,13 @@ Public Class ucCreateInvoice
                 cbbDeleteRow.Enabled = False
                 cbbUpload.Enabled = False
                 cbbExportData.Enabled = False
+                cbbOptions.Enabled = False
                 RadCollapsiblePanel1.Enabled = False
 
                 Dim soldTo As String = mcbCustomer2.SelectedValue
                 Dim soldToCompName As String = txtCompName2.Text
-                Dim soldToPIC As String = mcbPIC2.SelectedValue
+                Dim soldToPIC As String = Convert.ToString(mcbPIC2.SelectedValue)
+                Dim soldToPos As String = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
                 Dim soldToDept As String = txtDept2.Text
                 Dim soldToAddress As String = txtAddress2.Text
                 Dim soldToTelNo As String = txtTelNo2.Text
@@ -1513,6 +1559,7 @@ Public Class ucCreateInvoice
                     soldTo = Nothing
                     soldToCompName = Nothing
                     soldToPIC = Nothing
+                    soldToPos = Nothing
                     soldToDept = Nothing
                     soldToAddress = Nothing
                     soldToTelNo = Nothing
@@ -1547,6 +1594,7 @@ Public Class ucCreateInvoice
                                             mcbCustomer1.SelectedValue,
                                             txtCompName1.Text,
                                             mcbPIC1.SelectedValue,
+                                            Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldDesignation").Value),
                                             txtDept1.Text,
                                             txtAddress1.Text,
                                             txtTelNo1.Text,
@@ -1554,6 +1602,7 @@ Public Class ucCreateInvoice
                                             soldTo,
                                             soldToCompName,
                                             soldToPIC,
+                                            soldToPos,
                                             soldToDept,
                                             soldToAddress,
                                             soldToTelNo,
@@ -1578,10 +1627,18 @@ Public Class ucCreateInvoice
                                             ddInvoiceUOM.Text,
                                             seNoOfDays.Value,
                                             txtPackingStyle.Text,
-                                            mcbPreparedBy.SelectedValue,
-                                            mcbCheckedBy.SelectedValue,
-                                            mcbNotedBy.SelectedValue,
-                                            mcbApprovedBy.SelectedValue,
+                                            Convert.ToString(mcbPreparedBy.SelectedValue),
+                                            Convert.ToString(mcbPreparedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
+                                            Convert.ToString(mcbPreparedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
+                                            Convert.ToString(mcbCheckedBy.SelectedValue),
+                                            Convert.ToString(mcbCheckedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
+                                            Convert.ToString(mcbCheckedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
+                                            Convert.ToString(mcbNotedBy.SelectedValue),
+                                            Convert.ToString(mcbNotedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
+                                            Convert.ToString(mcbNotedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
+                                            Convert.ToString(mcbApprovedBy.SelectedValue),
+                                            Convert.ToString(mcbApprovedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
+                                            Convert.ToString(mcbApprovedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
                                             mcbBIRReference.SelectedValue,
                                             accountNo) Then
 
@@ -1610,7 +1667,8 @@ Public Class ucCreateInvoice
 
                 Dim soldTo As String = mcbCustomer2.SelectedValue
                 Dim soldToCompName As String = txtCompName2.Text
-                Dim soldToPIC As String = mcbPIC2.SelectedValue
+                Dim soldToPIC As String = Convert.ToString(mcbPIC2.SelectedValue)
+                Dim soldToPos As String = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
                 Dim soldToDept As String = txtDept2.Text
                 Dim soldToAddress As String = txtAddress2.Text
                 Dim soldToTelNo As String = txtTelNo2.Text
@@ -1628,6 +1686,7 @@ Public Class ucCreateInvoice
                     soldTo = Nothing
                     soldToCompName = Nothing
                     soldToPIC = Nothing
+                    soldToPos = Nothing
                     soldToDept = Nothing
                     soldToAddress = Nothing
                     soldToTelNo = Nothing
@@ -1661,6 +1720,7 @@ Public Class ucCreateInvoice
                                             mcbCustomer1.SelectedValue,
                                             txtCompName1.Text,
                                             mcbPIC1.SelectedValue,
+                                            Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldDesignation").Value),
                                             txtDept1.Text,
                                             txtAddress1.Text,
                                             txtTelNo1.Text,
@@ -1668,6 +1728,7 @@ Public Class ucCreateInvoice
                                             soldTo,
                                             soldToCompName,
                                             soldToPIC,
+                                            soldToPos,
                                             soldToDept,
                                             soldToAddress,
                                             soldToTelNo,
@@ -1692,10 +1753,18 @@ Public Class ucCreateInvoice
                                             ddInvoiceUOM.Text,
                                             seNoOfDays.Value,
                                             txtPackingStyle.Text,
-                                            mcbPreparedBy.SelectedValue,
-                                            mcbCheckedBy.SelectedValue,
-                                            mcbNotedBy.SelectedValue,
-                                            mcbApprovedBy.SelectedValue,
+                                            Convert.ToString(mcbPreparedBy.SelectedValue),
+                                            Convert.ToString(mcbPreparedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
+                                            Convert.ToString(mcbPreparedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
+                                            Convert.ToString(mcbCheckedBy.SelectedValue),
+                                            Convert.ToString(mcbCheckedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
+                                            Convert.ToString(mcbCheckedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
+                                            Convert.ToString(mcbNotedBy.SelectedValue),
+                                            Convert.ToString(mcbNotedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
+                                            Convert.ToString(mcbNotedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
+                                            Convert.ToString(mcbApprovedBy.SelectedValue),
+                                            Convert.ToString(mcbApprovedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
+                                            Convert.ToString(mcbApprovedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
                                             mcbBIRReference.SelectedValue,
                                             accountNo) Then
 
@@ -1715,7 +1784,7 @@ Public Class ucCreateInvoice
 
         If row IsNot Nothing Then
 
-            mcbPackingList.SelectedValue = Convert.ToString(row.Item("fldPLID"))
+            mcbPackingList.SelectedValue = Convert.ToInt32(row.Item("fldPLID"))
             seInvoiceNo.Value = Convert.ToString(row.Item("fldInvoiceNo"))
             dtpInvoiceDate.Value = Convert.ToDateTime(row.Item("fldInvoiceDate"))
             chkTriangularTrade.Checked = Convert.ToBoolean(row.Item("fldTriangularTrade"))
@@ -2084,4 +2153,14 @@ Public Class ucCreateInvoice
         RadProgressBarElement1.Text = e.ProgressPercentage & "%"
         RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
+
+    Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
+
+        If bwLoadData.IsBusy = False Then
+            bwLoadData.RunWorkerAsync()
+        End If
+
+    End Sub
+
+
 End Class

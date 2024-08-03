@@ -39,6 +39,11 @@ Public Class FrmCustomerList
         fldDescription.Width = 250
         gvData.Columns.Add(fldDescription)
 
+        Dim fldTIN As New GridViewTextBoxColumn("TIN")
+        fldTIN.FieldName = "fldTIN"
+        fldTIN.Width = 120
+        gvData.Columns.Add(fldTIN)
+
         Dim fldLocation As New GridViewTextBoxColumn("Location")
         fldLocation.FieldName = "fldLocation"
         fldLocation.Width = 150
