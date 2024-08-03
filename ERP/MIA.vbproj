@@ -2046,6 +2046,12 @@
     <Compile Include="Reports\rptBSSKanban.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports\rptDeliveryReceipt_Ver2.designer.vb">
+      <DependentUpon>rptDeliveryReceipt_Ver2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptDeliveryReceipt_Ver2.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Reports\rptFFCKanban.designer.vb">
       <DependentUpon>rptFFCKanban.vb</DependentUpon>
     </Compile>
@@ -2140,6 +2146,12 @@
       <DependentUpon>rptResinMatWithdrawKanban.vb</DependentUpon>
     </Compile>
     <Compile Include="Reports\rptResinMatWithdrawKanban.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptSalesInvoice_ver2.Designer.vb">
+      <DependentUpon>rptSalesInvoice_ver2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptSalesInvoice_ver2.vb">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\rptTPOKanban.designer.vb">
@@ -3389,6 +3401,9 @@
     <EmbeddedResource Include="Reports\rptBSSKanban.resx">
       <DependentUpon>rptBSSKanban.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptDeliveryReceipt_Ver2.resx">
+      <DependentUpon>rptDeliveryReceipt_Ver2.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptFFCKanban.resx">
       <DependentUpon>rptFFCKanban.vb</DependentUpon>
     </EmbeddedResource>
@@ -3436,6 +3451,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptResinMatWithdrawKanban.resx">
       <DependentUpon>rptResinMatWithdrawKanban.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptSalesInvoice_ver2.resx">
+      <DependentUpon>rptSalesInvoice_ver2.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptTPOKanban.resx">
       <DependentUpon>rptTPOKanban.vb</DependentUpon>
