@@ -1118,4 +1118,18 @@ Public Class FrmInvoice
         End If
 
     End Sub
+
+    Private Sub miTriangularTrade_Click(sender As Object, e As EventArgs) Handles miTriangularTrade.Click
+
+        If gvData.SelectedRows.Count > 0 Then
+
+            publicText = gvData.CurrentRow.Cells("fldInvoiceNo").Value
+            reportType = "116"
+
+            Dim frm As New FrmReport
+            FrmReport.Show()
+
+        End If
+
+    End Sub
 End Class

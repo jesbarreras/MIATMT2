@@ -203,7 +203,7 @@ tblInvoice T0
 LEFT JOIN tblBankAccounts T1 ON T0.fldAccountNo = T1.fldAccountNo
 LEFT JOIN tblBanks T2 ON T1.fldBank = T2.fldSwiftCode
 WHERE
-T0.fldInvoiceNo = @parID;</value>
+T0.fldInvoiceNo = @parInvoiceNo;</value>
   </data>
   <data name="dsItemPL.SelectCommand" xml:space="preserve">
     <value>SELECT
@@ -215,11 +215,11 @@ SUM(T0.fldQuantity) AS totalQty,
 SUM(T0.fldNetWeight) AS totalNetWeight,
 SUM(T0.fldGrossWeight) AS totalGrossWeight,
 SUM(T0.fldM3) AS totalM3,
-(SELECT COUNT(r.test) FROM (SELECT COUNT(CONCAT(fldPalletNumber,'/',fldPalletNumberYear)) AS test FROM tblActual WHERE fldInvoiceID = @parID GROUP BY CONCAT(fldPalletNumber,'/',fldPalletNumberYear)) r ) AS totalPallet
+(SELECT COUNT(r.test) FROM (SELECT COUNT(CONCAT(fldPalletNumber,'/',fldPalletNumberYear)) AS test FROM tblActual WHERE fldInvoiceID = @parInvoiceNo GROUP BY CONCAT(fldPalletNumber,'/',fldPalletNumberYear)) r ) AS totalPallet
 FROM
 tblActual T0
 WHERE
-T0.fldInvoiceId = @parID;</value>
+T0.fldInvoiceId = @parInvoiceNo;</value>
   </data>
   <data name="PictureBox1.Value" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>

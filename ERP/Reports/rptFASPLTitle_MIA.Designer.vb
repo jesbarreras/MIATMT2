@@ -40,6 +40,30 @@ Partial Class rptFASPLTitle_MIA
         Dim ReportParameter1 As Telerik.Reporting.ReportParameter = New Telerik.Reporting.ReportParameter()
         Dim StyleRule1 As Telerik.Reporting.Drawing.StyleRule = New Telerik.Reporting.Drawing.StyleRule()
         Dim StyleRule2 As Telerik.Reporting.Drawing.StyleRule = New Telerik.Reporting.Drawing.StyleRule()
+        Me.TextBox87 = New Telerik.Reporting.TextBox()
+        Me.TextBox57 = New Telerik.Reporting.TextBox()
+        Me.TextBox44 = New Telerik.Reporting.TextBox()
+        Me.TextBox88 = New Telerik.Reporting.TextBox()
+        Me.TextBox58 = New Telerik.Reporting.TextBox()
+        Me.TextBox46 = New Telerik.Reporting.TextBox()
+        Me.TextBox89 = New Telerik.Reporting.TextBox()
+        Me.TextBox59 = New Telerik.Reporting.TextBox()
+        Me.TextBox48 = New Telerik.Reporting.TextBox()
+        Me.TextBox90 = New Telerik.Reporting.TextBox()
+        Me.TextBox60 = New Telerik.Reporting.TextBox()
+        Me.TextBox51 = New Telerik.Reporting.TextBox()
+        Me.TextBox91 = New Telerik.Reporting.TextBox()
+        Me.TextBox61 = New Telerik.Reporting.TextBox()
+        Me.TextBox53 = New Telerik.Reporting.TextBox()
+        Me.TextBox92 = New Telerik.Reporting.TextBox()
+        Me.TextBox63 = New Telerik.Reporting.TextBox()
+        Me.TextBox55 = New Telerik.Reporting.TextBox()
+        Me.textBox22 = New Telerik.Reporting.TextBox()
+        Me.textBox18 = New Telerik.Reporting.TextBox()
+        Me.textBox15 = New Telerik.Reporting.TextBox()
+        Me.textBox29 = New Telerik.Reporting.TextBox()
+        Me.textBox28 = New Telerik.Reporting.TextBox()
+        Me.textBox27 = New Telerik.Reporting.TextBox()
         Me.dsFASInvoice = New Telerik.Reporting.SqlDataSource()
         Me.dsItemPL = New Telerik.Reporting.SqlDataSource()
         Me.pageHeaderSection1 = New Telerik.Reporting.PageHeaderSection()
@@ -120,33 +144,330 @@ Partial Class rptFASPLTitle_MIA
         Me.textBox95 = New Telerik.Reporting.TextBox()
         Me.textBox96 = New Telerik.Reporting.TextBox()
         Me.textBox83 = New Telerik.Reporting.TextBox()
-        Me.TextBox44 = New Telerik.Reporting.TextBox()
-        Me.TextBox57 = New Telerik.Reporting.TextBox()
-        Me.TextBox87 = New Telerik.Reporting.TextBox()
-        Me.TextBox46 = New Telerik.Reporting.TextBox()
-        Me.TextBox58 = New Telerik.Reporting.TextBox()
-        Me.TextBox88 = New Telerik.Reporting.TextBox()
-        Me.TextBox48 = New Telerik.Reporting.TextBox()
-        Me.TextBox59 = New Telerik.Reporting.TextBox()
-        Me.TextBox89 = New Telerik.Reporting.TextBox()
-        Me.TextBox51 = New Telerik.Reporting.TextBox()
-        Me.TextBox60 = New Telerik.Reporting.TextBox()
-        Me.TextBox90 = New Telerik.Reporting.TextBox()
-        Me.TextBox53 = New Telerik.Reporting.TextBox()
-        Me.TextBox61 = New Telerik.Reporting.TextBox()
-        Me.TextBox91 = New Telerik.Reporting.TextBox()
-        Me.TextBox55 = New Telerik.Reporting.TextBox()
-        Me.TextBox63 = New Telerik.Reporting.TextBox()
-        Me.TextBox92 = New Telerik.Reporting.TextBox()
-        Me.textBox15 = New Telerik.Reporting.TextBox()
-        Me.textBox18 = New Telerik.Reporting.TextBox()
-        Me.textBox22 = New Telerik.Reporting.TextBox()
-        Me.textBox27 = New Telerik.Reporting.TextBox()
-        Me.textBox28 = New Telerik.Reporting.TextBox()
-        Me.textBox29 = New Telerik.Reporting.TextBox()
         Me.textBox85 = New Telerik.Reporting.TextBox()
         Me.textBox84 = New Telerik.Reporting.TextBox()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
+        '
+        'TextBox87
+        '
+        Me.TextBox87.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox87.Name = "TextBox87"
+        Me.TextBox87.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.7R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
+        Me.TextBox87.Style.BorderStyle.Left = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox87.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox87.Style.BorderWidth.Left = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox87.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox87.Style.Font.Name = "Arial Narrow"
+        Me.TextBox87.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox87.StyleName = ""
+        '
+        'TextBox57
+        '
+        Me.TextBox57.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox57.Name = "TextBox57"
+        Me.TextBox57.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.7R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.TextBox57.Style.BorderStyle.Left = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox57.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox57.Style.BorderWidth.Left = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox57.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox57.Style.Font.Name = "Arial Narrow"
+        Me.TextBox57.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox57.StyleName = ""
+        '
+        'TextBox44
+        '
+        Me.TextBox44.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox44.Name = "TextBox44"
+        Me.TextBox44.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.7R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
+        Me.TextBox44.Style.BorderStyle.Left = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox44.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox44.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox44.Style.BorderWidth.Left = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox44.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox44.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox44.Style.Font.Name = "Arial Narrow"
+        Me.TextBox44.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
+        '
+        'TextBox88
+        '
+        Me.TextBox88.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox88.Name = "TextBox88"
+        Me.TextBox88.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.3R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
+        Me.TextBox88.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
+        Me.TextBox88.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox88.Style.Font.Name = "Arial Narrow"
+        Me.TextBox88.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox88.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
+        Me.TextBox88.StyleName = ""
+        Me.TextBox88.Value = "PLEASE REFER TO ATTACHED DETAILS."
+        '
+        'TextBox58
+        '
+        Me.TextBox58.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox58.Name = "TextBox58"
+        Me.TextBox58.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.3R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.TextBox58.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
+        Me.TextBox58.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox58.Style.Font.Bold = True
+        Me.TextBox58.Style.Font.Name = "Arial Narrow"
+        Me.TextBox58.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
+        Me.TextBox58.Style.Font.Underline = True
+        Me.TextBox58.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.TextBox58.StyleName = ""
+        Me.TextBox58.Value = "AUTOMOTIVE PARTS"
+        '
+        'TextBox46
+        '
+        Me.TextBox46.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox46.Name = "TextBox46"
+        Me.TextBox46.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.3R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
+        Me.TextBox46.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
+        Me.TextBox46.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox46.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox46.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox46.Style.Font.Name = "Arial Narrow"
+        Me.TextBox46.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
+        Me.TextBox46.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.TextBox46.Value = "DESCRIPTION OF GOODS"
+        '
+        'TextBox89
+        '
+        Me.TextBox89.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox89.Name = "TextBox89"
+        Me.TextBox89.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
+        Me.TextBox89.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
+        Me.TextBox89.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox89.Style.Font.Name = "Arial Narrow"
+        Me.TextBox89.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox89.StyleName = ""
+        '
+        'TextBox59
+        '
+        Me.TextBox59.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox59.Name = "TextBox59"
+        Me.TextBox59.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.TextBox59.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
+        Me.TextBox59.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox59.Style.Font.Name = "Arial Narrow"
+        Me.TextBox59.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox59.StyleName = ""
+        '
+        'TextBox48
+        '
+        Me.TextBox48.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox48.Name = "TextBox48"
+        Me.TextBox48.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
+        Me.TextBox48.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
+        Me.TextBox48.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox48.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox48.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox48.Style.Font.Name = "Arial Narrow"
+        Me.TextBox48.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
+        Me.TextBox48.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.TextBox48.Value = "QUANTITY"
+        '
+        'TextBox90
+        '
+        Me.TextBox90.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox90.Name = "TextBox90"
+        Me.TextBox90.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
+        Me.TextBox90.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox90.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox90.Style.Font.Name = "Arial Narrow"
+        Me.TextBox90.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox90.StyleName = ""
+        '
+        'TextBox60
+        '
+        Me.TextBox60.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox60.Name = "TextBox60"
+        Me.TextBox60.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.TextBox60.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox60.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox60.Style.Font.Name = "Arial Narrow"
+        Me.TextBox60.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox60.StyleName = ""
+        '
+        'TextBox51
+        '
+        Me.TextBox51.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox51.Name = "TextBox51"
+        Me.TextBox51.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
+        Me.TextBox51.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox51.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox51.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox51.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox51.Style.Font.Name = "Arial Narrow"
+        Me.TextBox51.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
+        Me.TextBox51.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.TextBox51.StyleName = ""
+        Me.TextBox51.Value = "UNIT"
+        '
+        'TextBox91
+        '
+        Me.TextBox91.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox91.Name = "TextBox91"
+        Me.TextBox91.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
+        Me.TextBox91.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox91.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox91.Style.Font.Name = "Arial Narrow"
+        Me.TextBox91.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox91.StyleName = ""
+        '
+        'TextBox61
+        '
+        Me.TextBox61.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox61.Name = "TextBox61"
+        Me.TextBox61.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.TextBox61.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox61.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox61.Style.Font.Name = "Arial Narrow"
+        Me.TextBox61.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox61.StyleName = ""
+        '
+        'TextBox53
+        '
+        Me.TextBox53.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox53.Name = "TextBox53"
+        Me.TextBox53.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
+        Me.TextBox53.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox53.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox53.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox53.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox53.Style.Font.Name = "Arial Narrow"
+        Me.TextBox53.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
+        Me.TextBox53.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.TextBox53.StyleName = ""
+        Me.TextBox53.Value = "UNIT PRICE"
+        '
+        'TextBox92
+        '
+        Me.TextBox92.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox92.Name = "TextBox92"
+        Me.TextBox92.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
+        Me.TextBox92.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox92.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox92.Style.Font.Bold = True
+        Me.TextBox92.Style.Font.Name = "Arial Narrow"
+        Me.TextBox92.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
+        Me.TextBox92.Style.Font.Underline = True
+        Me.TextBox92.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.TextBox92.StyleName = ""
+        '
+        'TextBox63
+        '
+        Me.TextBox63.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox63.Name = "TextBox63"
+        Me.TextBox63.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.TextBox63.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox63.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox63.Style.Font.Bold = True
+        Me.TextBox63.Style.Font.Name = "Arial Narrow"
+        Me.TextBox63.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
+        Me.TextBox63.Style.Font.Underline = True
+        Me.TextBox63.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.TextBox63.StyleName = ""
+        '
+        'TextBox55
+        '
+        Me.TextBox55.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.TextBox55.Name = "TextBox55"
+        Me.TextBox55.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
+        Me.TextBox55.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.TextBox55.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox55.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox55.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.TextBox55.Style.Font.Name = "Arial Narrow"
+        Me.TextBox55.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
+        Me.TextBox55.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.TextBox55.StyleName = ""
+        Me.TextBox55.Value = "NET WEIGHT"
+        '
+        'textBox22
+        '
+        Me.textBox22.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.textBox22.Name = "textBox22"
+        Me.textBox22.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
+        Me.textBox22.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.textBox22.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.textBox22.Style.Font.Bold = True
+        Me.textBox22.Style.Font.Name = "Arial Narrow"
+        Me.textBox22.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
+        Me.textBox22.Style.Font.Underline = True
+        Me.textBox22.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.textBox22.StyleName = ""
+        '
+        'textBox18
+        '
+        Me.textBox18.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.textBox18.Name = "textBox18"
+        Me.textBox18.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox18.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.textBox18.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.textBox18.Style.Font.Bold = True
+        Me.textBox18.Style.Font.Name = "Arial Narrow"
+        Me.textBox18.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
+        Me.textBox18.Style.Font.Underline = True
+        Me.textBox18.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.textBox18.StyleName = ""
+        '
+        'textBox15
+        '
+        Me.textBox15.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.textBox15.Name = "textBox15"
+        Me.textBox15.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
+        Me.textBox15.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
+        Me.textBox15.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.textBox15.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.textBox15.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.textBox15.Style.Font.Name = "Arial Narrow"
+        Me.textBox15.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
+        Me.textBox15.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.textBox15.StyleName = ""
+        Me.textBox15.Value = "GROSS WEIGHT"
+        '
+        'textBox29
+        '
+        Me.textBox29.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.textBox29.Name = "textBox29"
+        Me.textBox29.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
+        Me.textBox29.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.textBox29.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.textBox29.Style.Font.Bold = True
+        Me.textBox29.Style.Font.Name = "Arial Narrow"
+        Me.textBox29.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
+        Me.textBox29.Style.Font.Underline = True
+        Me.textBox29.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.textBox29.StyleName = ""
+        '
+        'textBox28
+        '
+        Me.textBox28.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.textBox28.Name = "textBox28"
+        Me.textBox28.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox28.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.textBox28.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.textBox28.Style.Font.Bold = True
+        Me.textBox28.Style.Font.Name = "Arial Narrow"
+        Me.textBox28.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
+        Me.textBox28.Style.Font.Underline = True
+        Me.textBox28.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.textBox28.StyleName = ""
+        '
+        'textBox27
+        '
+        Me.textBox27.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.textBox27.Name = "textBox27"
+        Me.textBox27.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
+        Me.textBox27.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.textBox27.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.textBox27.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.textBox27.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
+        Me.textBox27.Style.Font.Name = "Arial Narrow"
+        Me.textBox27.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
+        Me.textBox27.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.textBox27.StyleName = ""
+        Me.textBox27.Value = "MEASUREMENT"
         '
         'dsFASInvoice
         '
@@ -154,7 +475,7 @@ Partial Class rptFASPLTitle_MIA
         Me.dsFASInvoice.ConnectionString = "server=192.168.191.22;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbM" &
     "IA;"
         Me.dsFASInvoice.Name = "dsFASInvoice"
-        Me.dsFASInvoice.Parameters.Add(New Telerik.Reporting.SqlDataSourceParameter("@parID", System.Data.DbType.[String], "= Parameters.parID.Value"))
+        Me.dsFASInvoice.Parameters.Add(New Telerik.Reporting.SqlDataSourceParameter("@parInvoiceNo", System.Data.DbType.[String], "= Parameters.parInvoiceNo.Value"))
         Me.dsFASInvoice.ProviderName = "MySql.Data.MySqlClient"
         Me.dsFASInvoice.SelectCommand = resources.GetString("dsFASInvoice.SelectCommand")
         '
@@ -164,7 +485,7 @@ Partial Class rptFASPLTitle_MIA
         Me.dsItemPL.ConnectionString = "server=192.168.191.22;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbM" &
     "IA;"
         Me.dsItemPL.Name = "dsItemPL"
-        Me.dsItemPL.Parameters.Add(New Telerik.Reporting.SqlDataSourceParameter("@parID", System.Data.DbType.[String], "= Parameters.parID.Value"))
+        Me.dsItemPL.Parameters.Add(New Telerik.Reporting.SqlDataSourceParameter("@parInvoiceNo", System.Data.DbType.[String], "= Parameters.parInvoiceNo.Value"))
         Me.dsItemPL.ProviderName = "MySql.Data.MySqlClient"
         Me.dsItemPL.SelectCommand = resources.GetString("dsItemPL.SelectCommand")
         '
@@ -1459,327 +1780,6 @@ Partial Class rptFASPLTitle_MIA
         Me.textBox83.Value = "=""TOTAL : "" + Fields.totalPallet + "" PACKAGES ("" + Fields.totalPallet + "" PALLETS" &
     "("" + SUM(Fields.fldNoOfBox) + ""))"""
         '
-        'TextBox44
-        '
-        Me.TextBox44.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox44.Name = "TextBox44"
-        Me.TextBox44.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.7R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
-        Me.TextBox44.Style.BorderStyle.Left = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.TextBox44.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox44.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.TextBox44.Style.BorderWidth.Left = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox44.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox44.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox44.Style.Font.Name = "Arial Narrow"
-        Me.TextBox44.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
-        '
-        'TextBox57
-        '
-        Me.TextBox57.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox57.Name = "TextBox57"
-        Me.TextBox57.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.7R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
-        Me.TextBox57.Style.BorderStyle.Left = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.TextBox57.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox57.Style.BorderWidth.Left = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox57.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox57.Style.Font.Name = "Arial Narrow"
-        Me.TextBox57.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.TextBox57.StyleName = ""
-        '
-        'TextBox87
-        '
-        Me.TextBox87.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox87.Name = "TextBox87"
-        Me.TextBox87.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.7R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
-        Me.TextBox87.Style.BorderStyle.Left = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.TextBox87.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox87.Style.BorderWidth.Left = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox87.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox87.Style.Font.Name = "Arial Narrow"
-        Me.TextBox87.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.TextBox87.StyleName = ""
-        '
-        'TextBox46
-        '
-        Me.TextBox46.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox46.Name = "TextBox46"
-        Me.TextBox46.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.3R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
-        Me.TextBox46.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
-        Me.TextBox46.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.TextBox46.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox46.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox46.Style.Font.Name = "Arial Narrow"
-        Me.TextBox46.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
-        Me.TextBox46.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.TextBox46.Value = "DESCRIPTION OF GOODS"
-        '
-        'TextBox58
-        '
-        Me.TextBox58.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox58.Name = "TextBox58"
-        Me.TextBox58.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.3R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
-        Me.TextBox58.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
-        Me.TextBox58.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox58.Style.Font.Bold = True
-        Me.TextBox58.Style.Font.Name = "Arial Narrow"
-        Me.TextBox58.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
-        Me.TextBox58.Style.Font.Underline = True
-        Me.TextBox58.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.TextBox58.StyleName = ""
-        Me.TextBox58.Value = "AUTOMOTIVE PARTS"
-        '
-        'TextBox88
-        '
-        Me.TextBox88.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox88.Name = "TextBox88"
-        Me.TextBox88.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.3R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
-        Me.TextBox88.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
-        Me.TextBox88.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox88.Style.Font.Name = "Arial Narrow"
-        Me.TextBox88.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.TextBox88.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.TextBox88.StyleName = ""
-        Me.TextBox88.Value = "PLEASE REFER TO ATTACHED DETAILS."
-        '
-        'TextBox48
-        '
-        Me.TextBox48.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox48.Name = "TextBox48"
-        Me.TextBox48.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
-        Me.TextBox48.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
-        Me.TextBox48.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.TextBox48.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox48.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox48.Style.Font.Name = "Arial Narrow"
-        Me.TextBox48.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
-        Me.TextBox48.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.TextBox48.Value = "QUANTITY"
-        '
-        'TextBox59
-        '
-        Me.TextBox59.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox59.Name = "TextBox59"
-        Me.TextBox59.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
-        Me.TextBox59.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
-        Me.TextBox59.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox59.Style.Font.Name = "Arial Narrow"
-        Me.TextBox59.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.TextBox59.StyleName = ""
-        '
-        'TextBox89
-        '
-        Me.TextBox89.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox89.Name = "TextBox89"
-        Me.TextBox89.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
-        Me.TextBox89.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
-        Me.TextBox89.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox89.Style.Font.Name = "Arial Narrow"
-        Me.TextBox89.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.TextBox89.StyleName = ""
-        '
-        'TextBox51
-        '
-        Me.TextBox51.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox51.Name = "TextBox51"
-        Me.TextBox51.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
-        Me.TextBox51.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox51.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.TextBox51.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox51.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox51.Style.Font.Name = "Arial Narrow"
-        Me.TextBox51.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
-        Me.TextBox51.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.TextBox51.StyleName = ""
-        Me.TextBox51.Value = "UNIT"
-        '
-        'TextBox60
-        '
-        Me.TextBox60.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox60.Name = "TextBox60"
-        Me.TextBox60.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
-        Me.TextBox60.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox60.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox60.Style.Font.Name = "Arial Narrow"
-        Me.TextBox60.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.TextBox60.StyleName = ""
-        '
-        'TextBox90
-        '
-        Me.TextBox90.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox90.Name = "TextBox90"
-        Me.TextBox90.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
-        Me.TextBox90.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox90.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox90.Style.Font.Name = "Arial Narrow"
-        Me.TextBox90.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.TextBox90.StyleName = ""
-        '
-        'TextBox53
-        '
-        Me.TextBox53.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox53.Name = "TextBox53"
-        Me.TextBox53.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
-        Me.TextBox53.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox53.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.TextBox53.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox53.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox53.Style.Font.Name = "Arial Narrow"
-        Me.TextBox53.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
-        Me.TextBox53.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.TextBox53.StyleName = ""
-        Me.TextBox53.Value = "UNIT PRICE"
-        '
-        'TextBox61
-        '
-        Me.TextBox61.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox61.Name = "TextBox61"
-        Me.TextBox61.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
-        Me.TextBox61.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox61.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox61.Style.Font.Name = "Arial Narrow"
-        Me.TextBox61.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.TextBox61.StyleName = ""
-        '
-        'TextBox91
-        '
-        Me.TextBox91.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox91.Name = "TextBox91"
-        Me.TextBox91.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
-        Me.TextBox91.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox91.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox91.Style.Font.Name = "Arial Narrow"
-        Me.TextBox91.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.TextBox91.StyleName = ""
-        '
-        'TextBox55
-        '
-        Me.TextBox55.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox55.Name = "TextBox55"
-        Me.TextBox55.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
-        Me.TextBox55.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox55.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.TextBox55.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox55.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox55.Style.Font.Name = "Arial Narrow"
-        Me.TextBox55.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
-        Me.TextBox55.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.TextBox55.StyleName = ""
-        Me.TextBox55.Value = "NET WEIGHT"
-        '
-        'TextBox63
-        '
-        Me.TextBox63.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox63.Name = "TextBox63"
-        Me.TextBox63.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
-        Me.TextBox63.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox63.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox63.Style.Font.Bold = True
-        Me.TextBox63.Style.Font.Name = "Arial Narrow"
-        Me.TextBox63.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
-        Me.TextBox63.Style.Font.Underline = True
-        Me.TextBox63.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.TextBox63.StyleName = ""
-        '
-        'TextBox92
-        '
-        Me.TextBox92.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.TextBox92.Name = "TextBox92"
-        Me.TextBox92.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
-        Me.TextBox92.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.TextBox92.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.TextBox92.Style.Font.Bold = True
-        Me.TextBox92.Style.Font.Name = "Arial Narrow"
-        Me.TextBox92.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
-        Me.TextBox92.Style.Font.Underline = True
-        Me.TextBox92.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.TextBox92.StyleName = ""
-        '
-        'textBox15
-        '
-        Me.textBox15.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox15.Name = "textBox15"
-        Me.textBox15.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
-        Me.textBox15.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.textBox15.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.textBox15.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.textBox15.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.textBox15.Style.Font.Name = "Arial Narrow"
-        Me.textBox15.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
-        Me.textBox15.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox15.StyleName = ""
-        Me.textBox15.Value = "GROSS WEIGHT"
-        '
-        'textBox18
-        '
-        Me.textBox18.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox18.Name = "textBox18"
-        Me.textBox18.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
-        Me.textBox18.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.textBox18.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.textBox18.Style.Font.Bold = True
-        Me.textBox18.Style.Font.Name = "Arial Narrow"
-        Me.textBox18.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
-        Me.textBox18.Style.Font.Underline = True
-        Me.textBox18.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox18.StyleName = ""
-        '
-        'textBox22
-        '
-        Me.textBox22.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox22.Name = "textBox22"
-        Me.textBox22.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
-        Me.textBox22.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Dashed
-        Me.textBox22.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.textBox22.Style.Font.Bold = True
-        Me.textBox22.Style.Font.Name = "Arial Narrow"
-        Me.textBox22.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
-        Me.textBox22.Style.Font.Underline = True
-        Me.textBox22.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox22.StyleName = ""
-        '
-        'textBox27
-        '
-        Me.textBox27.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox27.Name = "textBox27"
-        Me.textBox27.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.24R))
-        Me.textBox27.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.textBox27.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.textBox27.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.textBox27.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.textBox27.Style.Font.Name = "Arial Narrow"
-        Me.textBox27.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
-        Me.textBox27.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox27.StyleName = ""
-        Me.textBox27.Value = "MEASUREMENT"
-        '
-        'textBox28
-        '
-        Me.textBox28.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox28.Name = "textBox28"
-        Me.textBox28.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
-        Me.textBox28.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.textBox28.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.textBox28.Style.Font.Bold = True
-        Me.textBox28.Style.Font.Name = "Arial Narrow"
-        Me.textBox28.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
-        Me.textBox28.Style.Font.Underline = True
-        Me.textBox28.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox28.StyleName = ""
-        '
-        'textBox29
-        '
-        Me.textBox29.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox29.Name = "textBox29"
-        Me.textBox29.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.6R), Telerik.Reporting.Drawing.Unit.Inch(0.18R))
-        Me.textBox29.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.textBox29.Style.BorderWidth.Right = Telerik.Reporting.Drawing.Unit.Pixel(1.0R)
-        Me.textBox29.Style.Font.Bold = True
-        Me.textBox29.Style.Font.Name = "Arial Narrow"
-        Me.textBox29.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
-        Me.textBox29.Style.Font.Underline = True
-        Me.textBox29.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox29.StyleName = ""
-        '
         'textBox85
         '
         Me.textBox85.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(4.2R), Telerik.Reporting.Drawing.Unit.Inch(2.05R))
@@ -1825,8 +1825,8 @@ Partial Class rptFASPLTitle_MIA
         Me.PageSettings.Landscape = False
         Me.PageSettings.Margins = New Telerik.Reporting.Drawing.MarginsU(Telerik.Reporting.Drawing.Unit.Inch(0.5R), Telerik.Reporting.Drawing.Unit.Inch(0.5R), Telerik.Reporting.Drawing.Unit.Inch(0.5R), Telerik.Reporting.Drawing.Unit.Inch(0.5R))
         Me.PageSettings.PaperKind = System.Drawing.Printing.PaperKind.A4
-        ReportParameter1.Name = "parID"
-        ReportParameter1.Value = "123"
+        ReportParameter1.Name = "parInvoiceNo"
+        ReportParameter1.Value = ""
         Me.ReportParameters.Add(ReportParameter1)
         StyleRule1.Selectors.AddRange(New Telerik.Reporting.Drawing.ISelector() {New Telerik.Reporting.Drawing.TypeSelector(GetType(Telerik.Reporting.TextItemBase)), New Telerik.Reporting.Drawing.TypeSelector(GetType(Telerik.Reporting.HtmlTextBox))})
         StyleRule1.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Point(2.0R)

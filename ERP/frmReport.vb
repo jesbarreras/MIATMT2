@@ -279,6 +279,39 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
+        ElseIf reportType = "116" Then
+
+            Me.Text = "Invoice (Triangular Trade)"
+
+            Dim InvTitle As New InstanceReportSource
+            InvTitle.Parameters.Add("parInvoiceNo", publicText)
+            InvTitle.ReportDocument = New MIA.rptFASInvoiceTitle_MIA
+
+            Dim InvDetails As New InstanceReportSource
+            InvDetails.Parameters.Add("parInvoiceNo", publicText)
+            InvDetails.ReportDocument = New MIA.rptFASInvoiceDetails_MIA
+
+            Dim plTitle As New InstanceReportSource
+            plTitle.Parameters.Add("parInvoiceNo", publicText)
+            plTitle.ReportDocument = New MIA.rptFASPLTitle_MIA
+
+            Dim plDetails As New InstanceReportSource
+            plDetails.Parameters.Add("parInvoiceNo", publicText)
+            plDetails.ReportDocument = New MIA.rptFASPLDetails_MIA
+
+            Dim rpb = New ReportBook()
+            rpb.ReportSources.Add(InvTitle)
+            rpb.ReportSources.Add(InvDetails)
+            rpb.ReportSources.Add(plTitle)
+            rpb.ReportSources.Add(plDetails)
+
+            ReportViewer1.ReportSource = rpb
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
 
         Else
 
