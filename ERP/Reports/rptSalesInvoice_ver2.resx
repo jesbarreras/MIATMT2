@@ -188,8 +188,8 @@ T0.fldAccountNo,
 (SELECT fldDateIssued FROM tblBIRReference) AS BIRDateIssued,
 (SELECT fldSeriesFrom FROM tblBIRReference) AS BIRSeriesFrom,
 (SELECT fldSeriesTo FROM tblBIRReference) AS BIRSeriesTo,
-(SELECT (fldQuantity * fldUnitPrice) FROM tblActual WHERE fldInvoiceID = T0.fldID GROUP BY fldInvoiceID) AS invoiceTotalVat,
-(SELECT SUM(fldQuantity) FROM tblActual WHERE fldInvoiceID = T0.fldID GROUP BY fldInvoiceID) AS actualTotal
+(SELECT SUM(fldQuantity * fldUnitPrice) FROM tblActual WHERE fldInvoiceID = T0.fldInvoiceNo GROUP BY fldInvoiceID) AS invoiceTotalVat,
+(SELECT SUM(fldQuantity) FROM tblActual WHERE fldInvoiceID = T0.fldInvoiceNo GROUP BY fldInvoiceID) AS actualTotal
 FROM
 tblInvoice T0
 WHERE

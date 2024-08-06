@@ -336,7 +336,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox59
         '
-        Me.textBox59.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox59.Name = "textBox59"
         Me.textBox59.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.0R), Telerik.Reporting.Drawing.Unit.Inch(0.4R))
         Me.textBox59.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -352,7 +351,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox31
         '
-        Me.textBox31.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox31.Name = "textBox31"
         Me.textBox31.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.0R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox31.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -367,7 +365,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox32
         '
-        Me.textBox32.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox32.Name = "textBox32"
         Me.textBox32.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.8R), Telerik.Reporting.Drawing.Unit.Inch(0.4R))
         Me.textBox32.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -382,7 +379,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox58
         '
-        Me.textBox58.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox58.Name = "textBox58"
         Me.textBox58.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox58.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -397,7 +393,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox119
         '
-        Me.textBox119.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox119.Name = "textBox119"
         Me.textBox119.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox119.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -413,7 +408,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox117
         '
-        Me.textBox117.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox117.Name = "textBox117"
         Me.textBox117.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox117.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -429,7 +423,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox103
         '
-        Me.textBox103.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox103.Name = "textBox103"
         Me.textBox103.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox103.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -445,7 +438,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox116
         '
-        Me.textBox116.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox116.Name = "textBox116"
         Me.textBox116.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox116.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -461,7 +453,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox101
         '
-        Me.textBox101.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox101.Name = "textBox101"
         Me.textBox101.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox101.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -477,7 +468,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox180
         '
-        Me.textBox180.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox180.Name = "textBox180"
         Me.textBox180.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox180.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -493,7 +483,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox33
         '
-        Me.textBox33.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox33.Name = "textBox33"
         Me.textBox33.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.4R), Telerik.Reporting.Drawing.Unit.Inch(0.4R))
         Me.textBox33.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -508,7 +497,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox60
         '
-        Me.textBox60.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox60.Name = "textBox60"
         Me.textBox60.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.4R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox60.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -523,7 +511,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox34
         '
-        Me.textBox34.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox34.Name = "textBox34"
         Me.textBox34.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.9R), Telerik.Reporting.Drawing.Unit.Inch(0.4R))
         Me.textBox34.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -538,7 +525,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox64
         '
-        Me.textBox64.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox64.Name = "textBox64"
         Me.textBox64.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.9R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox64.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -553,7 +539,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox102
         '
-        Me.textBox102.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox102.Name = "textBox102"
         Me.textBox102.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.3R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox102.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -569,7 +554,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox118
         '
-        Me.textBox118.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox118.Name = "textBox118"
         Me.textBox118.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.3R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox118.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -581,11 +565,10 @@ Partial Class rptFASPLDetails_MIA
         Me.textBox118.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
         Me.textBox118.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox118.StyleName = ""
-        Me.textBox118.Value = "KGS"
+        Me.textBox118.Value = "= FORMAT(""{0:#,##0.00}"", SUM(Fields.fldGrossWeight)) + "" KGS"""
         '
         'textBox134
         '
-        Me.textBox134.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox134.Name = "textBox134"
         Me.textBox134.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.3R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox134.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -601,7 +584,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox150
         '
-        Me.textBox150.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox150.Name = "textBox150"
         Me.textBox150.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.3R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox150.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -617,7 +599,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox166
         '
-        Me.textBox166.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox166.Name = "textBox166"
         Me.textBox166.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.3R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox166.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -629,12 +610,11 @@ Partial Class rptFASPLDetails_MIA
         Me.textBox166.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
         Me.textBox166.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox166.StyleName = ""
-        Me.textBox166.Value = "= FORMAT(""{0:#,##0}"", COUNTDISTINCT(Fields.totalPallet)) + "" PCS"""
+        Me.textBox166.Value = "= FORMAT(""{0:#,##0}"", Fields.totalPallet) + "" PCS"""
         '
         'textBox87
         '
         Me.textBox87.Format = "{0:N2}"
-        Me.textBox87.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox87.Name = "textBox87"
         Me.textBox87.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.3R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox87.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -680,7 +660,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox104
         '
-        Me.textBox104.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox104.Name = "textBox104"
         Me.textBox104.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.9R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox104.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -740,7 +719,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox168
         '
-        Me.textBox168.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox168.Name = "textBox168"
         Me.textBox168.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.9R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox168.Style.BackgroundColor = System.Drawing.Color.Transparent
@@ -2771,7 +2749,6 @@ Partial Class rptFASPLDetails_MIA
         'textBox77
         '
         Me.textBox77.Format = "{0}"
-        Me.textBox77.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox77.Name = "textBox77"
         Me.textBox77.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.9R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox77.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -2786,7 +2763,6 @@ Partial Class rptFASPLDetails_MIA
         'textBox78
         '
         Me.textBox78.Format = "{0}"
-        Me.textBox78.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox78.Name = "textBox78"
         Me.textBox78.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.4R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox78.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -2801,7 +2777,6 @@ Partial Class rptFASPLDetails_MIA
         'textBox84
         '
         Me.textBox84.Format = "{0}"
-        Me.textBox84.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox84.Name = "textBox84"
         Me.textBox84.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox84.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -2815,7 +2790,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox82
         '
-        Me.textBox82.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox82.Name = "textBox82"
         Me.textBox82.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox82.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -2828,7 +2802,6 @@ Partial Class rptFASPLDetails_MIA
         'textBox86
         '
         Me.textBox86.Format = "{0:#.}"
-        Me.textBox86.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox86.Name = "textBox86"
         Me.textBox86.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.4R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox86.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -2840,7 +2813,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox88
         '
-        Me.textBox88.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox88.Name = "textBox88"
         Me.textBox88.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.9R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox88.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -3075,7 +3047,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox44
         '
-        Me.textBox44.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox44.Name = "textBox44"
         Me.textBox44.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.0R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox44.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -3087,7 +3058,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox10
         '
-        Me.textBox10.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox10.Name = "textBox10"
         Me.textBox10.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.0R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox10.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -3101,7 +3071,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox211
         '
-        Me.textBox211.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox211.Name = "textBox211"
         Me.textBox211.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox211.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(217, Byte), Integer), CType(CType(217, Byte), Integer), CType(CType(217, Byte), Integer))
@@ -3115,7 +3084,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox212
         '
-        Me.textBox212.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox212.Name = "textBox212"
         Me.textBox212.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.4R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox212.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(217, Byte), Integer), CType(CType(217, Byte), Integer), CType(CType(217, Byte), Integer))
@@ -3128,7 +3096,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox213
         '
-        Me.textBox213.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox213.Name = "textBox213"
         Me.textBox213.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.9R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox213.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(217, Byte), Integer), CType(CType(217, Byte), Integer), CType(CType(217, Byte), Integer))
@@ -3251,7 +3218,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox226
         '
-        Me.textBox226.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox226.Name = "textBox226"
         Me.textBox226.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.0R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox226.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -3264,7 +3230,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox210
         '
-        Me.textBox210.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox210.Name = "textBox210"
         Me.textBox210.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.0R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox210.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(217, Byte), Integer), CType(CType(217, Byte), Integer), CType(CType(217, Byte), Integer))
@@ -3279,7 +3244,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox182
         '
-        Me.textBox182.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox182.Name = "textBox182"
         Me.textBox182.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.8R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox182.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -3291,7 +3255,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox183
         '
-        Me.textBox183.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox183.Name = "textBox183"
         Me.textBox183.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.4R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox183.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -3303,7 +3266,6 @@ Partial Class rptFASPLDetails_MIA
         '
         'textBox196
         '
-        Me.textBox196.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox196.Name = "textBox196"
         Me.textBox196.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.9R), Telerik.Reporting.Drawing.Unit.Inch(0.15R))
         Me.textBox196.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -3549,7 +3511,7 @@ Partial Class rptFASPLDetails_MIA
         Me.PageSettings.ColumnSpacing = Telerik.Reporting.Drawing.Unit.Inch(0R)
         Me.PageSettings.ContinuousPaper = False
         Me.PageSettings.Landscape = False
-        Me.PageSettings.Margins = New Telerik.Reporting.Drawing.MarginsU(Telerik.Reporting.Drawing.Unit.Inch(0.5R), Telerik.Reporting.Drawing.Unit.Inch(0.5R), Telerik.Reporting.Drawing.Unit.Inch(0.5R), Telerik.Reporting.Drawing.Unit.Inch(0.5R))
+        Me.PageSettings.Margins = New Telerik.Reporting.Drawing.MarginsU(Telerik.Reporting.Drawing.Unit.Inch(0.5R), Telerik.Reporting.Drawing.Unit.Inch(0.25R), Telerik.Reporting.Drawing.Unit.Inch(0.5R), Telerik.Reporting.Drawing.Unit.Inch(0.5R))
         Me.PageSettings.PaperKind = System.Drawing.Printing.PaperKind.A3
         ReportParameter1.Name = "parInvoiceNo"
         ReportParameter1.Value = ""
