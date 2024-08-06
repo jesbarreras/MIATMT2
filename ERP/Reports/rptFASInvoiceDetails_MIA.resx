@@ -1,0 +1,225 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="dsFASInvoice.SelectCommand" xml:space="preserve">
+    <value>SELECT
+T0.fldID,
+T0.fldPLID,
+T0.fldInvoiceNo,
+T0.fldInvoiceDate,
+T0.fldCustomer,
+T0.fldActivity,
+T0.fldDescription,
+T0.fldTriangularTrade,
+T0.fldShippedTo,
+T0.fldShippedToCompName,
+T0.fldShippedToPIC,
+T0.fldShippedToPos,
+T0.fldShippedToDept,
+T0.fldShippedToAddress,
+T0.fldShippedToTelNo,
+T0.fldShippedToFaxNo,
+T0.fldSoldTo,
+T0.fldSoldToCompName,
+T0.fldSoldToPIC,
+T0.fldSoldToPos,
+T0.fldSoldToDept,
+T0.fldSoldToAddress,
+T0.fldSoldToTelNo,
+T0.fldSoldToFaxNo,
+T0.fldETDFEAP,
+T0.fldATDFEAP,
+T0.fldETDManila,
+T0.fldATDManila,
+T0.fldATACustomer,
+T0.fldETACustomer,
+T0.fldDRNo,
+T0.fldPONo,
+T0.fldPCNo,
+T0.fldTerms,
+T0.fldFreightTerms,
+T0.fldTradeTerms,
+T0.fldFreightCondition,
+T0.fldNoOfDays,
+T0.fldCurrency,
+T0.fldForex,
+T0.fldForexUSD,
+T0.fldShipVia,
+T0.fldSailingOnOrAbout,
+T0.fldInvoiceUOM,
+T0.fldNoOfPackages,
+T0.fldPackingStyle,
+T0.fldRemarks,
+T0.fldPreparedBy,
+T0.fldPreparedByName,
+T0.fldPreparedByPosition,
+T0.fldCheckedBy,
+T0.fldCheckedByName,
+T0.fldCheckedByPosition,
+T0.fldNotedBy,
+T0.fldNotedByName,
+T0.fldNotedByPosition,
+T0.fldApprovedBy,
+T0.fldApprovedByName,
+T0.fldApprovedByPosition,
+T0.fldBIRReferenceID,
+T0.fldAccountNo
+FROM
+tblInvoice T0
+WHERE
+T0.fldInvoiceNo = @parInvoiceNo;</value>
+  </data>
+  <data name="dsItemPL.SelectCommand" xml:space="preserve">
+    <value>SELECT
+T0.fldCustomerPartNo,
+T0.fldPartName,
+T0.fldDescription,
+SUM(T0.fldQuantity) AS fldQuantity,
+T0.fldUnit,
+T0.fldUnitPrice,
+T1.fldPONo,
+T1.fldCurrency
+FROM
+tblActual T0
+LEFT JOIN tblInvoice T1 ON T0.fldInvoiceID = T1.fldInvoiceNo
+WHERE
+T0.fldInvoiceID = @parInvoice
+GROUP BY T0.fldCustomerPartNo;
+</value>
+  </data>
+  <data name="dsItemPLPerUOM.SelectCommand" xml:space="preserve">
+    <value>SELECT
+SUM(T0.fldQuantity) AS fldQuantity,
+SUM(T0.fldQuantity * T0.fldUnitPrice) AS totalAmount,
+T0.fldUnit,
+T1.fldCurrency
+FROM
+tblActual T0
+LEFT JOIN tblInvoice T1 ON T0.fldInvoiceID = T1.fldInvoiceNo
+WHERE
+T0.fldInvoiceID = @parInvoice;
+</value>
+  </data>
+  <metadata name="$this.Zoom" type="System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>1.5</value>
+  </metadata>
+  <metadata name="$this.ShowSnapGrid" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+</root>

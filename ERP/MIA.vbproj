@@ -2052,6 +2052,30 @@
     <Compile Include="Reports\rptDeliveryReceipt_Ver2.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports\rptFASInvoiceDetails_MIA.Designer.vb">
+      <DependentUpon>rptFASInvoiceDetails_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptFASInvoiceDetails_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptFASInvoiceTitle_MIA.Designer.vb">
+      <DependentUpon>rptFASInvoiceTitle_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptFASInvoiceTitle_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptFASPLDetails_MIA.Designer.vb">
+      <DependentUpon>rptFASPLDetails_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptFASPLDetails_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptFASPLTitle_MIA.Designer.vb">
+      <DependentUpon>rptFASPLTitle_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptFASPLTitle_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Reports\rptFFCKanban.designer.vb">
       <DependentUpon>rptFFCKanban.vb</DependentUpon>
     </Compile>
@@ -3403,6 +3427,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptDeliveryReceipt_Ver2.resx">
       <DependentUpon>rptDeliveryReceipt_Ver2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptFASInvoiceDetails_MIA.resx">
+      <DependentUpon>rptFASInvoiceDetails_MIA.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptFASInvoiceTitle_MIA.resx">
+      <DependentUpon>rptFASInvoiceTitle_MIA.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptFASPLDetails_MIA.resx">
+      <DependentUpon>rptFASPLDetails_MIA.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptFASPLTitle_MIA.resx">
+      <DependentUpon>rptFASPLTitle_MIA.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptFFCKanban.resx">
       <DependentUpon>rptFFCKanban.vb</DependentUpon>

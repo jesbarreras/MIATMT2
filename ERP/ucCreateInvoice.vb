@@ -38,6 +38,7 @@ Public Class ucCreateInvoice
         'drpCurrency.SelectedIndex = drpCurrency.FindStringExact("JPY")
 
         If FrmCreateInvoice.txtId.Text <> String.Empty Then
+
             cbbUpload.Text = "Edit Header"
 
             CommandBarStripElement1.Items.RemoveAt(0)
@@ -52,6 +53,9 @@ Public Class ucCreateInvoice
             seInvoiceNo.ReadOnly = True
 
         Else
+
+            txtPaymentTerms.Text = "T.T. Remittance within 90 days after B/L date"
+            seNoOfDays.Value = 90
 
             readyGridPL()
 
@@ -1538,14 +1542,14 @@ Public Class ucCreateInvoice
                 cbbOptions.Enabled = False
                 RadCollapsiblePanel1.Enabled = False
 
-                Dim soldTo As String = mcbCustomer2.SelectedValue
-                Dim soldToCompName As String = txtCompName2.Text
-                Dim soldToPIC As String = Convert.ToString(mcbPIC2.SelectedValue)
-                Dim soldToPos As String = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
-                Dim soldToDept As String = txtDept2.Text
-                Dim soldToAddress As String = txtAddress2.Text
-                Dim soldToTelNo As String = txtTelNo2.Text
-                Dim soldToFaxNo As String = txtFaxNo2.Text
+                Dim soldTo As String = Nothing
+                Dim soldToCompName As String = Nothing
+                Dim soldToPIC As String = Nothing
+                Dim soldToPos As String = Nothing
+                Dim soldToDept As String = Nothing
+                Dim soldToAddress As String = Nothing
+                Dim soldToTelNo As String = Nothing
+                Dim soldToFaxNo As String = Nothing
 
                 Dim etdMnl As Nullable(Of Date) = dtpETDManila.Value
                 Dim etdFeap As Nullable(Of Date) = dtpETDFEAP.Value
@@ -1554,20 +1558,18 @@ Public Class ucCreateInvoice
 
                 Dim accountNo As String = mcbAccountNo.SelectedValue
 
-                If chkTriangularTrade.Checked Then
-
-                    soldTo = Nothing
-                    soldToCompName = Nothing
-                    soldToPIC = Nothing
-                    soldToPos = Nothing
-                    soldToDept = Nothing
-                    soldToAddress = Nothing
-                    soldToTelNo = Nothing
-                    soldToFaxNo = Nothing
-
-                Else
+                If chkTriangularTrade.Checked = False Then
 
                     accountNo = Nothing
+
+                    soldTo = mcbCustomer2.SelectedValue
+                    soldToCompName = txtCompName2.Text
+                    soldToPIC = Convert.ToString(mcbPIC2.SelectedValue)
+                    soldToPos = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
+                    soldToDept = txtDept2.Text
+                    soldToAddress = txtAddress2.Text
+                    soldToTelNo = txtTelNo2.Text
+                    soldToFaxNo = txtFaxNo2.Text
 
                 End If
 
@@ -1665,14 +1667,14 @@ Public Class ucCreateInvoice
                 cbbExportData.Enabled = False
                 RadCollapsiblePanel1.Enabled = False
 
-                Dim soldTo As String = mcbCustomer2.SelectedValue
-                Dim soldToCompName As String = txtCompName2.Text
-                Dim soldToPIC As String = Convert.ToString(mcbPIC2.SelectedValue)
-                Dim soldToPos As String = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
-                Dim soldToDept As String = txtDept2.Text
-                Dim soldToAddress As String = txtAddress2.Text
-                Dim soldToTelNo As String = txtTelNo2.Text
-                Dim soldToFaxNo As String = txtFaxNo2.Text
+                Dim soldTo As String = Nothing
+                Dim soldToCompName As String = Nothing
+                Dim soldToPIC As String = Nothing
+                Dim soldToPos As String = Nothing
+                Dim soldToDept As String = Nothing
+                Dim soldToAddress As String = Nothing
+                Dim soldToTelNo As String = Nothing
+                Dim soldToFaxNo As String = Nothing
 
                 Dim etdMnl As Nullable(Of Date) = dtpETDManila.Value
                 Dim etdFeap As Nullable(Of Date) = dtpETDFEAP.Value
@@ -1681,20 +1683,18 @@ Public Class ucCreateInvoice
 
                 Dim accountNo As String = mcbAccountNo.SelectedValue
 
-                If chkTriangularTrade.Checked Then
-
-                    soldTo = Nothing
-                    soldToCompName = Nothing
-                    soldToPIC = Nothing
-                    soldToPos = Nothing
-                    soldToDept = Nothing
-                    soldToAddress = Nothing
-                    soldToTelNo = Nothing
-                    soldToFaxNo = Nothing
-
-                Else
+                If chkTriangularTrade.Checked = False Then
 
                     accountNo = Nothing
+
+                    soldTo = mcbCustomer2.SelectedValue
+                    soldToCompName = txtCompName2.Text
+                    soldToPIC = Convert.ToString(mcbPIC2.SelectedValue)
+                    soldToPos = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
+                    soldToDept = txtDept2.Text
+                    soldToAddress = txtAddress2.Text
+                    soldToTelNo = txtTelNo2.Text
+                    soldToFaxNo = txtFaxNo2.Text
 
                 End If
 

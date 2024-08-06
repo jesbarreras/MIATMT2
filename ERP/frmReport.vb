@@ -238,6 +238,47 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
+        ElseIf reportType = "114" Then
+
+            Me.Text = "DR and Invoice"
+
+            Dim DR As New InstanceReportSource
+            DR.Parameters.Add("parID", publicText)
+            DR.ReportDocument = New MIA.rptDeliveryReceipt_Ver2
+
+            Dim INV As New InstanceReportSource
+            INV.Parameters.Add("parID", publicText)
+            INV.Parameters.Add("parClassification", publicText2)
+            INV.ReportDocument = New MIA.rptSalesInvoice_ver2
+
+            Dim rpb = New ReportBook()
+            rpb.ReportSources.Add(DR)
+            rpb.ReportSources.Add(INV)
+
+            ReportViewer1.ReportSource = rpb
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
+        ElseIf reportType = "115" Then
+
+            Me.Text = "Invoice"
+
+            Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
+
+            instanceReportSource.Parameters.Add("parID", publicText)
+            instanceReportSource.Parameters.Add("parClassification", publicText2)
+            instanceReportSource.ReportDocument = New MIA.rptSalesInvoice_ver2
+
+            ReportViewer1.ReportSource = instanceReportSource
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
 
         Else
 

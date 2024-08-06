@@ -4350,6 +4350,7 @@ Public Class KillSwitch
                                     @fldShippedTo,
                                     @fldShippedToCompName,
                                     @fldShippedToPIC,
+                                    @fldShippedToPos,
                                     @fldShippedToDept,
                                     @fldShippedToAddress,
                                     @fldShippedToTelNo,
@@ -4357,6 +4358,7 @@ Public Class KillSwitch
                                     @fldSoldTo,
                                     @fldSoldToCompName,
                                     @fldSoldToPIC,
+                                    @fldSoldToPos,
                                     @fldSoldToDept,
                                     @fldSoldToAddress,
                                     @fldSoldToTelNo,
@@ -4396,7 +4398,7 @@ Public Class KillSwitch
                                     @fldBIRReferenceID,
                                     @fldAccountNo,
                                     @fldDateAdded,
-                                    @fldAddedBy       
+                                    @fldAddedBy    
                                  )"
 
             myCmd.Parameters.AddWithValue("@fldPLID", PLID)
@@ -4407,6 +4409,7 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldShippedTo", customer1)
             myCmd.Parameters.AddWithValue("@fldShippedToCompName", compName1)
             myCmd.Parameters.AddWithValue("@fldShippedToPIC", PIC1)
+            myCmd.Parameters.AddWithValue("@fldShippedToPos", PIC1Pos)
             myCmd.Parameters.AddWithValue("@fldShippedToDept", dept1)
             myCmd.Parameters.AddWithValue("@fldShippedToAddress", address1)
             myCmd.Parameters.AddWithValue("@fldShippedToTelNo", telNo1)

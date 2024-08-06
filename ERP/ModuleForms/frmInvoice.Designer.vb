@@ -41,7 +41,7 @@ Partial Class FrmInvoice
         Me.cbbdReport = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miLocal = New Telerik.WinControls.UI.RadMenuItem()
         Me.miExport = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miOthers = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miTriangularTrade = New Telerik.WinControls.UI.RadMenuItem()
         Me.cbbPriceSource = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbViewPriceSource = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
@@ -208,7 +208,7 @@ Partial Class FrmInvoice
         Me.cbbdReport.DisplayName = "Reports"
         Me.cbbdReport.DrawText = True
         Me.cbbdReport.Image = CType(resources.GetObject("cbbdReport.Image"), System.Drawing.Image)
-        Me.cbbdReport.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miLocal, Me.miExport, Me.miOthers})
+        Me.cbbdReport.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miLocal, Me.miExport, Me.miTriangularTrade})
         Me.cbbdReport.Name = "cbbdReport"
         Me.cbbdReport.Text = "Reports"
         Me.cbbdReport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
@@ -223,10 +223,10 @@ Partial Class FrmInvoice
         Me.miExport.Name = "miExport"
         Me.miExport.Text = "Export"
         '
-        'miOthers
+        'miTriangularTrade
         '
-        Me.miOthers.Name = "miOthers"
-        Me.miOthers.Text = "Others"
+        Me.miTriangularTrade.Name = "miTriangularTrade"
+        Me.miTriangularTrade.Text = "Triangular Trade"
         '
         'cbbPriceSource
         '
@@ -477,6 +477,6 @@ Partial Class FrmInvoice
     Friend WithEvents CommandBarSeparator3 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents miLocal As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miExport As Telerik.WinControls.UI.RadMenuItem
-    Friend WithEvents miOthers As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents miTriangularTrade As Telerik.WinControls.UI.RadMenuItem
 End Class
 

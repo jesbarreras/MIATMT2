@@ -3,6 +3,7 @@ Imports System.ComponentModel
 Imports Telerik.WinControls
 Imports System.Text.RegularExpressions
 Imports System.Data
+Imports Telerik.WinForms.Controls.Spreadsheet.Dialogs
 
 Public Class FrmInvoice
     Private myData As DataTable = Nothing
@@ -1045,27 +1046,76 @@ Public Class FrmInvoice
 
     Private Sub miLocal_Click(sender As Object, e As EventArgs) Handles miLocal.Click
 
-        reportType = "INVOICE-LOCAL"
+        If gvData.SelectedRows.Count > 0 Then
 
-        publicText = gvData.CurrentRow.Cells("fldID").Value
+            Dim dateAdded As Date = Convert.ToDateTime(gvData.CurrentRow.Cells("fldDateAdded").Value)
 
-        Dim frm As New FrmReport
-        FrmReport.Show()
+            If dateAdded >= New Date(2024, 7, 30) Then
+
+                publicText = gvData.CurrentRow.Cells("fldInvoiceNo").Value
+                publicText2 = "LOCAL"
+                reportType = "114"
+
+            Else
+
+                publicText = gvData.CurrentRow.Cells("fldID").Value
+                reportType = "INVOICE-LOCAL"
+
+            End If
+
+            Dim frm As New FrmReport
+            FrmReport.Show()
+
+        End If
 
     End Sub
 
     Private Sub miExport_Click(sender As Object, e As EventArgs) Handles miExport.Click
 
-        reportType = "INVOICE-EXPORT"
+        If gvData.SelectedRows.Count > 0 Then
 
-        publicText = gvData.CurrentRow.Cells("fldID").Value
+            Dim dateAdded As Date = Convert.ToDateTime(gvData.CurrentRow.Cells("fldDateAdded").Value)
 
-        Dim frm As New FrmReport
-        FrmReport.Show()
+            If dateAdded >= New Date(2024, 7, 30) Then
+
+                publicText = gvData.CurrentRow.Cells("fldInvoiceNo").Value
+                publicText2 = "EXPORT"
+                reportType = "115"
+
+            Else
+
+                reportType = "INVOICE-EXPORT"
+                publicText = gvData.CurrentRow.Cells("fldID").Value
+
+            End If
+
+            Dim frm As New FrmReport
+            FrmReport.Show()
+
+        End If
 
     End Sub
 
     Private Sub gvData_RowsChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.RowsChanged
         leCountRec.Text = gvData.ChildRows.Count.ToString
+    End Sub
+
+
+    Private Sub gvData_SelectionChanged(sender As Object, e As EventArgs) Handles gvData.SelectionChanged
+
+        If Convert.ToBoolean(gvData.CurrentRow.Cells("fldTriangularTrade").Value) Then
+
+            miLocal.Enabled = False
+            miExport.Enabled = False
+            miTriangularTrade.Enabled = True
+
+        Else
+
+            miLocal.Enabled = True
+            miExport.Enabled = True
+            miTriangularTrade.Enabled = False
+
+        End If
+
     End Sub
 End Class

@@ -278,6 +278,10 @@ Public Class frmImportItemPL
 
                 gvData.DataSource = joinResult
 
+                changeNetGrossWeight()
+                changeBoxPreset()
+                changePalletPreset()
+
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
             End Try
@@ -1076,6 +1080,10 @@ Public Class frmImportItemPL
 
             gvData.DataSource = result
 
+            changeNetGrossWeight()
+            changeBoxPreset()
+            changePalletPreset()
+
         Catch ex As Exception
 
             RadMessageBox.Show(ex.Message, "ERROR", MessageBoxButtons.OK, RadMessageIcon.Error)
@@ -1319,6 +1327,12 @@ Public Class frmImportItemPL
     End Sub
 
     Private Sub ddBoxType_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddBoxType.SelectedIndexChanged
+
+        changeNetGrossWeight()
+
+    End Sub
+
+    Private Sub changeNetGrossWeight()
 
         For i As Integer = 0 To gvData.Rows.Count - 1
 
