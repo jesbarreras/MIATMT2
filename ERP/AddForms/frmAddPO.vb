@@ -788,7 +788,6 @@ Public Class frmAddPO
         gvData.CurrentRow.Cells("fldWarning").Value = errorMessage
 
         RadProgressBarElement1.Value1 = e.ProgressPercentage
-
     End Sub
 
     Private Sub bwSave_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwSave.RunWorkerCompleted
