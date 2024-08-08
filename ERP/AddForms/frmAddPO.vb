@@ -19,6 +19,10 @@ Public Class frmAddPO
         dtpETA.CustomFormat = "MMM dd, yyyy"
         dtpETA.Value = Today
 
+        dtpETDFEAP.Format = DateTimePickerFormat.Custom
+        dtpETDFEAP.CustomFormat = "MMM dd, yyyy"
+        dtpETDFEAP.Value = Today
+
         loadCustomer()
         loadBuyer()
         loadCurrency()

@@ -57,6 +57,14 @@ Public Class FrmPO
         gvData.Columns.Add(fldETA)
         gvData.Columns("fldETA").FormatString = "{0:MMM dd, yyyy}"
 
+        Dim fldETDFEAP As New GridViewDateTimeColumn("ETD FEAP")
+        fldETDFEAP.FieldName = "fldETDFEAP"
+        fldETDFEAP.Width = 150
+        fldETDFEAP.Format = DateTimePickerFormat.Custom
+        fldETDFEAP.CustomFormat = "MMM dd, yyyy"
+        gvData.Columns.Add(fldETDFEAP)
+        gvData.Columns("fldETDFEAP").FormatString = "{0:MMM dd, yyyy}"
+
         Dim fldVendorPIC As New GridViewTextBoxColumn("Vendor PIC")
         fldVendorPIC.FieldName = "fldVendorPIC"
         fldVendorPIC.Width = 150
@@ -200,6 +208,7 @@ Public Class FrmPO
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldIssuedDate")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldDestination")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldETA")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldETDFEAP")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldVendorPIC")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldTradeTerms")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldPaymentTerms")

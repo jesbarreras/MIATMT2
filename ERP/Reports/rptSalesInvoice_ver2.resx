@@ -195,10 +195,15 @@ tblInvoice T0
 WHERE
 T0.fldInvoiceNo = @parID;</value>
   </data>
+  <data name="textBox235.Value" xml:space="preserve">
+    <value>= IIf(Fields.fldCurrency="USD",IIf(Parameters.parClassification.Value="LOCAL", CDbl(Fields.invoiceTotalVat),CDbl(Fields.invoiceTotalVat)),
+ IIf(Fields.fldCurrency="PHP",IIf(Parameters.parClassification.Value="LOCAL", CDbl(Fields.invoiceTotalVat),CDbl(Fields.invoiceTotalVat))/ CDbl(Fields.fldForexUSD),
+ IIf(Fields.fldCurrency="JPY",IIf(Parameters.parClassification.Value="LOCAL", CDbl(Fields.invoiceTotalVat),CDbl(Fields.invoiceTotalVat))* CDbl(Fields.fldForex)/CDbl(Fields.fldForexUSD),0)))</value>
+  </data>
   <data name="pictureBox1.Value" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
-        AAEAAAD/////AQAAAAAAAAAMAgAAAFhUZWxlcmlrLlJlcG9ydGluZywgVmVyc2lvbj0xOC4xLjI0Ljcw
-        OSwgQ3VsdHVyZT1uZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1hOWQ3OTgzZGZjYzI2MWJlDAMAAABRU3lz
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFhUZWxlcmlrLlJlcG9ydGluZywgVmVyc2lvbj0xOC4yLjI0Ljgw
+        NiwgQ3VsdHVyZT1uZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1hOWQ3OTgzZGZjYzI2MWJlDAMAAABRU3lz
         dGVtLkRyYXdpbmcsIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1uZXV0cmFsLCBQdWJsaWNLZXlUb2tl
         bj1iMDNmNWY3ZjExZDUwYTNhBQEAAAAaVGVsZXJpay5EcmF3aW5nLkdESS5CaXRtYXACAAAAD0ltYWdl
         K3Jhd0Zvcm1hdCpJbWFnZSs8U3lzdGVtSW1hZ2VJbnN0YW5jZT5rX19CYWNraW5nRmllbGQEBCNUZWxl
@@ -459,6 +464,10 @@ T0.fldInvoiceNo = @parID;</value>
         hyxRixb/D4NKAb3XKu/cAAAAAElFTkSuQmCCCw==
 </value>
   </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="$this.Zoom" type="System.Single, mscorlib">
+    <value>2</value>
+  </data>
   <data name="textBox4.Value" xml:space="preserve">
     <value>113 East Main Ave.,Lot 3-5, Phase 4,
 Laguna Technopark,Loma Biñan, Laguna, Philippines 4024
@@ -467,12 +476,4 @@ VAT REG TIN.: 005-232-559-000
 (PEZA Reg.) Zero Rated
 Business Style: FURUKAWA ELECTRIC AUTOPARTS PHILIPPINES, INC.</value>
   </data>
-  <data name="textBox235.Value" xml:space="preserve">
-    <value>= IIf(Fields.fldCurrency="USD",IIf(Parameters.parClassification.Value="LOCAL", CDbl(Fields.invoiceTotalVat),CDbl(Fields.invoiceTotalVat)),
- IIf(Fields.fldCurrency="PHP",IIf(Parameters.parClassification.Value="LOCAL", CDbl(Fields.invoiceTotalVat),CDbl(Fields.invoiceTotalVat))/ CDbl(Fields.fldForexUSD),
- IIf(Fields.fldCurrency="JPY",IIf(Parameters.parClassification.Value="LOCAL", CDbl(Fields.invoiceTotalVat),CDbl(Fields.invoiceTotalVat))* CDbl(Fields.fldForex)/CDbl(Fields.fldForexUSD),0)))</value>
-  </data>
-  <metadata name="$this.Zoom" type="System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>2</value>
-  </metadata>
 </root>

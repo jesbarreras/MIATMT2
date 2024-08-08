@@ -8,7 +8,7 @@
   <event action="Analyze" type="Success" name="frmAddDemandSource.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddDemandSource.resx" />
   <event action="Analyze" type="Success" name="frmAddItemSpecs.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddItemSpecs.resx" />
   <event action="Analyze" type="Success" name="frmAddLCS.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddLCS.resx" />
-  <event action="Analyze" type="Success" name="frmAddPackingList.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddPackingList.resx" />
+  <event action="Analyze" type="Success" name="frmAddPL.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddPL.resx" />
   <event action="Analyze" type="Success" name="frmAddPO.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmAddPO.resx" />
   <event action="Analyze" type="Success" name="frmDRAddDefects.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmDRAddDefects.resx" />
   <event action="Analyze" type="Success" name="frmDRAddLotHeader.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\AddForms\frmDRAddLotHeader.resx" />
@@ -349,6 +349,11 @@
   <event action="Analyze" type="Success" name="frmReportCustDemand.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ReportGenerators\frmReportCustDemand.resx" />
   <event action="Analyze" type="Success" name="rptBSSAssyProcessingkanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptBSSAssyProcessingkanban.resx" />
   <event action="Analyze" type="Success" name="rptBSSKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptBSSKanban.resx" />
+  <event action="Analyze" type="Success" name="rptDeliveryReceipt_Ver2.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptDeliveryReceipt_Ver2.resx" />
+  <event action="Analyze" type="Success" name="rptFASInvoiceDetails_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptFASInvoiceDetails_MIA.resx" />
+  <event action="Analyze" type="Success" name="rptFASInvoiceTitle_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptFASInvoiceTitle_MIA.resx" />
+  <event action="Analyze" type="Success" name="rptFASPLDetails_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptFASPLDetails_MIA.resx" />
+  <event action="Analyze" type="Success" name="rptFASPLTitle_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptFASPLTitle_MIA.resx" />
   <event action="Analyze" type="Success" name="rptFFCKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptFFCKanban.resx" />
   <event action="Analyze" type="Success" name="rptFGKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptFGKanban.resx" />
   <event action="Analyze" type="Success" name="rptIMHorizontalProcessingkanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptIMHorizontalProcessingkanban.resx" />
@@ -357,11 +362,16 @@
   <event action="Analyze" type="Success" name="rptLot2.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptLot2.resx" />
   <event action="Analyze" type="Success" name="rptLot3.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptLot3.resx" />
   <event action="Analyze" type="Success" name="rptLotExport.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptLotExport.resx" />
+  <event action="Analyze" type="Success" name="rptPLFASDetailed_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptPLFASDetailed_MIA.resx" />
+  <event action="Analyze" type="Success" name="rptPLFASGrandTotal_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptPLFASGrandTotal_MIA.resx" />
+  <event action="Analyze" type="Success" name="rptPLFASSummary_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptPLFASSummary_MIA.resx" />
   <event action="Analyze" type="Success" name="rptPLOthers_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptPLOthers_MIA.resx" />
   <event action="Analyze" type="Success" name="rptPO_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptPO_MIA.resx" />
   <event action="Analyze" type="Success" name="rptResinInfoLabel.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptResinInfoLabel.resx" />
   <event action="Analyze" type="Success" name="rptResinMatWithdrawKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptResinMatWithdrawKanban.resx" />
+  <event action="Analyze" type="Success" name="rptSalesInvoice_ver2.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptSalesInvoice_ver2.resx" />
   <event action="Analyze" type="Success" name="rptTPOKanban.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptTPOKanban.resx" />
+  <event action="Analyze" type="Success" name="ucCreateInvoice.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ucCreateInvoice.resx" />
   <event action="Analyze" type="Success" name="ucEditIMDailyReport1.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ucEditIMDailyReport1.resx" />
   <event action="Analyze" type="Success" name="ucEditIMDailyReport2.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ucEditIMDailyReport2.resx" />
   <event action="Analyze" type="Success" name="ucIMDailyReport1.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\ucIMDailyReport1.resx" />
@@ -371,6 +381,13 @@
   <event action="Analyze" type="Success" name="MIA" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\MIA.sln" />
   <event action="Backup" type="Success" name="MIA" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MIA.vbproj" />
   <event action="Upgrade" type="Success" name="Assembly References" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MIA.vbproj" />
+  <event action="Upgrade" type="Success" name="rptDeliveryReceipt_Ver2.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptDeliveryReceipt_Ver2.resx" />
+  <event action="Upgrade" type="Success" name="rptFASInvoiceTitle_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptFASInvoiceTitle_MIA.resx" />
+  <event action="Upgrade" type="Success" name="rptFASPLTitle_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptFASPLTitle_MIA.resx" />
+  <event action="Upgrade" type="Success" name="rptPLFASDetailed_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptPLFASDetailed_MIA.resx" />
+  <event action="Upgrade" type="Success" name="rptPLFASGrandTotal_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptPLFASGrandTotal_MIA.resx" />
+  <event action="Upgrade" type="Success" name="rptPLFASSummary_MIA.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptPLFASSummary_MIA.resx" />
+  <event action="Upgrade" type="Success" name="rptSalesInvoice_ver2.resx" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\Reports\rptSalesInvoice_ver2.resx" />
   <event action="Upgrade" type="Success" name="MIA" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\ERP\MIA.vbproj" />
   <event action="Upgrade" type="Success" name="MIA" path="C:\Users\carlo.sotomayor\Documents\VB Program Source\MIA\MIA Project\MIA.sln" />
 </log>
