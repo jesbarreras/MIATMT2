@@ -3365,7 +3365,37 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function addPOHeader(ByVal fldPONo As String, ByVal fldCustomer As String, ByVal fldIssuedDate As Date, ByVal fldDestination As String, ByVal fldETA As Date, ByVal fldVendorPIC As String, ByVal fldTradeTerms As String, ByVal fldPaymentTerms As String, ByVal fldVendorCurrency As String, ByVal fldNote As String, ByVal fldCompCode1 As String, ByVal fldCompName1 As String, ByVal fldPIC1 As String, ByVal fldDesignation1 As String, ByVal fldDept1 As String, ByVal fldGroup1 As String, ByVal fldAddress1 As String, ByVal fldTelNo1 As String, ByVal fldFaxNo1 As String, ByVal fldCompCode2 As String, ByVal fldCompName2 As String, ByVal fldPIC2 As String, ByVal fldDesignation2 As String, ByVal fldDept2 As String, ByVal fldGroup2 As String, ByVal fldAddress2 As String, ByVal fldTelNo2 As String, ByVal fldFaxNo2 As String, ByVal fldCheckCurrency As String) As Boolean
+    Shared Function addPOHeader(ByVal fldPONo As String,
+                                ByVal fldCustomer As String,
+                                ByVal fldIssuedDate As Date,
+                                ByVal fldDestination As String,
+                                ByVal fldETA As Date,
+                                ByVal fldETDFEAP As Date,
+                                ByVal fldVendorPIC As String,
+                                ByVal fldTradeTerms As String,
+                                ByVal fldPaymentTerms As String,
+                                ByVal fldVendorCurrency As String,
+                                ByVal fldNote As String,
+                                ByVal fldCompCode1 As String,
+                                ByVal fldCompName1 As String,
+                                ByVal fldPIC1 As String,
+                                ByVal fldDesignation1 As String,
+                                ByVal fldDept1 As String,
+                                ByVal fldGroup1 As String,
+                                ByVal fldAddress1 As String,
+                                ByVal fldTelNo1 As String,
+                                ByVal fldFaxNo1 As String,
+                                ByVal fldCompCode2 As String,
+                                ByVal fldCompName2 As String,
+                                ByVal fldPIC2 As String,
+                                ByVal fldDesignation2 As String,
+                                ByVal fldDept2 As String,
+                                ByVal fldGroup2 As String,
+                                ByVal fldAddress2 As String,
+                                ByVal fldTelNo2 As String,
+                                ByVal fldFaxNo2 As String,
+                                ByVal fldCheckCurrency As String) As Boolean
+
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -3381,7 +3411,8 @@ Public Class KillSwitch
                                 fldCustomer, 
                                 fldIssuedDate, 
                                 fldDestination, 
-                                fldETA, 
+                                fldETA,
+                                fldETDFEAP,
                                 fldVendorPIC, 
                                 fldTradeTerms, 
                                 fldPaymentTerms, 
@@ -3416,6 +3447,7 @@ Public Class KillSwitch
                                 @fldIssuedDate, 
                                 @fldDestination, 
                                 @fldETA, 
+                                @fldETDFEAP,
                                 @fldVendorPIC, 
                                 @fldTradeTerms, 
                                 @fldPaymentTerms, 
@@ -3449,6 +3481,7 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldIssuedDate", fldIssuedDate)
             myCmd.Parameters.AddWithValue("@fldDestination", fldDestination.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldETA", fldETA)
+            myCmd.Parameters.AddWithValue("@fldETDFEAP", fldETDFEAP)
             myCmd.Parameters.AddWithValue("@fldVendorPIC", fldVendorPIC.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldTradeTerms", fldTradeTerms.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldPaymentTerms", fldPaymentTerms.TrimStart.TrimEnd)
@@ -3487,7 +3520,36 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function editPOHeader(ByVal id As String, ByVal fldIssuedDate As Date, ByVal fldDestination As String, ByVal fldETA As Date, ByVal fldVendorPIC As String, ByVal fldTradeTerms As String, ByVal fldPaymentTerms As String, ByVal fldVendorCurrency As String, ByVal fldNote As String, ByVal fldCompCode1 As String, ByVal fldCompName1 As String, ByVal fldPIC1 As String, ByVal fldDesignation1 As String, ByVal fldDept1 As String, ByVal fldGroup1 As String, ByVal fldAddress1 As String, ByVal fldTelNo1 As String, ByVal fldFaxNo1 As String, ByVal fldCompCode2 As String, ByVal fldCompName2 As String, ByVal fldPIC2 As String, ByVal fldDesignation2 As String, ByVal fldDept2 As String, ByVal fldGroup2 As String, ByVal fldAddress2 As String, ByVal fldTelNo2 As String, ByVal fldFaxNo2 As String, ByVal fldCheckCurrency As String) As Boolean
+    Shared Function editPOHeader(ByVal id As String,
+                                 ByVal fldIssuedDate As Date,
+                                 ByVal fldDestination As String,
+                                 ByVal fldETA As Date,
+                                 ByVal fldETDFEAP As Date,
+                                 ByVal fldVendorPIC As String,
+                                 ByVal fldTradeTerms As String,
+                                 ByVal fldPaymentTerms As String,
+                                 ByVal fldVendorCurrency As String,
+                                 ByVal fldNote As String,
+                                 ByVal fldCompCode1 As String,
+                                 ByVal fldCompName1 As String,
+                                 ByVal fldPIC1 As String,
+                                 ByVal fldDesignation1 As String,
+                                 ByVal fldDept1 As String,
+                                 ByVal fldGroup1 As String,
+                                 ByVal fldAddress1 As String,
+                                 ByVal fldTelNo1 As String,
+                                 ByVal fldFaxNo1 As String,
+                                 ByVal fldCompCode2 As String,
+                                 ByVal fldCompName2 As String,
+                                 ByVal fldPIC2 As String,
+                                 ByVal fldDesignation2 As String,
+                                 ByVal fldDept2 As String,
+                                 ByVal fldGroup2 As String,
+                                 ByVal fldAddress2 As String,
+                                 ByVal fldTelNo2 As String,
+                                 ByVal fldFaxNo2 As String,
+                                 ByVal fldCheckCurrency As String) As Boolean
+
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -3502,6 +3564,7 @@ Public Class KillSwitch
                                  fldIssuedDate = @fldIssuedDate, 
                                  fldDestination = @fldDestination, 
                                  fldETA = @fldETA, 
+                                 fldETDFEAP = @fldETDFEAP,
                                  fldVendorPIC = @fldVendorPIC, 
                                  fldTradeTerms = @fldTradeTerms, 
                                  fldPaymentTerms = @fldPaymentTerms, 
@@ -3511,11 +3574,11 @@ Public Class KillSwitch
                                  fldCompName1 = @fldCompName1, 
                                  fldPIC1 = @fldPIC1, 
                                  fldDesignation1 = @fldDesignation1,
-                                 fldDept1 = @fldDept1, 
-                                 fldGroup1 = @fldGroup1, 
-                                 fldAddress1 = @fldAddress1, 
-                                 fldTelNo1 = @fldTelNo1, 
-                                 fldFaxNo1 = @fldFaxNo1, 
+                                 fldDept1 = @fldDept1,
+                                 fldGroup1 = @fldGroup1,
+                                 fldAddress1 = @fldAddress1,
+                                 fldTelNo1 = @fldTelNo1,
+                                 fldFaxNo1 = @fldFaxNo1,
                                  fldCompCode2 = @fldCompCode2, 
                                  fldCompName2 = @fldCompName2, 
                                  fldPIC2 = @fldPIC2, 
@@ -3533,6 +3596,7 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldIssuedDate", fldIssuedDate)
             myCmd.Parameters.AddWithValue("@fldDestination", fldDestination.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldETA", fldETA)
+            myCmd.Parameters.AddWithValue("@fldETDFEAP", fldETDFEAP)
             myCmd.Parameters.AddWithValue("@fldVendorPIC", fldVendorPIC.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldTradeTerms", fldTradeTerms.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldPaymentTerms", fldPaymentTerms.TrimStart.TrimEnd)
