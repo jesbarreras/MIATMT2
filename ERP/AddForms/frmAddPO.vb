@@ -42,7 +42,7 @@ Public Class frmAddPO
             Dim fldUsedQty As New GridViewDecimalColumn("Used Qty")
             fldUsedQty.FieldName = "fldUsedQty"
             fldUsedQty.Width = 100
-            fldUsedQty.ReadOnly = True
+            'fldUsedQty.ReadOnly = True
             gvData.Columns.Add(fldUsedQty)
 
             Dim remainingQty As New GridViewDecimalColumn("Remaining Qty")
@@ -945,6 +945,13 @@ Public Class frmAddPO
             dtpIssuedDate.Value = Convert.ToDateTime(row.Item("fldIssuedDate"))
             txtDestination.Text = Convert.ToString(row.Item("fldDestination"))
             dtpETA.Value = Convert.ToDateTime(row.Item("fldETA"))
+
+            If IsDBNull(row.Item("fldETDFEAP")) Then
+                dtpETDFEAP.Value = Nothing
+            Else
+                dtpETDFEAP.Value = Convert.ToDateTime(row.Item("fldETDFEAP"))
+            End If
+
             txtVendor.Text = Convert.ToString(row.Item("fldVendorPIC"))
             txtTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
             txtPaymentTerms.Text = Convert.ToString(row.Item("fldPaymentTerms"))
