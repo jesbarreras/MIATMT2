@@ -1139,6 +1139,7 @@ Public Class frmBase
         treeModules.Nodes("nodeLabels").Nodes("nodeBSSAssyProcessingKanban").Image = My.Resources.tagRed
         treeModules.Nodes("nodeLabels").Nodes("nodeFGKanbanCreator").Image = My.Resources.tagRed
         treeModules.Nodes("nodeLabels").Nodes("nodeFFCLotManager").Image = My.Resources.tagRed
+        treeModules.Nodes("nodeLabels").Nodes("nodeIMLCS").Image = My.Resources.tagRed
         treeModules.Nodes("nodeProduction").Nodes("nodeInventoryTransfer").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeProduction").Nodes("nodeLineIssuance").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeProduction").Nodes("nodeProdDailyRepSRC").Image = My.Resources.folder__1___1_
@@ -1151,7 +1152,6 @@ Public Class frmBase
         treeModules.Nodes("nodeProduction").Nodes("nodeProdDailyReportIM").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeProduction").Nodes("nodeAndonReport").Image = My.Resources.folder__1___1_
         treeModules.Nodes("nodeReports").Nodes("nodeInventory").Image = My.Resources.paper
-
         treeModules.Nodes("nodeReports").Nodes("nodeInventory").Nodes("nodeOnHandStock").Image = My.Resources.paper
         treeModules.Nodes("nodeReports").Nodes("nodePrice").Image = My.Resources.paper
 
@@ -1415,6 +1415,8 @@ Public Class frmBase
                 openAdditionalInfo()
             Case "nodeCalendarDaysCount"
                 openCalendarDaysCount()
+            Case "nodeIMLCS"
+                openIMLCS()
         End Select
     End Sub
 
@@ -1738,6 +1740,28 @@ Public Class frmBase
             frmIMVerticalProcessingKanban.MdiParent = Me
             'FrmResinInfo.lePermission.Text = check
             frmIMVerticalProcessingKanban.Show()
+        End If
+
+    End Sub
+
+    Private Sub openIMLCS()
+
+        If Slipknot.IsFormOpen(frmIMLCS) Then
+            frmIMLCS.Focus()
+        Else
+            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+
+            'If check <> "NA" Then
+            '    FrmResinInfo.MdiParent = Me
+            '    FrmResinInfo.lePermission.Text = check
+            '    FrmResinInfo.Show()
+            'Else
+            '    Slapshock.NoAccessToMasterMessage()
+            'End If
+
+            frmIMLCS.MdiParent = Me
+            'FrmResinInfo.lePermission.Text = check
+            frmIMLCS.Show()
         End If
 
     End Sub

@@ -1001,6 +1001,12 @@
     <Compile Include="Label Maker\frmFGKanbanReportViewer.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Label Maker\frmIMLCS.Designer.vb">
+      <DependentUpon>frmIMLCS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Label Maker\frmIMLCS.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Label Maker\frmIMHorizontalProcessingKanban.Designer.vb">
       <DependentUpon>frmIMHorizontalProcessingKanban.vb</DependentUpon>
     </Compile>
@@ -2495,6 +2501,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Label Maker\frmFGKanbanReportViewer.resx">
       <DependentUpon>frmFGKanbanReportViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Label Maker\frmIMLCS.resx">
+      <DependentUpon>frmIMLCS.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Label Maker\frmIMHorizontalProcessingKanban.resx">
       <DependentUpon>frmIMHorizontalProcessingKanban.vb</DependentUpon>
