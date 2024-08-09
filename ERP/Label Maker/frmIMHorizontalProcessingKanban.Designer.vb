@@ -384,7 +384,7 @@ Partial Class frmIMHorizontalProcessingKanban
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadLabelElement3, Me.lePermission, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 423)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 490)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
         Me.RadStatusStrip1.Size = New System.Drawing.Size(934, 24)
         Me.RadStatusStrip1.TabIndex = 1
@@ -444,13 +444,13 @@ Partial Class frmIMHorizontalProcessingKanban
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 220)
+        Me.gvData.Location = New System.Drawing.Point(0, 245)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition4
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(934, 203)
+        Me.gvData.Size = New System.Drawing.Size(934, 245)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
@@ -459,7 +459,7 @@ Partial Class frmIMHorizontalProcessingKanban
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 162)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(934, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(934, 83)
         Me.RadCommandBar1.TabIndex = 4
         '
         'CommandBarRowElement1
@@ -626,7 +626,7 @@ Partial Class frmIMHorizontalProcessingKanban
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(934, 447)
+        Me.ClientSize = New System.Drawing.Size(934, 514)
         Me.Controls.Add(Me.gvData)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.RadStatusStrip1)

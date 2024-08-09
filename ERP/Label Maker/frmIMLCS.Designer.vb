@@ -22,13 +22,41 @@ Partial Class frmIMLCS
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim TableViewDefinition8 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition9 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmIMLCS))
-        Dim TableViewDefinition7 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
-        Me.RadLabel1 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadGroupBox2 = New Telerik.WinControls.UI.RadGroupBox()
+        Me.mcbItemCode2 = New Telerik.WinControls.UI.RadMultiColumnComboBox()
+        Me.txtRemarks2 = New Telerik.WinControls.UI.RadTextBox()
+        Me.RadLabel15 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel16 = New Telerik.WinControls.UI.RadLabel()
+        Me.seStdQty2 = New Telerik.WinControls.UI.RadSpinEditor()
+        Me.RadLabel19 = New Telerik.WinControls.UI.RadLabel()
+        Me.seActualQty2 = New Telerik.WinControls.UI.RadSpinEditor()
+        Me.RadLabel21 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel23 = New Telerik.WinControls.UI.RadLabel()
+        Me.txtOperator2 = New Telerik.WinControls.UI.RadTextBox()
+        Me.RadGroupBox1 = New Telerik.WinControls.UI.RadGroupBox()
         Me.mcbItemCode = New Telerik.WinControls.UI.RadMultiColumnComboBox()
+        Me.txtRemarks = New Telerik.WinControls.UI.RadTextBox()
+        Me.txtLotNo = New Telerik.WinControls.UI.RadTextBox()
+        Me.RadLabel14 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel1 = New Telerik.WinControls.UI.RadLabel()
+        Me.txtVacuumOptr = New Telerik.WinControls.UI.RadTextBox()
+        Me.RadLabel2 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel13 = New Telerik.WinControls.UI.RadLabel()
+        Me.seStdQty = New Telerik.WinControls.UI.RadSpinEditor()
+        Me.txtReworkingQptr = New Telerik.WinControls.UI.RadTextBox()
+        Me.RadLabel9 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel12 = New Telerik.WinControls.UI.RadLabel()
+        Me.seActualQty = New Telerik.WinControls.UI.RadSpinEditor()
+        Me.txtVisualInsp = New Telerik.WinControls.UI.RadTextBox()
+        Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel11 = New Telerik.WinControls.UI.RadLabel()
+        Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
+        Me.txtOperator = New Telerik.WinControls.UI.RadTextBox()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -56,76 +84,48 @@ Partial Class frmIMLCS
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwOperation = New System.ComponentModel.BackgroundWorker()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
-        Me.txtLotNo = New Telerik.WinControls.UI.RadTextBox()
-        Me.RadLabel2 = New Telerik.WinControls.UI.RadLabel()
-        Me.seStdQty = New Telerik.WinControls.UI.RadSpinEditor()
-        Me.RadLabel9 = New Telerik.WinControls.UI.RadLabel()
-        Me.seCycleTime = New Telerik.WinControls.UI.RadSpinEditor()
-        Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadTextBox1 = New Telerik.WinControls.UI.RadTextBox()
-        Me.RadLabel11 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadTextBox2 = New Telerik.WinControls.UI.RadTextBox()
-        Me.RadTextBox3 = New Telerik.WinControls.UI.RadTextBox()
-        Me.RadLabel12 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadTextBox4 = New Telerik.WinControls.UI.RadTextBox()
-        Me.RadLabel13 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadTextBox5 = New Telerik.WinControls.UI.RadTextBox()
-        Me.RadLabel14 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadGroupBox1 = New Telerik.WinControls.UI.RadGroupBox()
-        Me.RadGroupBox2 = New Telerik.WinControls.UI.RadGroupBox()
-        Me.RadMultiColumnComboBox1 = New Telerik.WinControls.UI.RadMultiColumnComboBox()
-        Me.RadTextBox6 = New Telerik.WinControls.UI.RadTextBox()
-        Me.RadLabel15 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadLabel16 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadSpinEditor1 = New Telerik.WinControls.UI.RadSpinEditor()
-        Me.RadLabel19 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadSpinEditor2 = New Telerik.WinControls.UI.RadSpinEditor()
-        Me.RadLabel21 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadLabel23 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadTextBox11 = New Telerik.WinControls.UI.RadTextBox()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
-        CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadGroupBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.RadGroupBox2.SuspendLayout()
+        CType(Me.mcbItemCode2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbItemCode2.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.mcbItemCode2.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtRemarks2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel15, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel16, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.seStdQty2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel19, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.seActualQty2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel21, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel23, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtOperator2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadGroupBox1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.RadGroupBox1.SuspendLayout()
         CType(Me.mcbItemCode, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbItemCode.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbItemCode.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtRemarks, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtLotNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel14, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtVacuumOptr, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel13, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.seStdQty, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtReworkingQptr, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel9, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel12, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.seActualQty, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtVisualInsp, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel11, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtOperator, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtLotNo, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.seStdQty, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel9, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.seCycleTime, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadTextBox1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel11, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadTextBox2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadTextBox3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel12, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadTextBox4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel13, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadTextBox5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel14, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadGroupBox1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.RadGroupBox1.SuspendLayout()
-        CType(Me.RadGroupBox2, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.RadGroupBox2.SuspendLayout()
-        CType(Me.RadMultiColumnComboBox1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadMultiColumnComboBox1.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadMultiColumnComboBox1.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadTextBox6, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel15, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel16, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadSpinEditor1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel19, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadSpinEditor2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel21, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel23, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadTextBox11, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -137,16 +137,163 @@ Partial Class frmIMLCS
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadPanel1.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel1.Name = "RadPanel1"
-        Me.RadPanel1.Size = New System.Drawing.Size(934, 281)
+        Me.RadPanel1.Size = New System.Drawing.Size(1148, 281)
         Me.RadPanel1.TabIndex = 0
         '
-        'RadLabel1
+        'RadGroupBox2
         '
-        Me.RadLabel1.Location = New System.Drawing.Point(44, 29)
-        Me.RadLabel1.Name = "RadLabel1"
-        Me.RadLabel1.Size = New System.Drawing.Size(49, 18)
-        Me.RadLabel1.TabIndex = 5
-        Me.RadLabel1.Text = "Part No.:"
+        Me.RadGroupBox2.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me.RadGroupBox2.Controls.Add(Me.mcbItemCode2)
+        Me.RadGroupBox2.Controls.Add(Me.txtRemarks2)
+        Me.RadGroupBox2.Controls.Add(Me.RadLabel15)
+        Me.RadGroupBox2.Controls.Add(Me.RadLabel16)
+        Me.RadGroupBox2.Controls.Add(Me.seStdQty2)
+        Me.RadGroupBox2.Controls.Add(Me.RadLabel19)
+        Me.RadGroupBox2.Controls.Add(Me.seActualQty2)
+        Me.RadGroupBox2.Controls.Add(Me.RadLabel21)
+        Me.RadGroupBox2.Controls.Add(Me.RadLabel23)
+        Me.RadGroupBox2.Controls.Add(Me.txtOperator2)
+        Me.RadGroupBox2.HeaderMargin = New System.Windows.Forms.Padding(1)
+        Me.RadGroupBox2.HeaderText = "2nd"
+        Me.RadGroupBox2.Location = New System.Drawing.Point(337, 12)
+        Me.RadGroupBox2.Name = "RadGroupBox2"
+        Me.RadGroupBox2.Size = New System.Drawing.Size(319, 256)
+        Me.RadGroupBox2.TabIndex = 1
+        Me.RadGroupBox2.Text = "2nd"
+        '
+        'mcbItemCode2
+        '
+        '
+        'mcbItemCode2.NestedRadGridView
+        '
+        Me.mcbItemCode2.EditorControl.BackColor = System.Drawing.SystemColors.Window
+        Me.mcbItemCode2.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.mcbItemCode2.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.mcbItemCode2.EditorControl.Location = New System.Drawing.Point(0, 0)
+        '
+        '
+        '
+        Me.mcbItemCode2.EditorControl.MasterTemplate.AllowAddNewRow = False
+        Me.mcbItemCode2.EditorControl.MasterTemplate.AllowCellContextMenu = False
+        Me.mcbItemCode2.EditorControl.MasterTemplate.AllowColumnChooser = False
+        Me.mcbItemCode2.EditorControl.MasterTemplate.EnableGrouping = False
+        Me.mcbItemCode2.EditorControl.MasterTemplate.ShowFilteringRow = False
+        Me.mcbItemCode2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition4
+        Me.mcbItemCode2.EditorControl.Name = "NestedRadGridView"
+        Me.mcbItemCode2.EditorControl.ReadOnly = True
+        Me.mcbItemCode2.EditorControl.ShowGroupPanel = False
+        Me.mcbItemCode2.EditorControl.Size = New System.Drawing.Size(240, 150)
+        Me.mcbItemCode2.EditorControl.TabIndex = 0
+        Me.mcbItemCode2.Location = New System.Drawing.Point(99, 25)
+        Me.mcbItemCode2.Name = "mcbItemCode2"
+        Me.mcbItemCode2.Size = New System.Drawing.Size(207, 24)
+        Me.mcbItemCode2.TabIndex = 0
+        Me.mcbItemCode2.TabStop = False
+        '
+        'txtRemarks2
+        '
+        Me.txtRemarks2.Location = New System.Drawing.Point(99, 123)
+        Me.txtRemarks2.Name = "txtRemarks2"
+        Me.txtRemarks2.Size = New System.Drawing.Size(207, 24)
+        Me.txtRemarks2.TabIndex = 4
+        '
+        'RadLabel15
+        '
+        Me.RadLabel15.Location = New System.Drawing.Point(42, 126)
+        Me.RadLabel15.Name = "RadLabel15"
+        Me.RadLabel15.Size = New System.Drawing.Size(51, 18)
+        Me.RadLabel15.TabIndex = 48
+        Me.RadLabel15.Text = "Remarks:"
+        '
+        'RadLabel16
+        '
+        Me.RadLabel16.Location = New System.Drawing.Point(44, 29)
+        Me.RadLabel16.Name = "RadLabel16"
+        Me.RadLabel16.Size = New System.Drawing.Size(49, 18)
+        Me.RadLabel16.TabIndex = 5
+        Me.RadLabel16.Text = "Part No.:"
+        '
+        'seStdQty2
+        '
+        Me.seStdQty2.DecimalPlaces = 2
+        Me.seStdQty2.Location = New System.Drawing.Point(99, 49)
+        Me.seStdQty2.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
+        Me.seStdQty2.Name = "seStdQty2"
+        Me.seStdQty2.ShowUpDownButtons = False
+        Me.seStdQty2.Size = New System.Drawing.Size(207, 24)
+        Me.seStdQty2.TabIndex = 1
+        Me.seStdQty2.ThousandsSeparator = True
+        '
+        'RadLabel19
+        '
+        Me.RadLabel19.Location = New System.Drawing.Point(18, 52)
+        Me.RadLabel19.Name = "RadLabel19"
+        Me.RadLabel19.Size = New System.Drawing.Size(75, 18)
+        Me.RadLabel19.TabIndex = 21
+        Me.RadLabel19.Text = "Standard Qty:"
+        '
+        'seActualQty2
+        '
+        Me.seActualQty2.DecimalPlaces = 2
+        Me.seActualQty2.Location = New System.Drawing.Point(99, 73)
+        Me.seActualQty2.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
+        Me.seActualQty2.Name = "seActualQty2"
+        Me.seActualQty2.ShowUpDownButtons = False
+        Me.seActualQty2.Size = New System.Drawing.Size(207, 24)
+        Me.seActualQty2.TabIndex = 2
+        Me.seActualQty2.ThousandsSeparator = True
+        '
+        'RadLabel21
+        '
+        Me.RadLabel21.Location = New System.Drawing.Point(33, 76)
+        Me.RadLabel21.Name = "RadLabel21"
+        Me.RadLabel21.Size = New System.Drawing.Size(61, 18)
+        Me.RadLabel21.TabIndex = 23
+        Me.RadLabel21.Text = "Actual Qty:"
+        '
+        'RadLabel23
+        '
+        Me.RadLabel23.Location = New System.Drawing.Point(40, 100)
+        Me.RadLabel23.Name = "RadLabel23"
+        Me.RadLabel23.Size = New System.Drawing.Size(54, 18)
+        Me.RadLabel23.TabIndex = 40
+        Me.RadLabel23.Text = "Operator:"
+        '
+        'txtOperator2
+        '
+        Me.txtOperator2.Location = New System.Drawing.Point(99, 97)
+        Me.txtOperator2.Name = "txtOperator2"
+        Me.txtOperator2.Size = New System.Drawing.Size(207, 24)
+        Me.txtOperator2.TabIndex = 3
+        '
+        'RadGroupBox1
+        '
+        Me.RadGroupBox1.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me.RadGroupBox1.Controls.Add(Me.mcbItemCode)
+        Me.RadGroupBox1.Controls.Add(Me.txtRemarks)
+        Me.RadGroupBox1.Controls.Add(Me.txtLotNo)
+        Me.RadGroupBox1.Controls.Add(Me.RadLabel14)
+        Me.RadGroupBox1.Controls.Add(Me.RadLabel1)
+        Me.RadGroupBox1.Controls.Add(Me.txtVacuumOptr)
+        Me.RadGroupBox1.Controls.Add(Me.RadLabel2)
+        Me.RadGroupBox1.Controls.Add(Me.RadLabel13)
+        Me.RadGroupBox1.Controls.Add(Me.seStdQty)
+        Me.RadGroupBox1.Controls.Add(Me.txtReworkingQptr)
+        Me.RadGroupBox1.Controls.Add(Me.RadLabel9)
+        Me.RadGroupBox1.Controls.Add(Me.RadLabel12)
+        Me.RadGroupBox1.Controls.Add(Me.seActualQty)
+        Me.RadGroupBox1.Controls.Add(Me.txtVisualInsp)
+        Me.RadGroupBox1.Controls.Add(Me.RadLabel5)
+        Me.RadGroupBox1.Controls.Add(Me.RadLabel11)
+        Me.RadGroupBox1.Controls.Add(Me.RadLabel10)
+        Me.RadGroupBox1.Controls.Add(Me.txtOperator)
+        Me.RadGroupBox1.HeaderMargin = New System.Windows.Forms.Padding(1)
+        Me.RadGroupBox1.HeaderText = "1st"
+        Me.RadGroupBox1.Location = New System.Drawing.Point(12, 12)
+        Me.RadGroupBox1.Name = "RadGroupBox1"
+        Me.RadGroupBox1.Size = New System.Drawing.Size(319, 256)
+        Me.RadGroupBox1.TabIndex = 0
+        Me.RadGroupBox1.Text = "1st"
         '
         'mcbItemCode
         '
@@ -165,7 +312,7 @@ Partial Class frmIMLCS
         Me.mcbItemCode.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbItemCode.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbItemCode.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbItemCode.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition8
+        Me.mcbItemCode.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition5
         Me.mcbItemCode.EditorControl.Name = "NestedRadGridView"
         Me.mcbItemCode.EditorControl.ReadOnly = True
         Me.mcbItemCode.EditorControl.ShowGroupPanel = False
@@ -177,12 +324,148 @@ Partial Class frmIMLCS
         Me.mcbItemCode.TabIndex = 0
         Me.mcbItemCode.TabStop = False
         '
+        'txtRemarks
+        '
+        Me.txtRemarks.Location = New System.Drawing.Point(99, 217)
+        Me.txtRemarks.Name = "txtRemarks"
+        Me.txtRemarks.Size = New System.Drawing.Size(207, 24)
+        Me.txtRemarks.TabIndex = 8
+        '
+        'txtLotNo
+        '
+        Me.txtLotNo.Location = New System.Drawing.Point(99, 49)
+        Me.txtLotNo.Name = "txtLotNo"
+        Me.txtLotNo.Size = New System.Drawing.Size(207, 24)
+        Me.txtLotNo.TabIndex = 1
+        '
+        'RadLabel14
+        '
+        Me.RadLabel14.Location = New System.Drawing.Point(42, 220)
+        Me.RadLabel14.Name = "RadLabel14"
+        Me.RadLabel14.Size = New System.Drawing.Size(51, 18)
+        Me.RadLabel14.TabIndex = 48
+        Me.RadLabel14.Text = "Remarks:"
+        '
+        'RadLabel1
+        '
+        Me.RadLabel1.Location = New System.Drawing.Point(44, 29)
+        Me.RadLabel1.Name = "RadLabel1"
+        Me.RadLabel1.Size = New System.Drawing.Size(49, 18)
+        Me.RadLabel1.TabIndex = 5
+        Me.RadLabel1.Text = "Part No.:"
+        '
+        'txtVacuumOptr
+        '
+        Me.txtVacuumOptr.Location = New System.Drawing.Point(99, 193)
+        Me.txtVacuumOptr.Name = "txtVacuumOptr"
+        Me.txtVacuumOptr.Size = New System.Drawing.Size(207, 24)
+        Me.txtVacuumOptr.TabIndex = 7
+        '
+        'RadLabel2
+        '
+        Me.RadLabel2.Location = New System.Drawing.Point(49, 53)
+        Me.RadLabel2.Name = "RadLabel2"
+        Me.RadLabel2.Size = New System.Drawing.Size(45, 18)
+        Me.RadLabel2.TabIndex = 6
+        Me.RadLabel2.Text = "Lot No.:"
+        '
+        'RadLabel13
+        '
+        Me.RadLabel13.Location = New System.Drawing.Point(19, 196)
+        Me.RadLabel13.Name = "RadLabel13"
+        Me.RadLabel13.Size = New System.Drawing.Size(75, 18)
+        Me.RadLabel13.TabIndex = 46
+        Me.RadLabel13.Text = "Vacuum Optr:"
+        '
+        'seStdQty
+        '
+        Me.seStdQty.DecimalPlaces = 2
+        Me.seStdQty.Location = New System.Drawing.Point(99, 73)
+        Me.seStdQty.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
+        Me.seStdQty.Name = "seStdQty"
+        Me.seStdQty.ShowUpDownButtons = False
+        Me.seStdQty.Size = New System.Drawing.Size(207, 24)
+        Me.seStdQty.TabIndex = 2
+        Me.seStdQty.ThousandsSeparator = True
+        '
+        'txtReworkingQptr
+        '
+        Me.txtReworkingQptr.Location = New System.Drawing.Point(99, 169)
+        Me.txtReworkingQptr.Name = "txtReworkingQptr"
+        Me.txtReworkingQptr.Size = New System.Drawing.Size(207, 24)
+        Me.txtReworkingQptr.TabIndex = 6
+        '
+        'RadLabel9
+        '
+        Me.RadLabel9.Location = New System.Drawing.Point(18, 76)
+        Me.RadLabel9.Name = "RadLabel9"
+        Me.RadLabel9.Size = New System.Drawing.Size(75, 18)
+        Me.RadLabel9.TabIndex = 21
+        Me.RadLabel9.Text = "Standard Qty:"
+        '
+        'RadLabel12
+        '
+        Me.RadLabel12.Location = New System.Drawing.Point(6, 172)
+        Me.RadLabel12.Name = "RadLabel12"
+        Me.RadLabel12.Size = New System.Drawing.Size(88, 18)
+        Me.RadLabel12.TabIndex = 44
+        Me.RadLabel12.Text = "Reworking Optr:"
+        '
+        'seActualQty
+        '
+        Me.seActualQty.DecimalPlaces = 2
+        Me.seActualQty.Location = New System.Drawing.Point(99, 97)
+        Me.seActualQty.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
+        Me.seActualQty.Name = "seActualQty"
+        Me.seActualQty.ShowUpDownButtons = False
+        Me.seActualQty.Size = New System.Drawing.Size(207, 24)
+        Me.seActualQty.TabIndex = 3
+        Me.seActualQty.ThousandsSeparator = True
+        '
+        'txtVisualInsp
+        '
+        Me.txtVisualInsp.Location = New System.Drawing.Point(99, 145)
+        Me.txtVisualInsp.Name = "txtVisualInsp"
+        Me.txtVisualInsp.Size = New System.Drawing.Size(207, 24)
+        Me.txtVisualInsp.TabIndex = 5
+        '
+        'RadLabel5
+        '
+        Me.RadLabel5.Location = New System.Drawing.Point(33, 100)
+        Me.RadLabel5.Name = "RadLabel5"
+        Me.RadLabel5.Size = New System.Drawing.Size(61, 18)
+        Me.RadLabel5.TabIndex = 23
+        Me.RadLabel5.Text = "Actual Qty:"
+        '
+        'RadLabel11
+        '
+        Me.RadLabel11.Location = New System.Drawing.Point(6, 147)
+        Me.RadLabel11.Name = "RadLabel11"
+        Me.RadLabel11.Size = New System.Drawing.Size(88, 18)
+        Me.RadLabel11.TabIndex = 42
+        Me.RadLabel11.Text = "Visual Inspector:"
+        '
+        'RadLabel10
+        '
+        Me.RadLabel10.Location = New System.Drawing.Point(40, 124)
+        Me.RadLabel10.Name = "RadLabel10"
+        Me.RadLabel10.Size = New System.Drawing.Size(54, 18)
+        Me.RadLabel10.TabIndex = 40
+        Me.RadLabel10.Text = "Operator:"
+        '
+        'txtOperator
+        '
+        Me.txtOperator.Location = New System.Drawing.Point(99, 121)
+        Me.txtOperator.Name = "txtOperator"
+        Me.txtOperator.Size = New System.Drawing.Size(207, 24)
+        Me.txtOperator.TabIndex = 4
+        '
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadLabelElement3, Me.lePermission, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
         Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 581)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(934, 24)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(1148, 24)
         Me.RadStatusStrip1.TabIndex = 1
         '
         'RadLabelElement1
@@ -244,9 +527,9 @@ Partial Class frmIMLCS
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition9
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition6
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(934, 242)
+        Me.gvData.Size = New System.Drawing.Size(1148, 242)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
@@ -255,7 +538,7 @@ Partial Class frmIMLCS
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 281)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(934, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1148, 58)
         Me.RadCommandBar1.TabIndex = 4
         '
         'CommandBarRowElement1
@@ -418,308 +701,11 @@ Partial Class frmIMLCS
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
         '
-        'txtLotNo
-        '
-        Me.txtLotNo.Location = New System.Drawing.Point(99, 49)
-        Me.txtLotNo.Name = "txtLotNo"
-        Me.txtLotNo.ReadOnly = True
-        Me.txtLotNo.Size = New System.Drawing.Size(207, 24)
-        Me.txtLotNo.TabIndex = 2
-        '
-        'RadLabel2
-        '
-        Me.RadLabel2.Location = New System.Drawing.Point(49, 53)
-        Me.RadLabel2.Name = "RadLabel2"
-        Me.RadLabel2.Size = New System.Drawing.Size(45, 18)
-        Me.RadLabel2.TabIndex = 6
-        Me.RadLabel2.Text = "Lot No.:"
-        '
-        'seStdQty
-        '
-        Me.seStdQty.DecimalPlaces = 2
-        Me.seStdQty.Location = New System.Drawing.Point(99, 73)
-        Me.seStdQty.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
-        Me.seStdQty.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
-        Me.seStdQty.Name = "seStdQty"
-        Me.seStdQty.NullableValue = New Decimal(New Integer() {1, 0, 0, 0})
-        Me.seStdQty.ShowUpDownButtons = False
-        Me.seStdQty.Size = New System.Drawing.Size(207, 24)
-        Me.seStdQty.TabIndex = 6
-        Me.seStdQty.ThousandsSeparator = True
-        Me.seStdQty.Value = New Decimal(New Integer() {1, 0, 0, 0})
-        '
-        'RadLabel9
-        '
-        Me.RadLabel9.Location = New System.Drawing.Point(18, 76)
-        Me.RadLabel9.Name = "RadLabel9"
-        Me.RadLabel9.Size = New System.Drawing.Size(75, 18)
-        Me.RadLabel9.TabIndex = 21
-        Me.RadLabel9.Text = "Standard Qty:"
-        '
-        'seCycleTime
-        '
-        Me.seCycleTime.DecimalPlaces = 2
-        Me.seCycleTime.Location = New System.Drawing.Point(99, 97)
-        Me.seCycleTime.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
-        Me.seCycleTime.Name = "seCycleTime"
-        Me.seCycleTime.ShowUpDownButtons = False
-        Me.seCycleTime.Size = New System.Drawing.Size(207, 24)
-        Me.seCycleTime.TabIndex = 7
-        Me.seCycleTime.ThousandsSeparator = True
-        '
-        'RadLabel5
-        '
-        Me.RadLabel5.Location = New System.Drawing.Point(33, 100)
-        Me.RadLabel5.Name = "RadLabel5"
-        Me.RadLabel5.Size = New System.Drawing.Size(61, 18)
-        Me.RadLabel5.TabIndex = 23
-        Me.RadLabel5.Text = "Actual Qty:"
-        '
-        'RadLabel10
-        '
-        Me.RadLabel10.Location = New System.Drawing.Point(40, 124)
-        Me.RadLabel10.Name = "RadLabel10"
-        Me.RadLabel10.Size = New System.Drawing.Size(54, 18)
-        Me.RadLabel10.TabIndex = 40
-        Me.RadLabel10.Text = "Operator:"
-        '
-        'RadTextBox1
-        '
-        Me.RadTextBox1.Location = New System.Drawing.Point(99, 121)
-        Me.RadTextBox1.Name = "RadTextBox1"
-        Me.RadTextBox1.ReadOnly = True
-        Me.RadTextBox1.Size = New System.Drawing.Size(207, 24)
-        Me.RadTextBox1.TabIndex = 39
-        '
-        'RadLabel11
-        '
-        Me.RadLabel11.Location = New System.Drawing.Point(6, 147)
-        Me.RadLabel11.Name = "RadLabel11"
-        Me.RadLabel11.Size = New System.Drawing.Size(88, 18)
-        Me.RadLabel11.TabIndex = 42
-        Me.RadLabel11.Text = "Visual Inspector:"
-        '
-        'RadTextBox2
-        '
-        Me.RadTextBox2.Location = New System.Drawing.Point(99, 145)
-        Me.RadTextBox2.Name = "RadTextBox2"
-        Me.RadTextBox2.ReadOnly = True
-        Me.RadTextBox2.Size = New System.Drawing.Size(207, 24)
-        Me.RadTextBox2.TabIndex = 41
-        '
-        'RadTextBox3
-        '
-        Me.RadTextBox3.Location = New System.Drawing.Point(99, 169)
-        Me.RadTextBox3.Name = "RadTextBox3"
-        Me.RadTextBox3.ReadOnly = True
-        Me.RadTextBox3.Size = New System.Drawing.Size(207, 24)
-        Me.RadTextBox3.TabIndex = 43
-        '
-        'RadLabel12
-        '
-        Me.RadLabel12.Location = New System.Drawing.Point(6, 172)
-        Me.RadLabel12.Name = "RadLabel12"
-        Me.RadLabel12.Size = New System.Drawing.Size(88, 18)
-        Me.RadLabel12.TabIndex = 44
-        Me.RadLabel12.Text = "Reworking Optr:"
-        '
-        'RadTextBox4
-        '
-        Me.RadTextBox4.Location = New System.Drawing.Point(99, 193)
-        Me.RadTextBox4.Name = "RadTextBox4"
-        Me.RadTextBox4.ReadOnly = True
-        Me.RadTextBox4.Size = New System.Drawing.Size(207, 24)
-        Me.RadTextBox4.TabIndex = 45
-        '
-        'RadLabel13
-        '
-        Me.RadLabel13.Location = New System.Drawing.Point(19, 196)
-        Me.RadLabel13.Name = "RadLabel13"
-        Me.RadLabel13.Size = New System.Drawing.Size(75, 18)
-        Me.RadLabel13.TabIndex = 46
-        Me.RadLabel13.Text = "Vacuum Optr:"
-        '
-        'RadTextBox5
-        '
-        Me.RadTextBox5.Location = New System.Drawing.Point(99, 217)
-        Me.RadTextBox5.Name = "RadTextBox5"
-        Me.RadTextBox5.ReadOnly = True
-        Me.RadTextBox5.Size = New System.Drawing.Size(207, 24)
-        Me.RadTextBox5.TabIndex = 47
-        '
-        'RadLabel14
-        '
-        Me.RadLabel14.Location = New System.Drawing.Point(42, 220)
-        Me.RadLabel14.Name = "RadLabel14"
-        Me.RadLabel14.Size = New System.Drawing.Size(51, 18)
-        Me.RadLabel14.TabIndex = 48
-        Me.RadLabel14.Text = "Remarks:"
-        '
-        'RadGroupBox1
-        '
-        Me.RadGroupBox1.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
-        Me.RadGroupBox1.Controls.Add(Me.mcbItemCode)
-        Me.RadGroupBox1.Controls.Add(Me.RadTextBox5)
-        Me.RadGroupBox1.Controls.Add(Me.txtLotNo)
-        Me.RadGroupBox1.Controls.Add(Me.RadLabel14)
-        Me.RadGroupBox1.Controls.Add(Me.RadLabel1)
-        Me.RadGroupBox1.Controls.Add(Me.RadTextBox4)
-        Me.RadGroupBox1.Controls.Add(Me.RadLabel2)
-        Me.RadGroupBox1.Controls.Add(Me.RadLabel13)
-        Me.RadGroupBox1.Controls.Add(Me.seStdQty)
-        Me.RadGroupBox1.Controls.Add(Me.RadTextBox3)
-        Me.RadGroupBox1.Controls.Add(Me.RadLabel9)
-        Me.RadGroupBox1.Controls.Add(Me.RadLabel12)
-        Me.RadGroupBox1.Controls.Add(Me.seCycleTime)
-        Me.RadGroupBox1.Controls.Add(Me.RadTextBox2)
-        Me.RadGroupBox1.Controls.Add(Me.RadLabel5)
-        Me.RadGroupBox1.Controls.Add(Me.RadLabel11)
-        Me.RadGroupBox1.Controls.Add(Me.RadLabel10)
-        Me.RadGroupBox1.Controls.Add(Me.RadTextBox1)
-        Me.RadGroupBox1.HeaderMargin = New System.Windows.Forms.Padding(1)
-        Me.RadGroupBox1.HeaderText = "1st"
-        Me.RadGroupBox1.Location = New System.Drawing.Point(12, 12)
-        Me.RadGroupBox1.Name = "RadGroupBox1"
-        Me.RadGroupBox1.Size = New System.Drawing.Size(319, 256)
-        Me.RadGroupBox1.TabIndex = 49
-        Me.RadGroupBox1.Text = "1st"
-        '
-        'RadGroupBox2
-        '
-        Me.RadGroupBox2.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
-        Me.RadGroupBox2.Controls.Add(Me.RadMultiColumnComboBox1)
-        Me.RadGroupBox2.Controls.Add(Me.RadTextBox6)
-        Me.RadGroupBox2.Controls.Add(Me.RadLabel15)
-        Me.RadGroupBox2.Controls.Add(Me.RadLabel16)
-        Me.RadGroupBox2.Controls.Add(Me.RadSpinEditor1)
-        Me.RadGroupBox2.Controls.Add(Me.RadLabel19)
-        Me.RadGroupBox2.Controls.Add(Me.RadSpinEditor2)
-        Me.RadGroupBox2.Controls.Add(Me.RadLabel21)
-        Me.RadGroupBox2.Controls.Add(Me.RadLabel23)
-        Me.RadGroupBox2.Controls.Add(Me.RadTextBox11)
-        Me.RadGroupBox2.HeaderMargin = New System.Windows.Forms.Padding(1)
-        Me.RadGroupBox2.HeaderText = "2nd"
-        Me.RadGroupBox2.Location = New System.Drawing.Point(337, 12)
-        Me.RadGroupBox2.Name = "RadGroupBox2"
-        Me.RadGroupBox2.Size = New System.Drawing.Size(319, 256)
-        Me.RadGroupBox2.TabIndex = 50
-        Me.RadGroupBox2.Text = "2nd"
-        '
-        'RadMultiColumnComboBox1
-        '
-        '
-        'RadMultiColumnComboBox1.NestedRadGridView
-        '
-        Me.RadMultiColumnComboBox1.EditorControl.BackColor = System.Drawing.SystemColors.Window
-        Me.RadMultiColumnComboBox1.EditorControl.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.RadMultiColumnComboBox1.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.RadMultiColumnComboBox1.EditorControl.Location = New System.Drawing.Point(0, 0)
-        '
-        '
-        '
-        Me.RadMultiColumnComboBox1.EditorControl.MasterTemplate.AllowAddNewRow = False
-        Me.RadMultiColumnComboBox1.EditorControl.MasterTemplate.AllowCellContextMenu = False
-        Me.RadMultiColumnComboBox1.EditorControl.MasterTemplate.AllowColumnChooser = False
-        Me.RadMultiColumnComboBox1.EditorControl.MasterTemplate.EnableGrouping = False
-        Me.RadMultiColumnComboBox1.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.RadMultiColumnComboBox1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition7
-        Me.RadMultiColumnComboBox1.EditorControl.Name = "NestedRadGridView"
-        Me.RadMultiColumnComboBox1.EditorControl.ReadOnly = True
-        Me.RadMultiColumnComboBox1.EditorControl.ShowGroupPanel = False
-        Me.RadMultiColumnComboBox1.EditorControl.Size = New System.Drawing.Size(240, 150)
-        Me.RadMultiColumnComboBox1.EditorControl.TabIndex = 0
-        Me.RadMultiColumnComboBox1.Location = New System.Drawing.Point(99, 25)
-        Me.RadMultiColumnComboBox1.Name = "RadMultiColumnComboBox1"
-        Me.RadMultiColumnComboBox1.Size = New System.Drawing.Size(207, 24)
-        Me.RadMultiColumnComboBox1.TabIndex = 0
-        Me.RadMultiColumnComboBox1.TabStop = False
-        '
-        'RadTextBox6
-        '
-        Me.RadTextBox6.Location = New System.Drawing.Point(99, 123)
-        Me.RadTextBox6.Name = "RadTextBox6"
-        Me.RadTextBox6.ReadOnly = True
-        Me.RadTextBox6.Size = New System.Drawing.Size(207, 24)
-        Me.RadTextBox6.TabIndex = 47
-        '
-        'RadLabel15
-        '
-        Me.RadLabel15.Location = New System.Drawing.Point(42, 126)
-        Me.RadLabel15.Name = "RadLabel15"
-        Me.RadLabel15.Size = New System.Drawing.Size(51, 18)
-        Me.RadLabel15.TabIndex = 48
-        Me.RadLabel15.Text = "Remarks:"
-        '
-        'RadLabel16
-        '
-        Me.RadLabel16.Location = New System.Drawing.Point(44, 29)
-        Me.RadLabel16.Name = "RadLabel16"
-        Me.RadLabel16.Size = New System.Drawing.Size(49, 18)
-        Me.RadLabel16.TabIndex = 5
-        Me.RadLabel16.Text = "Part No.:"
-        '
-        'RadSpinEditor1
-        '
-        Me.RadSpinEditor1.DecimalPlaces = 2
-        Me.RadSpinEditor1.Location = New System.Drawing.Point(99, 49)
-        Me.RadSpinEditor1.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
-        Me.RadSpinEditor1.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
-        Me.RadSpinEditor1.Name = "RadSpinEditor1"
-        Me.RadSpinEditor1.NullableValue = New Decimal(New Integer() {1, 0, 0, 0})
-        Me.RadSpinEditor1.ShowUpDownButtons = False
-        Me.RadSpinEditor1.Size = New System.Drawing.Size(207, 24)
-        Me.RadSpinEditor1.TabIndex = 6
-        Me.RadSpinEditor1.ThousandsSeparator = True
-        Me.RadSpinEditor1.Value = New Decimal(New Integer() {1, 0, 0, 0})
-        '
-        'RadLabel19
-        '
-        Me.RadLabel19.Location = New System.Drawing.Point(18, 52)
-        Me.RadLabel19.Name = "RadLabel19"
-        Me.RadLabel19.Size = New System.Drawing.Size(75, 18)
-        Me.RadLabel19.TabIndex = 21
-        Me.RadLabel19.Text = "Standard Qty:"
-        '
-        'RadSpinEditor2
-        '
-        Me.RadSpinEditor2.DecimalPlaces = 2
-        Me.RadSpinEditor2.Location = New System.Drawing.Point(99, 73)
-        Me.RadSpinEditor2.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
-        Me.RadSpinEditor2.Name = "RadSpinEditor2"
-        Me.RadSpinEditor2.ShowUpDownButtons = False
-        Me.RadSpinEditor2.Size = New System.Drawing.Size(207, 24)
-        Me.RadSpinEditor2.TabIndex = 7
-        Me.RadSpinEditor2.ThousandsSeparator = True
-        '
-        'RadLabel21
-        '
-        Me.RadLabel21.Location = New System.Drawing.Point(33, 76)
-        Me.RadLabel21.Name = "RadLabel21"
-        Me.RadLabel21.Size = New System.Drawing.Size(61, 18)
-        Me.RadLabel21.TabIndex = 23
-        Me.RadLabel21.Text = "Actual Qty:"
-        '
-        'RadLabel23
-        '
-        Me.RadLabel23.Location = New System.Drawing.Point(40, 100)
-        Me.RadLabel23.Name = "RadLabel23"
-        Me.RadLabel23.Size = New System.Drawing.Size(54, 18)
-        Me.RadLabel23.TabIndex = 40
-        Me.RadLabel23.Text = "Operator:"
-        '
-        'RadTextBox11
-        '
-        Me.RadTextBox11.Location = New System.Drawing.Point(99, 97)
-        Me.RadTextBox11.Name = "RadTextBox11"
-        Me.RadTextBox11.ReadOnly = True
-        Me.RadTextBox11.Size = New System.Drawing.Size(207, 24)
-        Me.RadTextBox11.TabIndex = 39
-        '
         'frmIMLCS
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(934, 605)
+        Me.ClientSize = New System.Drawing.Size(1148, 605)
         Me.Controls.Add(Me.gvData)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.RadStatusStrip1)
@@ -729,48 +715,48 @@ Partial Class frmIMLCS
         Me.Text = "IM LCS"
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadPanel1.ResumeLayout(False)
-        CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadGroupBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.RadGroupBox2.ResumeLayout(False)
+        Me.RadGroupBox2.PerformLayout()
+        CType(Me.mcbItemCode2.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbItemCode2.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.mcbItemCode2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtRemarks2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel15, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel16, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.seStdQty2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel19, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.seActualQty2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel21, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel23, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtOperator2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadGroupBox1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.RadGroupBox1.ResumeLayout(False)
+        Me.RadGroupBox1.PerformLayout()
         CType(Me.mcbItemCode.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbItemCode.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbItemCode, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtRemarks, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtLotNo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel14, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtVacuumOptr, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel13, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.seStdQty, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtReworkingQptr, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel9, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel12, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.seActualQty, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtVisualInsp, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel11, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtOperator, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtLotNo, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.seStdQty, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel9, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.seCycleTime, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadTextBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel11, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadTextBox2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadTextBox3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel12, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadTextBox4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel13, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadTextBox5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel14, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadGroupBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.RadGroupBox1.ResumeLayout(False)
-        Me.RadGroupBox1.PerformLayout()
-        CType(Me.RadGroupBox2, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.RadGroupBox2.ResumeLayout(False)
-        Me.RadGroupBox2.PerformLayout()
-        CType(Me.RadMultiColumnComboBox1.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadMultiColumnComboBox1.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadMultiColumnComboBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadTextBox6, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel15, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel16, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadSpinEditor1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel19, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadSpinEditor2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel21, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel23, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadTextBox11, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -807,33 +793,33 @@ Partial Class frmIMLCS
     Friend WithEvents cbbTemplates As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarLabel1 As Telerik.WinControls.UI.CommandBarLabel
     Friend WithEvents cbddTemplate As Telerik.WinControls.UI.CommandBarDropDownList
-    Friend WithEvents RadTextBox2 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtVisualInsp As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel11 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents RadTextBox1 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtOperator As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel10 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadLabel5 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents seCycleTime As Telerik.WinControls.UI.RadSpinEditor
+    Friend WithEvents seActualQty As Telerik.WinControls.UI.RadSpinEditor
     Friend WithEvents RadLabel9 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents seStdQty As Telerik.WinControls.UI.RadSpinEditor
     Friend WithEvents RadLabel2 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents txtLotNo As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadGroupBox1 As Telerik.WinControls.UI.RadGroupBox
-    Friend WithEvents RadTextBox5 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtRemarks As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel14 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents RadTextBox4 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtVacuumOptr As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel13 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents RadTextBox3 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtReworkingQptr As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel12 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadGroupBox2 As Telerik.WinControls.UI.RadGroupBox
-    Friend WithEvents RadMultiColumnComboBox1 As Telerik.WinControls.UI.RadMultiColumnComboBox
-    Friend WithEvents RadTextBox6 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents mcbItemCode2 As Telerik.WinControls.UI.RadMultiColumnComboBox
+    Friend WithEvents txtRemarks2 As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents RadLabel15 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadLabel16 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents RadSpinEditor1 As Telerik.WinControls.UI.RadSpinEditor
+    Friend WithEvents seStdQty2 As Telerik.WinControls.UI.RadSpinEditor
     Friend WithEvents RadLabel19 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents RadSpinEditor2 As Telerik.WinControls.UI.RadSpinEditor
+    Friend WithEvents seActualQty2 As Telerik.WinControls.UI.RadSpinEditor
     Friend WithEvents RadLabel21 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadLabel23 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents RadTextBox11 As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtOperator2 As Telerik.WinControls.UI.RadTextBox
 End Class
 

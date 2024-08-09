@@ -4990,6 +4990,60 @@ Public Class KillSwitch
         Return success
     End Function
 
+    Shared Function addIMLCS(ByVal partNo As String,
+                             ByVal lotNo As String,
+                             ByVal stdQty1 As Decimal,
+                             ByVal actualQty1 As Decimal,
+                             ByVal operator1 As String,
+                             ByVal visualInsp As String,
+                             ByVal reworkingOptr As String,
+                             ByVal vacuumOptr As String,
+                             ByVal remarks1 As String,
+                             ByVal partNo2 As String,
+                             ByVal stdQty2 As Decimal,
+                             ByVal actualQty2 As Decimal,
+                             ByVal operator2 As String,
+                             ByVal remarks2 As String
+                             ) As Boolean
+
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldPartNo, fldLotNo, fldStdQty, fldActualQty1, fldOperator1, fldVisualInspector, fldReworkOperator, fldVacuumOperator, fldCustomerPartNo, fldCustomQty, fldActualQty2, fldOperator2, fldRemarks2, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldPartNo, @fldLotNo, @fldStdQty, @fldActualQty1, @fldOperator1, @fldVisualInspector, @fldReworkOperator, @fldVacuumOperator, @fldCustomerPartNo, @fldCustomQty, @fldActualQty2, @fldOperator2, @fldRemarks2, @fldDateAdded, @fldAddedBy)"
+            myCmd.Parameters.AddWithValue("@fldType", "IM LCS")
+            myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
+            myCmd.Parameters.AddWithValue("@fldLotNo", lotNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldStdQty", stdQty1)
+            myCmd.Parameters.AddWithValue("@fldActualQty1", actualQty1)
+            myCmd.Parameters.AddWithValue("@fldOperator1", operator1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldVisualInspector", visualInsp.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldReworkOperator", reworkingOptr.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldVacuumOperator", vacuumOptr.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCustomerPartNo", partNo2)
+            myCmd.Parameters.AddWithValue("@fldCustomQty", stdQty2)
+            myCmd.Parameters.AddWithValue("@fldActualQty2", actualQty2)
+            myCmd.Parameters.AddWithValue("@fldOperator2", operator2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldRemarks2", remarks2.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+
     '//
     Shared Function updateTemp(ByVal itemCode As String, ByVal desc As String) As Boolean
         Dim success As Boolean = True

@@ -139,11 +139,47 @@ Public Class frmIMLCS
         gvData.MultiSelect = True
 
         gvData.TableElement.RowHeight = 25
+
+        Dim view As New ColumnGroupsViewDefinition
+
+        view.ColumnGroups.Add(New GridViewColumnGroup(""))
+        view.ColumnGroups(0).Rows.Add(New GridViewColumnGroupRow())
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldId")
+
+        view.ColumnGroups.Add(New GridViewColumnGroup("1st"))
+        view.ColumnGroups(1).Rows.Add(New GridViewColumnGroupRow())
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldPartNo")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("partName1")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldLotNo")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldStdQty")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldActualQty1")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldOperator1")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldVisualInspector")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldReworkOperator")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldVacuumOperator")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldRemarks")
+
+        view.ColumnGroups.Add(New GridViewColumnGroup("2nd"))
+        view.ColumnGroups(2).Rows.Add(New GridViewColumnGroupRow())
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldRMNo")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("partName2")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldCustomQty")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldActualQty2")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldOperator2")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldRemarks2")
+
+        view.ColumnGroups.Add(New GridViewColumnGroup(""))
+        view.ColumnGroups(3).Rows.Add(New GridViewColumnGroupRow())
+        view.ColumnGroups(3).Rows(0).ColumnNames.Add("fldDateAdded")
+        view.ColumnGroups(3).Rows(0).ColumnNames.Add("fldAddedBy")
+
+        gvData.ViewDefinition = view
+
     End Sub
 
     Private Sub loadDropDown()
 
-        'LOAD ITEM CODE
+        'LOAD ITEM CODE 1
 
         Dim dtProduct As DataTable = Slipknot.dbSelect("SP_SelectAllItemMasterData")
 
@@ -156,11 +192,6 @@ Public Class frmIMLCS
         fldPartName.FieldName = "fldPartName"
         fldPartName.Width = 200
         mcbItemCode.MultiColumnComboBoxElement.Columns.Add(fldPartName)
-
-        Dim fldCategory As New GridViewTextBoxColumn("Category")
-        fldCategory.FieldName = "fldCategory"
-        fldCategory.IsVisible = False
-        mcbItemCode.MultiColumnComboBoxElement.Columns.Add(fldCategory)
 
         mcbItemCode.DataSource = dtProduct
         mcbItemCode.ValueMember = "fldItemCode"
@@ -177,48 +208,58 @@ Public Class frmIMLCS
         itemCode.Operator = FilterOperator.Contains
         mcbItemCode.EditorControl.MasterTemplate.FilterDescriptors.Add(itemCode)
 
-        ''LOAD RM NO.
+        'LOAD ITEM CODE 2
 
-        'Dim dtRm As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblItemCodeAdditionalInfo")
+        Dim dtRm As DataTable = Slipknot.dbSelect("SP_SelectAllItemMasterData")
 
-        'Dim fldCompanyPartNo2 As New GridViewTextBoxColumn("Item Code")
-        'fldCompanyPartNo2.FieldName = "fldItemCode"
-        'fldCompanyPartNo2.Width = 160
-        'mcbRMNo.MultiColumnComboBoxElement.Columns.Add(fldCompanyPartNo2)
+        Dim fldCompanyPartNo2 As New GridViewTextBoxColumn("Item Code")
+        fldCompanyPartNo2.FieldName = "fldItemCode"
+        fldCompanyPartNo2.Width = 160
+        mcbItemCode2.MultiColumnComboBoxElement.Columns.Add(fldCompanyPartNo2)
 
-        'Dim fldDesc As New GridViewTextBoxColumn("Description")
-        'fldDesc.FieldName = "fldDesc"
-        'fldDesc.Width = 200
-        'mcbRMNo.MultiColumnComboBoxElement.Columns.Add(fldDesc)
+        Dim fldPartName2 As New GridViewTextBoxColumn("Part Name")
+        fldPartName2.FieldName = "fldPartName"
+        fldPartName2.Width = 200
+        mcbItemCode2.MultiColumnComboBoxElement.Columns.Add(fldPartName2)
 
-        'Dim fldGrade As New GridViewTextBoxColumn("Grade")
-        'fldGrade.FieldName = "fldGrade"
-        'fldGrade.Width = 120
-        'mcbRMNo.MultiColumnComboBoxElement.Columns.Add(fldGrade)
+        mcbItemCode2.DataSource = dtRm
+        mcbItemCode2.ValueMember = "fldItemCode"
+        mcbItemCode2.DisplayMember = "fldItemCode"
+        mcbItemCode2.MultiColumnComboBoxElement.DropDownWidth = 630
 
-        'Dim fldMade As New GridViewTextBoxColumn("Made")
-        'fldMade.FieldName = "fldMade"
-        'fldMade.Width = 120
-        'mcbRMNo.MultiColumnComboBoxElement.Columns.Add(fldMade)
+        'mcbCustomerPartNo.MultiColumnComboBoxElement.AutoSizeMode = RadAutoSizeMode.Auto
+        'mcbCustomerPartNo.MultiColumnComboBoxElement.AutoSizeDropDownToBestFit = True
+        mcbItemCode2.AutoFilter = True
+        mcbItemCode2.AutoCompleteMode = AutoCompleteMode.SuggestAppend
 
-        'mcbRMNo.DataSource = dtRm
-        'mcbRMNo.ValueMember = "fldItemCode"
-        'mcbRMNo.DisplayMember = "fldItemCode"
-        'mcbRMNo.MultiColumnComboBoxElement.DropDownWidth = 630
-
-        ''mcbCustomerPartNo.MultiColumnComboBoxElement.AutoSizeMode = RadAutoSizeMode.Auto
-        ''mcbCustomerPartNo.MultiColumnComboBoxElement.AutoSizeDropDownToBestFit = True
-        'mcbRMNo.AutoFilter = True
-        'mcbRMNo.AutoCompleteMode = AutoCompleteMode.SuggestAppend
-
-        'Dim rmNoFilter As New FilterDescriptor()
-        'rmNoFilter.PropertyName = "fldItemCode"
-        'rmNoFilter.Operator = FilterOperator.Contains
-        'mcbRMNo.EditorControl.MasterTemplate.FilterDescriptors.Add(rmNoFilter)
+        Dim rmNoFilter As New FilterDescriptor()
+        rmNoFilter.PropertyName = "fldItemCode"
+        rmNoFilter.Operator = FilterOperator.Contains
+        mcbItemCode2.EditorControl.MasterTemplate.FilterDescriptors.Add(rmNoFilter)
     End Sub
 
     Private Sub bwLoadData_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadData.DoWork
-        myData = Slipknot.dbSelectManual("SELECT * FROM tblLabels WHERE fldType = 'IM Horizontal Processing Kanban'")
+        myData = Slipknot.dbSelectManual("SELECT 
+                                          T0.fldId,
+                                          T0.fldPartNo,
+                                          T0.fldLotNo,
+                                          T0.fldStdQty,
+                                          T0.fldActualQty1,
+                                          T0.fldOperator1,
+                                          T0.fldVisualInspector,
+                                          T0.fldReworkOperator,
+                                          T0.fldVacuumOperator,
+                                          T0.fldRemarks,
+                                          T0.fldRMNo,
+                                          T0.fldCustomQty,
+                                          T0.fldActualQty2,
+                                          T0.fldOperator2,
+                                          T0.fldRemarks2,
+                                          T0.fldDateAdded,
+                                          T0.fldAddedBy,
+                                          (SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = T0.fldPartNo LIMIT 1) AS partName1,
+                                          (SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = T0.fldRMNo LIMIT 1) AS partName2
+                                          FROM tblLabels T0 WHERE T0.fldType = 'IM LCS'")
     End Sub
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
@@ -247,25 +288,53 @@ Public Class frmIMLCS
         End If
 
         If txtLotNo.Text.TrimStart.TrimEnd = String.Empty Then
-            RadMessageBox.Show("Invalid Description", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+            RadMessageBox.Show("Invalid Lot No.", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
             txtLotNo.Focus()
             Exit Sub
         End If
 
-        'For i As Integer = 0 To seCount.Value - 1
+        If seStdQty.Value <= 0 Then
+            RadMessageBox.Show("Invalid Standard Quantity", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
-        '    Dim rnd = New Random()
-        '    Dim nextValue = rnd.Next(999999)
-        '    thisRecordID = nextValue.ToString
+            seStdQty.Focus()
+            Exit Sub
+        End If
 
-        '    KillSwitch.addIMHorizontalProcessingKanban(thisRecordID, mcbItemCode.SelectedValue, txtLotNo.Text, mcbMachineNo.SelectedValue, seGroupNo.Value, mcbRMNo.SelectedValue, txtGrade.Text, seStdQty.Value, seCycleTime.Value)
-        '    Slipknot.savePicture(OpenFileDialog1, thisRecordID, "SP_UpdateLabelPhoto")
+        If seActualQty.Value <= 0 Then
+            RadMessageBox.Show("Invalid Actual Quantity", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
-        'Next
+            seActualQty.Focus()
+            Exit Sub
+        End If
 
-        If bwLoadData.IsBusy = False Then
-            bwLoadData.RunWorkerAsync()
+        If mcbItemCode2.SelectedIndex = -1 Then
+            RadMessageBox.Show("Please select Part No. properly", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+
+            mcbItemCode2.Select()
+            Exit Sub
+        End If
+
+        If seStdQty2.Value <= 0 Then
+            RadMessageBox.Show("Invalid Standard Quantity", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+
+            seStdQty2.Focus()
+            Exit Sub
+        End If
+
+        If seActualQty2.Value <= 0 Then
+            RadMessageBox.Show("Invalid Actual Quantity", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+
+            seActualQty2.Focus()
+            Exit Sub
+        End If
+
+        If KillSwitch.addIMLCS(mcbItemCode.SelectedValue, txtLotNo.Text, seStdQty.Value, seActualQty.Value, txtOperator.Text, txtVisualInsp.Text, txtReworkingQptr.Text, txtVacuumOptr.Text, txtRemarks.Text, mcbItemCode2.SelectedValue, seStdQty2.Value, seActualQty2.Value, txtOperator2.Text, txtRemarks2.Text) Then
+
+            If bwLoadData.IsBusy = False Then
+                bwLoadData.RunWorkerAsync()
+            End If
+
         End If
 
     End Sub
