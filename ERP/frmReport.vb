@@ -312,6 +312,20 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
+        ElseIf reportType = "117" Then
+
+            Me.Text = "IM LCS"
+
+            Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
+            instanceReportSource.Parameters.Add("parId", publicText)
+            instanceReportSource.ReportDocument = New MIA.rptIMLCS
+
+            ReportViewer1.ReportSource = instanceReportSource
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
 
         Else
 

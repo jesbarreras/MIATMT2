@@ -13,19 +13,9 @@ Public Class frmIMLCS
 
         loadDropDown()
 
-        loadTemplates()
-
         readyGrid()
     End Sub
-    Private Sub loadTemplates()
 
-        Dim dt As DataTable = Slipknot.dbSelectManual("SELECT fldName FROM tblLabelTemplates WHERE fldLabelType = 'IM Horizontal Processing Kanban'")
-
-        cbddTemplate.DataSource = dt
-        cbddTemplate.DisplayMember = "fldName"
-        cbddTemplate.ValueMember = "fldName"
-
-    End Sub
     Private Sub readyGrid()
 
         Dim fldId As New GridViewDecimalColumn("ID")
@@ -95,6 +85,11 @@ Public Class frmIMLCS
         partName2.Width = 200
         gvData.Columns.Add(partName2)
 
+        Dim fldLotNo2 As New GridViewTextBoxColumn("Lot No.")
+        fldLotNo2.FieldName = "fldLotNo2"
+        fldLotNo2.Width = 150
+        gvData.Columns.Add(fldLotNo2)
+
         Dim fldCustomQty As New GridViewDecimalColumn("Standard Qty")
         fldCustomQty.FieldName = "fldCustomQty"
         fldCustomQty.Width = 110
@@ -163,6 +158,7 @@ Public Class frmIMLCS
         view.ColumnGroups(2).Rows.Add(New GridViewColumnGroupRow())
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldCustomerPartNo")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("partName2")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldLotNo2")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldCustomQty")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldActualQty2")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldOperator2")
@@ -251,6 +247,7 @@ Public Class frmIMLCS
                                           T0.fldVacuumOperator,
                                           T0.fldRemarks,
                                           T0.fldCustomerPartNo,
+                                          T0.fldLotNo2,
                                           T0.fldCustomQty,
                                           T0.fldActualQty2,
                                           T0.fldOperator2,
@@ -329,13 +326,30 @@ Public Class frmIMLCS
             Exit Sub
         End If
 
-        If KillSwitch.addIMLCS(mcbItemCode.SelectedValue, txtLotNo.Text, seStdQty.Value, seActualQty.Value, txtOperator.Text, txtVisualInsp.Text, txtReworkingQptr.Text, txtVacuumOptr.Text, txtRemarks.Text, mcbItemCode2.SelectedValue, seStdQty2.Value, seActualQty2.Value, txtOperator2.Text, txtRemarks2.Text) Then
+        For i As Integer = 0 To seCount.Value - 1
 
-            If bwLoadData.IsBusy = False Then
-                bwLoadData.RunWorkerAsync()
-            End If
+            KillSwitch.addIMLCS(mcbItemCode.SelectedValue, txtLotNo.Text, seStdQty.Value, seActualQty.Value, txtOperator.Text, txtVisualInsp.Text, txtReworkingQptr.Text, txtVacuumOptr.Text, txtRemarks.Text, mcbItemCode2.SelectedValue, txtLotNo2.Text, seStdQty2.Value, seActualQty2.Value, txtOperator2.Text, txtRemarks2.Text)
 
+        Next
+
+        If bwLoadData.IsBusy = False Then
+            bwLoadData.RunWorkerAsync()
         End If
+
+        txtLotNo.Clear()
+        seActualQty.Value = 0
+        seActualQty.Value = 0
+        txtOperator.Clear()
+        txtVisualInsp.Clear()
+        txtReworkingQptr.Clear()
+        txtVacuumOptr.Clear()
+        txtRemarks.Clear()
+        txtLotNo2.Clear()
+        seStdQty2.Value = 0
+        seActualQty2.Value = 0
+        txtOperator2.Clear()
+        txtRemarks2.Clear()
+        mcbItemCode.Select()
 
     End Sub
 
@@ -412,7 +426,7 @@ Public Class frmIMLCS
 
     Private Sub cbbView_Click(sender As Object, e As EventArgs) Handles cbbView.Click
 
-        reportType = 105
+        reportType = 117
 
         Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(gvData.SelectedRows.Count - 1) {}
 
@@ -426,17 +440,6 @@ Public Class frmIMLCS
 
         Dim frm As New FrmReport
         frm.Show()
-
-    End Sub
-
-    Private Sub cbbTemplates_Click(sender As Object, e As EventArgs) Handles cbbTemplates.Click
-
-        If Slipknot.IsFormOpen(FrmTemplates) Then
-            FrmTemplates.Focus()
-        Else
-            FrmTemplates.txtLabelType.Text = "IM Horizontal Processing Kanban"
-            FrmTemplates.Show(Me)
-        End If
 
     End Sub
 

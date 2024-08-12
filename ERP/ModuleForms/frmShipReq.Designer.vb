@@ -23,8 +23,8 @@ Partial Class frmShipReq
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmShipReq))
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmShipReq))
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
         Me.RadLabel3 = New Telerik.WinControls.UI.RadLabel()
         Me.mcbSource = New Telerik.WinControls.UI.RadMultiColumnComboBox()
@@ -42,20 +42,20 @@ Partial Class frmShipReq
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.gvData = New Telerik.WinControls.UI.RadGridView()
+        Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
+        Me.bwDelete = New System.ComponentModel.BackgroundWorker()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbAdd = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
-        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
         Me.cbbLineIntialSetup = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbConstructionArea = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbAddContents = New Telerik.WinControls.UI.CommandBarButton()
-        Me.gvData = New Telerik.WinControls.UI.RadGridView()
-        Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
-        Me.bwDelete = New System.ComponentModel.BackgroundWorker()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
         CType(Me.RadLabel3, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -229,7 +229,7 @@ Partial Class frmShipReq
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 79)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1081, 54)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1081, 79)
         Me.RadCommandBar1.TabIndex = 2
         '
         'CommandBarRowElement1
@@ -245,6 +245,37 @@ Partial Class frmShipReq
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         '
+        'CommandBarSeparator1
+        '
+        Me.CommandBarSeparator1.DisplayName = "Separator 1"
+        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
+        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
+        '
+        'CommandBarSeparator2
+        '
+        Me.CommandBarSeparator2.DisplayName = "Separator 2"
+        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
+        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
+        '
+        'gvData
+        '
+        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.gvData.Location = New System.Drawing.Point(0, 158)
+        '
+        '
+        '
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.gvData.Name = "gvData"
+        Me.gvData.Size = New System.Drawing.Size(1081, 443)
+        Me.gvData.TabIndex = 3
+        '
+        'bwLoadData
+        '
+        '
+        'bwDelete
+        '
+        Me.bwDelete.WorkerReportsProgress = True
+        '
         'cbbRefresh
         '
         Me.cbbRefresh.DisplayName = "Refresh"
@@ -253,12 +284,6 @@ Partial Class frmShipReq
         Me.cbbRefresh.Name = "cbbRefresh"
         Me.cbbRefresh.Text = "Refresh"
         Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'CommandBarSeparator1
-        '
-        Me.CommandBarSeparator1.DisplayName = "Separator 1"
-        Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
-        Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
         'cbbAdd
         '
@@ -277,12 +302,6 @@ Partial Class frmShipReq
         Me.cbbDelete.Name = "cbbDelete"
         Me.cbbDelete.Text = "Delete"
         Me.cbbDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'CommandBarSeparator2
-        '
-        Me.CommandBarSeparator2.DisplayName = "Separator 2"
-        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
-        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
         '
         'cbbOptions
         '
@@ -332,25 +351,6 @@ Partial Class frmShipReq
         Me.cbbAddContents.Name = "cbbAddContents"
         Me.cbbAddContents.Text = "Add Contents"
         Me.cbbAddContents.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'gvData
-        '
-        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 133)
-        '
-        '
-        '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
-        Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1081, 468)
-        Me.gvData.TabIndex = 3
-        '
-        'bwLoadData
-        '
-        '
-        'bwDelete
-        '
-        Me.bwDelete.WorkerReportsProgress = True
         '
         'frmShipReq
         '

@@ -211,19 +211,6 @@
         RU5ErkJggg==
 </value>
   </data>
-  <data name="cbbTemplates.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAAZVJREFUWEftlMtKw0AUhudd7GO4Et1ZFaymlWqDtYpoqbpzI4IrwY0bn8GduBJX
-        ulLxBrZUi4bYm+klbUyf4JgT0iTYCRMXGbNo4IPDcOb/PxIICcUTS29HhFRO5Al2WvWEmIdiDrhidFr1
-        IRKYSazBRHQBZpPrJjjj2cBli6iwAuPGzl+w82gCc0tZmI6vwnwqa4IznrlL3cQWN2AqnvGPkHHyaAJc
-        cQukN3eTieWdOk+w06onpPPdEzt6D7hidFr1IRO4z5fh5kkOBMxmClxcF+HsMh8ImD0UCL9ASW5AUfoK
-        BMxmCnDDU6D+AWr1jUlH05ywrgaqZNxjIctsAfVoFNp7I0xMif4dI1yZHGPSEIWhAFugfb4P6ukWm0bF
-        EajVoHl4wObkmC3AjVAKtDUdpGoLpAobRe3aYTjTdgYwsrHDU+BVUqi/UBq3z5+2AM60HRrY4SnAFZoA
-        vqKru3dfvJRqdhjOtB0a2OEpUG924bFQhgcf4DftC+BM2/kNZmOHpwBX3AItXY+YEhzBTqv+Px9CfgA1
-        UehkB/TGdwAAAABJRU5ErkJggg==
-</value>
-  </data>
   <metadata name="bwLoadData.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>

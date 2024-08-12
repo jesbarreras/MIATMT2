@@ -2097,6 +2097,12 @@
     <Compile Include="Reports\rptFGKanban.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports\rptIMLCS.designer.vb">
+      <DependentUpon>rptIMLCS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptIMLCS.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Reports\rptLot2.Designer.vb">
       <DependentUpon>rptLot2.vb</DependentUpon>
     </Compile>
@@ -3457,6 +3463,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptFGKanban.resx">
       <DependentUpon>rptFGKanban.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptIMLCS.resx">
+      <DependentUpon>rptIMLCS.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptLot2.resx">
       <DependentUpon>rptLot2.vb</DependentUpon>
