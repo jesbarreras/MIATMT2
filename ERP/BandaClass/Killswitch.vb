@@ -5014,7 +5014,7 @@ Public Class KillSwitch
             conn.Open()
             myCmd.Connection = conn
 
-            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldPartNo, fldLotNo, fldStdQty, fldActualQty1, fldOperator1, fldVisualInspector, fldReworkOperator, fldVacuumOperator, fldCustomerPartNo, fldCustomQty, fldActualQty2, fldOperator2, fldRemarks2, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldPartNo, @fldLotNo, @fldStdQty, @fldActualQty1, @fldOperator1, @fldVisualInspector, @fldReworkOperator, @fldVacuumOperator, @fldCustomerPartNo, @fldCustomQty, @fldActualQty2, @fldOperator2, @fldRemarks2, @fldDateAdded, @fldAddedBy)"
+            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldPartNo, fldLotNo, fldStdQty, fldActualQty1, fldOperator1, fldVisualInspector, fldReworkOperator, fldVacuumOperator, fldRemarks, fldCustomerPartNo, fldCustomQty, fldActualQty2, fldOperator2, fldRemarks2, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldPartNo, @fldLotNo, @fldStdQty, @fldActualQty1, @fldOperator1, @fldVisualInspector, @fldReworkOperator, @fldVacuumOperator, @fldRemarks, @fldCustomerPartNo, @fldCustomQty, @fldActualQty2, @fldOperator2, @fldRemarks2, @fldDateAdded, @fldAddedBy)"
             myCmd.Parameters.AddWithValue("@fldType", "IM LCS")
             myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
             myCmd.Parameters.AddWithValue("@fldLotNo", lotNo.TrimStart.TrimEnd)
@@ -5024,6 +5024,7 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldVisualInspector", visualInsp.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldReworkOperator", reworkingOptr.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldVacuumOperator", vacuumOptr.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldRemarks", remarks1.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldCustomerPartNo", partNo2)
             myCmd.Parameters.AddWithValue("@fldCustomQty", stdQty2)
             myCmd.Parameters.AddWithValue("@fldActualQty2", actualQty2)

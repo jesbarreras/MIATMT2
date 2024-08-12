@@ -22,9 +22,9 @@ Partial Class frmIMLCS
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmIMLCS))
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
         Me.RadGroupBox2 = New Telerik.WinControls.UI.RadGroupBox()
@@ -178,7 +178,7 @@ Partial Class frmIMLCS
         Me.mcbItemCode2.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbItemCode2.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbItemCode2.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbItemCode2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition4
+        Me.mcbItemCode2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.mcbItemCode2.EditorControl.Name = "NestedRadGridView"
         Me.mcbItemCode2.EditorControl.ReadOnly = True
         Me.mcbItemCode2.EditorControl.ShowGroupPanel = False
@@ -312,7 +312,7 @@ Partial Class frmIMLCS
         Me.mcbItemCode.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbItemCode.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbItemCode.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbItemCode.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition5
+        Me.mcbItemCode.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.mcbItemCode.EditorControl.Name = "NestedRadGridView"
         Me.mcbItemCode.EditorControl.ReadOnly = True
         Me.mcbItemCode.EditorControl.ShowGroupPanel = False
@@ -527,7 +527,7 @@ Partial Class frmIMLCS
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition6
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.gvData.Name = "gvData"
         Me.gvData.Size = New System.Drawing.Size(1148, 242)
         Me.gvData.TabIndex = 2

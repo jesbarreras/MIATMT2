@@ -85,10 +85,10 @@ Public Class frmIMLCS
         fldRemarks.Width = 150
         gvData.Columns.Add(fldRemarks)
 
-        Dim fldRMNo As New GridViewTextBoxColumn("Part No.")
-        fldRMNo.FieldName = "fldRMNo"
-        fldRMNo.Width = 100
-        gvData.Columns.Add(fldRMNo)
+        Dim fldCustomerPartNo As New GridViewTextBoxColumn("Part No.")
+        fldCustomerPartNo.FieldName = "fldCustomerPartNo"
+        fldCustomerPartNo.Width = 100
+        gvData.Columns.Add(fldCustomerPartNo)
 
         Dim partName2 As New GridViewTextBoxColumn("Part Name")
         partName2.FieldName = "partName2"
@@ -161,7 +161,7 @@ Public Class frmIMLCS
 
         view.ColumnGroups.Add(New GridViewColumnGroup("2nd"))
         view.ColumnGroups(2).Rows.Add(New GridViewColumnGroupRow())
-        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldRMNo")
+        view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldCustomerPartNo")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("partName2")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldCustomQty")
         view.ColumnGroups(2).Rows(0).ColumnNames.Add("fldActualQty2")
@@ -250,7 +250,7 @@ Public Class frmIMLCS
                                           T0.fldReworkOperator,
                                           T0.fldVacuumOperator,
                                           T0.fldRemarks,
-                                          T0.fldRMNo,
+                                          T0.fldCustomerPartNo,
                                           T0.fldCustomQty,
                                           T0.fldActualQty2,
                                           T0.fldOperator2,
@@ -258,7 +258,7 @@ Public Class frmIMLCS
                                           T0.fldDateAdded,
                                           T0.fldAddedBy,
                                           (SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = T0.fldPartNo LIMIT 1) AS partName1,
-                                          (SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = T0.fldRMNo LIMIT 1) AS partName2
+                                          (SELECT fldPartName FROM tblItemMasterData WHERE fldItemCode = T0.fldCustomerPartNo LIMIT 1) AS partName2
                                           FROM tblLabels T0 WHERE T0.fldType = 'IM LCS'")
     End Sub
 
