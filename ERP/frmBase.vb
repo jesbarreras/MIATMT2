@@ -434,7 +434,7 @@ Public Class frmBase
                 frmInventoryTransfer.lePermission.Text = check
                 frmInventoryTransfer.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -445,15 +445,15 @@ Public Class frmBase
         If Slipknot.IsFormOpen(FrmProdDailyReportSRC) Then
             FrmProdDailyReportSRC.Focus()
         Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModProductionOutput")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModDailyReportSRC")
 
-            'If check <> "NA" Then
-            FrmProdDailyReportSRC.MdiParent = Me
-            '    frmProdOutputGroup.lePermission.Text = check
-            FrmProdDailyReportSRC.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
+            If check <> "NA" Then
+                FrmProdDailyReportSRC.MdiParent = Me
+                'FrmProdDailyReportSRC.lePermission.Text = check
+                FrmProdDailyReportSRC.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
@@ -463,14 +463,14 @@ Public Class frmBase
         If Slipknot.IsFormOpen(frmProdOutputGroup) Then
             frmProdOutputGroup.Focus()
         Else
-            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModProductionOutput")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModProductionOutputGroup")
 
             If check <> "NA" Then
                 frmProdOutputGroup.MdiParent = Me
                 frmProdOutputGroup.lePermission.Text = check
                 frmProdOutputGroup.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -488,7 +488,7 @@ Public Class frmBase
                 FrmProductionOutput.lePermission.Text = check
                 FrmProductionOutput.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -506,7 +506,7 @@ Public Class frmBase
                 FrmLineIssuance.lePermission.Text = check
                 FrmLineIssuance.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -524,7 +524,7 @@ Public Class frmBase
                 FrmInventoryMonitoring.lePermission.Text = check
                 FrmInventoryMonitoring.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -542,7 +542,7 @@ Public Class frmBase
                 FrmCountingReference.lePermission.Text = check
                 FrmCountingReference.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -560,7 +560,7 @@ Public Class frmBase
                 FrmKanbanCreator.lePermission.Text = check
                 FrmKanbanCreator.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -578,7 +578,7 @@ Public Class frmBase
                 FrmDRH.lePermission.Text = check
                 FrmDRH.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -596,7 +596,7 @@ Public Class frmBase
                 FrmAndonReport.lePermission.Text = check
                 FrmAndonReport.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -842,14 +842,14 @@ Public Class frmBase
         If Slipknot.IsFormOpen(FrmInvoice) Then
             FrmInvoice.Focus()
         Else
-            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModCapacityForecast")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModInvoice")
 
             If check <> "NA" Then
                 FrmInvoice.MdiParent = Me
-                'FrmCapacityForecast.lePermission.Text = check
+                FrmInvoice.lePermission.Text = check
                 FrmInvoice.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -1595,19 +1595,15 @@ Public Class frmBase
         If Slipknot.IsFormOpen(FrmResinInfo) Then
             FrmResinInfo.Focus()
         Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldLabelResinInfo")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
-            FrmResinInfo.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
-            FrmResinInfo.Show()
+            If check <> "NA" Then
+                FrmResinInfo.MdiParent = Me
+                FrmResinInfo.lePermission.Text = check
+                FrmResinInfo.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
@@ -1617,19 +1613,15 @@ Public Class frmBase
         If Slipknot.IsFormOpen(frmResinWithdrawalKanban) Then
             frmResinWithdrawalKanban.Focus()
         Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldLabelResinWithdrawalKanban")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
-            frmResinWithdrawalKanban.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
-            frmResinWithdrawalKanban.Show()
+            If check <> "NA" Then
+                frmResinWithdrawalKanban.MdiParent = Me
+                frmResinWithdrawalKanban.lePermission.Text = check
+                frmResinWithdrawalKanban.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
@@ -1639,61 +1631,69 @@ Public Class frmBase
         If Slipknot.IsFormOpen(frmIMMachineLabel) Then
             frmIMMachineLabel.Focus()
         Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldLabelIMMachineLabel")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
-            frmIMMachineLabel.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
-            frmIMMachineLabel.Show()
+            If check <> "NA" Then
+                frmIMMachineLabel.MdiParent = Me
+                frmIMMachineLabel.lePermission.Text = check
+                frmIMMachineLabel.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
 
     Private Sub openShipmentCalendar()
 
-        Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModActualGroupAssignment")
-
-        If check <> "NA" Then
-            FrmShipmentCalendar.MdiParent = Me
-            FrmShipmentCalendar.lePermission.Text = check
-            FrmShipmentCalendar.Show()
+        If Slipknot.IsFormOpen(FrmShipmentCalendar) Then
+            FrmShipmentCalendar.Focus()
         Else
-            Slapshock.NoAccessToMasterMessage()
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModActualGroupAssignment")
+
+            If check <> "NA" Then
+                FrmShipmentCalendar.MdiParent = Me
+                FrmShipmentCalendar.lePermission.Text = check
+                FrmShipmentCalendar.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
 
     Private Sub openDemandSource()
 
-        Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModBudgetReference")
-
-        If check <> "NA" Then
-            FrmBudgetDemandSource.MdiParent = Me
-            FrmBudgetDemandSource.lePermission.Text = check
-            FrmBudgetDemandSource.Show()
+        If Slipknot.IsFormOpen(FrmBudgetDemandSource) Then
+            FrmBudgetDemandSource.Focus()
         Else
-            Slapshock.NoAccessToMasterMessage()
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModBudgetReference")
+
+            If check <> "NA" Then
+                FrmBudgetDemandSource.MdiParent = Me
+                FrmBudgetDemandSource.lePermission.Text = check
+                FrmBudgetDemandSource.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
 
     Private Sub openShiftRequirements()
 
-        Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModProductionPlanning")
-
-        If check <> "NA" Then
-            frmShipReq.MdiParent = Me
-            frmShipReq.lePermission.Text = check
-            frmShipReq.Show()
+        If Slipknot.IsFormOpen(frmShipReq) Then
+            frmShipReq.Focus()
         Else
-            Slapshock.NoAccessToMasterMessage()
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModProductionPlanning")
+
+            If check <> "NA" Then
+                frmShipReq.MdiParent = Me
+                frmShipReq.lePermission.Text = check
+                frmShipReq.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
@@ -1703,19 +1703,15 @@ Public Class frmBase
         If Slipknot.IsFormOpen(frmIMVerticalProcessingKanban) Then
             frmIMVerticalProcessingKanban.Focus()
         Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldLabelIMVerticalProcessingKanban")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
-            frmIMVerticalProcessingKanban.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
-            frmIMVerticalProcessingKanban.Show()
+            If check <> "NA" Then
+                frmIMVerticalProcessingKanban.MdiParent = Me
+                frmIMVerticalProcessingKanban.lePermission.Text = check
+                frmIMVerticalProcessingKanban.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
@@ -1725,19 +1721,15 @@ Public Class frmBase
         If Slipknot.IsFormOpen(frmIMLCS) Then
             frmIMLCS.Focus()
         Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldLabelIMLCS")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
-            frmIMLCS.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
-            frmIMLCS.Show()
+            If check <> "NA" Then
+                frmIMLCS.MdiParent = Me
+                frmIMLCS.lePermission.Text = check
+                frmIMLCS.Show()
+            Else
+                Slapshock.NoAccessToMasterMessage()
+            End If
         End If
 
     End Sub
@@ -1747,19 +1739,15 @@ Public Class frmBase
         If Slipknot.IsFormOpen(frmBSSAssyProcessingKanban) Then
             frmBSSAssyProcessingKanban.Focus()
         Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldLabelBSSAssyProcessingKanban")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
-            frmBSSAssyProcessingKanban.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
-            frmBSSAssyProcessingKanban.Show()
+            If check <> "NA" Then
+                frmBSSAssyProcessingKanban.MdiParent = Me
+                frmBSSAssyProcessingKanban.lePermission.Text = check
+                frmBSSAssyProcessingKanban.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
@@ -1769,19 +1757,15 @@ Public Class frmBase
         If Slipknot.IsFormOpen(frmIMHorizontalProcessingKanban) Then
             frmIMHorizontalProcessingKanban.Focus()
         Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldLabelIMHorizontalProcessingKanban")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
-            frmIMHorizontalProcessingKanban.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
-            frmIMHorizontalProcessingKanban.Show()
+            If check <> "NA" Then
+                frmIMHorizontalProcessingKanban.MdiParent = Me
+                frmIMHorizontalProcessingKanban.lePermission.Text = check
+                frmIMHorizontalProcessingKanban.Show()
+            Else
+                Slapshock.NoAccessToMasterMessage()
+            End If
         End If
 
     End Sub
@@ -1814,19 +1798,15 @@ Public Class frmBase
         If Slipknot.IsFormOpen(frmFFCKanban) Then
             frmFFCKanban.Focus()
         Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldLabelFFCLotManager")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
-            frmFFCKanban.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
-            frmFFCKanban.Show()
+            If check <> "NA" Then
+                frmFFCKanban.MdiParent = Me
+                frmFFCKanban.lePermission.Text = check
+                frmFFCKanban.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
@@ -1836,19 +1816,15 @@ Public Class frmBase
         If Slipknot.IsFormOpen(frmFGKanbanCreator) Then
             frmFGKanbanCreator.Focus()
         Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldLabelFGKanbanCreator")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
-            frmFGKanbanCreator.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
-            frmFGKanbanCreator.Show()
+            If check <> "NA" Then
+                frmFGKanbanCreator.MdiParent = Me
+                'frmFGKanbanCreator.lePermission.Text = check
+                frmFGKanbanCreator.Show()
+            Else
+                Slapshock.NoAccessToMasterMessage()
+            End If
         End If
 
     End Sub
@@ -1932,14 +1908,14 @@ Public Class frmBase
         If Slipknot.IsFormOpen(FrmProdOutputGroupNewLine) Then
             FrmProdOutputGroupNewLine.Focus()
         Else
-            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModProductionOutput")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModProductionOutputNewLine")
 
             If check <> "NA" Then
                 FrmProdOutputGroupNewLine.MdiParent = Me
                 FrmProdOutputGroupNewLine.lePermission.Text = check
                 FrmProdOutputGroupNewLine.Show()
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToModuleMessage()
             End If
         End If
 
@@ -1951,19 +1927,15 @@ Public Class frmBase
             FrmPO.Focus()
         Else
 
-            FrmPO.MdiParent = Me
-            'FrmPackingList.lePermission.Text = check
-            FrmPO.Show()
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModPO")
 
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemMasterData")
-
-            'If check <> "NA" Then
-            '    FrmItemMasterData.MdiParent = Me
-            '    FrmItemMasterData.lePermission.Text = check
-            '    FrmItemMasterData.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
+            If check <> "NA" Then
+                FrmPO.MdiParent = Me
+                FrmPO.lePermission.Text = check
+                FrmPO.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
@@ -1973,20 +1945,15 @@ Public Class frmBase
         If Slipknot.IsFormOpen(frmPL) Then
             frmPL.Focus()
         Else
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModPL")
 
-            frmPL.MdiParent = Me
-            'FrmPackingList.lePermission.Text = check
-            frmPL.Show()
-
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemMasterData")
-
-            'If check <> "NA" Then
-            '    FrmItemMasterData.MdiParent = Me
-            '    FrmItemMasterData.lePermission.Text = check
-            '    FrmItemMasterData.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
+            If check <> "NA" Then
+                frmPL.MdiParent = Me
+                frmPL.lePermission.Text = check
+                frmPL.Show()
+            Else
+                Slapshock.NoAccessToModuleMessage()
+            End If
         End If
 
     End Sub
