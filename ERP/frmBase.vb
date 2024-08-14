@@ -1658,66 +1658,42 @@ Public Class frmBase
 
     Private Sub openShipmentCalendar()
 
-        If Slipknot.IsFormOpen(FrmShipmentCalendar) Then
-            FrmShipmentCalendar.Focus()
-        Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+        Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModActualGroupAssignment")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
+        If check <> "NA" Then
             FrmShipmentCalendar.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
+            FrmShipmentCalendar.lePermission.Text = check
             FrmShipmentCalendar.Show()
+        Else
+            Slapshock.NoAccessToMasterMessage()
         End If
 
     End Sub
 
     Private Sub openDemandSource()
 
-        If Slipknot.IsFormOpen(FrmBudgetDemandSource) Then
-            FrmBudgetDemandSource.Focus()
-        Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+        Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModBudgetReference")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
+        If check <> "NA" Then
             FrmBudgetDemandSource.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
+            FrmBudgetDemandSource.lePermission.Text = check
             FrmBudgetDemandSource.Show()
+        Else
+            Slapshock.NoAccessToMasterMessage()
         End If
 
     End Sub
 
     Private Sub openShiftRequirements()
 
-        If Slipknot.IsFormOpen(frmShipReq) Then
-            frmShipReq.Focus()
-        Else
-            'Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldMDItemCost")
+        Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModProductionPlanning")
 
-            'If check <> "NA" Then
-            '    FrmResinInfo.MdiParent = Me
-            '    FrmResinInfo.lePermission.Text = check
-            '    FrmResinInfo.Show()
-            'Else
-            '    Slapshock.NoAccessToMasterMessage()
-            'End If
-
+        If check <> "NA" Then
             frmShipReq.MdiParent = Me
-            'FrmResinInfo.lePermission.Text = check
+            frmShipReq.lePermission.Text = check
             frmShipReq.Show()
+        Else
+            Slapshock.NoAccessToMasterMessage()
         End If
 
     End Sub

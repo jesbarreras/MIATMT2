@@ -42,6 +42,9 @@ Partial Class FrmBudgetDemandSource
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
+        Me.lePermission = New Telerik.WinControls.UI.RadLabelElement()
+        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -55,7 +58,7 @@ Partial Class FrmBudgetDemandSource
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1117, 79)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1117, 54)
         Me.RadCommandBar1.TabIndex = 0
         '
         'CommandBarRowElement1
@@ -152,7 +155,7 @@ Partial Class FrmBudgetDemandSource
         '
         'RadStatusStrip1
         '
-        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec})
+        Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.lePermission, Me.CommandBarSeparator3, Me.RadProgressBarElement1})
         Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 692)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
         Me.RadStatusStrip1.Size = New System.Drawing.Size(1117, 24)
@@ -168,25 +171,57 @@ Partial Class FrmBudgetDemandSource
         'leCountRec
         '
         Me.leCountRec.Name = "leCountRec"
-        Me.RadStatusStrip1.SetSpring(Me.leCountRec, False)
+        Me.RadStatusStrip1.SetSpring(Me.leCountRec, True)
         Me.leCountRec.Text = "0"
         Me.leCountRec.TextWrap = True
         '
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 79)
+        Me.gvData.Location = New System.Drawing.Point(0, 54)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1117, 613)
+        Me.gvData.Size = New System.Drawing.Size(1117, 638)
         Me.gvData.TabIndex = 2
         '
         'bwLoadData
         '
         Me.bwLoadData.WorkerReportsProgress = True
+        '
+        'lePermission
+        '
+        Me.lePermission.Name = "lePermission"
+        Me.RadStatusStrip1.SetSpring(Me.lePermission, False)
+        Me.lePermission.Text = "lePermission"
+        Me.lePermission.TextWrap = True
+        '
+        'CommandBarSeparator3
+        '
+        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
+        Me.RadStatusStrip1.SetSpring(Me.CommandBarSeparator3, False)
+        Me.CommandBarSeparator3.Text = ""
+        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
+        '
+        'RadProgressBarElement1
+        '
+        Me.RadProgressBarElement1.AutoSize = False
+        Me.RadProgressBarElement1.Bounds = New System.Drawing.Rectangle(0, 0, 100, 18)
+        Me.RadProgressBarElement1.Name = "RadProgressBarElement1"
+        Me.RadProgressBarElement1.SeparatorColor1 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor2 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor3 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor4 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorGradientAngle = 0
+        Me.RadProgressBarElement1.SeparatorGradientPercentage1 = 0.4!
+        Me.RadProgressBarElement1.SeparatorGradientPercentage2 = 0.6!
+        Me.RadProgressBarElement1.SeparatorNumberOfColors = 2
+        Me.RadStatusStrip1.SetSpring(Me.RadProgressBarElement1, False)
+        Me.RadProgressBarElement1.StepWidth = 14
+        Me.RadProgressBarElement1.SweepAngle = 90
+        Me.RadProgressBarElement1.Text = ""
         '
         'FrmBudgetDemandSource
         '
@@ -227,5 +262,8 @@ Partial Class FrmBudgetDemandSource
     Friend WithEvents miEnableGrouping As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
     Friend WithEvents cbbGroupings As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents lePermission As Telerik.WinControls.UI.RadLabelElement
+    Friend WithEvents CommandBarSeparator3 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
 End Class
 
