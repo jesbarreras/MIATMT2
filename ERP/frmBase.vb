@@ -924,7 +924,7 @@ Public Class frmBase
         If Slipknot.IsFormOpen(FrmLCSCreator) Then
             FrmLCSCreator.Focus()
         Else
-            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldModLCSProvider")
+            Dim check As String = Slipknot.checkPermission(leUsername.Text, "fldLabelLCSProvider")
 
             If check <> "NA" Then
                 FrmLCSCreator.MdiParent = Me

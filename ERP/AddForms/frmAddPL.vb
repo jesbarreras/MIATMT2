@@ -425,7 +425,7 @@ Public Class frmAddPL
                                           T0.fldH,
                                           T0.fldNoOfBox,
                                           T0.fldLotNumber,
-                                          LPAD(T0.fldPalletNumber, 2, 1) AS fldPalletNumber,
+                                          IF(LENGTH(T0.fldPalletNumber) < 3, LPAD(T0.fldPalletNumber, 2, 1), T0.fldPalletNumber) AS fldPalletNumber,
                                           T0.fldPalletNumberYear,
                                           T0.fldPalletID,
                                           T0.fldContainerID,
@@ -442,7 +442,7 @@ Public Class frmAddPL
                                           T0.fldCustCode,
                                           T0.fldEmpAdded,
                                           T0.fldDateAdded,
-                                          CONCAT(LPAD(T0.fldPalletNumber, 2, 1), ' / ', T0.fldPalletNumberYear) AS palletNo
+                                          CONCAT(IF(LENGTH(T0.fldPalletNumber) < 3, LPAD(T0.fldPalletNumber, 2, 1), T0.fldPalletNumber), ' / ', T0.fldPalletNumberYear) AS palletNo
                                           FROM tblItemPL T0 WHERE fldHeaderID = '" & txtID.Text & "'                                                         
                                           ")
 

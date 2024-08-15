@@ -1234,9 +1234,9 @@ Public Class frmImportItemPL
         Dim dtPallet As DataTable = Slipknot.dbSelectManual("SELECT 
                                                              fldId, 
                                                              fldPLID,
-                                                             LPAD(fldPalletNo, 2, 0) AS fldPalletNo, 
+                                                             IF(LENGTH(fldPalletNo) < 3,    LPAD(fldPalletNo, 2, 0), fldPalletNo) AS fldPalletNo, 
                                                              fldYear, 
-                                                             CONCAT(LPAD(fldPalletNo, 2, 0), ' / ' , fldYear) AS palletNoYear,
+                                                             CONCAT(IF(LENGTH(fldPalletNo) < 3, LPAD(fldPalletNo, 2, 0), fldPalletNo), ' / ' , fldYear) AS palletNoYear,
                                                              IF((SELECT fldID FROM tblItemPL WHERE fldPalletNumber = tblPalletNoPerPL.fldPalletNo AND fldPalletNumberYear = tblPalletNoPerPL.fldYear AND fldHeaderID = '" & txtId.Text & "' LIMIT 1) IS NULL, 0, 1) AS used
                                                              FROM 
                                                              tblPalletNoPerPL 
