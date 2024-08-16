@@ -1498,6 +1498,12 @@ Public Class ucCreateInvoice
 
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbUpload.Click
 
+        If BulletForMyValentine.isRW("fldModInvoice") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         My.Settings.setInvPreparedBy = mcbPreparedBy.SelectedValue
         My.Settings.setInvCheckedBy = mcbCheckedBy.SelectedValue
         My.Settings.setInvNotedBy = mcbNotedBy.SelectedValue
@@ -1912,7 +1918,11 @@ Public Class ucCreateInvoice
 
     Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click
 
-        'test()
+        If BulletForMyValentine.isRW("fldModInvoice") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
             Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}

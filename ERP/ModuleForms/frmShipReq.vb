@@ -136,6 +136,12 @@ Public Class frmShipReq
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
+        If BulletForMyValentine.isRW("fldModProductionPlanning") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If mcbSource.SelectedIndex = -1 Then
             RadMessageBox.Show("Please select source properly", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
             Exit Sub
@@ -213,6 +219,12 @@ Public Class frmShipReq
     End Sub
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
 
+        If BulletForMyValentine.isRW("fldModProductionPlanning") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If gvData.SelectedRows.Count > 0 Then
             If RadMessageBox.Show("Are you you want to delete " & gvData.SelectedRows.Count & " record(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 
@@ -285,6 +297,12 @@ Public Class frmShipReq
     End Sub
 
     Private Sub CommandBarButton1_Click(sender As Object, e As EventArgs) Handles cbbAddContents.Click
+
+        If BulletForMyValentine.isRW("fldModProductionPlanning") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
 

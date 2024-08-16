@@ -187,6 +187,12 @@ Public Class frmPL
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If txtPLName.Text.TrimStart.TrimEnd = String.Empty Then
 
             txtPLName.Focus()
@@ -322,6 +328,12 @@ Public Class frmPL
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
 
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Me.gvData.SelectedRows.Count > 0 Then
 
             Dim id As Integer = Me.gvData.SelectedRows(0).Cells("fldID").Value
@@ -342,6 +354,12 @@ Public Class frmPL
 
     Private Sub cbbAsignPallet_Click(sender As Object, e As EventArgs) Handles cbbAsignPallet.Click
 
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If gvData.SelectedRows.Count > 0 Then
 
             If Slipknot.IsFormOpen(FrmAssignPalletNo) Then
@@ -351,44 +369,18 @@ Public Class frmPL
                 FrmAssignPalletNo.Show(Me)
             End If
 
-            'If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
-            '    If Slipknot.IsFormOpen(FrmAssignPalletNo) Then
-            '        FrmAssignPalletNo.Focus()
-            '    Else
-            '        FrmAssignPalletNo.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldID").Value)
-            '        FrmAssignPalletNo.Show(Me)
-            '    End If
-            'Else
-            '    RadMessageBox.Show("This item is already closed, no futher editing can be perform to this item", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-            'End If
-
         End If
 
     End Sub
 
-    Private Sub cbbItems_Click(sender As Object, e As EventArgs) Handles cbbItems.Click
-
-        If gvData.SelectedRows.Count > 0 Then
-
-            If Slipknot.IsFormOpen(frmAddPL) Then
-                frmAddPL.Focus()
-            Else
-                frmAddPL.Show(Me)
-            End If
-
-            'If Slipknot.IsFormOpen(FrmPackingListD) Then
-            '    FrmPackingListD.Focus()
-            'Else
-            '    FrmPackingListD.txtID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldID").Value)
-            '    FrmPackingListD.txtPLID.Text = Convert.ToString(gvData.CurrentRow.Cells("fldPLID").Value)
-            '    FrmPackingListD.Show(Me)
-            'End If
-
-        End If
-
-    End Sub
 
     Private Sub cbbPathSettings_Click(sender As Object, e As EventArgs) Handles cbbPathSettings.Click
+
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If Slipknot.IsFormOpen(frmCSVPathSettings) Then
             frmCSVPathSettings.Focus()

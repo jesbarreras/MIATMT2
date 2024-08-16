@@ -343,20 +343,17 @@ Public Class FrmInvoice
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAddInvoice.Click
 
+        If BulletForMyValentine.isRW("fldModInvoice") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(FrmCreateInvoice) Then
             FrmCreateInvoice.Focus()
         Else
             FrmCreateInvoice.Show(Me)
         End If
-
-
-        'Dim createForm As New FrmCreateInvoice
-        'createForm.ShowDialog(Me)
-        'If createForm.Saved Then
-        '    If bwLoadData.IsBusy = False Then
-        '        bwLoadData.RunWorkerAsync()
-        '    End If
-        'End If
 
     End Sub
 
@@ -462,18 +459,16 @@ Public Class FrmInvoice
 
         End If
 
-        'If gvData.SelectedRows.Count > 0 Then
-        '    Dim invoiceID As Int64 = gvData.CurrentRow.Cells("fldID").Value
-        '    Dim invoiceNo As Int64 = gvData.CurrentRow.Cells("fldInvoiceNo").Value
-        '    Dim customer As Int64 = gvData.CurrentRow.Cells("fldCustomer").Value
-
-        '    Dim uploadForm As New FrmUploadInvoiceItem
-        '    uploadForm.ShowDialog(invoiceID, invoiceNo, customer)
-        'End If
-
     End Sub
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+
+        If BulletForMyValentine.isRW("fldModInvoice") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If gvData.SelectedRows.Count > 0 Then
             If RadMessageBox.Show("It will also delete all items under this invoice, are you you want to delete " & gvData.SelectedRows.Count & " record(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 
@@ -487,10 +482,6 @@ Public Class FrmInvoice
                     End If
 
                 End If
-
-                'If bwOperation.IsBusy = False Then
-                '    bwOperation.RunWorkerAsync()
-                'End If
             End If
         End If
     End Sub
@@ -1018,6 +1009,12 @@ Public Class FrmInvoice
     'End Sub
 
     Private Sub cbbPriceSource_Click(sender As Object, e As EventArgs) Handles cbbPriceSource.Click
+
+        If BulletForMyValentine.isRW("fldModInvoice") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If Slipknot.IsFormOpen(FrmImportPriceSource) Then
             FrmImportPriceSource.Focus()

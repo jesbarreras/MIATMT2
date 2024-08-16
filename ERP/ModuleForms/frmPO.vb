@@ -300,6 +300,12 @@ Public Class FrmPO
 
     Private Sub cbbAddRecord_Click(sender As Object, e As EventArgs) Handles cbbAddRecord.Click
 
+        If BulletForMyValentine.isRW("fldModPO") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(frmAddPO) Then
             frmAddPO.Focus()
         Else
@@ -309,6 +315,12 @@ Public Class FrmPO
     End Sub
 
     Private Sub cbbDeleteRecord_Click(sender As Object, e As EventArgs) Handles cbbDeleteRecord.Click
+
+        If BulletForMyValentine.isRW("fldModPO") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
 

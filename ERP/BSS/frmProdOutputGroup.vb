@@ -356,7 +356,7 @@ Public Class frmProdOutputGroup
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
-        If BulletForMyValentine.isRW("fldModProductionOutput") = False Then
+        If BulletForMyValentine.isRW("fldModProductionOutputGroup") = False Then
             Slapshock.NoAccessToFunctionMessage()
 
             Exit Sub
@@ -487,7 +487,7 @@ Public Class frmProdOutputGroup
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
 
-        If BulletForMyValentine.isRW("fldModProductionOutput") = False Then
+        If BulletForMyValentine.isRW("fldModProductionOutputGroup") = False Then
             Slapshock.NoAccessToFunctionMessage()
 
             Exit Sub
@@ -508,7 +508,7 @@ Public Class frmProdOutputGroup
         If Slipknot.IsFormOpen(FrmProdOutputGroupProc) Then
             FrmProdOutputGroupProc.Focus()
         Else
-            Dim check As String = Slipknot.checkPermission(frmBase.leUsername.Text, "fldModProductionOutput")
+            Dim check As String = Slipknot.checkPermission(frmBase.leUsername.Text, "fldModProductionOutputGroup")
 
             If check <> "NA" Then
                 globalVariables.MainID = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
@@ -516,7 +516,7 @@ Public Class frmProdOutputGroup
                 globalVariables.ShiftSelect = Convert.ToString(gvData.CurrentRow.Cells("fldShift").Value)
                 FrmProdOutputGroupProc.Show(Me)
             Else
-                Slapshock.NoAccessToMasterMessage()
+                Slapshock.NoAccessToFunctionMessage()
             End If
         End If
 
@@ -555,6 +555,12 @@ Public Class frmProdOutputGroup
 
     Private Sub cbTemplate_Click(sender As Object, e As EventArgs) Handles cbTemplate.Click
 
+        If BulletForMyValentine.isRW("fldModProductionOutputGroup") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(FrmBSSTemplate) Then
             FrmBSSTemplate.Focus()
         Else
@@ -563,6 +569,12 @@ Public Class frmProdOutputGroup
     End Sub
 
     Private Sub cbProcessDefect_Click(sender As Object, e As EventArgs) Handles cbProcessDefect.Click
+
+        If BulletForMyValentine.isRW("fldModProductionOutputGroup") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If Slipknot.IsFormOpen(FrmBSSProcessDefects) Then
             FrmBSSProcessDefects.Focus()
@@ -588,11 +600,13 @@ Public Class frmProdOutputGroup
         End If
     End Sub
 
-    Private Sub cbbEdit_Click(sender As Object, e As EventArgs)
-
-    End Sub
-
     Private Sub cbDefectTemplate_Click(sender As Object, e As EventArgs) Handles cbDefectTemplate.Click
+
+        If BulletForMyValentine.isRW("fldModProductionOutputGroup") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If Slipknot.IsFormOpen(FrmBSSTemplateAddDefect) Then
             FrmBSSTemplateAddDefect.Focus()
@@ -602,6 +616,13 @@ Public Class frmProdOutputGroup
     End Sub
 
     Private Sub cbTeamLeader_Click(sender As Object, e As EventArgs) Handles cbTeamLeader.Click
+
+        If BulletForMyValentine.isRW("fldModProductionOutputGroup") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(FrmBSSTL) Then
             FrmBSSTL.Focus()
         Else

@@ -152,7 +152,6 @@ Partial Class FrmProdDailyReportSRC
         '
         'ddModel
         '
-        Me.ddModel.DropDownAnimationEnabled = True
         RadListDataItem1.Text = "1"
         RadListDataItem2.Text = "2"
         RadListDataItem3.Text = "3"
@@ -183,7 +182,6 @@ Partial Class FrmProdDailyReportSRC
         '
         'ddShift
         '
-        Me.ddShift.DropDownAnimationEnabled = True
         Me.ddShift.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         RadListDataItem12.Text = "6AM-2PM(1st Shift)"
         RadListDataItem13.Text = "6AM-6PM"
@@ -264,7 +262,7 @@ Partial Class FrmProdDailyReportSRC
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 90)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1355, 82)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1355, 57)
         Me.RadCommandBar1.TabIndex = 11
         Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
@@ -446,7 +444,7 @@ Partial Class FrmProdDailyReportSRC
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 172)
+        Me.gvData.Location = New System.Drawing.Point(0, 147)
         '
         '
         '
@@ -458,7 +456,7 @@ Partial Class FrmProdDailyReportSRC
         Me.gvData.MasterTemplate.MultiSelect = True
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1355, 456)
+        Me.gvData.Size = New System.Drawing.Size(1355, 481)
         Me.gvData.TabIndex = 12
         Me.gvData.ThemeName = "CrystalDark"
         '

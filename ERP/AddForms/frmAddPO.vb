@@ -397,6 +397,12 @@ Public Class frmAddPO
 
     Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbPaste.Click
 
+        If BulletForMyValentine.isRW("fldModPO") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If txtID.Text = String.Empty Then
 
             Try
@@ -537,6 +543,12 @@ Public Class frmAddPO
     End Sub
 
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbUpload.Click
+
+        If BulletForMyValentine.isRW("fldModPO") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If txtPONo.Text.TrimStart.TrimEnd = String.Empty Then
 
@@ -705,6 +717,12 @@ Public Class frmAddPO
     End Sub
 
     Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click
+
+        If BulletForMyValentine.isRW("fldModPO") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
 

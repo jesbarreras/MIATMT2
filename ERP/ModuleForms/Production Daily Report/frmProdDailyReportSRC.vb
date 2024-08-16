@@ -94,6 +94,12 @@ Public Class FrmProdDailyReportSRC
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
+        If BulletForMyValentine.isRW("fldModDailyReportSRC") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If ddModel.Text = "" Then
             RadMessageBox.Show("Model is required")
         ElseIf spnLine.Value = 0 Then
@@ -134,6 +140,12 @@ Public Class FrmProdDailyReportSRC
     End Sub
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+
+        If BulletForMyValentine.isRW("fldModDailyReportSRC") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         Dim result As Integer = MessageBox.Show("Are you sure you want to delete?", "Yes or No?", MessageBoxButtons.YesNo)
         If result = DialogResult.No Then
@@ -196,6 +208,12 @@ Public Class FrmProdDailyReportSRC
 
     Private Sub ccbOffTemp_Click(sender As Object, e As EventArgs) Handles ccbOffTemp.Click
 
+        If BulletForMyValentine.isRW("fldModDailyReportSRC") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If gvData.Rows.Count <= 0 Then
 
         Else
@@ -250,6 +268,13 @@ Public Class FrmProdDailyReportSRC
     End Function
 
     Private Sub cbbUploadDaily_Click(sender As Object, e As EventArgs) Handles cbbUploadDaily.Click
+
+        If BulletForMyValentine.isRW("fldModDailyReportSRC") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If gvData.Rows.Count <= 0 Then
 
         Else
@@ -286,6 +311,12 @@ Public Class FrmProdDailyReportSRC
     End Sub
 
     Private Sub cbbRework_Click(sender As Object, e As EventArgs) Handles cbbRework.Click
+
+        If BulletForMyValentine.isRW("fldModDailyReportSRC") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         Dim Nya As New FrmReworkingAssy()
         Nya.Show()

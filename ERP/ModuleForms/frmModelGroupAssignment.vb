@@ -162,6 +162,13 @@ Public Class FrmModelGroupAssignment
     End Sub
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
+
+        If BulletForMyValentine.isRW("fldModActualGroupAssignment") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If mcbLine.SelectedValue Is Nothing Then
             RadMessageBox.Show("Please select line properly", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
@@ -273,6 +280,13 @@ Public Class FrmModelGroupAssignment
     End Sub
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+
+        If BulletForMyValentine.isRW("fldModActualGroupAssignment") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If gvData.SelectedRows.Count > 0 Then
             If RadMessageBox.Show("Are you you want to delete " & gvData.SelectedRows.Count & " record(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
                 If bwDelete.IsBusy = False Then

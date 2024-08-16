@@ -46,7 +46,6 @@ Partial Class frmPL
         Me.cbbEdit = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbAsignPallet = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbItems = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator4 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbddViewPL = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miOthers = New Telerik.WinControls.UI.RadMenuItem()
@@ -201,7 +200,7 @@ Partial Class frmPL
         'CommandBarStripElement1
         '
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAdd, Me.cbbEdit, Me.cbbDelete, Me.cbbAsignPallet, Me.cbbItems, Me.CommandBarSeparator4, Me.cbddViewPL, Me.CommandBarSeparator3, Me.cbbddOptions, Me.cbbPathSettings, Me.CommandBarSeparator5, Me.cbbExportData})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAdd, Me.cbbEdit, Me.cbbDelete, Me.cbbAsignPallet, Me.CommandBarSeparator4, Me.cbddViewPL, Me.CommandBarSeparator3, Me.cbbddOptions, Me.cbbPathSettings, Me.CommandBarSeparator5, Me.cbbExportData})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         '
@@ -261,15 +260,6 @@ Partial Class frmPL
         Me.cbbAsignPallet.Name = "cbbAsignPallet"
         Me.cbbAsignPallet.Text = "Assign Pallet"
         Me.cbbAsignPallet.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbItems
-        '
-        Me.cbbItems.DisplayName = "Items"
-        Me.cbbItems.DrawText = True
-        Me.cbbItems.Image = CType(resources.GetObject("cbbItems.Image"), System.Drawing.Image)
-        Me.cbbItems.Name = "cbbItems"
-        Me.cbbItems.Text = "Items"
-        Me.cbbItems.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         '
         'CommandBarSeparator4
         '
@@ -647,7 +637,6 @@ Partial Class frmPL
     Friend WithEvents miEnableFiltering As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miEnableGrouping As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
-    Friend WithEvents cbbItems As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator4 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbbPathSettings As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents RadPanel1 As Telerik.WinControls.UI.RadPanel

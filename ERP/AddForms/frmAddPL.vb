@@ -260,6 +260,12 @@ Public Class frmAddPL
 
     Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbAddItems.Click
 
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(frmImportItemPL) Then
             frmImportItemPL.Focus()
         Else
@@ -276,6 +282,12 @@ Public Class frmAddPL
 
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbEdit.Click
 
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If KillSwitch.editHeaderPL(txtID.Text, txtPLName.Text, mcbCustomer.SelectedValue, txtDestination.Text, txtContainer.Text, dtpDate.Value, dtpETD.Value, txtETADestination.Text, ddShippedVia.Text, txtInspector.Text) Then
 
             If frmPL.bwLoadData.IsBusy = False Then
@@ -288,6 +300,12 @@ Public Class frmAddPL
     End Sub
 
     Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click
+
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
 

@@ -529,7 +529,7 @@ Partial Class FrmLineIssuance
         'cbbDelete
         '
         Me.cbbDelete.AutoSize = False
-        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 85, 52)
         Me.cbbDelete.DisplayName = "Delete Record"
         Me.cbbDelete.DrawText = True
         Me.cbbDelete.Image = CType(resources.GetObject("cbbDelete.Image"), System.Drawing.Image)

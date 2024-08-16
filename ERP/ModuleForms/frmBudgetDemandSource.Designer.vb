@@ -40,11 +40,11 @@ Partial Class FrmBudgetDemandSource
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
-        Me.gvData = New Telerik.WinControls.UI.RadGridView()
-        Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.lePermission = New Telerik.WinControls.UI.RadLabelElement()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
+        Me.gvData = New Telerik.WinControls.UI.RadGridView()
+        Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -58,7 +58,7 @@ Partial Class FrmBudgetDemandSource
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1117, 54)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1117, 79)
         Me.RadCommandBar1.TabIndex = 0
         '
         'CommandBarRowElement1
@@ -175,22 +175,6 @@ Partial Class FrmBudgetDemandSource
         Me.leCountRec.Text = "0"
         Me.leCountRec.TextWrap = True
         '
-        'gvData
-        '
-        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 54)
-        '
-        '
-        '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
-        Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1117, 638)
-        Me.gvData.TabIndex = 2
-        '
-        'bwLoadData
-        '
-        Me.bwLoadData.WorkerReportsProgress = True
-        '
         'lePermission
         '
         Me.lePermission.Name = "lePermission"
@@ -202,7 +186,6 @@ Partial Class FrmBudgetDemandSource
         '
         Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
         Me.RadStatusStrip1.SetSpring(Me.CommandBarSeparator3, False)
-        Me.CommandBarSeparator3.Text = ""
         Me.CommandBarSeparator3.VisibleInOverflowMenu = False
         '
         'RadProgressBarElement1
@@ -222,6 +205,22 @@ Partial Class FrmBudgetDemandSource
         Me.RadProgressBarElement1.StepWidth = 14
         Me.RadProgressBarElement1.SweepAngle = 90
         Me.RadProgressBarElement1.Text = ""
+        '
+        'gvData
+        '
+        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.gvData.Location = New System.Drawing.Point(0, 79)
+        '
+        '
+        '
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.gvData.Name = "gvData"
+        Me.gvData.Size = New System.Drawing.Size(1117, 613)
+        Me.gvData.TabIndex = 2
+        '
+        'bwLoadData
+        '
+        Me.bwLoadData.WorkerReportsProgress = True
         '
         'FrmBudgetDemandSource
         '

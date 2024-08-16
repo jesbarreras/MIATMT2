@@ -51,6 +51,12 @@ Public Class FrmDemandGroup
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
+        If BulletForMyValentine.isRW("fldModBudgetReference") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If txtGroupName.Text.TrimStart.TrimEnd = String.Empty Then
 
             RadMessageBox.Show("Invalid group name", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
@@ -94,6 +100,12 @@ Public Class FrmDemandGroup
     End Sub
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+
+        If BulletForMyValentine.isRW("fldModBudgetReference") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
 
