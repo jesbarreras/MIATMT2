@@ -240,6 +240,12 @@ Public Class FrmDRH
 
     Private Sub cbbAddRecord_Click(sender As Object, e As EventArgs) Handles cbbAddRecord.Click
 
+        If BulletForMyValentine.isRW("fldModDRIM") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If ddType.Text = String.Empty Then
             RadMessageBox.Show("Type number", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
             ddType.Focus()
@@ -483,6 +489,12 @@ Public Class FrmDRH
     End Sub
 
     Private Sub cbbDeleteRecord_Click(sender As Object, e As EventArgs) Handles cbbDeleteRecord.Click
+
+        If BulletForMyValentine.isRW("fldModDRIM") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
             If RadMessageBox.Show("Are you sure want to delete this Daily Report?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then

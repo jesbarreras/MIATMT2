@@ -28,7 +28,9 @@ Partial Class frmIMVerticalProcessingKanban
         Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmIMVerticalProcessingKanban))
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
+        Me.RadLabel8 = New Telerik.WinControls.UI.RadLabel()
         Me.btnChangePhoto = New Telerik.WinControls.UI.RadButton()
+        Me.txtCustomTitle = New Telerik.WinControls.UI.RadTextBox()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
         Me.seCycleTime = New Telerik.WinControls.UI.RadSpinEditor()
@@ -73,11 +75,11 @@ Partial Class frmIMVerticalProcessingKanban
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwOperation = New System.ComponentModel.BackgroundWorker()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
-        Me.RadLabel8 = New Telerik.WinControls.UI.RadLabel()
-        Me.txtCustomTitle = New Telerik.WinControls.UI.RadTextBox()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
+        CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnChangePhoto, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtCustomTitle, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.seCycleTime, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -105,8 +107,6 @@ Partial Class frmIMVerticalProcessingKanban
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtCustomTitle, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -139,6 +139,14 @@ Partial Class frmIMVerticalProcessingKanban
         Me.RadPanel1.Size = New System.Drawing.Size(954, 174)
         Me.RadPanel1.TabIndex = 0
         '
+        'RadLabel8
+        '
+        Me.RadLabel8.Location = New System.Drawing.Point(43, 22)
+        Me.RadLabel8.Name = "RadLabel8"
+        Me.RadLabel8.Size = New System.Drawing.Size(71, 18)
+        Me.RadLabel8.TabIndex = 38
+        Me.RadLabel8.Text = "Custom Title:"
+        '
         'btnChangePhoto
         '
         Me.btnChangePhoto.Location = New System.Drawing.Point(747, 127)
@@ -146,6 +154,13 @@ Partial Class frmIMVerticalProcessingKanban
         Me.btnChangePhoto.Size = New System.Drawing.Size(110, 24)
         Me.btnChangePhoto.TabIndex = 8
         Me.btnChangePhoto.Text = "Change Photo"
+        '
+        'txtCustomTitle
+        '
+        Me.txtCustomTitle.Location = New System.Drawing.Point(120, 19)
+        Me.txtCustomTitle.Name = "txtCustomTitle"
+        Me.txtCustomTitle.Size = New System.Drawing.Size(339, 24)
+        Me.txtCustomTitle.TabIndex = 0
         '
         'PictureBox1
         '
@@ -424,13 +439,13 @@ Partial Class frmIMVerticalProcessingKanban
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 232)
+        Me.gvData.Location = New System.Drawing.Point(0, 257)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition4
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(954, 231)
+        Me.gvData.Size = New System.Drawing.Size(954, 206)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
@@ -439,7 +454,7 @@ Partial Class frmIMVerticalProcessingKanban
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 174)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(954, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(954, 83)
         Me.RadCommandBar1.TabIndex = 4
         '
         'CommandBarRowElement1
@@ -602,21 +617,6 @@ Partial Class frmIMVerticalProcessingKanban
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
         '
-        'RadLabel8
-        '
-        Me.RadLabel8.Location = New System.Drawing.Point(43, 22)
-        Me.RadLabel8.Name = "RadLabel8"
-        Me.RadLabel8.Size = New System.Drawing.Size(71, 18)
-        Me.RadLabel8.TabIndex = 38
-        Me.RadLabel8.Text = "Custom Title:"
-        '
-        'txtCustomTitle
-        '
-        Me.txtCustomTitle.Location = New System.Drawing.Point(120, 19)
-        Me.txtCustomTitle.Name = "txtCustomTitle"
-        Me.txtCustomTitle.Size = New System.Drawing.Size(339, 24)
-        Me.txtCustomTitle.TabIndex = 0
-        '
         'frmIMVerticalProcessingKanban
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -632,7 +632,9 @@ Partial Class frmIMVerticalProcessingKanban
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadPanel1.ResumeLayout(False)
         Me.RadPanel1.PerformLayout()
+        CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnChangePhoto, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtCustomTitle, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.seCycleTime, System.ComponentModel.ISupportInitialize).EndInit()
@@ -660,8 +662,6 @@ Partial Class frmIMVerticalProcessingKanban
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtCustomTitle, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

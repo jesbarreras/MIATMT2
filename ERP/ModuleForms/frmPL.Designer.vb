@@ -22,13 +22,13 @@ Partial Class frmPL
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmPL))
-        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem4 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -36,7 +36,6 @@ Partial Class frmPL
         Me.lePermission = New Telerik.WinControls.UI.RadLabelElement()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
-        Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
@@ -81,9 +80,8 @@ Partial Class frmPL
         Me.RadLabel4 = New Telerik.WinControls.UI.RadLabel()
         Me.txtContainer = New Telerik.WinControls.UI.RadTextBox()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.gvData = New Telerik.WinControls.UI.RadGridView()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
@@ -107,6 +105,8 @@ Partial Class frmPL
         CType(Me.RadLabel3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtContainer, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -169,18 +169,6 @@ Partial Class frmPL
         Me.RadProgressBarElement1.StepWidth = 14
         Me.RadProgressBarElement1.SweepAngle = 90
         Me.RadProgressBarElement1.Text = ""
-        '
-        'gvData
-        '
-        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 181)
-        '
-        '
-        '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
-        Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1118, 360)
-        Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
         '
@@ -440,7 +428,7 @@ Partial Class frmPL
         Me.mcbCustomer.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbCustomer.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbCustomer.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCustomer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.mcbCustomer.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.mcbCustomer.EditorControl.Name = "NestedRadGridView"
         Me.mcbCustomer.EditorControl.ReadOnly = True
         Me.mcbCustomer.EditorControl.ShowGroupPanel = False
@@ -570,6 +558,18 @@ Partial Class frmPL
         Me.txtContainer.Size = New System.Drawing.Size(241, 24)
         Me.txtContainer.TabIndex = 36
         '
+        'gvData
+        '
+        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.gvData.Location = New System.Drawing.Point(0, 181)
+        '
+        '
+        '
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.gvData.Name = "gvData"
+        Me.gvData.Size = New System.Drawing.Size(1118, 360)
+        Me.gvData.TabIndex = 5
+        '
         'frmPL
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -584,8 +584,6 @@ Partial Class frmPL
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Packing List"
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadPanel1.ResumeLayout(False)
@@ -610,13 +608,14 @@ Partial Class frmPL
         CType(Me.RadLabel3, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel4, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtContainer, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
     Friend WithEvents RadStatusStrip1 As Telerik.WinControls.UI.RadStatusStrip
-    Friend WithEvents gvData As Telerik.WinControls.UI.RadGridView
     Friend WithEvents RadCommandBar1 As Telerik.WinControls.UI.RadCommandBar
     Friend WithEvents CommandBarRowElement1 As Telerik.WinControls.UI.CommandBarRowElement
     Friend WithEvents CommandBarStripElement1 As Telerik.WinControls.UI.CommandBarStripElement
@@ -667,5 +666,6 @@ Partial Class frmPL
     Friend WithEvents miFASDetailed As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miFASSummary As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miFASGrandTotal As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents gvData As Telerik.WinControls.UI.RadGridView
 End Class
 

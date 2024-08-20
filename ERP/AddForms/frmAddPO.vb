@@ -7,6 +7,7 @@ Imports Telerik.WinControls.UI.Export
 Public Class frmAddPO
 
     Private myData As DataTable
+    Private dtPL As DataTable
     Private Sub FrmEditPO_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
@@ -69,6 +70,8 @@ Public Class frmAddPO
             mcbCustomer.Enabled = False
 
             loadData()
+
+            dtPL = Slipknot.dbSelectManual("SELECT fldPONumber, fldCustomerPartNumber, fldQty FROM tblItemPL WHERE fldPONumber = '" & txtPONo.Text & "'")
 
         Else
 
@@ -1006,26 +1009,73 @@ Public Class frmAddPO
 
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
 
+        'myData = Slipknot.dbSelectManual("SELECT 
+        '                                    fldId, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks, fldUsedQty, (fldQty - fldUsedQty) AS remainingQty,
+        '                                    CASE
+        '                                        WHEN fldUsedQty <= 0 THEN
+        '                                            'Pending'
+        '                                        WHEN fldUsedQty < fldQty THEN
+        '                                            'Incomplete'
+        '                                        WHEN fldUsedQty = fldQty THEN
+        '                                            'Completed'
+        '                                        WHEN fldUsedQty > fldQty THEN
+        '                                            'Exceeded'
+        '                                        ELSE
+        '                                            ''
+        '                                    END AS qtyStatus
+        '                                    FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ORDER BY fldItemNo ")
+
         myData = Slipknot.dbSelectManual("SELECT 
-                                            fldId, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks, fldUsedQty, (fldQty - fldUsedQty) AS remainingQty,
-                                            CASE
-                                                WHEN fldUsedQty <= 0 THEN
-                                                    'Pending'
-                                                WHEN fldUsedQty < fldQty THEN
-                                                    'Incomplete'
-                                                WHEN fldUsedQty = fldQty THEN
-                                                    'Completed'
-                                                WHEN fldUsedQty > fldQty THEN
-                                                    'Exceeded'
-                                                ELSE
-                                                    ''
-                                            END AS qtyStatus
-                                            FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ORDER BY fldItemNo ")
+                                          fldId, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks                                            
+                                          FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ORDER BY fldItemNo ")
 
     End Sub
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
         gvData.DataSource = myData
+
+        getRemainingBalance()
+    End Sub
+
+    Private Sub getRemainingBalance()
+
+        Dim customerPartNo As String
+        Dim dt As DataTable = Nothing
+
+        For Each row As GridViewRowInfo In gvData.Rows
+
+            customerPartNo = Convert.ToString(row.Cells("fldCustomerPartNo").Value)
+
+            'Dim result = (From T0 In dtPL.AsEnumerable Where T0("fldCustomerPartNumber") = customerPartNo
+            '              Group By Keys = New With {
+            '                    .fldPONumber = T0.Field(Of String)("fldCustomerPartNumber")
+            '                  } Into G1 = Group
+            '              Select New With {
+            '                .fldQty = G1.Sum(Function(T0) T0.Field(Of Integer)("fldQty"))
+            '              }).ToList
+
+            Dim result = (From T0 In dtPL.AsEnumerable Where T0("fldCustomerPartNumber") = customerPartNo
+                          Group By Keys = New With {
+                                .fldCustomerPartNumber = T0.Field(Of String)("fldCustomerPartNumber")
+                              } Into G1 = Group
+                          Select New With {
+                            .fldQty = G1.Sum(Function(T0) T0.Field(Of Integer)("fldQty"))
+                          }).ToList
+
+            For Each r In result
+                MsgBox(r.fldQty.ToString())
+            Next
+
+            'dt = Slipknot.convertToDatatable(result)
+
+            'If dt.Rows.Count > 0 Then
+            '    row.Cells("fldUsedQty").Value = dt.Rows(0).Item("fldQty")
+            'Else
+            '    row.Cells("fldUsedQty").Value = 0
+            'End If
+
+        Next
+
     End Sub
 
     Private Sub cbbExportData_Click(sender As Object, e As EventArgs) Handles cbbExportData.Click

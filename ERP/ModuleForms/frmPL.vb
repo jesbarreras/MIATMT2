@@ -112,10 +112,9 @@ Public Class frmPL
         status.TextAlignment = ContentAlignment.MiddleCenter
         gvData.Columns.Add(status)
 
-        Dim fldName As New GridViewComboBoxColumn("Name")
+        Dim fldName As New GridViewTextBoxColumn("Name")
         fldName.FieldName = "fldName"
         fldName.MinWidth = 400
-        fldName.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDown
         fldName.ReadOnly = True
         gvData.Columns.Add(fldName)
 

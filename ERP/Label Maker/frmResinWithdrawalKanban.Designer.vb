@@ -22,13 +22,15 @@ Partial Class frmResinWithdrawalKanban
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmResinWithdrawalKanban))
-        Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
+        Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
+        Me.ddIssuanceType = New Telerik.WinControls.UI.RadDropDownList()
         Me.btnChangePhoto = New Telerik.WinControls.UI.RadButton()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.RadLabel11 = New Telerik.WinControls.UI.RadLabel()
@@ -78,10 +80,10 @@ Partial Class frmResinWithdrawalKanban
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwOperation = New System.ComponentModel.BackgroundWorker()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
-        Me.ddIssuanceType = New Telerik.WinControls.UI.RadDropDownList()
-        Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
+        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.ddIssuanceType, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnChangePhoto, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel11, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -112,8 +114,6 @@ Partial Class frmResinWithdrawalKanban
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.ddIssuanceType, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -150,6 +150,27 @@ Partial Class frmResinWithdrawalKanban
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(937, 190)
         Me.RadPanel1.TabIndex = 0
+        '
+        'RadLabel5
+        '
+        Me.RadLabel5.Location = New System.Drawing.Point(384, 102)
+        Me.RadLabel5.Name = "RadLabel5"
+        Me.RadLabel5.Size = New System.Drawing.Size(78, 18)
+        Me.RadLabel5.TabIndex = 36
+        Me.RadLabel5.Text = "Issuance Type:"
+        '
+        'ddIssuanceType
+        '
+        Me.ddIssuanceType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        RadListDataItem1.Text = "Mass Pro"
+        RadListDataItem2.Text = "Fraction"
+        Me.ddIssuanceType.Items.Add(RadListDataItem1)
+        Me.ddIssuanceType.Items.Add(RadListDataItem2)
+        Me.ddIssuanceType.Location = New System.Drawing.Point(468, 100)
+        Me.ddIssuanceType.Name = "ddIssuanceType"
+        Me.ddIssuanceType.Size = New System.Drawing.Size(141, 24)
+        Me.ddIssuanceType.TabIndex = 9
+        Me.ddIssuanceType.Text = "Mass Pro"
         '
         'btnChangePhoto
         '
@@ -201,7 +222,6 @@ Partial Class frmResinWithdrawalKanban
         '
         'ddUom
         '
-        Me.ddUom.DropDownAnimationEnabled = True
         Me.ddUom.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
         Me.ddUom.Location = New System.Drawing.Point(468, 42)
         Me.ddUom.Name = "ddUom"
@@ -612,7 +632,6 @@ Partial Class frmResinWithdrawalKanban
         Me.cbddTemplate.DisplayName = "Applied Template"
         Me.cbddTemplate.DropDownAnimationEnabled = True
         Me.cbddTemplate.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        Me.cbddTemplate.MaxDropDownItems = 0
         Me.cbddTemplate.Name = "cbddTemplate"
         Me.cbddTemplate.PositionOffset = New System.Drawing.SizeF(0!, 15.0!)
         Me.cbddTemplate.Text = ""
@@ -629,28 +648,6 @@ Partial Class frmResinWithdrawalKanban
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
         '
-        'ddIssuanceType
-        '
-        Me.ddIssuanceType.DropDownAnimationEnabled = True
-        Me.ddIssuanceType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem1.Text = "Mass Pro"
-        RadListDataItem2.Text = "Fraction"
-        Me.ddIssuanceType.Items.Add(RadListDataItem1)
-        Me.ddIssuanceType.Items.Add(RadListDataItem2)
-        Me.ddIssuanceType.Location = New System.Drawing.Point(468, 100)
-        Me.ddIssuanceType.Name = "ddIssuanceType"
-        Me.ddIssuanceType.Size = New System.Drawing.Size(141, 24)
-        Me.ddIssuanceType.TabIndex = 9
-        Me.ddIssuanceType.Text = "Mass Pro"
-        '
-        'RadLabel5
-        '
-        Me.RadLabel5.Location = New System.Drawing.Point(384, 102)
-        Me.RadLabel5.Name = "RadLabel5"
-        Me.RadLabel5.Size = New System.Drawing.Size(78, 18)
-        Me.RadLabel5.TabIndex = 36
-        Me.RadLabel5.Text = "Issuance Type:"
-        '
         'frmResinWithdrawalKanban
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -666,6 +663,8 @@ Partial Class frmResinWithdrawalKanban
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadPanel1.ResumeLayout(False)
         Me.RadPanel1.PerformLayout()
+        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.ddIssuanceType, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnChangePhoto, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel11, System.ComponentModel.ISupportInitialize).EndInit()
@@ -696,8 +695,6 @@ Partial Class frmResinWithdrawalKanban
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.ddIssuanceType, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

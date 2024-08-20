@@ -129,6 +129,13 @@ Public Class frmFGKanbanCreator
     End Sub
 
     Private Sub deleteItem(ByVal sender As Object, ByVal e As EventArgs)
+
+        If BulletForMyValentine.isRW("fldModKanbanCreator") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If RadMessageBox.Show("Are you sure you want to delete this record?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = Windows.Forms.DialogResult.Yes Then
 
             Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(gvMasterlist.SelectedRows.Count - 1) {}
@@ -456,6 +463,13 @@ Public Class frmFGKanbanCreator
     End Sub
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
+
+        If BulletForMyValentine.isRW("fldModKanbanCreator") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(frmAddFGKanbanRecord) Then
             frmAddFGKanbanRecord.Focus()
         Else

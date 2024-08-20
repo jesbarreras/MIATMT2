@@ -191,12 +191,22 @@
   </data>
   <data name="btnEdit.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAYAAACpF6WWAAAABGdBTUEAALGPC/xhBQAAABl0RVh0U29m
-        dHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAADaSURBVDhPrZE7CsMwEER9pBwjx8iRfASVKdXkU6qz
-        yy1dCtykVJlus2NiE7xrE3s98BAMzENCFTMfjll6MUsvZunFLGPKrCGOT+IQiR9Nz/emr26CtTdLSJYS
-        rolP5wukvFFKctipRZpaGsQiRaX2qgB45lLqEAfhiETtVQHCihSBeJRL1F4VAJ+xlPIWStkjTXIY+Qrz
-        a49UPsMKbglhzjuk+OF5xmdDSt0eqQzmEd90S+qyXzrdchAWTuSV/j4bUhGm1iHFucZmKQb/MN8CVRyB
-        WXoxSx9cfQCSrFXAhaG4yAAAAABJRU5ErkJggg==
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMlSURBVFhHxZTJTxNRHMdJvHvwZDx796AXEySIUYzx4l/g
+        yaAHjZ70ZqKeDEQKSFkMUgK1O2Wx0iBQ2k470w5bFCgEqKXLNMbIokikvvn5pn0dpu10GVvwl3yTvkn6
+        +3zeWlWoeH3TKTTW2wdxFsoJivkQ4tgm0ra04rWtZ5BO9RlZOxi5pkqDYixHWhcvPPOzGB4EnQoqKBAn
+        7QsXr2s5h+FxAX7sAmBorgZt83YafqwCvK75BtKqfknhSYGRTrdcQ6UpKMDPv6+D0W4HGnnjzoitZxqt
+        OdbkGipNQQHg2Cdyf6pk/qsAz7HwddW3RVF0HU3TJwn2sI5S4EeIhVm/DyhKzL7L5a8l6FRlCHB+gNE2
+        AFMjgE2d+sZaUuNSQhtE+NaaFxb8jBSezi7DMKcJPksg5gMwNwEMvAAYfJUS8upT41Li6k/22V73wNDg
+        MFhxZn25EngVrhL8EWxB1AL8yk1w2XvBaLQmJWYYJiEV8HiYWwQvI7BkB5gbLi3zOMKqSeAQuASwfB74
+        QB2W0CQlLOYh3un0fiICKwaD4QTBZwlEaIDGewDPbpeW5zh+E4GbRXg6gsQ0kTAah3ZdLpqlKKaGoFNV
+        kS3Igic27sDO9zCRuAJTHzRIr7fsmUzWywR7WGULyMz8d+gpHAQfiOM/S/W81arLhQuleAteNgCEPbLw
+        xEYD7Ee7xHEygYuA1jt4gsstxYdwaSwP/C7sbHF45g8z4BDsBvRlEhFcbv3TFkTwwZOFP8qEh3pxJhQI
+        SB8iaSZ6suDVxeER/ChtTikUkD7F0rgHlMPDziRcmUChKIFH3CK8IgI/g9OAAvUiiF+pzQ+PejPgFRFY
+        pMegXd0Cc+P3IbGYOnxo9XouPIavcRa8IgKej1ZQtamTUXeo4GCxJhfO4QO8OXk0AjarXhQQ4reTuy4u
+        O36YQvJwIWULaPs1GQKv21sBLV9LwSOHpz1fyhbo7OqGPs1bGDa/A6fdAguUDfaC4+I9L5ayBXjhfUiP
+        hd9RShaULwUFcPPHUljecAxebpcsoFgKC8RmLqA4+00WKiSG73XYIdu45IQdLMFJqqrqL1HmUpSn7sos
+        AAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="cddAddPCB.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

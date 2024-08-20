@@ -454,7 +454,6 @@ Partial Class frmIMMachineLabel
         Me.cbddTemplate.DisplayName = "CommandBarDropDownList1"
         Me.cbddTemplate.DropDownAnimationEnabled = True
         Me.cbddTemplate.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        Me.cbddTemplate.MaxDropDownItems = 0
         Me.cbddTemplate.Name = "cbddTemplate"
         Me.cbddTemplate.PositionOffset = New System.Drawing.SizeF(0!, 15.0!)
         Me.cbddTemplate.Text = ""

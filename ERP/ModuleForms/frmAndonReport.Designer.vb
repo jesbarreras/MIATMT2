@@ -386,9 +386,9 @@ Partial Class FrmAndonReport
         '
         Me.RadPanel2.Controls.Add(Me.rgvAndonReport)
         Me.RadPanel2.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.RadPanel2.Location = New System.Drawing.Point(0, 249)
+        Me.RadPanel2.Location = New System.Drawing.Point(0, 224)
         Me.RadPanel2.Name = "RadPanel2"
-        Me.RadPanel2.Size = New System.Drawing.Size(1036, 307)
+        Me.RadPanel2.Size = New System.Drawing.Size(1036, 332)
         Me.RadPanel2.TabIndex = 5
         '
         'rgvAndonReport
@@ -404,7 +404,7 @@ Partial Class FrmAndonReport
         Me.rgvAndonReport.MasterTemplate.AllowRowResize = False
         Me.rgvAndonReport.MasterTemplate.ViewDefinition = TableViewDefinition5
         Me.rgvAndonReport.Name = "rgvAndonReport"
-        Me.rgvAndonReport.Size = New System.Drawing.Size(1036, 307)
+        Me.rgvAndonReport.Size = New System.Drawing.Size(1036, 332)
         Me.rgvAndonReport.TabIndex = 0
         '
         'CommandBarStripElement2
@@ -559,7 +559,7 @@ Partial Class FrmAndonReport
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 137)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1, Me.CommandBarRowElement2})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1036, 112)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1036, 87)
         Me.RadCommandBar1.TabIndex = 4
         Me.RadCommandBar1.ThemeName = "CrystalDark"
         '
