@@ -1,4 +1,5 @@
 ﻿Imports System.ComponentModel
+Imports Telerik.Pdf
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.Export
@@ -1040,39 +1041,51 @@ Public Class frmAddPO
     Private Sub getRemainingBalance()
 
         Dim customerPartNo As String
-        Dim dt As DataTable = Nothing
+        Dim origQty As Integer
+        Dim usedQty As Integer
+        Dim remQty As Integer
+        Dim qtyStatus As String
 
         For Each row As GridViewRowInfo In gvData.Rows
 
             customerPartNo = Convert.ToString(row.Cells("fldCustomerPartNo").Value)
-
-            'Dim result = (From T0 In dtPL.AsEnumerable Where T0("fldCustomerPartNumber") = customerPartNo
-            '              Group By Keys = New With {
-            '                    .fldPONumber = T0.Field(Of String)("fldCustomerPartNumber")
-            '                  } Into G1 = Group
-            '              Select New With {
-            '                .fldQty = G1.Sum(Function(T0) T0.Field(Of Integer)("fldQty"))
-            '              }).ToList
+            origQty = Convert.ToInt32(row.Cells("fldQty").Value)
 
             Dim result = (From T0 In dtPL.AsEnumerable Where T0("fldCustomerPartNumber") = customerPartNo
                           Group By Keys = New With {
-                                .fldCustomerPartNumber = T0.Field(Of String)("fldCustomerPartNumber")
+                                Key .fldCustomerPartNumber = T0.Field(Of String)("fldCustomerPartNumber")
                               } Into G1 = Group
                           Select New With {
-                            .fldQty = G1.Sum(Function(T0) T0.Field(Of Integer)("fldQty"))
+                              .usedQty = G1.Sum(Function(T0) T0.Field(Of Integer)("fldQty"))
                           }).ToList
 
-            For Each r In result
-                MsgBox(r.fldQty.ToString())
-            Next
+            If result.Count > 0 Then
 
-            'dt = Slipknot.convertToDatatable(result)
+                For Each r In result
+                    usedQty = r.usedQty
+                Next
 
-            'If dt.Rows.Count > 0 Then
-            '    row.Cells("fldUsedQty").Value = dt.Rows(0).Item("fldQty")
-            'Else
-            '    row.Cells("fldUsedQty").Value = 0
-            'End If
+            Else
+                usedQty = 0
+            End If
+
+            remQty = origQty - usedQty
+
+            If usedQty <= 0 Then
+                qtyStatus = "Pending"
+            ElseIf usedQty < origQty Then
+                qtyStatus = "Incomplete"
+            ElseIf usedQty = origQty Then
+                qtyStatus = "Completed"
+            ElseIf usedQty > origQty Then
+                qtyStatus = "Exceeded"
+            Else
+                qtyStatus = ""
+            End If
+
+            row.Cells("fldUsedQty").Value = usedQty
+            row.Cells("remainingQty").Value = remQty
+            row.Cells("qtyStatus").Value = qtyStatus
 
         Next
 

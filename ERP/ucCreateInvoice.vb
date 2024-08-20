@@ -1104,6 +1104,9 @@ Public Class ucCreateInvoice
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
         gvData.DataSource = myData
+
+
+
     End Sub
 
     Private Sub loadShippedTo()

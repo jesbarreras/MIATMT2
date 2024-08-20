@@ -4094,7 +4094,7 @@ Public Class KillSwitch
 
             myCmd.ExecuteNonQuery()
 
-            addUsedQtyInPO(parPONumber, parCustomerPartNumber, parQty)
+            'addUsedQtyInPO(parPONumber, parCustomerPartNumber, parQty)
 
             conn.Close()
         Catch ex As Exception
@@ -4262,7 +4262,7 @@ Public Class KillSwitch
 
             myCmd.ExecuteNonQuery()
 
-            minusUsedQtyInPO(poNo, customerPartNo, qty)
+            'minusUsedQtyInPO(poNo, customerPartNo, qty)
 
             conn.Close()
         Catch ex As Exception
