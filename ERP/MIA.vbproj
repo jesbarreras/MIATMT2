@@ -2163,6 +2163,12 @@
     <Compile Include="Reports\rptPLFASGrandTotal_MIA.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports\rptPLFASSummary_MIA_Rev2.designer.vb">
+      <DependentUpon>rptPLFASSummary_MIA_Rev2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptPLFASSummary_MIA_Rev2.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Reports\rptPLFASSummary_MIA.designer.vb">
       <DependentUpon>rptPLFASSummary_MIA.vb</DependentUpon>
     </Compile>
@@ -2191,6 +2197,12 @@
       <DependentUpon>rptResinMatWithdrawKanban.vb</DependentUpon>
     </Compile>
     <Compile Include="Reports\rptResinMatWithdrawKanban.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptSalesInvoice_ver3.Designer.vb">
+      <DependentUpon>rptSalesInvoice_ver3.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptSalesInvoice_ver3.vb">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\rptSalesInvoice_ver2.Designer.vb">
@@ -3503,6 +3515,9 @@
     <EmbeddedResource Include="Reports\rptPLFASGrandTotal_MIA.resx">
       <DependentUpon>rptPLFASGrandTotal_MIA.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptPLFASSummary_MIA_Rev2.resx">
+      <DependentUpon>rptPLFASSummary_MIA_Rev2.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptPLFASSummary_MIA.resx">
       <DependentUpon>rptPLFASSummary_MIA.vb</DependentUpon>
     </EmbeddedResource>
@@ -3517,6 +3532,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptResinMatWithdrawKanban.resx">
       <DependentUpon>rptResinMatWithdrawKanban.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptSalesInvoice_ver3.resx">
+      <DependentUpon>rptSalesInvoice_ver3.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptSalesInvoice_ver2.resx">
       <DependentUpon>rptSalesInvoice_ver2.vb</DependentUpon>

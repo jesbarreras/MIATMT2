@@ -249,7 +249,7 @@ Public Class FrmReport
             Dim INV As New InstanceReportSource
             INV.Parameters.Add("parID", publicText)
             INV.Parameters.Add("parClassification", publicText2)
-            INV.ReportDocument = New MIA.rptSalesInvoice_ver2
+            INV.ReportDocument = New MIA.rptSalesInvoice_ver3
 
             Dim rpb = New ReportBook()
             rpb.ReportSources.Add(DR)
@@ -270,7 +270,7 @@ Public Class FrmReport
 
             instanceReportSource.Parameters.Add("parID", publicText)
             instanceReportSource.Parameters.Add("parClassification", publicText2)
-            instanceReportSource.ReportDocument = New MIA.rptSalesInvoice_ver2
+            instanceReportSource.ReportDocument = New MIA.rptSalesInvoice_ver3
 
             ReportViewer1.ReportSource = instanceReportSource
             ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview

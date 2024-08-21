@@ -177,7 +177,6 @@ Partial Class rptSalesInvoice_ver2
         '
         'textBox39
         '
-        Me.textBox39.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox39.Name = "textBox39"
         Me.textBox39.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.821R), Telerik.Reporting.Drawing.Unit.Inch(0.136R))
         Me.textBox39.Style.Font.Bold = True
@@ -199,7 +198,6 @@ Partial Class rptSalesInvoice_ver2
         '
         'textBox26
         '
-        Me.textBox26.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox26.Name = "textBox26"
         Me.textBox26.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.985R), Telerik.Reporting.Drawing.Unit.Inch(0.136R))
         Me.textBox26.Style.Font.Bold = True
@@ -259,7 +257,6 @@ Partial Class rptSalesInvoice_ver2
         '
         'textBox60
         '
-        Me.textBox60.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox60.Name = "textBox60"
         Me.textBox60.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.024R), Telerik.Reporting.Drawing.Unit.Inch(0.104R))
         Me.textBox60.Style.Font.Bold = True
@@ -279,7 +276,6 @@ Partial Class rptSalesInvoice_ver2
         '
         'textBox62
         '
-        Me.textBox62.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox62.Name = "textBox62"
         Me.textBox62.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.822R), Telerik.Reporting.Drawing.Unit.Inch(0.104R))
         Me.textBox62.Style.Font.Bold = True
@@ -289,7 +285,6 @@ Partial Class rptSalesInvoice_ver2
         '
         'textBox63
         '
-        Me.textBox63.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox63.Name = "textBox63"
         Me.textBox63.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.659R), Telerik.Reporting.Drawing.Unit.Inch(0.104R))
         Me.textBox63.Style.Font.Bold = True
@@ -1044,7 +1039,7 @@ Partial Class rptSalesInvoice_ver2
         TableGroup19.Groupings.Add(New Telerik.Reporting.Grouping(Nothing))
         TableGroup19.Name = "detailTableGroup"
         Me.table2.RowGroups.Add(TableGroup19)
-        Me.table2.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(8.0R), Telerik.Reporting.Drawing.Unit.Inch(0.239R))
+        Me.table2.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(7.999R), Telerik.Reporting.Drawing.Unit.Inch(0.239R))
         '
         'textBox52
         '
