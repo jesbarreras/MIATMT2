@@ -46,6 +46,8 @@ Partial Class ucCreateInvoice
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ucCreateInvoice))
         Dim TableViewDefinition13 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
+        Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
+        Me.ddActivity = New Telerik.WinControls.UI.RadDropDownList()
         Me.mcbPackingList = New Telerik.WinControls.UI.RadMultiColumnComboBox()
         Me.chkTriangularTrade = New Telerik.WinControls.UI.RadCheckBox()
         Me.panelBankAccount = New Telerik.WinControls.UI.RadGroupBox()
@@ -172,11 +174,11 @@ Partial Class ucCreateInvoice
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.ddActivity = New Telerik.WinControls.UI.RadDropDownList()
-        Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
+        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.ddActivity, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbPackingList, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbPackingList.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbPackingList.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -313,8 +315,6 @@ Partial Class ucCreateInvoice
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.ddActivity, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'RadCollapsiblePanel1
@@ -404,6 +404,23 @@ Partial Class ucCreateInvoice
         Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(430, 1565)
         Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(455, 1567)
         Me.RadCollapsiblePanel1.TabIndex = 32
+        '
+        'RadLabel10
+        '
+        Me.RadLabel10.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel10.Location = New System.Drawing.Point(39, 139)
+        Me.RadLabel10.Name = "RadLabel10"
+        Me.RadLabel10.Size = New System.Drawing.Size(73, 18)
+        Me.RadLabel10.TabIndex = 1
+        Me.RadLabel10.Text = "Filter Activity:"
+        '
+        'ddActivity
+        '
+        Me.ddActivity.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        Me.ddActivity.Location = New System.Drawing.Point(116, 136)
+        Me.ddActivity.Name = "ddActivity"
+        Me.ddActivity.Size = New System.Drawing.Size(273, 24)
+        Me.ddActivity.TabIndex = 72
         '
         'mcbPackingList
         '
@@ -1691,7 +1708,7 @@ Partial Class ucCreateInvoice
         Me.RadCommandBar1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(691, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(691, 83)
         Me.RadCommandBar1.TabIndex = 33
         '
         'CommandBarRowElement1
@@ -1866,13 +1883,13 @@ Partial Class ucCreateInvoice
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(455, 58)
+        Me.gvData.Location = New System.Drawing.Point(455, 83)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition13
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(691, 1485)
+        Me.gvData.Size = New System.Drawing.Size(691, 1460)
         Me.gvData.TabIndex = 35
         '
         'bwLoadData
@@ -1881,23 +1898,6 @@ Partial Class ucCreateInvoice
         'bwSave
         '
         Me.bwSave.WorkerReportsProgress = True
-        '
-        'ddActivity
-        '
-        Me.ddActivity.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        Me.ddActivity.Location = New System.Drawing.Point(116, 136)
-        Me.ddActivity.Name = "ddActivity"
-        Me.ddActivity.Size = New System.Drawing.Size(273, 24)
-        Me.ddActivity.TabIndex = 72
-        '
-        'RadLabel10
-        '
-        Me.RadLabel10.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.RadLabel10.Location = New System.Drawing.Point(39, 139)
-        Me.RadLabel10.Name = "RadLabel10"
-        Me.RadLabel10.Size = New System.Drawing.Size(73, 18)
-        Me.RadLabel10.TabIndex = 1
-        Me.RadLabel10.Text = "Filter Activity:"
         '
         'ucCreateInvoice
         '
@@ -1913,6 +1913,8 @@ Partial Class ucCreateInvoice
         Me.RadCollapsiblePanel1.PanelContainer.PerformLayout()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadCollapsiblePanel1.ResumeLayout(False)
+        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.ddActivity, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbPackingList.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbPackingList.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbPackingList, System.ComponentModel.ISupportInitialize).EndInit()
@@ -2052,8 +2054,6 @@ Partial Class ucCreateInvoice
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.ddActivity, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

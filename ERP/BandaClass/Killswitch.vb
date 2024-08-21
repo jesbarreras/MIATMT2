@@ -4283,6 +4283,7 @@ Public Class KillSwitch
                                      ByVal invoiceNo As String,
                                      ByVal invoiceDate As Date,
                                      ByVal triangularTrade As Boolean,
+                                     ByVal activity As String,
                                      ByVal customer1 As String,
                                      ByVal compName1 As String,
                                      ByVal PIC1 As String,
@@ -4349,6 +4350,7 @@ Public Class KillSwitch
                                     fldPLID,
                                     fldInvoiceNo,
                                     fldInvoiceDate,
+                                    fldActivity,
                                     fldCustomer,
                                     fldTriangularTrade,
                                     fldShippedTo,
@@ -4409,6 +4411,7 @@ Public Class KillSwitch
                                     @fldPLID,
                                     @fldInvoiceNo,
                                     @fldInvoiceDate,
+                                    @fldActivity,
                                     @fldCustomer,
                                     @fldTriangularTrade,
                                     @fldShippedTo,
@@ -4468,6 +4471,7 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldPLID", PLID)
             myCmd.Parameters.AddWithValue("@fldInvoiceNo", invoiceNo.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldInvoiceDate", invoiceDate)
+            myCmd.Parameters.AddWithValue("@fldActivity", activity)
             myCmd.Parameters.AddWithValue("@fldCustomer", customer1)
             myCmd.Parameters.AddWithValue("@fldTriangularTrade", triangularTrade)
             myCmd.Parameters.AddWithValue("@fldShippedTo", customer1)
@@ -4676,7 +4680,7 @@ Public Class KillSwitch
                                  SET                                    
                                     fldInvoiceDate = @fldInvoiceDate,
                                     fldCustomer = @fldCustomer,
-                                    fldTriangularTrade = @fldTriangularTrade,
+                                    fldTriangularTrade = @fldTriangularTrade,                                    
                                     fldShippedTo = @fldShippedTo,
                                     fldShippedToCompName = @fldShippedToCompName,
                                     fldShippedToPIC = @fldShippedToPIC,
@@ -5034,6 +5038,81 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldRemarks2", remarks2.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
             myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function addNCV(ByVal mainId As Integer, ByVal desc As String, ByVal customerPartNo As String, ByVal partName As String, ByVal note As String, ByVal palletNo As String, ByVal palletNoYear As String, ByVal netWeight As Decimal, ByVal grossWeight As Decimal, ByVal noOfBox As Decimal, ByVal qtyPerBox As Decimal, ByVal uom As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT 
+                                 INTO 
+                                 tblItemPL 
+                                 (
+                                  fldType, 
+                                  fldHeaderID, 
+                                  fldDescription, 
+                                  fldCustomerPartNumber, 
+                                  fldPartName, 
+                                  fldModelCode, 
+                                  fldPalletNumber, 
+                                  fldPalletNumberYear, 
+                                  fldNetWeight, 
+                                  fldGrossWeight, 
+                                  fldNoOfBox, 
+                                  fldQty, 
+                                  fldUOM, 
+                                  fldEmpAdded, 
+                                  fldDateAdded
+                                 ) 
+                                  VALUES 
+                                 (
+                                  @fldType, 
+                                  @fldHeaderID, 
+                                  @fldDescription, 
+                                  @fldCustomerPartNumber, 
+                                  @fldPartName, 
+                                  @fldModelCode, 
+                                  @fldPalletNumber, 
+                                  @fldPalletNumberYear, 
+                                  @fldNetWeight, 
+                                  @fldGrossWeight, 
+                                  @fldNoOfBox, 
+                                  @fldQty, 
+                                  @fldUOM, 
+                                  @fldEmpAdded, 
+                                  @fldDateAdded
+                                 )"
+
+            myCmd.Parameters.AddWithValue("@fldType", "NCV")
+            myCmd.Parameters.AddWithValue("@fldHeaderID", mainId)
+            myCmd.Parameters.AddWithValue("@fldDescription", desc.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCustomerPartNumber", customerPartNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPartName", partName.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldModelCode", note.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPalletNumber", palletNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldPalletNumberYear", palletNoYear.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldNetWeight", netWeight)
+            myCmd.Parameters.AddWithValue("@fldGrossWeight", grossWeight)
+            myCmd.Parameters.AddWithValue("@fldNoOfBox", noOfBox)
+            myCmd.Parameters.AddWithValue("@fldQty", qtyPerBox)
+            myCmd.Parameters.AddWithValue("@fldUOM", uom)
+            myCmd.Parameters.AddWithValue("@fldEmpAdded", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
 
             myCmd.ExecuteNonQuery()
 

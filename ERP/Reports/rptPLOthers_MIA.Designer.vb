@@ -43,9 +43,7 @@ Partial Class rptPLOthers_MIA
         Dim ReportParameter1 As Telerik.Reporting.ReportParameter = New Telerik.Reporting.ReportParameter()
         Dim StyleRule1 As Telerik.Reporting.Drawing.StyleRule = New Telerik.Reporting.Drawing.StyleRule()
         Dim StyleRule2 As Telerik.Reporting.Drawing.StyleRule = New Telerik.Reporting.Drawing.StyleRule()
-        Me.textBox49 = New Telerik.Reporting.TextBox()
-        Me.textBox7 = New Telerik.Reporting.TextBox()
-        Me.textBox87 = New Telerik.Reporting.TextBox()
+        Dim StyleRule3 As Telerik.Reporting.Drawing.StyleRule = New Telerik.Reporting.Drawing.StyleRule()
         Me.sqlDataSource1 = New Telerik.Reporting.SqlDataSource()
         Me.detail = New Telerik.Reporting.DetailSection()
         Me.table2 = New Telerik.Reporting.Table()
@@ -148,6 +146,9 @@ Partial Class rptPLOthers_MIA
         Me.textBox103 = New Telerik.Reporting.TextBox()
         Me.textBox104 = New Telerik.Reporting.TextBox()
         Me.textBox105 = New Telerik.Reporting.TextBox()
+        Me.textBox49 = New Telerik.Reporting.TextBox()
+        Me.textBox7 = New Telerik.Reporting.TextBox()
+        Me.textBox87 = New Telerik.Reporting.TextBox()
         Me.ReportHeaderSection1 = New Telerik.Reporting.ReportHeaderSection()
         Me.TextBox1 = New Telerik.Reporting.TextBox()
         Me.TextBox2 = New Telerik.Reporting.TextBox()
@@ -169,39 +170,6 @@ Partial Class rptPLOthers_MIA
         Me.textBox119 = New Telerik.Reporting.TextBox()
         Me.textBox120 = New Telerik.Reporting.TextBox()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
-        '
-        'textBox49
-        '
-        Me.textBox49.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox49.Name = "textBox49"
-        Me.textBox49.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.108R), Telerik.Reporting.Drawing.Unit.Inch(1.495R))
-        Me.textBox49.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.textBox49.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox49.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.textBox49.StyleName = ""
-        Me.textBox49.Value = ""
-        '
-        'textBox7
-        '
-        Me.textBox7.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox7.Name = "textBox7"
-        Me.textBox7.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.108R), Telerik.Reporting.Drawing.Unit.Inch(0.104R))
-        Me.textBox7.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.textBox7.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox7.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.textBox7.StyleName = ""
-        Me.textBox7.Value = ""
-        '
-        'textBox87
-        '
-        Me.textBox87.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox87.Name = "textBox87"
-        Me.textBox87.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.108R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
-        Me.textBox87.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.textBox87.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox87.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.textBox87.StyleName = ""
-        Me.textBox87.Value = ""
         '
         'sqlDataSource1
         '
@@ -399,6 +367,7 @@ Partial Class rptPLOthers_MIA
         TableGroup15.Groupings.Add(New Telerik.Reporting.Grouping("= Fields.palletNoAndYear"))
         TableGroup15.Groupings.Add(New Telerik.Reporting.Grouping("= Fields.fldDescription"))
         TableGroup15.Name = "rowGroup"
+        TableGroup15.Sortings.Add(New Telerik.Reporting.Sorting("= Fields.fldDescription", Telerik.Reporting.SortDirection.Desc))
         TableGroup15.Sortings.Add(New Telerik.Reporting.Sorting("= Fields.palletNoAndYear", Telerik.Reporting.SortDirection.Asc))
         TableGroup15.Sortings.Add(New Telerik.Reporting.Sorting("= Fields.g_number", Telerik.Reporting.SortDirection.Asc))
         TableGroup27.Name = "group21"
@@ -427,6 +396,7 @@ Partial Class rptPLOthers_MIA
         FormattingRule2.Filters.Add(New Telerik.Reporting.Filter("=rowNumber()", Telerik.Reporting.FilterOperator.Equal, "1"))
         FormattingRule2.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
         Me.textBox12.ConditionalFormatting.AddRange(New Telerik.Reporting.Drawing.FormattingRule() {FormattingRule1, FormattingRule2})
+        Me.textBox12.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox12.Name = "textBox12"
         Me.textBox12.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.785R), Telerik.Reporting.Drawing.Unit.Inch(0.158R))
         Me.textBox12.Style.BorderColor.Bottom = System.Drawing.Color.Black
@@ -466,6 +436,7 @@ Partial Class rptPLOthers_MIA
         'TextBox21
         '
         Me.TextBox21.Format = "{0:N2}"
+        Me.TextBox21.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.TextBox21.Name = "TextBox21"
         Me.TextBox21.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.804R), Telerik.Reporting.Drawing.Unit.Inch(0.158R))
         Me.TextBox21.Style.BorderColor.Bottom = System.Drawing.Color.Black
@@ -1206,6 +1177,7 @@ Partial Class rptPLOthers_MIA
         FormattingRule3.Style.Color = System.Drawing.Color.White
         Me.textBox62.ConditionalFormatting.AddRange(New Telerik.Reporting.Drawing.FormattingRule() {FormattingRule3})
         Me.textBox62.Format = "{0:N2}"
+        Me.textBox62.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox62.Name = "textBox62"
         Me.textBox62.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.389R), Telerik.Reporting.Drawing.Unit.Inch(0.158R))
         Me.textBox62.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid
@@ -1221,6 +1193,7 @@ Partial Class rptPLOthers_MIA
         'textBox63
         '
         Me.textBox63.Format = "{0:N2}"
+        Me.textBox63.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox63.Name = "textBox63"
         Me.textBox63.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.389R), Telerik.Reporting.Drawing.Unit.Inch(0.179R))
         Me.textBox63.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(128, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer))
@@ -1281,6 +1254,7 @@ Partial Class rptPLOthers_MIA
         FormattingRule4.Style.Color = System.Drawing.Color.White
         Me.textBox69.ConditionalFormatting.AddRange(New Telerik.Reporting.Drawing.FormattingRule() {FormattingRule4})
         Me.textBox69.Format = "{0:N2}"
+        Me.textBox69.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox69.Name = "textBox69"
         Me.textBox69.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.394R), Telerik.Reporting.Drawing.Unit.Inch(0.158R))
         Me.textBox69.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid
@@ -1296,6 +1270,7 @@ Partial Class rptPLOthers_MIA
         'textBox70
         '
         Me.textBox70.Format = "{0:N2}"
+        Me.textBox70.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox70.Name = "textBox70"
         Me.textBox70.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.394R), Telerik.Reporting.Drawing.Unit.Inch(0.179R))
         Me.textBox70.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(128, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer))
@@ -1356,6 +1331,7 @@ Partial Class rptPLOthers_MIA
         FormattingRule5.Style.Color = System.Drawing.Color.White
         Me.textBox76.ConditionalFormatting.AddRange(New Telerik.Reporting.Drawing.FormattingRule() {FormattingRule5})
         Me.textBox76.Format = "{0:N2}"
+        Me.textBox76.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox76.Name = "textBox76"
         Me.textBox76.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.323R), Telerik.Reporting.Drawing.Unit.Inch(0.158R))
         Me.textBox76.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid
@@ -1371,6 +1347,7 @@ Partial Class rptPLOthers_MIA
         'textBox77
         '
         Me.textBox77.Format = "{0:N2}"
+        Me.textBox77.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox77.Name = "textBox77"
         Me.textBox77.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.323R), Telerik.Reporting.Drawing.Unit.Inch(0.179R))
         Me.textBox77.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(128, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer))
@@ -1431,6 +1408,7 @@ Partial Class rptPLOthers_MIA
         FormattingRule6.Style.Color = System.Drawing.Color.White
         Me.textBox83.ConditionalFormatting.AddRange(New Telerik.Reporting.Drawing.FormattingRule() {FormattingRule6})
         Me.textBox83.Format = "{0:N2}"
+        Me.textBox83.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox83.Name = "textBox83"
         Me.textBox83.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.358R), Telerik.Reporting.Drawing.Unit.Inch(0.158R))
         Me.textBox83.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid
@@ -1446,6 +1424,7 @@ Partial Class rptPLOthers_MIA
         'textBox84
         '
         Me.textBox84.Format = "{0:N2}"
+        Me.textBox84.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox84.Name = "textBox84"
         Me.textBox84.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.358R), Telerik.Reporting.Drawing.Unit.Inch(0.179R))
         Me.textBox84.Style.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(128, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer))
@@ -2010,6 +1989,39 @@ Partial Class rptPLOthers_MIA
         Me.textBox105.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox105.StyleName = ""
         '
+        'textBox49
+        '
+        Me.textBox49.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.textBox49.Name = "textBox49"
+        Me.textBox49.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.108R), Telerik.Reporting.Drawing.Unit.Inch(1.495R))
+        Me.textBox49.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.textBox49.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.textBox49.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
+        Me.textBox49.StyleName = ""
+        Me.textBox49.Value = ""
+        '
+        'textBox7
+        '
+        Me.textBox7.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.textBox7.Name = "textBox7"
+        Me.textBox7.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.108R), Telerik.Reporting.Drawing.Unit.Inch(0.104R))
+        Me.textBox7.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.textBox7.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.textBox7.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
+        Me.textBox7.StyleName = ""
+        Me.textBox7.Value = ""
+        '
+        'textBox87
+        '
+        Me.textBox87.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
+        Me.textBox87.Name = "textBox87"
+        Me.textBox87.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.108R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox87.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.textBox87.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
+        Me.textBox87.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
+        Me.textBox87.StyleName = ""
+        Me.textBox87.Value = ""
+        '
         'ReportHeaderSection1
         '
         Me.ReportHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.9R)
@@ -2250,7 +2262,10 @@ Partial Class rptPLOthers_MIA
         StyleRule2.Selectors.AddRange(New Telerik.Reporting.Drawing.ISelector() {New Telerik.Reporting.Drawing.TypeSelector(GetType(Telerik.Reporting.TextItemBase)), New Telerik.Reporting.Drawing.TypeSelector(GetType(Telerik.Reporting.HtmlTextBox))})
         StyleRule2.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Point(2.0R)
         StyleRule2.Style.Padding.Right = Telerik.Reporting.Drawing.Unit.Point(2.0R)
-        Me.StyleSheet.AddRange(New Telerik.Reporting.Drawing.StyleRule() {StyleRule1, StyleRule2})
+        StyleRule3.Selectors.AddRange(New Telerik.Reporting.Drawing.ISelector() {New Telerik.Reporting.Drawing.TypeSelector(GetType(Telerik.Reporting.TextItemBase)), New Telerik.Reporting.Drawing.TypeSelector(GetType(Telerik.Reporting.HtmlTextBox))})
+        StyleRule3.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Point(2.0R)
+        StyleRule3.Style.Padding.Right = Telerik.Reporting.Drawing.Unit.Point(2.0R)
+        Me.StyleSheet.AddRange(New Telerik.Reporting.Drawing.StyleRule() {StyleRule1, StyleRule2, StyleRule3})
         Me.Width = Telerik.Reporting.Drawing.Unit.Inch(10.667R)
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
 

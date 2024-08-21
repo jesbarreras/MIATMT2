@@ -458,6 +458,12 @@
     <Compile Include="AddForms\frmAddPL.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="AddForms\frmAddPLOth.Designer.vb">
+      <DependentUpon>frmAddPLOth.vb</DependentUpon>
+    </Compile>
+    <Compile Include="AddForms\frmAddPLOth.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="AddForms\frmDRAddDefects.Designer.vb">
       <DependentUpon>frmDRAddDefects.vb</DependentUpon>
     </Compile>
@@ -2246,6 +2252,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="AddForms\frmAddPL.resx">
       <DependentUpon>frmAddPL.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddForms\frmAddPLOth.resx">
+      <DependentUpon>frmAddPLOth.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AddForms\frmDRAddDefects.resx">
       <DependentUpon>frmDRAddDefects.vb</DependentUpon>

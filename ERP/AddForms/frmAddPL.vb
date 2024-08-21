@@ -258,7 +258,7 @@ Public Class frmAddPL
 
     End Sub
 
-    Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbAddItems.Click
+    Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbAddNormalItems.Click
 
         If BulletForMyValentine.isRW("fldModPL") = False Then
             Slapshock.NoAccessToFunctionMessage()
@@ -502,5 +502,21 @@ Public Class frmAddPL
         RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
 
+    Private Sub cbbAddNVC_Click(sender As Object, e As EventArgs) Handles cbbAddNVC.Click
 
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
+        If Slipknot.IsFormOpen(FrmAddPLOth) Then
+            FrmAddPLOth.Focus()
+        Else
+            FrmAddPLOth.txtId.Text = txtID.Text
+            'FrmAddPLOth.txtCustomer.Text = mcbCustomer.SelectedValue
+            FrmAddPLOth.Show(Me)
+        End If
+
+    End Sub
 End Class
