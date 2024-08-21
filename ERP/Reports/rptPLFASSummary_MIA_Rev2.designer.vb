@@ -43,9 +43,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Dim TableGroup37 As Telerik.Reporting.TableGroup = New Telerik.Reporting.TableGroup()
         Dim TableGroup38 As Telerik.Reporting.TableGroup = New Telerik.Reporting.TableGroup()
         Dim TableGroup39 As Telerik.Reporting.TableGroup = New Telerik.Reporting.TableGroup()
-        Dim TableGroup40 As Telerik.Reporting.TableGroup = New Telerik.Reporting.TableGroup()
-        Dim TableGroup41 As Telerik.Reporting.TableGroup = New Telerik.Reporting.TableGroup()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(rptPLFASSummary_MIA))
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(rptPLFASSummary_MIA_Rev2))
         Dim ReportParameter1 As Telerik.Reporting.ReportParameter = New Telerik.Reporting.ReportParameter()
         Dim StyleRule1 As Telerik.Reporting.Drawing.StyleRule = New Telerik.Reporting.Drawing.StyleRule()
         Dim StyleRule2 As Telerik.Reporting.Drawing.StyleRule = New Telerik.Reporting.Drawing.StyleRule()
@@ -57,7 +55,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.textBox25 = New Telerik.Reporting.TextBox()
         Me.textBox27 = New Telerik.Reporting.TextBox()
         Me.textBox29 = New Telerik.Reporting.TextBox()
-        Me.textBox31 = New Telerik.Reporting.TextBox()
         Me.textBox98 = New Telerik.Reporting.TextBox()
         Me.textBox35 = New Telerik.Reporting.TextBox()
         Me.textBox37 = New Telerik.Reporting.TextBox()
@@ -84,7 +81,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.textBox30 = New Telerik.Reporting.TextBox()
         Me.textBox32 = New Telerik.Reporting.TextBox()
         Me.textBox34 = New Telerik.Reporting.TextBox()
-        Me.textBox33 = New Telerik.Reporting.TextBox()
         Me.textBox36 = New Telerik.Reporting.TextBox()
         Me.textBox38 = New Telerik.Reporting.TextBox()
         Me.textBox42 = New Telerik.Reporting.TextBox()
@@ -104,7 +100,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.textBox82 = New Telerik.Reporting.TextBox()
         Me.textBox83 = New Telerik.Reporting.TextBox()
         Me.textBox84 = New Telerik.Reporting.TextBox()
-        Me.textBox85 = New Telerik.Reporting.TextBox()
         Me.textBox86 = New Telerik.Reporting.TextBox()
         Me.textBox87 = New Telerik.Reporting.TextBox()
         Me.textBox89 = New Telerik.Reporting.TextBox()
@@ -202,9 +197,8 @@ Partial Class rptPLFASSummary_MIA_Rev2
         'textBox73
         '
         Me.textBox73.KeepTogether = True
-        Me.textBox73.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox73.Name = "textBox73"
-        Me.textBox73.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.302R), Telerik.Reporting.Drawing.Unit.Inch(0.573R))
+        Me.textBox73.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.833R), Telerik.Reporting.Drawing.Unit.Inch(0.573R))
         Me.textBox73.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
         Me.textBox73.Style.BorderWidth.Default = Telerik.Reporting.Drawing.Unit.Point(0.5R)
         Me.textBox73.Style.Font.Bold = True
@@ -272,21 +266,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.textBox29.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox29.StyleName = ""
         Me.textBox29.Value = "PALLETS NO."
-        '
-        'textBox31
-        '
-        Me.textBox31.KeepTogether = True
-        Me.textBox31.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox31.Name = "textBox31"
-        Me.textBox31.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.528R), Telerik.Reporting.Drawing.Unit.Inch(0.573R))
-        Me.textBox31.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.textBox31.Style.BorderWidth.Default = Telerik.Reporting.Drawing.Unit.Point(0.5R)
-        Me.textBox31.Style.Font.Bold = True
-        Me.textBox31.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.textBox31.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox31.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.textBox31.StyleName = ""
-        Me.textBox31.Value = "LOT NUMBER"
         '
         'textBox98
         '
@@ -517,14 +496,13 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.302R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.542R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.74R)))
-        Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(1.302R)))
+        Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(1.833R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.74R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.385R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.365R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.313R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.177R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.333R)))
-        Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.528R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.417R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.364R)))
         Me.table1.Body.Columns.Add(New Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.302R)))
@@ -549,18 +527,17 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.table1.Body.SetCellContent(0, 7, Me.textBox30)
         Me.table1.Body.SetCellContent(0, 8, Me.textBox32)
         Me.table1.Body.SetCellContent(0, 9, Me.textBox34)
-        Me.table1.Body.SetCellContent(0, 10, Me.textBox33)
-        Me.table1.Body.SetCellContent(0, 12, Me.textBox36)
-        Me.table1.Body.SetCellContent(0, 13, Me.textBox38)
-        Me.table1.Body.SetCellContent(0, 15, Me.textBox42)
-        Me.table1.Body.SetCellContent(0, 16, Me.textBox45)
-        Me.table1.Body.SetCellContent(0, 17, Me.textBox47)
-        Me.table1.Body.SetCellContent(0, 18, Me.textBox49)
-        Me.table1.Body.SetCellContent(0, 19, Me.textBox51)
-        Me.table1.Body.SetCellContent(0, 20, Me.textBox53)
-        Me.table1.Body.SetCellContent(0, 21, Me.textBox55)
-        Me.table1.Body.SetCellContent(0, 22, Me.textBox57)
-        Me.table1.Body.SetCellContent(0, 23, Me.textBox59)
+        Me.table1.Body.SetCellContent(0, 11, Me.textBox36)
+        Me.table1.Body.SetCellContent(0, 12, Me.textBox38)
+        Me.table1.Body.SetCellContent(0, 14, Me.textBox42)
+        Me.table1.Body.SetCellContent(0, 15, Me.textBox45)
+        Me.table1.Body.SetCellContent(0, 16, Me.textBox47)
+        Me.table1.Body.SetCellContent(0, 17, Me.textBox49)
+        Me.table1.Body.SetCellContent(0, 18, Me.textBox51)
+        Me.table1.Body.SetCellContent(0, 19, Me.textBox53)
+        Me.table1.Body.SetCellContent(0, 20, Me.textBox55)
+        Me.table1.Body.SetCellContent(0, 21, Me.textBox57)
+        Me.table1.Body.SetCellContent(0, 22, Me.textBox59)
         Me.table1.Body.SetCellContent(0, 3, Me.textBox74)
         Me.table1.Body.SetCellContent(1, 3, Me.textBox78)
         Me.table1.Body.SetCellContent(1, 4, Me.textBox79)
@@ -569,23 +546,22 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.table1.Body.SetCellContent(1, 7, Me.textBox82)
         Me.table1.Body.SetCellContent(1, 8, Me.textBox83)
         Me.table1.Body.SetCellContent(1, 9, Me.textBox84)
-        Me.table1.Body.SetCellContent(1, 10, Me.textBox85)
-        Me.table1.Body.SetCellContent(1, 12, Me.textBox86)
-        Me.table1.Body.SetCellContent(1, 13, Me.textBox87)
-        Me.table1.Body.SetCellContent(1, 15, Me.textBox89)
-        Me.table1.Body.SetCellContent(1, 16, Me.textBox90)
-        Me.table1.Body.SetCellContent(1, 17, Me.textBox91)
-        Me.table1.Body.SetCellContent(1, 18, Me.textBox92)
-        Me.table1.Body.SetCellContent(1, 19, Me.textBox93)
-        Me.table1.Body.SetCellContent(1, 20, Me.textBox94)
-        Me.table1.Body.SetCellContent(1, 21, Me.textBox95)
-        Me.table1.Body.SetCellContent(1, 22, Me.textBox96)
-        Me.table1.Body.SetCellContent(1, 23, Me.textBox97)
+        Me.table1.Body.SetCellContent(1, 11, Me.textBox86)
+        Me.table1.Body.SetCellContent(1, 12, Me.textBox87)
+        Me.table1.Body.SetCellContent(1, 14, Me.textBox89)
+        Me.table1.Body.SetCellContent(1, 15, Me.textBox90)
+        Me.table1.Body.SetCellContent(1, 16, Me.textBox91)
+        Me.table1.Body.SetCellContent(1, 17, Me.textBox92)
+        Me.table1.Body.SetCellContent(1, 18, Me.textBox93)
+        Me.table1.Body.SetCellContent(1, 19, Me.textBox94)
+        Me.table1.Body.SetCellContent(1, 20, Me.textBox95)
+        Me.table1.Body.SetCellContent(1, 21, Me.textBox96)
+        Me.table1.Body.SetCellContent(1, 22, Me.textBox97)
         Me.table1.Body.SetCellContent(1, 0, Me.textBox75, 1, 3)
-        Me.table1.Body.SetCellContent(0, 14, Me.textBox40)
-        Me.table1.Body.SetCellContent(1, 14, Me.textBox76)
-        Me.table1.Body.SetCellContent(0, 11, Me.textBox99)
-        Me.table1.Body.SetCellContent(1, 11, Me.textBox100)
+        Me.table1.Body.SetCellContent(0, 13, Me.textBox40)
+        Me.table1.Body.SetCellContent(1, 13, Me.textBox76)
+        Me.table1.Body.SetCellContent(0, 10, Me.textBox99)
+        Me.table1.Body.SetCellContent(1, 10, Me.textBox100)
         TableGroup1.Name = "tableGroup"
         TableGroup1.ReportItem = Me.textBox17
         TableGroup2.Name = "tableGroup1"
@@ -608,62 +584,58 @@ Partial Class rptPLFASSummary_MIA_Rev2
         TableGroup8.ChildGroups.Add(TableGroup11)
         TableGroup8.Name = "group3"
         TableGroup8.ReportItem = Me.textBox29
-        TableGroup13.Name = "group8"
+        TableGroup13.Name = "group36"
         TableGroup12.ChildGroups.Add(TableGroup13)
-        TableGroup12.Name = "group7"
-        TableGroup12.ReportItem = Me.textBox31
-        TableGroup15.Name = "group36"
+        TableGroup12.Name = "group35"
+        TableGroup12.ReportItem = Me.textBox98
+        TableGroup15.Name = "group10"
         TableGroup14.ChildGroups.Add(TableGroup15)
-        TableGroup14.Name = "group35"
-        TableGroup14.ReportItem = Me.textBox98
-        TableGroup17.Name = "group10"
+        TableGroup14.Name = "group9"
+        TableGroup14.ReportItem = Me.textBox35
+        TableGroup17.Name = "group12"
         TableGroup16.ChildGroups.Add(TableGroup17)
-        TableGroup16.Name = "group9"
-        TableGroup16.ReportItem = Me.textBox35
-        TableGroup19.Name = "group12"
+        TableGroup16.Name = "group11"
+        TableGroup16.ReportItem = Me.textBox37
+        TableGroup19.Name = "group14"
         TableGroup18.ChildGroups.Add(TableGroup19)
-        TableGroup18.Name = "group11"
-        TableGroup18.ReportItem = Me.textBox37
-        TableGroup21.Name = "group14"
+        TableGroup18.Name = "group13"
+        TableGroup18.ReportItem = Me.textBox39
+        TableGroup21.Name = "group16"
         TableGroup20.ChildGroups.Add(TableGroup21)
-        TableGroup20.Name = "group13"
-        TableGroup20.ReportItem = Me.textBox39
-        TableGroup23.Name = "group16"
+        TableGroup20.Name = "group15"
+        TableGroup20.ReportItem = Me.textBox41
+        TableGroup23.Name = "group18"
         TableGroup22.ChildGroups.Add(TableGroup23)
-        TableGroup22.Name = "group15"
-        TableGroup22.ReportItem = Me.textBox41
-        TableGroup25.Name = "group18"
+        TableGroup22.Name = "group17"
+        TableGroup22.ReportItem = Me.textBox44
+        TableGroup25.Name = "group20"
         TableGroup24.ChildGroups.Add(TableGroup25)
-        TableGroup24.Name = "group17"
-        TableGroup24.ReportItem = Me.textBox44
-        TableGroup27.Name = "group20"
+        TableGroup24.Name = "group19"
+        TableGroup24.ReportItem = Me.textBox46
+        TableGroup27.Name = "group22"
         TableGroup26.ChildGroups.Add(TableGroup27)
-        TableGroup26.Name = "group19"
-        TableGroup26.ReportItem = Me.textBox46
-        TableGroup29.Name = "group22"
+        TableGroup26.Name = "group21"
+        TableGroup26.ReportItem = Me.textBox48
+        TableGroup29.Name = "group24"
         TableGroup28.ChildGroups.Add(TableGroup29)
-        TableGroup28.Name = "group21"
-        TableGroup28.ReportItem = Me.textBox48
-        TableGroup31.Name = "group24"
+        TableGroup28.Name = "group23"
+        TableGroup28.ReportItem = Me.textBox50
+        TableGroup31.Name = "group26"
         TableGroup30.ChildGroups.Add(TableGroup31)
-        TableGroup30.Name = "group23"
-        TableGroup30.ReportItem = Me.textBox50
-        TableGroup33.Name = "group26"
+        TableGroup30.Name = "group25"
+        TableGroup30.ReportItem = Me.textBox52
+        TableGroup33.Name = "group28"
         TableGroup32.ChildGroups.Add(TableGroup33)
-        TableGroup32.Name = "group25"
-        TableGroup32.ReportItem = Me.textBox52
-        TableGroup35.Name = "group28"
+        TableGroup32.Name = "group27"
+        TableGroup32.ReportItem = Me.textBox54
+        TableGroup35.Name = "group30"
         TableGroup34.ChildGroups.Add(TableGroup35)
-        TableGroup34.Name = "group27"
-        TableGroup34.ReportItem = Me.textBox54
-        TableGroup37.Name = "group30"
+        TableGroup34.Name = "group29"
+        TableGroup34.ReportItem = Me.textBox56
+        TableGroup37.Name = "group32"
         TableGroup36.ChildGroups.Add(TableGroup37)
-        TableGroup36.Name = "group29"
-        TableGroup36.ReportItem = Me.textBox56
-        TableGroup39.Name = "group32"
-        TableGroup38.ChildGroups.Add(TableGroup39)
-        TableGroup38.Name = "group31"
-        TableGroup38.ReportItem = Me.textBox58
+        TableGroup36.Name = "group31"
+        TableGroup36.ReportItem = Me.textBox58
         Me.table1.ColumnGroups.Add(TableGroup1)
         Me.table1.ColumnGroups.Add(TableGroup2)
         Me.table1.ColumnGroups.Add(TableGroup3)
@@ -685,20 +657,19 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.table1.ColumnGroups.Add(TableGroup32)
         Me.table1.ColumnGroups.Add(TableGroup34)
         Me.table1.ColumnGroups.Add(TableGroup36)
-        Me.table1.ColumnGroups.Add(TableGroup38)
         Me.table1.ColumnHeadersPrintOnEveryPage = False
         Me.table1.DataSource = Me.dsItems
-        Me.table1.Items.AddRange(New Telerik.Reporting.ReportItemBase() {Me.textBox18, Me.textBox20, Me.textBox22, Me.textBox74, Me.textBox24, Me.textBox26, Me.textBox28, Me.textBox30, Me.textBox32, Me.textBox34, Me.textBox33, Me.textBox99, Me.textBox36, Me.textBox38, Me.textBox40, Me.textBox42, Me.textBox45, Me.textBox47, Me.textBox49, Me.textBox51, Me.textBox53, Me.textBox55, Me.textBox57, Me.textBox59, Me.textBox75, Me.textBox78, Me.textBox79, Me.textBox80, Me.textBox81, Me.textBox82, Me.textBox83, Me.textBox84, Me.textBox85, Me.textBox100, Me.textBox86, Me.textBox87, Me.textBox76, Me.textBox89, Me.textBox90, Me.textBox91, Me.textBox92, Me.textBox93, Me.textBox94, Me.textBox95, Me.textBox96, Me.textBox97, Me.textBox17, Me.textBox19, Me.textBox21, Me.textBox73, Me.textBox23, Me.textBox25, Me.textBox27, Me.textBox29, Me.textBox31, Me.textBox98, Me.textBox35, Me.textBox37, Me.textBox39, Me.textBox41, Me.textBox44, Me.textBox46, Me.textBox48, Me.textBox50, Me.textBox52, Me.textBox54, Me.textBox56, Me.textBox58})
+        Me.table1.Items.AddRange(New Telerik.Reporting.ReportItemBase() {Me.textBox18, Me.textBox20, Me.textBox22, Me.textBox74, Me.textBox24, Me.textBox26, Me.textBox28, Me.textBox30, Me.textBox32, Me.textBox34, Me.textBox99, Me.textBox36, Me.textBox38, Me.textBox40, Me.textBox42, Me.textBox45, Me.textBox47, Me.textBox49, Me.textBox51, Me.textBox53, Me.textBox55, Me.textBox57, Me.textBox59, Me.textBox75, Me.textBox78, Me.textBox79, Me.textBox80, Me.textBox81, Me.textBox82, Me.textBox83, Me.textBox84, Me.textBox100, Me.textBox86, Me.textBox87, Me.textBox76, Me.textBox89, Me.textBox90, Me.textBox91, Me.textBox92, Me.textBox93, Me.textBox94, Me.textBox95, Me.textBox96, Me.textBox97, Me.textBox17, Me.textBox19, Me.textBox21, Me.textBox73, Me.textBox23, Me.textBox25, Me.textBox27, Me.textBox29, Me.textBox98, Me.textBox35, Me.textBox37, Me.textBox39, Me.textBox41, Me.textBox44, Me.textBox46, Me.textBox48, Me.textBox50, Me.textBox52, Me.textBox54, Me.textBox56, Me.textBox58})
         Me.table1.KeepTogether = True
         Me.table1.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.table1.Name = "table1"
-        TableGroup40.Groupings.Add(New Telerik.Reporting.Grouping(Nothing))
-        TableGroup40.Name = "detailTableGroup"
-        TableGroup41.Name = "group34"
-        Me.table1.RowGroups.Add(TableGroup40)
-        Me.table1.RowGroups.Add(TableGroup41)
+        TableGroup38.Groupings.Add(New Telerik.Reporting.Grouping(Nothing))
+        TableGroup38.Name = "detailTableGroup"
+        TableGroup39.Name = "group34"
+        Me.table1.RowGroups.Add(TableGroup38)
+        Me.table1.RowGroups.Add(TableGroup39)
         Me.table1.RowHeadersPrintOnEveryPage = False
-        Me.table1.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(11.429R), Telerik.Reporting.Drawing.Unit.Inch(0.865R))
+        Me.table1.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(11.432R), Telerik.Reporting.Drawing.Unit.Inch(0.865R))
         '
         'textBox18
         '
@@ -808,19 +779,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.textBox34.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox34.StyleName = ""
         Me.textBox34.Value = "= IIF(Fields.g_reset <> ""0"", Fields.fldPalletNumberYear,"""")"
-        '
-        'textBox33
-        '
-        Me.textBox33.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox33.Name = "textBox33"
-        Me.textBox33.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.528R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
-        Me.textBox33.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.textBox33.Style.BorderWidth.Default = Telerik.Reporting.Drawing.Unit.Point(0.5R)
-        Me.textBox33.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
-        Me.textBox33.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox33.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.textBox33.StyleName = ""
-        Me.textBox33.Value = "= Fields.fldLotNumber"
         '
         'textBox36
         '
@@ -971,9 +929,8 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         'textBox74
         '
-        Me.textBox74.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox74.Name = "textBox74"
-        Me.textBox74.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.302R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
+        Me.textBox74.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.833R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox74.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
         Me.textBox74.Style.BorderWidth.Default = Telerik.Reporting.Drawing.Unit.Point(0.5R)
         Me.textBox74.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(6.0R)
@@ -984,7 +941,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         'textBox78
         '
         Me.textBox78.Name = "textBox78"
-        Me.textBox78.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.302R), Telerik.Reporting.Drawing.Unit.Inch(0.162R))
+        Me.textBox78.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.833R), Telerik.Reporting.Drawing.Unit.Inch(0.162R))
         Me.textBox78.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
         Me.textBox78.Style.BorderWidth.Default = Telerik.Reporting.Drawing.Unit.Point(0.5R)
         Me.textBox78.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
@@ -1060,18 +1017,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.textBox84.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
         Me.textBox84.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox84.StyleName = ""
-        '
-        'textBox85
-        '
-        Me.textBox85.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
-        Me.textBox85.Name = "textBox85"
-        Me.textBox85.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.528R), Telerik.Reporting.Drawing.Unit.Inch(0.162R))
-        Me.textBox85.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
-        Me.textBox85.Style.BorderWidth.Default = Telerik.Reporting.Drawing.Unit.Point(0.5R)
-        Me.textBox85.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
-        Me.textBox85.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
-        Me.textBox85.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.textBox85.StyleName = ""
         '
         'textBox86
         '
@@ -1293,7 +1238,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.textBox60.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0.487R))
         Me.textBox60.Name = "textBox60"
-        Me.textBox60.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.886R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox60.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.417R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox60.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
         Me.textBox60.Style.Font.Bold = False
         Me.textBox60.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
@@ -1305,7 +1250,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.textBox61.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0.287R))
         Me.textBox61.Name = "textBox61"
-        Me.textBox61.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.886R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox61.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.417R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox61.Style.Font.Bold = True
         Me.textBox61.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
         Me.textBox61.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
@@ -1314,9 +1259,9 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         'textBox62
         '
-        Me.textBox62.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.199R), Telerik.Reporting.Drawing.Unit.Inch(0.287R))
+        Me.textBox62.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.22R), Telerik.Reporting.Drawing.Unit.Inch(0.287R))
         Me.textBox62.Name = "textBox62"
-        Me.textBox62.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.653R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox62.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.635R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox62.Style.Font.Bold = True
         Me.textBox62.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
         Me.textBox62.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
@@ -1325,9 +1270,9 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         'textBox63
         '
-        Me.textBox63.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.199R), Telerik.Reporting.Drawing.Unit.Inch(0.487R))
+        Me.textBox63.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.22R), Telerik.Reporting.Drawing.Unit.Inch(0.487R))
         Me.textBox63.Name = "textBox63"
-        Me.textBox63.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.653R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox63.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.635R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox63.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
         Me.textBox63.Style.Font.Bold = False
         Me.textBox63.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
@@ -1350,7 +1295,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.textBox66.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(1.588R))
         Me.textBox66.Name = "textBox66"
-        Me.textBox66.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.886R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox66.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.417R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox66.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
         Me.textBox66.Style.Font.Bold = False
         Me.textBox66.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
@@ -1362,7 +1307,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.textBox65.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(1.387R))
         Me.textBox65.Name = "textBox65"
-        Me.textBox65.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.886R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox65.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.417R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox65.Style.Font.Bold = True
         Me.textBox65.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
         Me.textBox65.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
@@ -1384,7 +1329,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.textBox69.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(2.688R))
         Me.textBox69.Name = "textBox69"
-        Me.textBox69.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.886R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox69.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.417R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox69.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid
         Me.textBox69.Style.Font.Bold = False
         Me.textBox69.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
@@ -1396,7 +1341,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.textBox68.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(2.487R))
         Me.textBox68.Name = "textBox68"
-        Me.textBox68.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.886R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox68.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.417R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox68.Style.Font.Bold = True
         Me.textBox68.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
         Me.textBox68.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
@@ -1672,7 +1617,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.textBox77.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox77.Value = "TITLE:"
         '
-        'rptPLFASSummary_MIA
+        'rptPLFASSummary_MIA_Rev2
         '
         Me.DataSource = Me.dsHeader
         Me.Items.AddRange(New Telerik.Reporting.ReportItemBase() {Me.detailSection1, Me.reportFooterSection1, Me.reportHeaderSection1})
@@ -1711,7 +1656,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
     Friend WithEvents textBox30 As Telerik.Reporting.TextBox
     Friend WithEvents textBox32 As Telerik.Reporting.TextBox
     Friend WithEvents textBox34 As Telerik.Reporting.TextBox
-    Friend WithEvents textBox33 As Telerik.Reporting.TextBox
     Friend WithEvents textBox36 As Telerik.Reporting.TextBox
     Friend WithEvents textBox38 As Telerik.Reporting.TextBox
     Friend WithEvents textBox42 As Telerik.Reporting.TextBox
@@ -1731,7 +1675,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
     Friend WithEvents textBox82 As Telerik.Reporting.TextBox
     Friend WithEvents textBox83 As Telerik.Reporting.TextBox
     Friend WithEvents textBox84 As Telerik.Reporting.TextBox
-    Friend WithEvents textBox85 As Telerik.Reporting.TextBox
     Friend WithEvents textBox86 As Telerik.Reporting.TextBox
     Friend WithEvents textBox87 As Telerik.Reporting.TextBox
     Friend WithEvents textBox89 As Telerik.Reporting.TextBox
@@ -1756,7 +1699,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
     Friend WithEvents textBox25 As Telerik.Reporting.TextBox
     Friend WithEvents textBox27 As Telerik.Reporting.TextBox
     Friend WithEvents textBox29 As Telerik.Reporting.TextBox
-    Friend WithEvents textBox31 As Telerik.Reporting.TextBox
     Friend WithEvents textBox98 As Telerik.Reporting.TextBox
     Friend WithEvents textBox35 As Telerik.Reporting.TextBox
     Friend WithEvents textBox37 As Telerik.Reporting.TextBox

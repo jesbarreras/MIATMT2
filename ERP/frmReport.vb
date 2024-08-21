@@ -213,7 +213,7 @@ Public Class FrmReport
             Me.Text = "Packing List"
 
             instanceReportSource.Parameters.Add("parHeaderId", publicText)
-            instanceReportSource.ReportDocument = New MIA.rptPLFASSummary_MIA
+            instanceReportSource.ReportDocument = New MIA.rptPLFASSummary_MIA_Rev2
 
             ReportViewer1.ReportSource = instanceReportSource
             ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
