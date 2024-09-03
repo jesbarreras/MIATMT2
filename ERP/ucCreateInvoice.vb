@@ -1643,7 +1643,7 @@ Public Class ucCreateInvoice
                                             txtPCNo.Text,
                                             txtPaymentTerms.Text,
                                             txtFreightTerms.Text,
-                                            txtTradeTerms.Text,
+                                            ddTradeTerms.Text,
                                             mcbFreightCondition.SelectedValue,
                                             seNoOfDays.Value,
                                             ddCurrency.Text,
@@ -1767,7 +1767,7 @@ Public Class ucCreateInvoice
                                             txtPCNo.Text,
                                             txtPaymentTerms.Text,
                                             txtFreightTerms.Text,
-                                            txtTradeTerms.Text,
+                                            ddTradeTerms.Text,
                                             mcbFreightCondition.SelectedValue,
                                             seNoOfDays.Value,
                                             ddCurrency.Text,
@@ -1882,7 +1882,7 @@ Public Class ucCreateInvoice
             txtPCNo.Text = Convert.ToString(row.Item("fldPCNo"))
             txtPaymentTerms.Text = Convert.ToString(row.Item("fldTerms"))
             txtFreightTerms.Text = Convert.ToString(row.Item("fldFreightTerms"))
-            txtTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
+            ddTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
             mcbFreightCondition.SelectedValue = Convert.ToString(row.Item("fldFreightCondition"))
             seNoOfDays.Value = Convert.ToInt32(row.Item("fldNoOfDays"))
             ddCurrency.Text = Convert.ToString(row.Item("fldCurrency"))

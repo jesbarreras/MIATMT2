@@ -32,6 +32,20 @@ Partial Class ucCreateInvoice
         Dim TableViewDefinition8 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition9 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition10 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim RadListDataItem11 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem12 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem13 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem14 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem15 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem16 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem17 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem18 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem19 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem20 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim TableViewDefinition11 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition12 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ucCreateInvoice))
+        Dim TableViewDefinition13 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
@@ -41,10 +55,7 @@ Partial Class ucCreateInvoice
         Dim RadListDataItem7 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem8 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem9 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim TableViewDefinition11 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition12 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ucCreateInvoice))
-        Dim TableViewDefinition13 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim RadListDataItem10 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
         Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
         Me.ddActivity = New Telerik.WinControls.UI.RadDropDownList()
@@ -71,7 +82,6 @@ Partial Class ucCreateInvoice
         Me.RadLabel22 = New Telerik.WinControls.UI.RadLabel()
         Me.mcbFreightCondition = New Telerik.WinControls.UI.RadMultiColumnComboBox()
         Me.RadLabel18 = New Telerik.WinControls.UI.RadLabel()
-        Me.txtTradeTerms = New Telerik.WinControls.UI.RadTextBox()
         Me.txtPackingStyle = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel9 = New Telerik.WinControls.UI.RadLabel()
         Me.mcbBIRReference = New Telerik.WinControls.UI.RadMultiColumnComboBox()
@@ -174,6 +184,7 @@ Partial Class ucCreateInvoice
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.ddTradeTerms = New Telerik.WinControls.UI.RadDropDownList()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -209,7 +220,6 @@ Partial Class ucCreateInvoice
         CType(Me.mcbFreightCondition.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbFreightCondition.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel18, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtTradeTerms, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtPackingStyle, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel9, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbBIRReference, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -315,6 +325,7 @@ Partial Class ucCreateInvoice
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.ddTradeTerms, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'RadCollapsiblePanel1
@@ -333,6 +344,7 @@ Partial Class ucCreateInvoice
         'RadCollapsiblePanel1.PanelContainer
         '
         Me.RadCollapsiblePanel1.PanelContainer.BackColor = System.Drawing.Color.WhiteSmoke
+        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.ddTradeTerms)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel10)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.ddActivity)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.mcbPackingList)
@@ -346,7 +358,6 @@ Partial Class ucCreateInvoice
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel22)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.mcbFreightCondition)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel18)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtTradeTerms)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtPackingStyle)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel9)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.mcbBIRReference)
@@ -700,13 +711,6 @@ Partial Class ucCreateInvoice
         Me.RadLabel18.Size = New System.Drawing.Size(96, 18)
         Me.RadLabel18.TabIndex = 48
         Me.RadLabel18.Text = "Freight Condition:"
-        '
-        'txtTradeTerms
-        '
-        Me.txtTradeTerms.Location = New System.Drawing.Point(120, 845)
-        Me.txtTradeTerms.Name = "txtTradeTerms"
-        Me.txtTradeTerms.Size = New System.Drawing.Size(252, 24)
-        Me.txtTradeTerms.TabIndex = 21
         '
         'txtPackingStyle
         '
@@ -1109,12 +1113,12 @@ Partial Class ucCreateInvoice
         'ddInvoiceUOM
         '
         Me.ddInvoiceUOM.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem1.Text = "PC"
-        RadListDataItem2.Text = "KG"
-        RadListDataItem3.Text = "M"
-        Me.ddInvoiceUOM.Items.Add(RadListDataItem1)
-        Me.ddInvoiceUOM.Items.Add(RadListDataItem2)
-        Me.ddInvoiceUOM.Items.Add(RadListDataItem3)
+        RadListDataItem11.Text = "PC"
+        RadListDataItem12.Text = "KG"
+        RadListDataItem13.Text = "M"
+        Me.ddInvoiceUOM.Items.Add(RadListDataItem11)
+        Me.ddInvoiceUOM.Items.Add(RadListDataItem12)
+        Me.ddInvoiceUOM.Items.Add(RadListDataItem13)
         Me.ddInvoiceUOM.Location = New System.Drawing.Point(119, 1054)
         Me.ddInvoiceUOM.Name = "ddInvoiceUOM"
         Me.ddInvoiceUOM.Size = New System.Drawing.Size(252, 24)
@@ -1171,11 +1175,11 @@ Partial Class ucCreateInvoice
         'ddShipVia
         '
         Me.ddShipVia.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem5.Text = "AIRFREIGHT"
-        RadListDataItem6.Text = "SEAFREIGHT"
-        Me.ddShipVia.Items.Add(RadListDataItem4)
-        Me.ddShipVia.Items.Add(RadListDataItem5)
-        Me.ddShipVia.Items.Add(RadListDataItem6)
+        RadListDataItem15.Text = "AIRFREIGHT"
+        RadListDataItem16.Text = "SEAFREIGHT"
+        Me.ddShipVia.Items.Add(RadListDataItem14)
+        Me.ddShipVia.Items.Add(RadListDataItem15)
+        Me.ddShipVia.Items.Add(RadListDataItem16)
         Me.ddShipVia.Location = New System.Drawing.Point(120, 1001)
         Me.ddShipVia.Name = "ddShipVia"
         Me.ddShipVia.Size = New System.Drawing.Size(252, 24)
@@ -1212,12 +1216,14 @@ Partial Class ucCreateInvoice
         'ddCurrency
         '
         Me.ddCurrency.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem7.Text = "PHP"
-        RadListDataItem8.Text = "JPY"
-        RadListDataItem9.Text = "USD"
-        Me.ddCurrency.Items.Add(RadListDataItem7)
-        Me.ddCurrency.Items.Add(RadListDataItem8)
-        Me.ddCurrency.Items.Add(RadListDataItem9)
+        RadListDataItem17.Text = "PHP"
+        RadListDataItem18.Text = "JPY"
+        RadListDataItem19.Text = "USD"
+        RadListDataItem20.Text = "EUR"
+        Me.ddCurrency.Items.Add(RadListDataItem17)
+        Me.ddCurrency.Items.Add(RadListDataItem18)
+        Me.ddCurrency.Items.Add(RadListDataItem19)
+        Me.ddCurrency.Items.Add(RadListDataItem20)
         Me.ddCurrency.Location = New System.Drawing.Point(120, 923)
         Me.ddCurrency.Name = "ddCurrency"
         Me.ddCurrency.Size = New System.Drawing.Size(252, 24)
@@ -1708,7 +1714,7 @@ Partial Class ucCreateInvoice
         Me.RadCommandBar1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(691, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(691, 58)
         Me.RadCommandBar1.TabIndex = 33
         '
         'CommandBarRowElement1
@@ -1883,13 +1889,13 @@ Partial Class ucCreateInvoice
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(455, 83)
+        Me.gvData.Location = New System.Drawing.Point(455, 58)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition13
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(691, 1460)
+        Me.gvData.Size = New System.Drawing.Size(691, 1485)
         Me.gvData.TabIndex = 35
         '
         'bwLoadData
@@ -1898,6 +1904,34 @@ Partial Class ucCreateInvoice
         'bwSave
         '
         Me.bwSave.WorkerReportsProgress = True
+        '
+        'ddTradeTerms
+        '
+        Me.ddTradeTerms.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest
+        RadListDataItem1.Text = "FOB MANILA"
+        RadListDataItem2.Text = "DDU FURMEX"
+        RadListDataItem3.Text = "DP FURMEX"
+        RadListDataItem4.Text = "DAP FACE Unhos"
+        RadListDataItem5.Text = "CIF Xingang"
+        RadListDataItem6.Text = "CIF LCB"
+        RadListDataItem7.Text = "CIF Penang"
+        RadListDataItem8.Text = "DDU/EX WORKS"
+        RadListDataItem9.Text = "CIF Jakarta"
+        RadListDataItem10.Text = "DDU Hongkong"
+        Me.ddTradeTerms.Items.Add(RadListDataItem1)
+        Me.ddTradeTerms.Items.Add(RadListDataItem2)
+        Me.ddTradeTerms.Items.Add(RadListDataItem3)
+        Me.ddTradeTerms.Items.Add(RadListDataItem4)
+        Me.ddTradeTerms.Items.Add(RadListDataItem5)
+        Me.ddTradeTerms.Items.Add(RadListDataItem6)
+        Me.ddTradeTerms.Items.Add(RadListDataItem7)
+        Me.ddTradeTerms.Items.Add(RadListDataItem8)
+        Me.ddTradeTerms.Items.Add(RadListDataItem9)
+        Me.ddTradeTerms.Items.Add(RadListDataItem10)
+        Me.ddTradeTerms.Location = New System.Drawing.Point(120, 845)
+        Me.ddTradeTerms.Name = "ddTradeTerms"
+        Me.ddTradeTerms.Size = New System.Drawing.Size(252, 24)
+        Me.ddTradeTerms.TabIndex = 21
         '
         'ucCreateInvoice
         '
@@ -1946,7 +1980,6 @@ Partial Class ucCreateInvoice
         CType(Me.mcbFreightCondition.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbFreightCondition, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel18, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtTradeTerms, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtPackingStyle, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel9, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbBIRReference.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
@@ -2054,6 +2087,7 @@ Partial Class ucCreateInvoice
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.ddTradeTerms, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -2140,7 +2174,6 @@ Partial Class ucCreateInvoice
     Friend WithEvents txtNoOfPackages As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents lblNoOfPackages As Telerik.WinControls.UI.RadLabel
     Friend WithEvents RadLabel22 As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents txtTradeTerms As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents chkETACustomer As Telerik.WinControls.UI.RadCheckBox
     Friend WithEvents RadLabel29 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents dtpETACustomer As Telerik.WinControls.UI.RadDateTimePicker
@@ -2188,4 +2221,5 @@ Partial Class ucCreateInvoice
     Friend WithEvents mcbPackingList As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents RadLabel10 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents ddActivity As Telerik.WinControls.UI.RadDropDownList
+    Friend WithEvents ddTradeTerms As Telerik.WinControls.UI.RadDropDownList
 End Class

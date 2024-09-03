@@ -5050,7 +5050,7 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function addNCV(ByVal mainId As Integer, ByVal desc As String, ByVal customerPartNo As String, ByVal partName As String, ByVal note As String, ByVal palletNo As String, ByVal palletNoYear As String, ByVal netWeight As Decimal, ByVal grossWeight As Decimal, ByVal noOfBox As Decimal, ByVal qtyPerBox As Decimal, ByVal uom As String) As Boolean
+    Shared Function addNCV(ByVal mainId As Integer, ByVal desc As String, ByVal customerPartNo As String, ByVal partName As String, ByVal note As String, ByVal palletNo As String, ByVal palletNoYear As String, ByVal netWeight As Decimal, ByVal grossWeight As Decimal, ByVal M3 As Double, ByVal L As Double, ByVal W As Double, ByVal H As Double, ByVal noOfBox As Decimal, ByVal qtyPerBox As Decimal, ByVal uom As String) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -5073,6 +5073,10 @@ Public Class KillSwitch
                                   fldPalletNumberYear, 
                                   fldNetWeight, 
                                   fldGrossWeight, 
+                                  fldM3,
+                                  fldL,
+                                  fldW,
+                                  fldH,
                                   fldNoOfBox, 
                                   fldQty, 
                                   fldUOM, 
@@ -5091,6 +5095,10 @@ Public Class KillSwitch
                                   @fldPalletNumberYear, 
                                   @fldNetWeight, 
                                   @fldGrossWeight, 
+                                  @fldM3,
+                                  @fldL,
+                                  @fldW,
+                                  @fldH,
                                   @fldNoOfBox, 
                                   @fldQty, 
                                   @fldUOM, 
@@ -5108,6 +5116,10 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldPalletNumberYear", palletNoYear.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldNetWeight", netWeight)
             myCmd.Parameters.AddWithValue("@fldGrossWeight", grossWeight)
+            myCmd.Parameters.AddWithValue("@fldM3", M3)
+            myCmd.Parameters.AddWithValue("@fldL", L)
+            myCmd.Parameters.AddWithValue("@fldW", W)
+            myCmd.Parameters.AddWithValue("@fldH", H)
             myCmd.Parameters.AddWithValue("@fldNoOfBox", noOfBox)
             myCmd.Parameters.AddWithValue("@fldQty", qtyPerBox)
             myCmd.Parameters.AddWithValue("@fldUOM", uom)

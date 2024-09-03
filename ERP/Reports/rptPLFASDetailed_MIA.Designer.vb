@@ -1242,7 +1242,6 @@ Partial Class rptPLFASDetailed_MIA
         '
         'textBox40
         '
-        Me.textBox40.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox40.Name = "textBox40"
         Me.textBox40.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.521R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox40.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -1251,7 +1250,7 @@ Partial Class rptPLFASDetailed_MIA
         Me.textBox40.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
         Me.textBox40.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox40.StyleName = ""
-        Me.textBox40.Value = "= Fields.fldContainerPalletNumber"
+        Me.textBox40.Value = "= Fields.groupRowNum0"
         '
         'textBox76
         '
