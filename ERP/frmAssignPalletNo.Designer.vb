@@ -22,7 +22,7 @@ Partial Class FrmAssignPalletNo
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -214,7 +214,7 @@ Partial Class FrmAssignPalletNo
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvData.Name = "gvData"
         Me.gvData.Size = New System.Drawing.Size(604, 297)
         Me.gvData.TabIndex = 2

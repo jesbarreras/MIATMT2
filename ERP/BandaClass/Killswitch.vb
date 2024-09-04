@@ -4321,7 +4321,6 @@ Public Class KillSwitch
                                      ByVal faxNo2 As String,
                                      ByVal etdMnl As Nullable(Of Date),
                                      ByVal etdFEAP As Nullable(Of Date),
-                                     ByVal ATACustomer As Nullable(Of Date),
                                      ByVal ETACustomer As Nullable(Of Date),
                                      ByVal drNo As String,
                                      ByVal poNo As String,
@@ -4389,8 +4388,7 @@ Public Class KillSwitch
                                     fldSoldToTelNo,
                                     fldSoldToFaxNo,
                                     fldETDFEAP,
-                                    fldETDManila,
-                                    fldATACustomer,
+                                    fldETDManila,                                    
                                     fldETACustomer,
                                     fldDRNo,
                                     fldPONo,
@@ -4450,8 +4448,7 @@ Public Class KillSwitch
                                     @fldSoldToTelNo,
                                     @fldSoldToFaxNo,
                                     @fldETDFEAP,
-                                    @fldETDManila,
-                                    @fldATACustomer,
+                                    @fldETDManila,                                    
                                     @fldETACustomer,
                                     @fldDRNo,
                                     @fldPONo,
@@ -4562,12 +4559,6 @@ Public Class KillSwitch
                 myCmd.Parameters.AddWithValue("@fldETDManila", etdMnl)
             End If
 
-            If ATACustomer Is Nothing Then
-                myCmd.Parameters.AddWithValue("@fldATACustomer", DBNull.Value)
-            Else
-                myCmd.Parameters.AddWithValue("@fldATACustomer", ATACustomer)
-            End If
-
             If ETACustomer Is Nothing Then
                 myCmd.Parameters.AddWithValue("@fldETACustomer", DBNull.Value)
             Else
@@ -4652,7 +4643,6 @@ Public Class KillSwitch
                                      ByVal faxNo2 As String,
                                      ByVal etdMnl As Nullable(Of Date),
                                      ByVal etdFEAP As Nullable(Of Date),
-                                     ByVal ATACustomer As Nullable(Of Date),
                                      ByVal ETACustomer As Nullable(Of Date),
                                      ByVal drNo As String,
                                      ByVal poNo As String,
@@ -4717,8 +4707,7 @@ Public Class KillSwitch
                                     fldSoldToTelNo = @fldSoldToTelNo,
                                     fldSoldToFaxNo = @fldSoldToFaxNo,
                                     fldETDFEAP = @fldETDFEAP,
-                                    fldETDManila = @fldETDManila,
-                                    fldATACustomer = @fldATACustomer,
+                                    fldETDManila = @fldETDManila,                                    
                                     fldETACustomer = @fldETACustomer,
                                     fldDRNo = @fldDRNo,
                                     fldPONo = @fldPONo,
@@ -4825,12 +4814,6 @@ Public Class KillSwitch
                 myCmd.Parameters.AddWithValue("@fldETDManila", DBNull.Value)
             Else
                 myCmd.Parameters.AddWithValue("@fldETDManila", etdMnl)
-            End If
-
-            If ATACustomer Is Nothing Then
-                myCmd.Parameters.AddWithValue("@fldATACustomer", DBNull.Value)
-            Else
-                myCmd.Parameters.AddWithValue("@fldATACustomer", ATACustomer)
             End If
 
             If ETACustomer Is Nothing Then

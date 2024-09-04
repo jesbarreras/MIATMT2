@@ -352,7 +352,7 @@ Partial Class frmAddPL
         Me.RadCommandBar1.Location = New System.Drawing.Point(394, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1022, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1022, 58)
         Me.RadCommandBar1.TabIndex = 31
         '
         'CommandBarRowElement1
@@ -512,13 +512,13 @@ Partial Class frmAddPL
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(394, 83)
+        Me.gvData.Location = New System.Drawing.Point(394, 58)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1022, 833)
+        Me.gvData.Size = New System.Drawing.Size(1022, 858)
         Me.gvData.TabIndex = 33
         '
         'bwSave
@@ -534,6 +534,8 @@ Partial Class frmAddPL
         '
         'chkClosed
         '
+        Me.chkClosed.BackColor = System.Drawing.Color.Black
+        Me.chkClosed.ForeColor = System.Drawing.Color.White
         Me.chkClosed.Location = New System.Drawing.Point(109, 296)
         Me.chkClosed.Name = "chkClosed"
         Me.chkClosed.Size = New System.Drawing.Size(57, 18)

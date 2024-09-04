@@ -104,13 +104,6 @@ Public Class frmPL
         fldID.TextAlignment = ContentAlignment.MiddleCenter
         gvData.Columns.Add(fldID)
 
-        Dim status As New GridViewTextBoxColumn("Status")
-        status.FieldName = "status"
-        status.MinWidth = 70
-        status.IsVisible = False
-        status.TextAlignment = ContentAlignment.MiddleCenter
-        gvData.Columns.Add(status)
-
         Dim fldName As New GridViewTextBoxColumn("Name")
         fldName.FieldName = "fldName"
         fldName.MinWidth = 400
@@ -175,6 +168,17 @@ Public Class frmPL
         dateAdded.MinWidth = 150
         dateAdded.FormatString = "{0:MM/dd/yy - hh:mm tt}"
         gvData.Columns.Add(dateAdded)
+
+        Dim fldUpdatedBy As New GridViewTextBoxColumn("Updated By")
+        fldUpdatedBy.FieldName = "fldUpdatedBy"
+        fldUpdatedBy.MinWidth = 150
+        gvData.Columns.Add(fldUpdatedBy)
+
+        Dim fldDateUpdated As New GridViewDateTimeColumn("Date Updated")
+        fldDateUpdated.FieldName = "fldDateUpdated"
+        fldDateUpdated.MinWidth = 150
+        fldDateUpdated.FormatString = "{0:MM/dd/yy - hh:mm tt}"
+        gvData.Columns.Add(fldDateUpdated)
 
         gvData.ReadOnly = True
         gvData.ShowFilteringRow = False
@@ -259,6 +263,8 @@ Public Class frmPL
                                         T0.fldClosed,
                                         T0.fldAddedBy,
                                         T0.fldDateAdded,
+                                        T0.fldUpdatedBy,
+                                        T0.fldDateUpdated,
                                         (SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = T0.fldCustomerCode) AS customer
                                         FROM 
                                         tblHeaderPL T0
@@ -306,28 +312,6 @@ Public Class frmPL
         leCountRec.Text = gvData.ChildRows.Count.ToString
     End Sub
 
-    'Private Sub cbbClose_Click(sender As Object, e As EventArgs) Handles cbbClose.Click
-
-    '    If gvData.SelectedRows.Count > 0 Then
-
-    '        If KillSwitch.isPackingListOpen(gvData.CurrentRow.Cells("fldID").Value) Then
-
-    '            If RadMessageBox.Show("WARNING! Closing a packing list is irreversable, it can never be re-open again once closed. Are you sure you want to continue?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-    '                Slipknot.addParameter("parId", Convert.ToString(gvData.CurrentRow.Cells("fldID").Value))
-
-    '                If Slipknot.dbAED("SP_UpdateCloseHeaderPL") Then
-    '                    gvData.CurrentRow.Cells("fldStatus").Value = "CLOSED"
-    '                End If
-    '            End If
-
-    '        Else
-    '            RadMessageBox.Show("This item is already closed, no futher editing can be perform to this item", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-    '        End If
-
-    '    End If
-
-    'End Sub
-
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
 
         If BulletForMyValentine.isRW("fldModPL") = False Then
@@ -339,6 +323,13 @@ Public Class frmPL
         If Me.gvData.SelectedRows.Count > 0 Then
 
             Dim id As Integer = Me.gvData.SelectedRows(0).Cells("fldID").Value
+
+            Dim checkInv As DataRow = Slipknot.rowSelectManual("SELECT fldPLID FROM tblInvoice WHERE fldPLID = '" & id & "' ")
+
+            If checkInv IsNot Nothing Then
+                RadMessageBox.Show("Deletion denied, this packing list has invoice already", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                Exit Sub
+            End If
 
             If RadMessageBox.Show("Please confirm to delete packing list.", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 

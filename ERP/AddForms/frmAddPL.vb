@@ -291,10 +291,30 @@ Public Class frmAddPL
         If chkClosed.Checked Then
             If RadMessageBox.Show("You are about to close this packing list, after closing no further editing is allowed are you sure you want to continue?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
                 updatePL()
+                disableControls()
             End If
         Else
             updatePL()
         End If
+
+    End Sub
+
+    Private Sub disableControls()
+
+        txtPLName.Enabled = False
+        mcbCustomer.Enabled = False
+        txtDestination.Enabled = False
+        txtContainer.Enabled = False
+        dtpDate.Enabled = False
+        dtpETD.Enabled = False
+        txtETADestination.Enabled = False
+        ddShippedVia.Enabled = False
+        txtInspector.Enabled = False
+        chkClosed.Enabled = False
+        cbbAddNormalItems.Enabled = False
+        cbbAddNVC.Enabled = False
+        cbbDeleteRow.Enabled = False
+        cbbEdit.Enabled = False
 
     End Sub
 
@@ -417,9 +437,13 @@ Public Class frmAddPL
             txtETADestination.Text = Convert.ToString(row.Item("fldETADestination"))
             ddShippedVia.Text = Convert.ToString(row.Item("fldShippedVia"))
             txtInspector.Text = Convert.ToString(row.Item("fldInspector"))
-            chkClosed.CheckAlignment = Convert.ToBoolean(row.Item("fldClosed"))
+            chkClosed.Checked = Convert.ToBoolean(row.Item("fldClosed"))
 
             bwLoadData.RunWorkerAsync()
+
+            If chkClosed.Checked Then
+                disableControls()
+            End If
 
         End If
 
