@@ -7,6 +7,7 @@ Imports Telerik.WinForms.Controls.Spreadsheet.Dialogs
 Imports Org.BouncyCastle.Crypto.Encodings
 Imports Telerik.Pivot.Core
 Imports System.Runtime.CompilerServices
+Imports Telerik.WinControls.UI.Export.ExcelML
 
 Public Class KillSwitch
 
@@ -5147,6 +5148,19 @@ Public Class KillSwitch
         Return success
     End Function
 
+    Shared Function checkPOitem(ByVal PONo As String, ByVal customerPartNo As String) As Boolean
+
+        Dim check As DataRow = Slipknot.rowSelectManual("SELECT fldId FROM tblPOD WHERE fldPONo = '" & PONo & "' AND fldCustomerPartNo = '" & customerPartNo & "' LIMIT 1")
+
+        If check Is Nothing Then
+            errorMessage = "No Purchase Order (PO) exits for this Part Number"
+
+            Return False
+            Exit Function
+        End If
+
+        Return True
+    End Function
 
     '//
     Shared Function updateTemp(ByVal itemCode As String, ByVal desc As String) As Boolean

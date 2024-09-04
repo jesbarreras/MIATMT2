@@ -758,7 +758,8 @@ Public Class frmImportItemPL
 
             End If
 
-            Dim success As Boolean = KillSwitch.addItemPL(
+            If KillSwitch.checkPOitem(PONumber, PartNo) Then
+                Dim success As Boolean = KillSwitch.addItemPL(
                                         PLID,
                                         rowType,
                                         PONumber,
@@ -789,8 +790,11 @@ Public Class frmImportItemPL
                                         DateUploadedToFSIB,
                                         CustomerCode)
 
-            If success Then
-                lineStat = "OK"
+                If success Then
+                    lineStat = "OK"
+                Else
+                    lineStat = "NG"
+                End If
             Else
                 lineStat = "NG"
             End If
