@@ -60,7 +60,7 @@ Partial Class FrmCountingReference
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(845, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(845, 58)
         Me.RadCommandBar1.TabIndex = 0
         '
         'CommandBarRowElement1
@@ -96,7 +96,7 @@ Partial Class FrmCountingReference
         'cbbImport
         '
         Me.cbbImport.AutoSize = False
-        Me.cbbImport.Bounds = New System.Drawing.Rectangle(0, 0, 91, 52)
+        Me.cbbImport.Bounds = New System.Drawing.Rectangle(0, 0, 95, 52)
         Me.cbbImport.DisplayName = "Import Counting"
         Me.cbbImport.DrawText = True
         Me.cbbImport.Image = CType(resources.GetObject("cbbImport.Image"), System.Drawing.Image)
@@ -219,13 +219,13 @@ Partial Class FrmCountingReference
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 83)
+        Me.gvData.Location = New System.Drawing.Point(0, 58)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(845, 374)
+        Me.gvData.Size = New System.Drawing.Size(845, 399)
         Me.gvData.TabIndex = 2
         '
         'bwLoadData

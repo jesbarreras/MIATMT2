@@ -139,10 +139,6 @@ Partial Class FrmDRIM
         Me.Controls.Add(Me.RadCommandBar1)
         Me.KeyPreview = True
         Me.Name = "FrmDRIM"
-        '
-        '
-        '
-        Me.RootElement.ApplyShapeToControl = True
         Me.ShowIcon = False
         Me.Text = "IM Daily Report"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized

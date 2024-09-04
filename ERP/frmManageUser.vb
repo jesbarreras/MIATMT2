@@ -21,19 +21,24 @@ Public Class FrmManageUser
 
             ddBOMProvider.Text = Convert.ToString(user.Rows(0).Item("fldModBOMProvider"))
             ddCostTable.Text = Convert.ToString(user.Rows(0).Item("fldModCostTable"))
-            ddLCSProvider.Text = Convert.ToString(user.Rows(0).Item("fldModLCSProvider"))
-            ddCustomTuning.Text = Convert.ToString(user.Rows(0).Item("fldModCustomTuning"))
-            ddActualGroupAssignment.Text = Convert.ToString(user.Rows(0).Item("fldModActualGroupAssignment"))
-            ddBudgetReference.Text = Convert.ToString(user.Rows(0).Item("fldModBudgetReference"))
-            ddProductionPlanning.Text = Convert.ToString(user.Rows(0).Item("fldModProductionPlanning"))
-            ddCapacityForecast.Text = Convert.ToString(user.Rows(0).Item("fldModCapacityForecast"))
-            ddCustomerDemand.Text = Convert.ToString(user.Rows(0).Item("fldModCustomerDemand"))
+            ddShipmentCalendar.Text = Convert.ToString(user.Rows(0).Item("fldModActualGroupAssignment"))
+            ddDemandSource.Text = Convert.ToString(user.Rows(0).Item("fldModBudgetReference"))
+            ddShiftRequirements.Text = Convert.ToString(user.Rows(0).Item("fldModProductionPlanning"))
+            ddPO.Text = Convert.ToString(user.Rows(0).Item("fldModPO"))
+            ddPL.Text = Convert.ToString(user.Rows(0).Item("fldModPL"))
+            ddInvoice.Text = Convert.ToString(user.Rows(0).Item("fldModInvoice"))
             ddInventoryTransfer.Text = Convert.ToString(user.Rows(0).Item("fldModInventoryTransfer"))
             ddLineIssuance.Text = Convert.ToString(user.Rows(0).Item("fldModLineIssuance"))
-            ddProductionOutput.Text = Convert.ToString(user.Rows(0).Item("fldModProductionOutput"))
+            ddDailyReportSRC.Text = Convert.ToString(user.Rows(0).Item("fldModDailyReportSRC"))
+            ddProductionOutputGroup.Text = Convert.ToString(user.Rows(0).Item("fldModProductionOutputGroup"))
+            ddProductionOutputNewLine.Text = Convert.ToString(user.Rows(0).Item("fldModProductionOutputNewLine"))
+            ddProductionOutputItems.Text = Convert.ToString(user.Rows(0).Item("fldModProductionOutput"))
             ddInventoryMonitoring.Text = Convert.ToString(user.Rows(0).Item("fldModInventoryMonitoring"))
             ddCountingReference.Text = Convert.ToString(user.Rows(0).Item("fldModCountingReference"))
             ddKanbanCreator.Text = Convert.ToString(user.Rows(0).Item("fldModKanbanCreator"))
+            ddDailyRepIM.Text = Convert.ToString(user.Rows(0).Item("fldModDRIM"))
+            ddAndonReport.Text = Convert.ToString(user.Rows(0).Item("fldModIMAndon"))
+
             ddCategoryList.Text = Convert.ToString(user.Rows(0).Item("fldMRCategoryList"))
             ddCustomerList.Text = Convert.ToString(user.Rows(0).Item("fldMRCustomerList"))
             ddLineList.Text = Convert.ToString(user.Rows(0).Item("fldMRLineList"))
@@ -46,6 +51,7 @@ Public Class FrmManageUser
             ddShiftList.Text = Convert.ToString(user.Rows(0).Item("fldMRShiftList"))
             ddUOMList.Text = Convert.ToString(user.Rows(0).Item("fldMRUOMList"))
             ddWarehouseCodeList.Text = Convert.ToString(user.Rows(0).Item("fldMRWarehouseCodeList"))
+
             ddItemMasterData.Text = Convert.ToString(user.Rows(0).Item("fldMDItemMasterData"))
             ddItemPerCustomer.Text = Convert.ToString(user.Rows(0).Item("fldMDItemPerCustomer"))
             ddItemPerModel.Text = Convert.ToString(user.Rows(0).Item("fldMDItemPerModel"))
@@ -60,10 +66,19 @@ Public Class FrmManageUser
             ddGLAccounts.Text = Convert.ToString(user.Rows(0).Item("fldMDGLAccounts"))
             ddBusinessPartners.Text = Convert.ToString(user.Rows(0).Item("fldMDBusinessPartners"))
             ddJournalEntry.Text = Convert.ToString(user.Rows(0).Item("fldMDJournalEntry"))
-            ddDailyRepIM.Text = Convert.ToString(user.Rows(0).Item("fldModDRIM"))
-            ddAndonReport.Text = Convert.ToString(user.Rows(0).Item("fldModIMAndon"))
             ddItemCost.Text = Convert.ToString(user.Rows(0).Item("fldMDItemCost"))
             ddQRCode.Text = Convert.ToString(user.Rows(0).Item("fldMDQRReg"))
+
+            ddLCSProducer.Text = Convert.ToString(user.Rows(0).Item("fldLabelLCSProvider"))
+            ddResinInfo.Text = Convert.ToString(user.Rows(0).Item("fldLabelResinInfo"))
+            ddResinWithdrawalKanban.Text = Convert.ToString(user.Rows(0).Item("fldLabelResinWithdrawalKanban"))
+            ddIMMachineLabel.Text = Convert.ToString(user.Rows(0).Item("fldLabelIMMachineLabel"))
+            ddIMVerticalProcessingKanban.Text = Convert.ToString(user.Rows(0).Item("fldLabelIMVerticalProcessingKanban"))
+            ddIMHorizontalProcessingKanban.Text = Convert.ToString(user.Rows(0).Item("fldLabelIMHorizontalProcessingKanban"))
+            ddBSSAssyProcessingKanban.Text = Convert.ToString(user.Rows(0).Item("fldLabelBSSAssyProcessingKanban"))
+            ddFGKanbanCreator.Text = Convert.ToString(user.Rows(0).Item("fldLabelFGKanbanCreator"))
+            ddFFCLotManager.Text = Convert.ToString(user.Rows(0).Item("fldLabelFFCLotManager"))
+            ddIMLCS.Text = Convert.ToString(user.Rows(0).Item("fldLabelIMLCS"))
 
             If txtUsername.Text = "admin" Then
 
@@ -73,18 +88,23 @@ Public Class FrmManageUser
 
                 ddBOMProvider.ReadOnly = True
                 ddCostTable.ReadOnly = True
-                ddLCSProvider.ReadOnly = True
-                ddCustomTuning.ReadOnly = True
-                ddActualGroupAssignment.ReadOnly = True
-                ddBudgetReference.ReadOnly = True
-                ddProductionPlanning.ReadOnly = True
-                ddCapacityForecast.ReadOnly = True
-                ddCustomerDemand.ReadOnly = True
+                ddShipmentCalendar.ReadOnly = True
+                ddDemandSource.ReadOnly = True
+                ddShiftRequirements.ReadOnly = True
+                ddPO.ReadOnly = True
+                ddPL.ReadOnly = True
+                ddInvoice.ReadOnly = True
                 ddInventoryTransfer.ReadOnly = True
                 ddLineIssuance.ReadOnly = True
+                ddDailyReportSRC.ReadOnly = True
+                ddProductionOutputGroup.ReadOnly = True
+                ddProductionOutputNewLine.ReadOnly = True
+                ddProductionOutputItems.ReadOnly = True
                 ddInventoryMonitoring.ReadOnly = True
                 ddCountingReference.ReadOnly = True
                 ddKanbanCreator.ReadOnly = True
+                ddDailyRepIM.ReadOnly = True
+                ddAndonReport.ReadOnly = True
 
                 ddCategoryList.ReadOnly = True
                 ddCustomerList.ReadOnly = True
@@ -92,27 +112,42 @@ Public Class FrmManageUser
                 ddMachineList.ReadOnly = True
                 ddMakerList.ReadOnly = True
                 ddModelList.ReadOnly = True
+                ddOutputType.ReadOnly = True
                 ddProcessList.ReadOnly = True
+                ddProcessComponentList.ReadOnly = True
                 ddShiftList.ReadOnly = True
                 ddUOMList.ReadOnly = True
                 ddWarehouseCodeList.ReadOnly = True
+
                 ddItemMasterData.ReadOnly = True
                 ddItemPerCustomer.ReadOnly = True
                 ddItemPerModel.ReadOnly = True
                 ddItemPerProcess.ReadOnly = True
                 ddRMPriceList.ReadOnly = True
                 ddItemCodeHistory.ReadOnly = True
-                ddLinePerWarehouse.ReadOnly = True
                 ddBOMMasterData.ReadOnly = True
                 ddMaterialPriceList.ReadOnly = True
-                ddWarehousing.ReadOnly = True
                 ddLineGroupSharing.ReadOnly = True
-                ddDailyRepIM.ReadOnly = True
-                ddAndonReport.ReadOnly = True
+                ddLinePerWarehouse.ReadOnly = True
+                ddWarehousing.ReadOnly = True
+                ddGLAccounts.ReadOnly = True
+                ddBusinessPartners.ReadOnly = True
+                ddJournalEntry.ReadOnly = True
                 ddItemCost.ReadOnly = True
                 ddQRCode.ReadOnly = True
 
-                btnSave.Enabled = False
+                ddLCSProducer.ReadOnly = True
+                ddResinInfo.ReadOnly = True
+                ddResinWithdrawalKanban.ReadOnly = True
+                ddIMMachineLabel.ReadOnly = True
+                ddIMVerticalProcessingKanban.ReadOnly = True
+                ddIMHorizontalProcessingKanban.ReadOnly = True
+                ddBSSAssyProcessingKanban.ReadOnly = True
+                ddFGKanbanCreator.ReadOnly = True
+                ddFFCLotManager.ReadOnly = True
+                ddIMLCS.ReadOnly = True
+
+                cbbSave.Enabled = False
 
             End If
 
@@ -121,7 +156,7 @@ Public Class FrmManageUser
 
     End Sub
 
-    Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+    Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 
         Slipknot.addParameter("parId", txtId.Text)
         Slipknot.addParameter("parName", txtName.Text.TrimStart.TrimEnd)
@@ -129,19 +164,23 @@ Public Class FrmManageUser
         Slipknot.addParameter("parDisabled", chkDisabled.Checked)
         Slipknot.addParameter("parModBOMProvider", ddBOMProvider.Text)
         Slipknot.addParameter("parModCostTable", ddCostTable.Text)
-        Slipknot.addParameter("parModLCSProvider", ddLCSProvider.Text)
-        Slipknot.addParameter("parModCustomTuning", ddCustomTuning.Text)
-        Slipknot.addParameter("parModActualGroupAssignment", ddActualGroupAssignment.Text)
-        Slipknot.addParameter("parModBudgetReference", ddBudgetReference.Text)
-        Slipknot.addParameter("parModProductionPlanning", ddProductionPlanning.Text)
-        Slipknot.addParameter("parModCapacityForecast", ddCapacityForecast.Text)
-        Slipknot.addParameter("parModCustomerDemand", ddCustomerDemand.Text)
+        Slipknot.addParameter("parModActualGroupAssignment", ddShipmentCalendar.Text)
+        Slipknot.addParameter("parModBudgetReference", ddDemandSource.Text)
+        Slipknot.addParameter("parModProductionPlanning", ddShiftRequirements.Text)
+        Slipknot.addParameter("parModPO", ddPO.Text)
+        Slipknot.addParameter("parModPL", ddPL.Text)
+        Slipknot.addParameter("parModInvoice", ddInvoice.Text)
         Slipknot.addParameter("parModInventoryTransfer", ddInventoryTransfer.Text)
         Slipknot.addParameter("parModLineIssuance", ddLineIssuance.Text)
-        Slipknot.addParameter("parModProductionOutput", ddProductionOutput.Text)
+        Slipknot.addParameter("parModDailyReportSRC", ddDailyReportSRC.Text)
+        Slipknot.addParameter("parModProductionOutputGroup", ddProductionOutputGroup.Text)
+        Slipknot.addParameter("parModProductionOutputNewLine", ddProductionOutputNewLine.Text)
+        Slipknot.addParameter("parModProductionOutput", ddProductionOutputGroup.Text)
         Slipknot.addParameter("parModInventoryMonitoring", ddInventoryMonitoring.Text)
         Slipknot.addParameter("parModCountingReference", ddCountingReference.Text)
         Slipknot.addParameter("parModKanbanCreator", ddKanbanCreator.Text)
+        Slipknot.addParameter("parModDRIM", ddDailyRepIM.Text)
+        Slipknot.addParameter("parModIMAndon", ddAndonReport.Text)
         Slipknot.addParameter("parMRCategoryList", ddCategoryList.Text)
         Slipknot.addParameter("parMRCustomerList", ddCustomerList.Text)
         Slipknot.addParameter("parMRLineList", ddLineList.Text)
@@ -168,15 +207,24 @@ Public Class FrmManageUser
         Slipknot.addParameter("parMDGLAccounts", ddGLAccounts.Text)
         Slipknot.addParameter("parMDBusinessPartners", ddBusinessPartners.Text)
         Slipknot.addParameter("parMDJournalEntry", ddJournalEntry.Text)
-        Slipknot.addParameter("parModDRIM", ddDailyRepIM.Text)
-        Slipknot.addParameter("parModAndonReport", ddAndonReport.Text)
         Slipknot.addParameter("parMDItemCost", ddItemCost.Text)
-        Slipknot.addParameter("parQRReg", ddQRCode.Text)
+        Slipknot.addParameter("parMDQRReg", ddQRCode.Text)
+        Slipknot.addParameter("parLabelLCSProvider", ddLCSProducer.Text)
+        Slipknot.addParameter("parLabelResinInfo", ddResinInfo.Text)
+        Slipknot.addParameter("parLabelResinWithdrawalKanban", ddResinWithdrawalKanban.Text)
+        Slipknot.addParameter("parLabelIMMachineLabel", ddIMMachineLabel.Text)
+        Slipknot.addParameter("parLabelIMVerticalProcessingKanban", ddIMVerticalProcessingKanban.Text)
+        Slipknot.addParameter("parLabelIMHorizontalProcessingKanban", ddIMHorizontalProcessingKanban.Text)
+        Slipknot.addParameter("parLabelBSSAssyProcessingKanban", ddBSSAssyProcessingKanban.Text)
+        Slipknot.addParameter("parLabelFGKanbanCreator", ddFGKanbanCreator.Text)
+        Slipknot.addParameter("parLabelFFCLotManager", ddFFCLotManager.Text)
+        Slipknot.addParameter("parLabelIMLCS", ddIMLCS.Text)
         Slipknot.addParameter("parAddedBy", currentUser.Item("fldUsername"))
 
         If Slipknot.dbAED("SP_UpdateUser") Then
             RadMessageBox.Show("Save Successfully!", "INFORMATION", MessageBoxButtons.OK, RadMessageIcon.Info)
         End If
+
 
     End Sub
 End Class

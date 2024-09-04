@@ -153,8 +153,10 @@ Public Class FrmAssignPalletNo
             e.CellElement.DrawFill = True
             e.CellElement.GradientStyle = GradientStyles.Solid
             e.CellElement.BackColor = Color.Yellow
+            e.CellElement.ForeColor = Color.Black
         Else
             e.CellElement.DrawFill = False
+            e.CellElement.ForeColor = Color.White
         End If
 
     End Sub

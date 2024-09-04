@@ -28,6 +28,8 @@ Partial Class frmIMHorizontalProcessingKanban
         Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmIMHorizontalProcessingKanban))
         Me.RadPanel1 = New Telerik.WinControls.UI.RadPanel()
+        Me.RadLabel8 = New Telerik.WinControls.UI.RadLabel()
+        Me.seGroupNo = New Telerik.WinControls.UI.RadSpinEditor()
         Me.btnChangePhoto = New Telerik.WinControls.UI.RadButton()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
@@ -73,10 +75,10 @@ Partial Class frmIMHorizontalProcessingKanban
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwOperation = New System.ComponentModel.BackgroundWorker()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
-        Me.RadLabel8 = New Telerik.WinControls.UI.RadLabel()
-        Me.seGroupNo = New Telerik.WinControls.UI.RadSpinEditor()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
+        CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.seGroupNo, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnChangePhoto, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -105,8 +107,6 @@ Partial Class frmIMHorizontalProcessingKanban
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.seGroupNo, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -138,6 +138,26 @@ Partial Class frmIMHorizontalProcessingKanban
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(934, 162)
         Me.RadPanel1.TabIndex = 0
+        '
+        'RadLabel8
+        '
+        Me.RadLabel8.Location = New System.Drawing.Point(410, 13)
+        Me.RadLabel8.Name = "RadLabel8"
+        Me.RadLabel8.Size = New System.Drawing.Size(40, 18)
+        Me.RadLabel8.TabIndex = 38
+        Me.RadLabel8.Text = "Group:"
+        '
+        'seGroupNo
+        '
+        Me.seGroupNo.Location = New System.Drawing.Point(455, 10)
+        Me.seGroupNo.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
+        Me.seGroupNo.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
+        Me.seGroupNo.Name = "seGroupNo"
+        Me.seGroupNo.NullableValue = New Decimal(New Integer() {1, 0, 0, 0})
+        Me.seGroupNo.ShowUpDownButtons = False
+        Me.seGroupNo.Size = New System.Drawing.Size(141, 24)
+        Me.seGroupNo.TabIndex = 5
+        Me.seGroupNo.Value = New Decimal(New Integer() {1, 0, 0, 0})
         '
         'btnChangePhoto
         '
@@ -310,7 +330,7 @@ Partial Class frmIMHorizontalProcessingKanban
         '
         'RadLabel2
         '
-        Me.RadLabel2.Location = New System.Drawing.Point(19, 71)
+        Me.RadLabel2.Location = New System.Drawing.Point(19, 70)
         Me.RadLabel2.Name = "RadLabel2"
         Me.RadLabel2.Size = New System.Drawing.Size(95, 18)
         Me.RadLabel2.TabIndex = 6
@@ -364,7 +384,7 @@ Partial Class frmIMHorizontalProcessingKanban
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadLabelElement3, Me.lePermission, Me.CommandBarSeparator4, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 423)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 490)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
         Me.RadStatusStrip1.Size = New System.Drawing.Size(934, 24)
         Me.RadStatusStrip1.TabIndex = 1
@@ -424,13 +444,13 @@ Partial Class frmIMHorizontalProcessingKanban
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 220)
+        Me.gvData.Location = New System.Drawing.Point(0, 245)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition4
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(934, 203)
+        Me.gvData.Size = New System.Drawing.Size(934, 245)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
@@ -439,7 +459,7 @@ Partial Class frmIMHorizontalProcessingKanban
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 162)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(934, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(934, 83)
         Me.RadCommandBar1.TabIndex = 4
         '
         'CommandBarRowElement1
@@ -602,31 +622,11 @@ Partial Class frmIMHorizontalProcessingKanban
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
         '
-        'RadLabel8
-        '
-        Me.RadLabel8.Location = New System.Drawing.Point(410, 13)
-        Me.RadLabel8.Name = "RadLabel8"
-        Me.RadLabel8.Size = New System.Drawing.Size(40, 18)
-        Me.RadLabel8.TabIndex = 38
-        Me.RadLabel8.Text = "Group:"
-        '
-        'seGroupNo
-        '
-        Me.seGroupNo.Location = New System.Drawing.Point(455, 10)
-        Me.seGroupNo.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
-        Me.seGroupNo.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
-        Me.seGroupNo.Name = "seGroupNo"
-        Me.seGroupNo.NullableValue = New Decimal(New Integer() {1, 0, 0, 0})
-        Me.seGroupNo.ShowUpDownButtons = False
-        Me.seGroupNo.Size = New System.Drawing.Size(141, 24)
-        Me.seGroupNo.TabIndex = 5
-        Me.seGroupNo.Value = New Decimal(New Integer() {1, 0, 0, 0})
-        '
         'frmIMHorizontalProcessingKanban
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(934, 447)
+        Me.ClientSize = New System.Drawing.Size(934, 514)
         Me.Controls.Add(Me.gvData)
         Me.Controls.Add(Me.RadCommandBar1)
         Me.Controls.Add(Me.RadStatusStrip1)
@@ -637,6 +637,8 @@ Partial Class frmIMHorizontalProcessingKanban
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadPanel1.ResumeLayout(False)
         Me.RadPanel1.PerformLayout()
+        CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.seGroupNo, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnChangePhoto, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
@@ -665,8 +667,6 @@ Partial Class frmIMHorizontalProcessingKanban
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel8, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.seGroupNo, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

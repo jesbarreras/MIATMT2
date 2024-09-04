@@ -857,6 +857,7 @@ Partial Class FrmProdOutputGroupNewLine
         Me.Controls.Add(Me.panelMore)
         Me.Controls.Add(Me.RadStatusStrip1)
         Me.Name = "FrmProdOutputGroupNewLine"
+        Me.ShowIcon = False
         Me.Text = " "
         CType(Me.panelMore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.panelMore.ResumeLayout(False)

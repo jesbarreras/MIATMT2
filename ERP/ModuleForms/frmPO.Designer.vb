@@ -22,15 +22,24 @@ Partial Class FrmPO
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmPO))
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbAddRecord = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbEditRecord = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbbDeleteRecord = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbViewPO = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator5 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
@@ -41,15 +50,6 @@ Partial Class FrmPO
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbAddRecord = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbEditRecord = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbDeleteRecord = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbViewPO = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
-        Me.cbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
-        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -86,6 +86,20 @@ Partial Class FrmPO
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.UseCompatibleTextRendering = False
         '
+        'cbbRefresh
+        '
+        Me.cbbRefresh.AutoSize = False
+        Me.cbbRefresh.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbRefresh.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbRefresh.DisplayName = "Refresh"
+        Me.cbbRefresh.DrawText = True
+        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
+        Me.cbbRefresh.Name = "cbbRefresh"
+        Me.cbbRefresh.Text = "Refresh"
+        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbRefresh.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbRefresh.UseCompatibleTextRendering = False
+        '
         'CommandBarSeparator1
         '
         Me.CommandBarSeparator1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
@@ -94,6 +108,43 @@ Partial Class FrmPO
         Me.CommandBarSeparator1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarSeparator1.UseCompatibleTextRendering = False
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
+        '
+        'cbbAddRecord
+        '
+        Me.cbbAddRecord.DisplayName = "Add Record"
+        Me.cbbAddRecord.DrawText = True
+        Me.cbbAddRecord.Image = CType(resources.GetObject("cbbAddRecord.Image"), System.Drawing.Image)
+        Me.cbbAddRecord.Name = "cbbAddRecord"
+        Me.cbbAddRecord.Text = "Add Record"
+        Me.cbbAddRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbbEditRecord
+        '
+        Me.cbbEditRecord.AutoSize = False
+        Me.cbbEditRecord.Bounds = New System.Drawing.Rectangle(0, 0, 67, 52)
+        Me.cbbEditRecord.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbEditRecord.DisplayName = "Edit Record"
+        Me.cbbEditRecord.DrawText = True
+        Me.cbbEditRecord.Image = CType(resources.GetObject("cbbEditRecord.Image"), System.Drawing.Image)
+        Me.cbbEditRecord.Name = "cbbEditRecord"
+        Me.cbbEditRecord.Text = "Edit Record"
+        Me.cbbEditRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbEditRecord.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbEditRecord.UseCompatibleTextRendering = False
+        '
+        'cbbDeleteRecord
+        '
+        Me.cbbDeleteRecord.AutoSize = False
+        Me.cbbDeleteRecord.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbDeleteRecord.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbDeleteRecord.DisplayName = "Delete Record"
+        Me.cbbDeleteRecord.DrawText = True
+        Me.cbbDeleteRecord.Image = CType(resources.GetObject("cbbDeleteRecord.Image"), System.Drawing.Image)
+        Me.cbbDeleteRecord.Name = "cbbDeleteRecord"
+        Me.cbbDeleteRecord.Text = "Delete Record"
+        Me.cbbDeleteRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbbDeleteRecord.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbbDeleteRecord.UseCompatibleTextRendering = False
         '
         'CommandBarSeparator2
         '
@@ -104,17 +155,62 @@ Partial Class FrmPO
         Me.CommandBarSeparator2.UseCompatibleTextRendering = False
         Me.CommandBarSeparator2.VisibleInOverflowMenu = False
         '
+        'cbbViewPO
+        '
+        Me.cbbViewPO.DisplayName = "View PO"
+        Me.cbbViewPO.DrawText = True
+        Me.cbbViewPO.Image = CType(resources.GetObject("cbbViewPO.Image"), System.Drawing.Image)
+        Me.cbbViewPO.Name = "cbbViewPO"
+        Me.cbbViewPO.Text = "View PO"
+        Me.cbbViewPO.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'CommandBarSeparator3
         '
         Me.CommandBarSeparator3.DisplayName = "Separator 3"
         Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
         Me.CommandBarSeparator3.VisibleInOverflowMenu = False
         '
+        'cbbExportData
+        '
+        Me.cbbExportData.DisplayName = "Export Data"
+        Me.cbbExportData.DrawText = True
+        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
+        Me.cbbExportData.Name = "cbbExportData"
+        Me.cbbExportData.Text = "Export Data"
+        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'CommandBarSeparator5
         '
         Me.CommandBarSeparator5.DisplayName = "Separator 4"
         Me.CommandBarSeparator5.Name = "CommandBarSeparator5"
         Me.CommandBarSeparator5.VisibleInOverflowMenu = False
+        '
+        'cbddOptions
+        '
+        Me.cbddOptions.AutoSize = False
+        Me.cbddOptions.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbddOptions.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbddOptions.DisplayName = "Options"
+        Me.cbddOptions.DrawText = True
+        Me.cbddOptions.Image = CType(resources.GetObject("cbddOptions.Image"), System.Drawing.Image)
+        Me.cbddOptions.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miEnableGrouping, Me.miEnableFiltering})
+        Me.cbddOptions.Name = "cbddOptions"
+        Me.cbddOptions.Text = "Options"
+        Me.cbddOptions.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.cbddOptions.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
+        Me.cbddOptions.UseCompatibleTextRendering = False
+        '
+        'miEnableGrouping
+        '
+        Me.miEnableGrouping.CheckOnClick = True
+        Me.miEnableGrouping.Name = "miEnableGrouping"
+        Me.miEnableGrouping.Text = "Enable Grouping"
+        '
+        'miEnableFiltering
+        '
+        Me.miEnableFiltering.CheckOnClick = True
+        Me.miEnableFiltering.Name = "miEnableFiltering"
+        Me.miEnableFiltering.Text = "Enable Filtering"
         '
         'RadStatusStrip1
         '
@@ -201,105 +297,9 @@ Partial Class FrmPO
         'bwLoadData
         '
         '
-        'cbbRefresh
-        '
-        Me.cbbRefresh.AutoSize = False
-        Me.cbbRefresh.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbbRefresh.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbRefresh.DisplayName = "Refresh"
-        Me.cbbRefresh.DrawText = True
-        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
-        Me.cbbRefresh.Name = "cbbRefresh"
-        Me.cbbRefresh.Text = "Refresh"
-        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbRefresh.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbRefresh.UseCompatibleTextRendering = False
-        '
-        'cbbAddRecord
-        '
-        Me.cbbAddRecord.DisplayName = "Add Record"
-        Me.cbbAddRecord.DrawText = True
-        Me.cbbAddRecord.Image = CType(resources.GetObject("cbbAddRecord.Image"), System.Drawing.Image)
-        Me.cbbAddRecord.Name = "cbbAddRecord"
-        Me.cbbAddRecord.Text = "Add Record"
-        Me.cbbAddRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbEditRecord
-        '
-        Me.cbbEditRecord.AutoSize = False
-        Me.cbbEditRecord.Bounds = New System.Drawing.Rectangle(0, 0, 67, 52)
-        Me.cbbEditRecord.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbEditRecord.DisplayName = "Edit Record"
-        Me.cbbEditRecord.DrawText = True
-        Me.cbbEditRecord.Image = CType(resources.GetObject("cbbEditRecord.Image"), System.Drawing.Image)
-        Me.cbbEditRecord.Name = "cbbEditRecord"
-        Me.cbbEditRecord.Text = "Edit Record"
-        Me.cbbEditRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbEditRecord.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbEditRecord.UseCompatibleTextRendering = False
-        '
-        'cbbDeleteRecord
-        '
-        Me.cbbDeleteRecord.AutoSize = False
-        Me.cbbDeleteRecord.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbbDeleteRecord.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbDeleteRecord.DisplayName = "Delete Record"
-        Me.cbbDeleteRecord.DrawText = True
-        Me.cbbDeleteRecord.Image = CType(resources.GetObject("cbbDeleteRecord.Image"), System.Drawing.Image)
-        Me.cbbDeleteRecord.Name = "cbbDeleteRecord"
-        Me.cbbDeleteRecord.Text = "Delete Record"
-        Me.cbbDeleteRecord.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbDeleteRecord.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbDeleteRecord.UseCompatibleTextRendering = False
-        '
-        'cbbViewPO
-        '
-        Me.cbbViewPO.DisplayName = "View PO"
-        Me.cbbViewPO.DrawText = True
-        Me.cbbViewPO.Image = CType(resources.GetObject("cbbViewPO.Image"), System.Drawing.Image)
-        Me.cbbViewPO.Name = "cbbViewPO"
-        Me.cbbViewPO.Text = "View PO"
-        Me.cbbViewPO.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbbExportData
-        '
-        Me.cbbExportData.DisplayName = "Export Data"
-        Me.cbbExportData.DrawText = True
-        Me.cbbExportData.Image = CType(resources.GetObject("cbbExportData.Image"), System.Drawing.Image)
-        Me.cbbExportData.Name = "cbbExportData"
-        Me.cbbExportData.Text = "Export Data"
-        Me.cbbExportData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'cbddOptions
-        '
-        Me.cbddOptions.AutoSize = False
-        Me.cbddOptions.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbddOptions.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbddOptions.DisplayName = "Options"
-        Me.cbddOptions.DrawText = True
-        Me.cbddOptions.Image = CType(resources.GetObject("cbddOptions.Image"), System.Drawing.Image)
-        Me.cbddOptions.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miEnableGrouping, Me.miEnableFiltering})
-        Me.cbddOptions.Name = "cbddOptions"
-        Me.cbddOptions.Text = "Options"
-        Me.cbddOptions.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbddOptions.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbddOptions.UseCompatibleTextRendering = False
-        '
-        'miEnableGrouping
-        '
-        Me.miEnableGrouping.CheckOnClick = True
-        Me.miEnableGrouping.Name = "miEnableGrouping"
-        Me.miEnableGrouping.Text = "Enable Grouping"
-        '
-        'miEnableFiltering
-        '
-        Me.miEnableFiltering.CheckOnClick = True
-        Me.miEnableFiltering.Name = "miEnableFiltering"
-        Me.miEnableFiltering.Text = "Enable Filtering"
-        '
         'FrmPO
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1157, 919)
         Me.Controls.Add(Me.gvData)

@@ -93,7 +93,7 @@ Partial Class FrmModelGroupAssignment
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 102)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(910, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(910, 58)
         Me.RadCommandBar1.TabIndex = 1
         '
         'CommandBarRowElement1
@@ -140,7 +140,7 @@ Partial Class FrmModelGroupAssignment
         'cbbDelete
         '
         Me.cbbDelete.AutoSize = False
-        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
+        Me.cbbDelete.Bounds = New System.Drawing.Rectangle(0, 0, 85, 52)
         Me.cbbDelete.DisplayName = "Delete Record"
         Me.cbbDelete.DrawText = True
         Me.cbbDelete.Image = CType(resources.GetObject("cbbDelete.Image"), System.Drawing.Image)
@@ -258,13 +258,13 @@ Partial Class FrmModelGroupAssignment
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 185)
+        Me.gvData.Location = New System.Drawing.Point(0, 160)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(910, 382)
+        Me.gvData.Size = New System.Drawing.Size(910, 407)
         Me.gvData.TabIndex = 3
         '
         'RadPanel1

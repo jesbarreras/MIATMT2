@@ -3,9 +3,11 @@ Imports System.IO
 Imports System.Threading
 Imports System.Web.Configuration
 Imports MySql.Data.MySqlClient
+Imports Telerik.Reporting.Services
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Imports Telerik.WinControls.UI.Docking
+'Imports Telerik.Windows.Documents.Fixed.Model.Objects
 
 Public Class Slipknot
 
@@ -546,9 +548,27 @@ Public Class Slipknot
         Return True
     End Function
 
-    Public Shared Sub changeTheme(ByVal frm As RadForm)
+    Shared Function IsControlRadForm(ByVal ctrl As Control) As Boolean
+        Return TypeOf ctrl Is RadForm
+    End Function
 
-        frm.ThemeName = My.Settings.setTheme
+    Public Shared Sub changeTheme(ByVal frm)
+
+        If IsControlRadForm(frm) Then
+
+            Dim objType As Type = frm.GetType
+
+            Dim themeNameProperty As System.Reflection.PropertyInfo = objType.GetProperty("ThemeName")
+
+            If themeNameProperty IsNot Nothing AndAlso themeNameProperty.CanWrite Then
+                ' Set the value of the property
+                themeNameProperty.SetValue(frm, My.Settings.setTheme, Nothing)
+
+            End If
+
+        End If
+
+        'frm.ThemeName = My.Settings.setTheme
 
         For Each con As Control In frm.Controls
 
@@ -666,12 +686,6 @@ Public Class Slipknot
                     If TypeOf con1 Is RadLabel Then
                         CType(con1, RadLabel).ElementTree.EnableApplicationThemeName = False
                         CType(con1, RadLabel).ThemeName = "Reset"
-
-                        'If My.Settings.setTheme = "CrystalDark" Then
-                        '    CType(con1, RadLabel).ForeColor = Color.White
-                        'Else
-                        '    CType(con1, RadLabel).ForeColor = Color.Black
-                        'End If
 
                     End If
                 Next

@@ -96,6 +96,12 @@ Public Class FrmBudgetDemandSource
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
+        If BulletForMyValentine.isRW("fldModBudgetReference") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(frmAddDemandSource) Then
             frmAddDemandSource.Focus()
         Else
@@ -105,6 +111,12 @@ Public Class FrmBudgetDemandSource
     End Sub
 
     Private Sub cbbEdit_Click(sender As Object, e As EventArgs) Handles cbbEdit.Click
+
+        If BulletForMyValentine.isRW("fldModBudgetReference") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
 
@@ -120,6 +132,12 @@ Public Class FrmBudgetDemandSource
     End Sub
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+
+        If BulletForMyValentine.isRW("fldModBudgetReference") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
             If RadMessageBox.Show("Are you you want to delete " & gvData.SelectedRows.Count & " record?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then

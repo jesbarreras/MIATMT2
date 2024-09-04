@@ -248,6 +248,12 @@ Public Class FrmProdOutputGroupNewLine
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
+        If BulletForMyValentine.isRW("fldModProductionOutputNewLine") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         'Header
 
         If BulletForMyValentine.isRW("fldProdNewLine") = False Then
@@ -473,6 +479,13 @@ Public Class FrmProdOutputGroupNewLine
     End Sub
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+
+        If BulletForMyValentine.isRW("fldModProductionOutputNewLine") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         ProdOutputId = gvDataNewLine.CurrentRow.Cells("fldId").Value
         frmProdPass.ShowDialog()
         ReloadTable()
@@ -511,6 +524,12 @@ Public Class FrmProdOutputGroupNewLine
 
     Private Sub cbProcessDefect_Click(sender As Object, e As EventArgs) Handles cbProcessDefect.Click
 
+        If BulletForMyValentine.isRW("fldModProductionOutputNewLine") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(FrmBSSProcessDefects) Then
             FrmBSSProcessDefects.Focus()
         Else
@@ -518,6 +537,12 @@ Public Class FrmProdOutputGroupNewLine
         End If
     End Sub
     Private Sub cbDefectTemplate_Click(sender As Object, e As EventArgs) Handles cbDefectTemplate.Click
+
+        If BulletForMyValentine.isRW("fldModProductionOutputNewLine") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If Slipknot.IsFormOpen(FrmBSSTemplateAddDefect) Then
             FrmBSSTemplateAddDefect.Focus()
@@ -527,6 +552,13 @@ Public Class FrmProdOutputGroupNewLine
     End Sub
 
     Private Sub cbTeamLeader_Click(sender As Object, e As EventArgs) Handles cbTeamLeader.Click
+
+        If BulletForMyValentine.isRW("fldModProductionOutputNewLine") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(FrmBSSTL) Then
             FrmBSSTL.Focus()
         Else
@@ -534,10 +566,14 @@ Public Class FrmProdOutputGroupNewLine
         End If
     End Sub
 
-
-
-
     Private Sub cddAddPCB_Click(sender As Object, e As EventArgs) Handles cddAddPCB.Click
+
+        If BulletForMyValentine.isRW("fldModProductionOutputNewLine") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         shift = gvDataNewLine.CurrentRow.Cells("fldShift").Value
         ProdOutputId = gvDataNewLine.CurrentRow.Cells("fldId").Value
         line = gvDataNewLine.CurrentRow.Cells("line").Value
@@ -550,10 +586,6 @@ Public Class FrmProdOutputGroupNewLine
             FrmProdNewLineBaseLine3.ShowDialog(Me)
 
         End If
-        'shift = gvDataNewLine.CurrentRow.Cells("fldShift").Value
-        'ProdOutputId = gvDataNewLine.CurrentRow.Cells("fldId").Value
-        'HourlyStatType = "PCB"
-        'FrmProdNewLineBase.ShowDialog(Me)
 
     End Sub
 
@@ -568,6 +600,13 @@ Public Class FrmProdOutputGroupNewLine
     End Sub
 
     Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+
+        If BulletForMyValentine.isRW("fldModProductionOutputNewLine") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         ProdOutputId = gvDataNewLine.CurrentRow.Cells("fldId").Value
         shift = gvDataNewLine.CurrentRow.Cells("fldShift").Value
         FgCode = gvDataNewLine.CurrentRow.Cells("fldItemCode").Value

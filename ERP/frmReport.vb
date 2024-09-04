@@ -213,7 +213,7 @@ Public Class FrmReport
             Me.Text = "Packing List"
 
             instanceReportSource.Parameters.Add("parHeaderId", publicText)
-            instanceReportSource.ReportDocument = New MIA.rptPLFASSummary_MIA
+            instanceReportSource.ReportDocument = New MIA.rptPLFASSummary_MIA_Rev2
 
             ReportViewer1.ReportSource = instanceReportSource
             ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
@@ -238,6 +238,94 @@ Public Class FrmReport
 
             ReportViewer1.RefreshReport()
 
+        ElseIf reportType = "114" Then
+
+            Me.Text = "DR and Invoice"
+
+            Dim DR As New InstanceReportSource
+            DR.Parameters.Add("parID", publicText)
+            DR.ReportDocument = New MIA.rptDeliveryReceipt_Ver2
+
+            Dim INV As New InstanceReportSource
+            INV.Parameters.Add("parID", publicText)
+            INV.Parameters.Add("parClassification", publicText2)
+            INV.ReportDocument = New MIA.rptSalesInvoice_ver3
+
+            Dim rpb = New ReportBook()
+            rpb.ReportSources.Add(DR)
+            rpb.ReportSources.Add(INV)
+
+            ReportViewer1.ReportSource = rpb
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
+        ElseIf reportType = "115" Then
+
+            Me.Text = "Invoice"
+
+            Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
+
+            instanceReportSource.Parameters.Add("parID", publicText)
+            instanceReportSource.Parameters.Add("parClassification", publicText2)
+            instanceReportSource.ReportDocument = New MIA.rptSalesInvoice_ver3
+
+            ReportViewer1.ReportSource = instanceReportSource
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
+        ElseIf reportType = "116" Then
+
+            Me.Text = "Invoice (Triangular Trade)"
+
+            Dim InvTitle As New InstanceReportSource
+            InvTitle.Parameters.Add("parInvoiceNo", publicText)
+            InvTitle.ReportDocument = New MIA.rptFASInvoiceTitle_MIA
+
+            Dim InvDetails As New InstanceReportSource
+            InvDetails.Parameters.Add("parInvoiceNo", publicText)
+            InvDetails.ReportDocument = New MIA.rptFASInvoiceDetails_MIA
+
+            Dim plTitle As New InstanceReportSource
+            plTitle.Parameters.Add("parInvoiceNo", publicText)
+            plTitle.ReportDocument = New MIA.rptFASPLTitle_MIA
+
+            Dim plDetails As New InstanceReportSource
+            plDetails.Parameters.Add("parInvoiceNo", publicText)
+            plDetails.ReportDocument = New MIA.rptFASPLDetails_MIA
+
+            Dim rpb = New ReportBook()
+            rpb.ReportSources.Add(InvTitle)
+            rpb.ReportSources.Add(InvDetails)
+            rpb.ReportSources.Add(plTitle)
+            rpb.ReportSources.Add(plDetails)
+
+            ReportViewer1.ReportSource = rpb
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
+
+        ElseIf reportType = "117" Then
+
+            Me.Text = "IM LCS"
+
+            Dim instanceReportSource As New Telerik.Reporting.InstanceReportSource
+            instanceReportSource.Parameters.Add("parId", publicText)
+            instanceReportSource.ReportDocument = New MIA.rptIMLCS
+
+            ReportViewer1.ReportSource = instanceReportSource
+            ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+            ReportViewer1.ZoomPercent = 100
+
+            ReportViewer1.RefreshReport()
 
         Else
 
@@ -603,20 +691,40 @@ Public Class FrmReport
 
                     ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
-                Case "INVOICE"
+                'Case "INVOICE"
+
+                '    Me.ReportViewer1.RefreshReport()
+                '    Me.ReportViewer1.ClearHistory()
+
+                '    Slipknot.addReportParameter("parID", publicText)
+
+                '    If SetInvoiceClassification(publicText) = "EXPORT" Then
+                '        uriReportSource.Uri = "MIA/rptSalesInvoice"
+                '    ElseIf SetInvoiceClassification(publicText) = "LOCAL" Then
+                '        uriReportSource.Uri = "MIA/rptBookInvoiceLocal"
+                '    Else
+                '        RadMessageBox.Show(Me, "No Invoice Classification", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                '    End If
+
+                '    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+                Case "INVOICE-LOCAL"
 
                     Me.ReportViewer1.RefreshReport()
                     Me.ReportViewer1.ClearHistory()
 
                     Slipknot.addReportParameter("parID", publicText)
+                    uriReportSource.Uri = "MIA/rptBookInvoiceLocal"
 
-                    If SetInvoiceClassification(publicText) = "EXPORT" Then
-                        uriReportSource.Uri = "MIA/rptSalesInvoice"
-                    ElseIf SetInvoiceClassification(publicText) = "LOCAL" Then
-                        uriReportSource.Uri = "MIA/rptBookInvoiceLocal"
-                    Else
-                        RadMessageBox.Show(Me, "No Invoice Classification", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
-                    End If
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+
+                Case "INVOICE-EXPORT"
+
+                    Me.ReportViewer1.RefreshReport()
+                    Me.ReportViewer1.ClearHistory()
+
+                    Slipknot.addReportParameter("parID", publicText)
+                    uriReportSource.Uri = "MIA/rptSalesInvoice"
 
                     ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 

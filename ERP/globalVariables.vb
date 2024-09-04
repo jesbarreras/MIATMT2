@@ -25,6 +25,7 @@ Module globalVariables
     Public delay As Integer = 50
 
     Public publicText As String
+    Public publicText2 As String
 
     Public illegalChar As String = "'""`^"
 

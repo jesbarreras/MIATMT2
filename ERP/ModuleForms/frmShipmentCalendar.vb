@@ -147,6 +147,12 @@ Public Class FrmShipmentCalendar
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
+        If BulletForMyValentine.isRW("fldModActualGroupAssignment") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If mcbCustomer.SelectedIndex = -1 Then
             RadMessageBox.Show("Please select customer properly", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
@@ -223,6 +229,12 @@ Public Class FrmShipmentCalendar
         End If
     End Sub
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+
+        If BulletForMyValentine.isRW("fldModActualGroupAssignment") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
             If RadMessageBox.Show("Are you you want to delete " & gvData.SelectedRows.Count & " record(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then

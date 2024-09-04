@@ -5,7 +5,7 @@ Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.Export
 Imports Telerik.WinControls.UI
 Imports Telerik.WinControls.UI.Export
-Public Class frmAddPackingList
+Public Class frmAddPL
 
     Private myData As DataTable
     Private Sub FrmEditPO_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -258,7 +258,13 @@ Public Class frmAddPackingList
 
     End Sub
 
-    Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbAddItems.Click
+    Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbAddNormalItems.Click
+
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If Slipknot.IsFormOpen(frmImportItemPL) Then
             frmImportItemPL.Focus()
@@ -276,6 +282,12 @@ Public Class frmAddPackingList
 
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbEdit.Click
 
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If KillSwitch.editHeaderPL(txtID.Text, txtPLName.Text, mcbCustomer.SelectedValue, txtDestination.Text, txtContainer.Text, dtpDate.Value, dtpETD.Value, txtETADestination.Text, ddShippedVia.Text, txtInspector.Text) Then
 
             If frmPL.bwLoadData.IsBusy = False Then
@@ -288,6 +300,12 @@ Public Class frmAddPackingList
     End Sub
 
     Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click
+
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
 
@@ -389,6 +407,7 @@ Public Class frmAddPackingList
             txtETADestination.Text = Convert.ToString(row.Item("fldETADestination"))
             ddShippedVia.Text = Convert.ToString(row.Item("fldShippedVia"))
             txtInspector.Text = Convert.ToString(row.Item("fldInspector"))
+            chkClosed.CheckAlignment = Convert.ToBoolean(row.Item("fldClosed"))
 
             bwLoadData.RunWorkerAsync()
 
@@ -425,7 +444,7 @@ Public Class frmAddPackingList
                                           T0.fldH,
                                           T0.fldNoOfBox,
                                           T0.fldLotNumber,
-                                          T0.fldPalletNumber,
+                                          IF(LENGTH(T0.fldPalletNumber) < 3, LPAD(T0.fldPalletNumber, 2, 1), T0.fldPalletNumber) AS fldPalletNumber,
                                           T0.fldPalletNumberYear,
                                           T0.fldPalletID,
                                           T0.fldContainerID,
@@ -442,7 +461,7 @@ Public Class frmAddPackingList
                                           T0.fldCustCode,
                                           T0.fldEmpAdded,
                                           T0.fldDateAdded,
-                                          CONCAT(T0.fldPalletNumber, ' / ', T0.fldPalletNumberYear) AS palletNo
+                                          CONCAT(IF(LENGTH(T0.fldPalletNumber) < 3, LPAD(T0.fldPalletNumber, 2, 1), T0.fldPalletNumber), ' / ', T0.fldPalletNumberYear) AS palletNo
                                           FROM tblItemPL T0 WHERE fldHeaderID = '" & txtID.Text & "'                                                         
                                           ")
 
@@ -482,5 +501,23 @@ Public Class frmAddPackingList
     Private Sub SpreadStreamExport_AsyncExportProgressChanged(ByVal sender As Object, ByVal e As ProgressChangedEventArgs)
         RadProgressBarElement1.Text = e.ProgressPercentage & "%"
         RadProgressBarElement1.Value1 = e.ProgressPercentage
+    End Sub
+
+    Private Sub cbbAddNVC_Click(sender As Object, e As EventArgs) Handles cbbAddNVC.Click
+
+        If BulletForMyValentine.isRW("fldModPL") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
+        If Slipknot.IsFormOpen(FrmAddPLOth) Then
+            FrmAddPLOth.Focus()
+        Else
+            FrmAddPLOth.txtId.Text = txtID.Text
+            'FrmAddPLOth.txtCustomer.Text = mcbCustomer.SelectedValue
+            FrmAddPLOth.Show(Me)
+        End If
+
     End Sub
 End Class

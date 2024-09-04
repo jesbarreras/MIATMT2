@@ -1,12 +1,10 @@
 ﻿Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Imports MySql.Data.MySqlClient
-Imports FEAPNS.DataAccess
 Imports System.Xml.Serialization
 Imports System.Security.Cryptography
 
 Public Class Slapshock
-
 
     Shared Sub constractItemBOM(ByVal titleId As String, ByVal subContentId As String)
 

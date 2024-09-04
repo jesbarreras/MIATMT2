@@ -28,12 +28,12 @@ Public Class FrmPO
 
         Dim fldPONo As New GridViewTextBoxColumn("PO Number")
         fldPONo.FieldName = "fldPONo"
-        fldPONo.Width = 110
+        fldPONo.Width = 150
         gvData.Columns.Add(fldPONo)
 
         Dim customer As New GridViewTextBoxColumn("Customer")
         customer.FieldName = "customer"
-        customer.Width = 100
+        customer.Width = 110
         gvData.Columns.Add(customer)
 
         Dim fldIssuedDate As New GridViewDateTimeColumn("Issued Date")
@@ -56,6 +56,14 @@ Public Class FrmPO
         fldETA.CustomFormat = "MMM dd, yyyy"
         gvData.Columns.Add(fldETA)
         gvData.Columns("fldETA").FormatString = "{0:MMM dd, yyyy}"
+
+        Dim fldETDFEAP As New GridViewDateTimeColumn("ETD FEAP")
+        fldETDFEAP.FieldName = "fldETDFEAP"
+        fldETDFEAP.Width = 150
+        fldETDFEAP.Format = DateTimePickerFormat.Custom
+        fldETDFEAP.CustomFormat = "MMM dd, yyyy"
+        gvData.Columns.Add(fldETDFEAP)
+        gvData.Columns("fldETDFEAP").FormatString = "{0:MMM dd, yyyy}"
 
         Dim fldVendorPIC As New GridViewTextBoxColumn("Vendor PIC")
         fldVendorPIC.FieldName = "fldVendorPIC"
@@ -200,6 +208,7 @@ Public Class FrmPO
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldIssuedDate")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldDestination")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldETA")
+        view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldETDFEAP")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldVendorPIC")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldTradeTerms")
         view.ColumnGroups(0).Rows(0).ColumnNames.Add("fldPaymentTerms")
@@ -291,6 +300,12 @@ Public Class FrmPO
 
     Private Sub cbbAddRecord_Click(sender As Object, e As EventArgs) Handles cbbAddRecord.Click
 
+        If BulletForMyValentine.isRW("fldModPO") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(frmAddPO) Then
             frmAddPO.Focus()
         Else
@@ -300,6 +315,12 @@ Public Class FrmPO
     End Sub
 
     Private Sub cbbDeleteRecord_Click(sender As Object, e As EventArgs) Handles cbbDeleteRecord.Click
+
+        If BulletForMyValentine.isRW("fldModPO") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
 

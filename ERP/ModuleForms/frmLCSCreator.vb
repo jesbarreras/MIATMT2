@@ -321,6 +321,13 @@ Public Class FrmLCSCreator
     End Sub
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
+
+        If BulletForMyValentine.isRW("fldLabelLCSProvider") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(FrmAddLCS) Then
             FrmAddLCS.Focus()
         Else

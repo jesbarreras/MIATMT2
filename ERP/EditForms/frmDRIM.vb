@@ -10,6 +10,13 @@ Public Class FrmDRIM
     End Sub
 
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+
+        If BulletForMyValentine.isRW("fldModDRIM") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If txtType.Text = "PREPROCESS" Then
             uc1.save()
         Else

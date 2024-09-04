@@ -437,6 +437,66 @@ Namespace My
                 Me("setExportVisualSettings") = value
             End Set
         End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property setInvPreparedBy() As String
+            Get
+                Return CType(Me("setInvPreparedBy"),String)
+            End Get
+            Set
+                Me("setInvPreparedBy") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property setInvCheckedBy() As String
+            Get
+                Return CType(Me("setInvCheckedBy"),String)
+            End Get
+            Set
+                Me("setInvCheckedBy") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property setInvNotedBy() As String
+            Get
+                Return CType(Me("setInvNotedBy"),String)
+            End Get
+            Set
+                Me("setInvNotedBy") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property setInvApprovedBy() As String
+            Get
+                Return CType(Me("setInvApprovedBy"),String)
+            End Get
+            Set
+                Me("setInvApprovedBy") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property setInvBIRRef() As String
+            Get
+                Return CType(Me("setInvBIRRef"),String)
+            End Get
+            Set
+                Me("setInvBIRRef") = value
+            End Set
+        End Property
     End Class
 End Namespace
 

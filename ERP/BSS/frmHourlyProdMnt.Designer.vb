@@ -33,6 +33,7 @@ Partial Class FrmHourlyProdMnt
         Me.leCountRec = New Telerik.WinControls.UI.RadLabelElement()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
+        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.Office2007BlackTheme1 = New Telerik.WinControls.Themes.Office2007BlackTheme()
         Me.bwDelete = New System.ComponentModel.BackgroundWorker()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
@@ -69,7 +70,6 @@ Partial Class FrmHourlyProdMnt
         Me.RadLabel17 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel19 = New Telerik.WinControls.UI.RadLabel()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         CType(Me.txtMainID, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtPOSPID, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -147,6 +147,24 @@ Partial Class FrmHourlyProdMnt
         Me.RadStatusStrip1.Size = New System.Drawing.Size(947, 24)
         Me.RadStatusStrip1.TabIndex = 17
         '
+        'RadProgressBarElement1
+        '
+        Me.RadProgressBarElement1.AutoSize = False
+        Me.RadProgressBarElement1.Bounds = New System.Drawing.Rectangle(0, 0, 100, 18)
+        Me.RadProgressBarElement1.Name = "RadProgressBarElement1"
+        Me.RadProgressBarElement1.SeparatorColor1 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor2 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor3 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorColor4 = System.Drawing.Color.White
+        Me.RadProgressBarElement1.SeparatorGradientAngle = 0
+        Me.RadProgressBarElement1.SeparatorGradientPercentage1 = 0.4!
+        Me.RadProgressBarElement1.SeparatorGradientPercentage2 = 0.6!
+        Me.RadProgressBarElement1.SeparatorNumberOfColors = 2
+        Me.RadStatusStrip1.SetSpring(Me.RadProgressBarElement1, False)
+        Me.RadProgressBarElement1.StepWidth = 14
+        Me.RadProgressBarElement1.SweepAngle = 90
+        Me.RadProgressBarElement1.Text = ""
+        '
         'bwDelete
         '
         Me.bwDelete.WorkerReportsProgress = True
@@ -154,13 +172,13 @@ Partial Class FrmHourlyProdMnt
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 183)
+        Me.gvData.Location = New System.Drawing.Point(0, 208)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(947, 358)
+        Me.gvData.Size = New System.Drawing.Size(947, 333)
         Me.gvData.TabIndex = 19
         '
         'CommandBarStripElement1
@@ -284,7 +302,7 @@ Partial Class FrmHourlyProdMnt
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 125)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(947, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(947, 83)
         Me.RadCommandBar1.TabIndex = 18
         '
         'z
@@ -566,24 +584,6 @@ Partial Class FrmHourlyProdMnt
         Me.RadLabel19.Size = New System.Drawing.Size(62, 18)
         Me.RadLabel19.TabIndex = 108
         Me.RadLabel19.Text = "Time From:"
-        '
-        'RadProgressBarElement1
-        '
-        Me.RadProgressBarElement1.AutoSize = False
-        Me.RadProgressBarElement1.Bounds = New System.Drawing.Rectangle(0, 0, 100, 18)
-        Me.RadProgressBarElement1.Name = "RadProgressBarElement1"
-        Me.RadProgressBarElement1.SeparatorColor1 = System.Drawing.Color.White
-        Me.RadProgressBarElement1.SeparatorColor2 = System.Drawing.Color.White
-        Me.RadProgressBarElement1.SeparatorColor3 = System.Drawing.Color.White
-        Me.RadProgressBarElement1.SeparatorColor4 = System.Drawing.Color.White
-        Me.RadProgressBarElement1.SeparatorGradientAngle = 0
-        Me.RadProgressBarElement1.SeparatorGradientPercentage1 = 0.4!
-        Me.RadProgressBarElement1.SeparatorGradientPercentage2 = 0.6!
-        Me.RadProgressBarElement1.SeparatorNumberOfColors = 2
-        Me.RadStatusStrip1.SetSpring(Me.RadProgressBarElement1, False)
-        Me.RadProgressBarElement1.StepWidth = 14
-        Me.RadProgressBarElement1.SweepAngle = 90
-        Me.RadProgressBarElement1.Text = ""
         '
         'FrmHourlyProdMnt
         '

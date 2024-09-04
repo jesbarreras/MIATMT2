@@ -1,4 +1,5 @@
 ﻿Imports System.ComponentModel
+Imports Telerik.Pdf
 Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.Export
@@ -7,6 +8,7 @@ Imports Telerik.WinControls.UI.Export
 Public Class frmAddPO
 
     Private myData As DataTable
+    Private dtPL As DataTable
     Private Sub FrmEditPO_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
@@ -18,6 +20,10 @@ Public Class frmAddPO
         dtpETA.Format = DateTimePickerFormat.Custom
         dtpETA.CustomFormat = "MMM dd, yyyy"
         dtpETA.Value = Today
+
+        dtpETDFEAP.Format = DateTimePickerFormat.Custom
+        dtpETDFEAP.CustomFormat = "MMM dd, yyyy"
+        dtpETDFEAP.Value = Today
 
         loadCustomer()
         loadBuyer()
@@ -38,7 +44,7 @@ Public Class frmAddPO
             Dim fldUsedQty As New GridViewDecimalColumn("Used Qty")
             fldUsedQty.FieldName = "fldUsedQty"
             fldUsedQty.Width = 100
-            fldUsedQty.ReadOnly = True
+            'fldUsedQty.ReadOnly = True
             gvData.Columns.Add(fldUsedQty)
 
             Dim remainingQty As New GridViewDecimalColumn("Remaining Qty")
@@ -65,6 +71,8 @@ Public Class frmAddPO
             mcbCustomer.Enabled = False
 
             loadData()
+
+            dtPL = Slipknot.dbSelectManual("SELECT fldPONumber, fldCustomerPartNumber, fldQty FROM tblItemPL WHERE fldPONumber = '" & txtPONo.Text & "'")
 
         Else
 
@@ -393,6 +401,12 @@ Public Class frmAddPO
 
     Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbPaste.Click
 
+        If BulletForMyValentine.isRW("fldModPO") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If txtID.Text = String.Empty Then
 
             Try
@@ -534,6 +548,12 @@ Public Class frmAddPO
 
     Private Sub cbbUpload_Click(sender As Object, e As EventArgs) Handles cbbUpload.Click
 
+        If BulletForMyValentine.isRW("fldModPO") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If txtPONo.Text.TrimStart.TrimEnd = String.Empty Then
 
             txtPONo.Focus()
@@ -582,6 +602,7 @@ Public Class frmAddPO
                                               dtpIssuedDate.Value,
                                               txtDestination.Text,
                                               dtpETA.Value,
+                                              dtpETDFEAP.Value,
                                               txtVendor.Text,
                                               txtTradeTerms.Text,
                                               txtPaymentTerms.Text,
@@ -625,6 +646,7 @@ Public Class frmAddPO
                                        dtpIssuedDate.Value,
                                        txtDestination.Text,
                                        dtpETA.Value,
+                                       dtpETDFEAP.Value,
                                        txtVendor.Text,
                                        txtTradeTerms.Text,
                                        txtPaymentTerms.Text,
@@ -699,6 +721,12 @@ Public Class frmAddPO
     End Sub
 
     Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click
+
+        If BulletForMyValentine.isRW("fldModPO") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
 
@@ -788,7 +816,6 @@ Public Class frmAddPO
         gvData.CurrentRow.Cells("fldWarning").Value = errorMessage
 
         RadProgressBarElement1.Value1 = e.ProgressPercentage
-
     End Sub
 
     Private Sub bwSave_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwSave.RunWorkerCompleted
@@ -940,6 +967,13 @@ Public Class frmAddPO
             dtpIssuedDate.Value = Convert.ToDateTime(row.Item("fldIssuedDate"))
             txtDestination.Text = Convert.ToString(row.Item("fldDestination"))
             dtpETA.Value = Convert.ToDateTime(row.Item("fldETA"))
+
+            If IsDBNull(row.Item("fldETDFEAP")) Then
+                dtpETDFEAP.Value = Nothing
+            Else
+                dtpETDFEAP.Value = Convert.ToDateTime(row.Item("fldETDFEAP"))
+            End If
+
             txtVendor.Text = Convert.ToString(row.Item("fldVendorPIC"))
             txtTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
             txtPaymentTerms.Text = Convert.ToString(row.Item("fldPaymentTerms"))
@@ -976,26 +1010,85 @@ Public Class frmAddPO
 
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
 
+        'myData = Slipknot.dbSelectManual("SELECT 
+        '                                    fldId, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks, fldUsedQty, (fldQty - fldUsedQty) AS remainingQty,
+        '                                    CASE
+        '                                        WHEN fldUsedQty <= 0 THEN
+        '                                            'Pending'
+        '                                        WHEN fldUsedQty < fldQty THEN
+        '                                            'Incomplete'
+        '                                        WHEN fldUsedQty = fldQty THEN
+        '                                            'Completed'
+        '                                        WHEN fldUsedQty > fldQty THEN
+        '                                            'Exceeded'
+        '                                        ELSE
+        '                                            ''
+        '                                    END AS qtyStatus
+        '                                    FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ORDER BY fldItemNo ")
+
         myData = Slipknot.dbSelectManual("SELECT 
-                                            fldId, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks, fldUsedQty, (fldQty - fldUsedQty) AS remainingQty,
-                                            CASE
-                                                WHEN fldUsedQty <= 0 THEN
-                                                    'Pending'
-                                                WHEN fldUsedQty < fldQty THEN
-                                                    'Incomplete'
-                                                WHEN fldUsedQty = fldQty THEN
-                                                    'Completed'
-                                                WHEN fldUsedQty > fldQty THEN
-                                                    'Exceeded'
-                                                ELSE
-                                                    ''
-                                            END AS qtyStatus
-                                            FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ORDER BY fldItemNo ")
+                                          fldId, fldItemNo, fldCustomerPartNo, fldUnitPrice1, fldUnitPrice2, fldStdLot, fldQty, fldRemarks                                            
+                                          FROM tblPOD WHERE fldPONo = '" & txtPONo.Text & "' ORDER BY fldItemNo ")
 
     End Sub
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
         gvData.DataSource = myData
+
+        getRemainingBalance()
+    End Sub
+
+    Private Sub getRemainingBalance()
+
+        Dim customerPartNo As String
+        Dim origQty As Integer
+        Dim usedQty As Integer
+        Dim remQty As Integer
+        Dim qtyStatus As String
+
+        For Each row As GridViewRowInfo In gvData.Rows
+
+            customerPartNo = Convert.ToString(row.Cells("fldCustomerPartNo").Value)
+            origQty = Convert.ToInt32(row.Cells("fldQty").Value)
+
+            Dim result = (From T0 In dtPL.AsEnumerable Where T0("fldCustomerPartNumber") = customerPartNo
+                          Group By Keys = New With {
+                                Key .fldCustomerPartNumber = T0.Field(Of String)("fldCustomerPartNumber")
+                              } Into G1 = Group
+                          Select New With {
+                              .usedQty = G1.Sum(Function(T0) T0.Field(Of Integer)("fldQty"))
+                          }).ToList
+
+            If result.Count > 0 Then
+
+                For Each r In result
+                    usedQty = r.usedQty
+                Next
+
+            Else
+                usedQty = 0
+            End If
+
+            remQty = origQty - usedQty
+
+            If usedQty <= 0 Then
+                qtyStatus = "Pending"
+            ElseIf usedQty < origQty Then
+                qtyStatus = "Incomplete"
+            ElseIf usedQty = origQty Then
+                qtyStatus = "Completed"
+            ElseIf usedQty > origQty Then
+                qtyStatus = "Exceeded"
+            Else
+                qtyStatus = ""
+            End If
+
+            row.Cells("fldUsedQty").Value = usedQty
+            row.Cells("remainingQty").Value = remQty
+            row.Cells("qtyStatus").Value = qtyStatus
+
+        Next
+
     End Sub
 
     Private Sub cbbExportData_Click(sender As Object, e As EventArgs) Handles cbbExportData.Click

@@ -278,6 +278,10 @@ Public Class frmImportItemPL
 
                 gvData.DataSource = joinResult
 
+                changeNetGrossWeight()
+                changeBoxPreset()
+                changePalletPreset()
+
             Catch ex As Exception
                 RadMessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
             End Try
@@ -1076,6 +1080,10 @@ Public Class frmImportItemPL
 
             gvData.DataSource = result
 
+            changeNetGrossWeight()
+            changeBoxPreset()
+            changePalletPreset()
+
         Catch ex As Exception
 
             RadMessageBox.Show(ex.Message, "ERROR", MessageBoxButtons.OK, RadMessageIcon.Error)
@@ -1226,10 +1234,10 @@ Public Class frmImportItemPL
         Dim dtPallet As DataTable = Slipknot.dbSelectManual("SELECT 
                                                              fldId, 
                                                              fldPLID,
-                                                             fldPalletNo, 
+                                                             IF(LENGTH(fldPalletNo) < 3,    LPAD(fldPalletNo, 2, 0), fldPalletNo) AS fldPalletNo, 
                                                              fldYear, 
-                                                             CONCAT(fldPalletNo, ' / ' , fldYear) AS palletNoYear,
-                                                             IF((SELECT fldID FROM tblItemPL WHERE fldPalletNumber = tblPalletNoPerPL.fldPalletNo AND fldPalletNumberYear = tblPalletNoPerPL.fldYear LIMIT 1) IS NULL, 0, 1) AS used
+                                                             CONCAT(IF(LENGTH(fldPalletNo) < 3, LPAD(fldPalletNo, 2, 0), fldPalletNo), ' / ' , fldYear) AS palletNoYear,
+                                                             IF((SELECT fldID FROM tblItemPL WHERE fldPalletNumber = tblPalletNoPerPL.fldPalletNo AND fldPalletNumberYear = tblPalletNoPerPL.fldYear AND fldHeaderID = '" & txtId.Text & "' LIMIT 1) IS NULL, 0, 1) AS used
                                                              FROM 
                                                              tblPalletNoPerPL 
                                                              WHERE 
@@ -1319,6 +1327,12 @@ Public Class frmImportItemPL
     End Sub
 
     Private Sub ddBoxType_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles ddBoxType.SelectedIndexChanged
+
+        changeNetGrossWeight()
+
+    End Sub
+
+    Private Sub changeNetGrossWeight()
 
         For i As Integer = 0 To gvData.Rows.Count - 1
 

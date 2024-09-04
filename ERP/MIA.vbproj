@@ -408,16 +408,16 @@
     <Reference Include="WindowsBase">
       <Private>True</Private>
     </Reference>
-    <Reference Include="Telerik.Reporting, Version=18.1.24.709, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
-      <HintPath>C:\Program Files (x86)\Progress\Telerik Reporting 2024 Q2\bin\Telerik.Reporting.dll</HintPath>
+    <Reference Include="Telerik.Reporting, Version=18.2.24.806, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
+      <HintPath>C:\Program Files (x86)\Progress\Telerik Reporting 2024 Q3\bin\Telerik.Reporting.dll</HintPath>
       <SpecificVersion>True</SpecificVersion>
     </Reference>
-    <Reference Include="Telerik.Reporting.Services.HttpClient, Version=18.1.24.709, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
-      <HintPath>C:\Program Files (x86)\Progress\Telerik Reporting 2024 Q2\bin\Telerik.Reporting.Services.HttpClient.dll</HintPath>
+    <Reference Include="Telerik.Reporting.Services.HttpClient, Version=18.2.24.806, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
+      <HintPath>C:\Program Files (x86)\Progress\Telerik Reporting 2024 Q3\bin\Telerik.Reporting.Services.HttpClient.dll</HintPath>
       <SpecificVersion>True</SpecificVersion>
     </Reference>
-    <Reference Include="Telerik.ReportViewer.WinForms, Version=18.1.24.709, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
-      <HintPath>C:\Program Files (x86)\Progress\Telerik Reporting 2024 Q2\bin\Telerik.ReportViewer.WinForms.dll</HintPath>
+    <Reference Include="Telerik.ReportViewer.WinForms, Version=18.2.24.806, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
+      <HintPath>C:\Program Files (x86)\Progress\Telerik Reporting 2024 Q3\bin\Telerik.ReportViewer.WinForms.dll</HintPath>
       <SpecificVersion>True</SpecificVersion>
     </Reference>
   </ItemGroup>
@@ -452,10 +452,16 @@
     <Compile Include="AddForms\frmAddItemSpecs.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddForms\frmAddPackingList.Designer.vb">
-      <DependentUpon>frmAddPackingList.vb</DependentUpon>
+    <Compile Include="AddForms\frmAddPL.Designer.vb">
+      <DependentUpon>frmAddPL.vb</DependentUpon>
     </Compile>
-    <Compile Include="AddForms\frmAddPackingList.vb">
+    <Compile Include="AddForms\frmAddPL.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddForms\frmAddPLOth.Designer.vb">
+      <DependentUpon>frmAddPLOth.vb</DependentUpon>
+    </Compile>
+    <Compile Include="AddForms\frmAddPLOth.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="AddForms\frmDRAddDefects.Designer.vb">
@@ -999,6 +1005,12 @@
       <DependentUpon>frmFGKanbanReportViewer.vb</DependentUpon>
     </Compile>
     <Compile Include="Label Maker\frmFGKanbanReportViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Label Maker\frmIMLCS.Designer.vb">
+      <DependentUpon>frmIMLCS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Label Maker\frmIMLCS.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Label Maker\frmIMHorizontalProcessingKanban.Designer.vb">
@@ -2049,6 +2061,36 @@
     <Compile Include="Reports\rptBSSKanban.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports\rptDeliveryReceipt_Ver2.designer.vb">
+      <DependentUpon>rptDeliveryReceipt_Ver2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptDeliveryReceipt_Ver2.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptFASInvoiceDetails_MIA.Designer.vb">
+      <DependentUpon>rptFASInvoiceDetails_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptFASInvoiceDetails_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptFASInvoiceTitle_MIA.Designer.vb">
+      <DependentUpon>rptFASInvoiceTitle_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptFASInvoiceTitle_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptFASPLDetails_MIA.Designer.vb">
+      <DependentUpon>rptFASPLDetails_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptFASPLDetails_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptFASPLTitle_MIA.Designer.vb">
+      <DependentUpon>rptFASPLTitle_MIA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptFASPLTitle_MIA.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Reports\rptFFCKanban.designer.vb">
       <DependentUpon>rptFFCKanban.vb</DependentUpon>
     </Compile>
@@ -2059,6 +2101,12 @@
       <DependentUpon>rptFGKanban.vb</DependentUpon>
     </Compile>
     <Compile Include="Reports\rptFGKanban.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptIMLCS.designer.vb">
+      <DependentUpon>rptIMLCS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptIMLCS.vb">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\rptLot2.Designer.vb">
@@ -2115,6 +2163,12 @@
     <Compile Include="Reports\rptPLFASGrandTotal_MIA.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports\rptPLFASSummary_MIA_Rev2.designer.vb">
+      <DependentUpon>rptPLFASSummary_MIA_Rev2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptPLFASSummary_MIA_Rev2.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Reports\rptPLFASSummary_MIA.designer.vb">
       <DependentUpon>rptPLFASSummary_MIA.vb</DependentUpon>
     </Compile>
@@ -2145,11 +2199,29 @@
     <Compile Include="Reports\rptResinMatWithdrawKanban.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports\rptSalesInvoice_ver3.Designer.vb">
+      <DependentUpon>rptSalesInvoice_ver3.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptSalesInvoice_ver3.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptSalesInvoice_ver2.Designer.vb">
+      <DependentUpon>rptSalesInvoice_ver2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptSalesInvoice_ver2.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Reports\rptTPOKanban.designer.vb">
       <DependentUpon>rptTPOKanban.vb</DependentUpon>
     </Compile>
     <Compile Include="Reports\rptTPOKanban.vb">
       <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ucCreateInvoice.Designer.vb">
+      <DependentUpon>ucCreateInvoice.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ucCreateInvoice.vb">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ucEditIMDailyReport2.Designer.vb">
       <DependentUpon>ucEditIMDailyReport2.vb</DependentUpon>
@@ -2190,8 +2262,11 @@
     <EmbeddedResource Include="AddForms\frmAddItemSpecs.resx">
       <DependentUpon>frmAddItemSpecs.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AddForms\frmAddPackingList.resx">
-      <DependentUpon>frmAddPackingList.vb</DependentUpon>
+    <EmbeddedResource Include="AddForms\frmAddPL.resx">
+      <DependentUpon>frmAddPL.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddForms\frmAddPLOth.resx">
+      <DependentUpon>frmAddPLOth.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AddForms\frmDRAddDefects.resx">
       <DependentUpon>frmDRAddDefects.vb</DependentUpon>
@@ -2453,6 +2528,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Label Maker\frmFGKanbanReportViewer.resx">
       <DependentUpon>frmFGKanbanReportViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Label Maker\frmIMLCS.resx">
+      <DependentUpon>frmIMLCS.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Label Maker\frmIMHorizontalProcessingKanban.resx">
       <DependentUpon>frmIMHorizontalProcessingKanban.vb</DependentUpon>
@@ -3386,11 +3464,29 @@
     <EmbeddedResource Include="Reports\rptBSSKanban.resx">
       <DependentUpon>rptBSSKanban.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptDeliveryReceipt_Ver2.resx">
+      <DependentUpon>rptDeliveryReceipt_Ver2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptFASInvoiceDetails_MIA.resx">
+      <DependentUpon>rptFASInvoiceDetails_MIA.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptFASInvoiceTitle_MIA.resx">
+      <DependentUpon>rptFASInvoiceTitle_MIA.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptFASPLDetails_MIA.resx">
+      <DependentUpon>rptFASPLDetails_MIA.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptFASPLTitle_MIA.resx">
+      <DependentUpon>rptFASPLTitle_MIA.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptFFCKanban.resx">
       <DependentUpon>rptFFCKanban.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptFGKanban.resx">
       <DependentUpon>rptFGKanban.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptIMLCS.resx">
+      <DependentUpon>rptIMLCS.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptLot2.resx">
       <DependentUpon>rptLot2.vb</DependentUpon>
@@ -3419,6 +3515,9 @@
     <EmbeddedResource Include="Reports\rptPLFASGrandTotal_MIA.resx">
       <DependentUpon>rptPLFASGrandTotal_MIA.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptPLFASSummary_MIA_Rev2.resx">
+      <DependentUpon>rptPLFASSummary_MIA_Rev2.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptPLFASSummary_MIA.resx">
       <DependentUpon>rptPLFASSummary_MIA.vb</DependentUpon>
     </EmbeddedResource>
@@ -3434,8 +3533,17 @@
     <EmbeddedResource Include="Reports\rptResinMatWithdrawKanban.resx">
       <DependentUpon>rptResinMatWithdrawKanban.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptSalesInvoice_ver3.resx">
+      <DependentUpon>rptSalesInvoice_ver3.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptSalesInvoice_ver2.resx">
+      <DependentUpon>rptSalesInvoice_ver2.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\rptTPOKanban.resx">
       <DependentUpon>rptTPOKanban.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucCreateInvoice.resx">
+      <DependentUpon>ucCreateInvoice.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ucEditIMDailyReport2.resx">
       <DependentUpon>ucEditIMDailyReport2.vb</DependentUpon>

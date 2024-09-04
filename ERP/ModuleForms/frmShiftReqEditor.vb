@@ -1049,6 +1049,12 @@ Public Class frmShiftReqEditor
 
     Private Sub cbbSave_Click(sender As Object, e As EventArgs) Handles cbbSave.Click
 
+        If BulletForMyValentine.isRW("fldModProductionPlanning") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If KillSwitch.updateShiftDatesSaved(txtId.Text) Then
 
             Dim dateStart As Date = dtpFrom.Value

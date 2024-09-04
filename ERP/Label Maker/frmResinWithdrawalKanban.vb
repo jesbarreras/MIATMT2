@@ -205,6 +205,12 @@ Public Class frmResinWithdrawalKanban
 
     Private Sub cbbAddRecord_Click(sender As Object, e As EventArgs) Handles cbbAddRecord.Click
 
+        If BulletForMyValentine.isRW("fldLabelResinWithdrawalKanban") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If mcbItemCode.SelectedIndex = -1 Then
             RadMessageBox.Show("Please select Part No. properly", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
@@ -259,6 +265,12 @@ Public Class frmResinWithdrawalKanban
     End Sub
 
     Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+
+        If BulletForMyValentine.isRW("fldLabelResinWithdrawalKanban") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If gvData.SelectedRows.Count > 0 Then
             If RadMessageBox.Show("Are you you want to delete " & gvData.SelectedRows.Count & " record(s)?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
@@ -417,6 +429,12 @@ Public Class frmResinWithdrawalKanban
     End Sub
 
     Private Sub cbbTemplate_Click(sender As Object, e As EventArgs) Handles cbbTemplate.Click
+
+        If BulletForMyValentine.isRW("fldLabelResinWithdrawalKanban") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If Slipknot.IsFormOpen(FrmTemplates) Then
             FrmTemplates.Focus()

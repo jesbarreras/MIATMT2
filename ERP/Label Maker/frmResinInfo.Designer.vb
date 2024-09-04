@@ -176,7 +176,7 @@ Partial Class FrmResinInfo
         Me.dtpReceivedDate.Size = New System.Drawing.Size(141, 24)
         Me.dtpReceivedDate.TabIndex = 4
         Me.dtpReceivedDate.TabStop = False
-        Me.dtpReceivedDate.Text = "September 19, 2023"
+        Me.dtpReceivedDate.Text = "Tuesday, September 19, 2023"
         Me.dtpReceivedDate.Value = New Date(2023, 9, 19, 14, 25, 9, 861)
         '
         'txtMadeBy
@@ -295,13 +295,13 @@ Partial Class FrmResinInfo
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 186)
+        Me.gvData.Location = New System.Drawing.Point(0, 161)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(896, 237)
+        Me.gvData.Size = New System.Drawing.Size(896, 262)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
@@ -310,7 +310,7 @@ Partial Class FrmResinInfo
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 103)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(896, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(896, 58)
         Me.RadCommandBar1.TabIndex = 4
         '
         'CommandBarRowElement1
@@ -457,7 +457,6 @@ Partial Class FrmResinInfo
         Me.cbbddTemplate.DisplayName = "Template"
         Me.cbbddTemplate.DropDownAnimationEnabled = True
         Me.cbbddTemplate.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        Me.cbbddTemplate.MaxDropDownItems = 0
         Me.cbbddTemplate.Name = "cbbddTemplate"
         Me.cbbddTemplate.PositionOffset = New System.Drawing.SizeF(0!, 15.0!)
         Me.cbbddTemplate.Text = ""

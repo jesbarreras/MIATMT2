@@ -22,6 +22,7 @@ Public Class FrmEditCustomer
             txtCode.Text = Convert.ToString(row.Item("fldCustomerCode"))
             txtName.Text = Convert.ToString(row.Item("fldCustomerName"))
             txtCompanyName.Text = Convert.ToString(row.Item("fldDescription"))
+            txtTIN.Text = Convert.ToString(row.Item("fldTIN"))
             txtLocation.Text = Convert.ToString(row.Item("fldLocation"))
             txtDestination.Text = Convert.ToString(row.Item("fldDestination"))
             txtTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
@@ -145,7 +146,7 @@ Public Class FrmEditCustomer
 
     Private Sub btnSaveGeneral_Click(sender As Object, e As EventArgs) Handles btnSaveGeneral.Click
 
-        If KillSwitch.editCustomer(txtId.Text, txtCompanyName.Text, txtLocation.Text, txtDestination.Text, txtTradeTerms.Text, txtPaymentTerms.Text, txtBusinessType.Text) Then
+        If KillSwitch.editCustomer(txtId.Text, txtCompanyName.Text, txtTIN.Text, txtLocation.Text, txtDestination.Text, txtTradeTerms.Text, txtPaymentTerms.Text, txtBusinessType.Text) Then
 
             RadMessageBox.Show("Record updated successfully", "Error", MessageBoxButtons.OK, RadMessageIcon.Info)
 

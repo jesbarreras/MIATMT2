@@ -58,7 +58,7 @@ Partial Class ucDailyManpower
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 57)
+        Me.gvData.Location = New System.Drawing.Point(0, 82)
         '
         '
         '
@@ -70,7 +70,7 @@ Partial Class ucDailyManpower
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
         Me.gvData.Padding = New System.Windows.Forms.Padding(0, 0, 0, 1)
-        Me.gvData.Size = New System.Drawing.Size(1152, 638)
+        Me.gvData.Size = New System.Drawing.Size(1152, 613)
         Me.gvData.TabIndex = 13
         Me.gvData.ThemeName = "CrystalDark"
         '
@@ -80,7 +80,7 @@ Partial Class ucDailyManpower
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1152, 57)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1152, 82)
         Me.RadCommandBar1.TabIndex = 12
         Me.RadCommandBar1.ThemeName = "CrystalDark"
         '

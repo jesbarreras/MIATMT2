@@ -104,7 +104,7 @@ Partial Class ucCTEditor
         '
         Me.txtId.Location = New System.Drawing.Point(237, 110)
         Me.txtId.Name = "txtId"
-        Me.txtId.Size = New System.Drawing.Size(19, 20)
+        Me.txtId.Size = New System.Drawing.Size(19, 24)
         Me.txtId.TabIndex = 1
         Me.txtId.Visible = False
         '
@@ -166,6 +166,7 @@ Partial Class ucCTEditor
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(1682, 1502)
         Me.RadPanel1.TabIndex = 6
+        CType(Me.RadPanel1.GetChildAt(0).GetChildAt(1), Telerik.WinControls.Primitives.BorderPrimitive).SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None
         CType(Me.RadPanel1.GetChildAt(0).GetChildAt(1), Telerik.WinControls.Primitives.BorderPrimitive).Visibility = Telerik.WinControls.ElementVisibility.Hidden
         '
         'ucCTEditor

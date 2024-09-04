@@ -213,6 +213,13 @@ Public Class FrmAndonReport
     End Sub
 
     Private Sub cbbAddRecord_Click(sender As Object, e As EventArgs) Handles cbbAddRecord.Click
+
+        If BulletForMyValentine.isRW("fldModIMAndon") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         rowValue = mcbModelType.SelectedValue
         If mcbModelType.Text <> "" And dtpDate.Value <> Nothing And mcbIncharge.Text <> "" And ddMachineNo.Text <> "" And ddProblems.Text <> "" And dtpTime.Value IsNot Nothing Then
             Slipknot.addParameter("parCode", rowValue)
@@ -742,6 +749,12 @@ Public Class FrmAndonReport
 
     Private Sub cbbclose_Click(sender As Object, e As EventArgs) Handles cbbclose.Click
 
+        If BulletForMyValentine.isRW("fldModIMAndon") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         If GetCurrentRowValue("fldStatus") = "OPEN" Then
 
             If GetCurrentRowValue("fldAfterVerifyLL") = "VERIFIED" Or GetCurrentRowValue("fldAfterVerifyQC") = "VERIFIED" Then
@@ -798,6 +811,12 @@ Public Class FrmAndonReport
 
     Private Sub cbbEditRecord_Click(sender As Object, e As EventArgs) Handles cbbEditRecord.Click
 
+        If BulletForMyValentine.isRW("fldModIMAndon") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
         globalVariables.AndonReportID = rgvAndonReport.CurrentRow.Cells("fldId").Value
         If GetCurrentRowValue("fldLineLeaderVerify") = "VERIFIED" Or GetCurrentRowValue("fldQCVerify") = "VERIFIED" Then
 
@@ -826,6 +845,12 @@ Public Class FrmAndonReport
     End Sub
 
     Private Sub cbbDeleteRecord_Click(sender As Object, e As EventArgs) Handles cbbDeleteRecord.Click
+
+        If BulletForMyValentine.isRW("fldModIMAndon") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
 
         If rgvAndonReport.CurrentRow.Cells("fldStatus").Value = "OPEN" Then
 
