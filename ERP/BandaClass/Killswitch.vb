@@ -3713,26 +3713,34 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function deletePOItem(ByVal id As String) As Boolean
+    Shared Function deletePOItem(ByVal id As String, ByVal PONo As String, ByVal customerPartNo As String) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
 
         Try
-            conn.Open()
-            myCmd.Connection = conn
 
-            myCmd.CommandText = "DELETE
-                                 FROM
-                                 tblPOD                                  
-                                 WHERE
-                                 fldId = @fldId"
+            Dim row As DataRow = Slipknot.rowSelectManual("SELECT fldId FROM tblItemPl WHERE fldPONumber = '" & PONo & "' AND fldCustomerPartNumber = '" & customerPartNo & "' LIMIT 1 ")
 
-            myCmd.Parameters.AddWithValue("@fldId", id)
+            If row Is Nothing Then
 
-            myCmd.ExecuteNonQuery()
+                conn.Open()
+                myCmd.Connection = conn
 
-            conn.Close()
+                myCmd.CommandText = "DELETE
+                                     FROM
+                                     tblPOD                                  
+                                     WHERE
+                                     fldId = @fldId"
+
+                myCmd.Parameters.AddWithValue("@fldId", id)
+
+                myCmd.ExecuteNonQuery()
+
+                conn.Close()
+
+            End If
+
         Catch ex As Exception
             success = False
 

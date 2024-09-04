@@ -124,6 +124,8 @@ Partial Class rptSalesInvoice_ver3
         Me.textBox251 = New Telerik.Reporting.TextBox()
         Me.textBox252 = New Telerik.Reporting.TextBox()
         Me.pageFooterSection1 = New Telerik.Reporting.PageFooterSection()
+        Me.TextBox51 = New Telerik.Reporting.TextBox()
+        Me.TextBox52 = New Telerik.Reporting.TextBox()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         '
         'textBox35
@@ -256,7 +258,7 @@ Partial Class rptSalesInvoice_ver3
         'panel1
         '
         Me.panel1.Docking = Telerik.Reporting.DockingStyle.Top
-        Me.panel1.Items.AddRange(New Telerik.Reporting.ReportItemBase() {Me.pictureBox1, Me.textBox1, Me.textBox2, Me.textBox3, Me.textBox4, Me.textBox5, Me.textBox6, Me.textBox7, Me.textBox8, Me.textBox9, Me.textBox10, Me.textBox11, Me.textBox12, Me.textBox13, Me.textBox22, Me.textBox21, Me.textBox20, Me.textBox19, Me.textBox18, Me.textBox17, Me.textBox16, Me.textBox15, Me.textBox14, Me.textBox23, Me.textBox24, Me.textBox25, Me.textBox27, Me.textBox28, Me.textBox29, Me.textBox30, Me.textBox31, Me.textBox32, Me.textBox33, Me.textBox34, Me.textBox253, Me.textBox68, Me.textBox69, Me.textBox70, Me.textBox71, Me.textBox72, Me.textBox73, Me.textBox74, Me.textBox75, Me.textBox76, Me.textBox77, Me.textBox78})
+        Me.panel1.Items.AddRange(New Telerik.Reporting.ReportItemBase() {Me.pictureBox1, Me.textBox1, Me.textBox2, Me.textBox3, Me.textBox4, Me.textBox5, Me.textBox6, Me.textBox7, Me.textBox8, Me.textBox9, Me.textBox10, Me.textBox11, Me.textBox12, Me.textBox13, Me.textBox22, Me.textBox21, Me.textBox20, Me.textBox19, Me.textBox18, Me.textBox17, Me.textBox16, Me.textBox15, Me.textBox14, Me.textBox23, Me.textBox24, Me.textBox25, Me.textBox27, Me.textBox28, Me.textBox29, Me.textBox30, Me.textBox31, Me.textBox32, Me.textBox33, Me.textBox34, Me.textBox253, Me.textBox68, Me.textBox69, Me.textBox70, Me.textBox71, Me.textBox72, Me.textBox73, Me.textBox74, Me.textBox75, Me.textBox76, Me.textBox77, Me.textBox78, Me.TextBox51, Me.TextBox52})
         Me.panel1.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.panel1.Name = "panel1"
         Me.panel1.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(8.0R), Telerik.Reporting.Drawing.Unit.Inch(3.248R))
@@ -362,13 +364,15 @@ Partial Class rptSalesInvoice_ver3
         '
         'textBox10
         '
-        Me.textBox10.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.063R), Telerik.Reporting.Drawing.Unit.Inch(1.705R))
+        Me.textBox10.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.963R), Telerik.Reporting.Drawing.Unit.Inch(1.705R))
         Me.textBox10.Name = "textBox10"
-        Me.textBox10.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.6R), Telerik.Reporting.Drawing.Unit.Inch(0.1R))
+        Me.textBox10.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.1R))
         Me.textBox10.Style.Font.Bold = False
         Me.textBox10.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
         Me.textBox10.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Bottom
-        Me.textBox10.Value = "=""TIN: "" + Fields.soldToTIN"
+        Me.textBox10.Style.Visible = False
+        Me.textBox10.Value = "=IIF(Fields.soldToTIN = """", ""Country of Origin: Philippines"", ""TIN: "" + Fields.so" &
+    "ldToTIN)"
         '
         'textBox11
         '
@@ -452,13 +456,15 @@ Partial Class rptSalesInvoice_ver3
         '
         'textBox17
         '
-        Me.textBox17.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.063R), Telerik.Reporting.Drawing.Unit.Inch(2.804R))
+        Me.textBox17.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.963R), Telerik.Reporting.Drawing.Unit.Inch(2.804R))
         Me.textBox17.Name = "textBox17"
-        Me.textBox17.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.6R), Telerik.Reporting.Drawing.Unit.Inch(0.1R))
+        Me.textBox17.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.1R))
         Me.textBox17.Style.Font.Bold = False
         Me.textBox17.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
         Me.textBox17.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Bottom
-        Me.textBox17.Value = "=""TIN: "" + Fields.shippedToTIN"
+        Me.textBox17.Style.Visible = False
+        Me.textBox17.Value = "=IIF(Fields.shippedToTIN = """", ""Country of Origin: Philippines"", ""TIN: "" + Fields" &
+    ".shippedToTIN)"
         '
         'textBox16
         '
@@ -1267,6 +1273,26 @@ Partial Class rptSalesInvoice_ver3
         Me.pageFooterSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.052R)
         Me.pageFooterSection1.Name = "pageFooterSection1"
         '
+        'TextBox51
+        '
+        Me.TextBox51.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.063R), Telerik.Reporting.Drawing.Unit.Inch(2.805R))
+        Me.TextBox51.Name = "TextBox51"
+        Me.TextBox51.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.9R), Telerik.Reporting.Drawing.Unit.Inch(0.099R))
+        Me.TextBox51.Style.Font.Bold = False
+        Me.TextBox51.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox51.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Bottom
+        Me.TextBox51.Value = "Country of Origin: Philippines"
+        '
+        'TextBox52
+        '
+        Me.TextBox52.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.063R), Telerik.Reporting.Drawing.Unit.Inch(1.705R))
+        Me.TextBox52.Name = "TextBox52"
+        Me.TextBox52.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.9R), Telerik.Reporting.Drawing.Unit.Inch(0.1R))
+        Me.TextBox52.Style.Font.Bold = False
+        Me.TextBox52.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7.0R)
+        Me.TextBox52.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Bottom
+        Me.TextBox52.Value = "Country of Origin: Philippines"
+        '
         'rptSalesInvoice_ver3
         '
         Me.DataSource = Me.dsMain
@@ -1405,4 +1431,6 @@ Partial Class rptSalesInvoice_ver3
     Friend WithEvents textBox251 As Telerik.Reporting.TextBox
     Friend WithEvents textBox252 As Telerik.Reporting.TextBox
     Friend WithEvents pageFooterSection1 As Telerik.Reporting.PageFooterSection
+    Friend WithEvents TextBox51 As Telerik.Reporting.TextBox
+    Friend WithEvents TextBox52 As Telerik.Reporting.TextBox
 End Class

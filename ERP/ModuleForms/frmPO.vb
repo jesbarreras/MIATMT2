@@ -324,6 +324,16 @@ Public Class FrmPO
 
         If gvData.SelectedRows.Count > 0 Then
 
+            Dim poNo As String = Convert.ToString(gvData.CurrentRow.Cells("fldPONo").Value)
+
+            Dim check As DataRow = Slipknot.rowSelectManual("SELECT fldID FROM tblItemPL WHERE fldPONumber = '" & poNo & "' LIMIT 1 ")
+
+            If check IsNot Nothing Then
+                RadMessageBox.Show("This PO is already used in packing list, you cannot delete this PO", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+
+                Exit Sub
+            End If
+
             If RadMessageBox.Show("Are you sure want to delete the selected PO?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 
                 If KillSwitch.deletePO(Convert.ToString(gvData.CurrentRow.Cells("fldPONo").Value)) Then
