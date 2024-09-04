@@ -234,7 +234,7 @@ Partial Class ucPCBPreperation
         Me.ButtonBar.Location = New System.Drawing.Point(0, 80)
         Me.ButtonBar.Name = "ButtonBar"
         Me.ButtonBar.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement3, Me.CommandBarRowElement1, Me.CommandBarRowElement2})
-        Me.ButtonBar.Size = New System.Drawing.Size(1058, 107)
+        Me.ButtonBar.Size = New System.Drawing.Size(1058, 117)
         Me.ButtonBar.TabIndex = 121
         Me.ButtonBar.ThemeName = "CrystalDark"
         '

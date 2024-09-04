@@ -658,19 +658,6 @@ Public Class FrmReport
 
             End Select
 
-            If reportType = "PCB" Then
-
-                Slipknot.addReportParameter("parID", ProdOutputId)
-                Slipknot.addReportParameter("parHourlyType", HourlyStatType)
-                uriReportSource.Uri = "MIA/rptProdNewLinePCB"
-                Me.Text = "PCB PREPERATION REPORT"
-
-                ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
-                ReportViewer1.RefreshReport()
-
-
-            End If
-
             If reportType = "Daily Report" Then
                 Dim ModelName As DataTable = Slipknot.dbSelectManual("SELECT fldModelName FROM tblModelList where fldCode='" & globalVariables.ModelCode & "'")
 
