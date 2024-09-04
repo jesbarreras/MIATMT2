@@ -288,7 +288,18 @@ Public Class frmAddPL
             Exit Sub
         End If
 
-        If KillSwitch.editHeaderPL(txtID.Text, txtPLName.Text, mcbCustomer.SelectedValue, txtDestination.Text, txtContainer.Text, dtpDate.Value, dtpETD.Value, txtETADestination.Text, ddShippedVia.Text, txtInspector.Text) Then
+        If chkClosed.Checked Then
+            If RadMessageBox.Show("You are about to close this packing list, after closing no further editing is allowed are you sure you want to continue?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+                updatePL()
+            End If
+        Else
+            updatePL()
+        End If
+
+    End Sub
+
+    Private Sub updatePL()
+        If KillSwitch.editHeaderPL(txtID.Text, txtPLName.Text, mcbCustomer.SelectedValue, txtDestination.Text, txtContainer.Text, dtpDate.Value, dtpETD.Value, txtETADestination.Text, ddShippedVia.Text, txtInspector.Text, chkClosed.Checked) Then
 
             If frmPL.bwLoadData.IsBusy = False Then
                 frmPL.bwLoadData.RunWorkerAsync()
@@ -296,7 +307,6 @@ Public Class frmAddPL
 
             RadMessageBox.Show("Data updated successfully", "Info", MessageBoxButtons.OK, RadMessageIcon.Info)
         End If
-
     End Sub
 
     Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click

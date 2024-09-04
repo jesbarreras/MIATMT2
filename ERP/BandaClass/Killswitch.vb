@@ -3896,7 +3896,7 @@ Public Class KillSwitch
         Return success
     End Function
 
-    Shared Function editHeaderPL(ByVal id As String, ByVal plName As String, ByVal customerCode As String, ByVal destination As String, ByVal containerNo As String, ByVal plDate As Date, ByVal etd As Date, ByVal etaDestination As String, ByVal shippedVia As String, ByVal inspector As String) As Boolean
+    Shared Function editHeaderPL(ByVal id As String, ByVal plName As String, ByVal customerCode As String, ByVal destination As String, ByVal containerNo As String, ByVal plDate As Date, ByVal etd As Date, ByVal etaDestination As String, ByVal shippedVia As String, ByVal inspector As String, ByVal closed As Boolean) As Boolean
         Dim success As Boolean = True
         Dim myCmd As New MySqlCommand
         Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
@@ -3905,7 +3905,23 @@ Public Class KillSwitch
             conn.Open()
             myCmd.Connection = conn
 
-            myCmd.CommandText = "UPDATE tblHeaderPL SET fldName = @fldName, fldCustomerCode = @fldCustomerCode, fldDestination = @fldDestination, fldContainerNo = @fldContainerNo, fldDate = @fldDate, fldETD = @fldETD, fldETADestination = @fldETADestination, fldShippedVia = @fldShippedVia, fldInspector = @fldInspector WHERE fldID = @fldID"
+            myCmd.CommandText = "UPDATE 
+                                 tblHeaderPL 
+                                 SET 
+                                 fldName = @fldName, 
+                                 fldCustomerCode = @fldCustomerCode, 
+                                 fldDestination = @fldDestination, 
+                                 fldContainerNo = @fldContainerNo, 
+                                 fldDate = @fldDate, 
+                                 fldETD = @fldETD, 
+                                 fldETADestination = @fldETADestination, 
+                                 fldShippedVia = @fldShippedVia, 
+                                 fldInspector = @fldInspector,
+                                 fldClosed = @fldClosed,
+                                 fldUpdatedBy = @fldUpdatedBy,
+                                 fldDateUpdated = @fldDateUpdated
+                                 WHERE 
+                                 fldID = @fldID"
 
             myCmd.Parameters.AddWithValue("@fldID", id)
             myCmd.Parameters.AddWithValue("@fldName", plName.TrimStart.TrimEnd)
@@ -3917,6 +3933,9 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldETADestination", etaDestination.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldShippedVia", shippedVia)
             myCmd.Parameters.AddWithValue("@fldInspector", inspector.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldClosed", closed)
+            myCmd.Parameters.AddWithValue("@fldUpdatedBy", Convert.ToString(currentUser.Item("fldUsername")))
+            myCmd.Parameters.AddWithValue("@fldDateUpdated", Now)
 
             myCmd.ExecuteNonQuery()
 

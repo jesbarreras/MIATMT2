@@ -102,7 +102,6 @@ Public Class frmPL
         fldID.MinWidth = 60
         fldID.IsVisible = False
         fldID.TextAlignment = ContentAlignment.MiddleCenter
-        fldID.ReadOnly = True
         gvData.Columns.Add(fldID)
 
         Dim status As New GridViewTextBoxColumn("Status")
@@ -115,13 +114,11 @@ Public Class frmPL
         Dim fldName As New GridViewTextBoxColumn("Name")
         fldName.FieldName = "fldName"
         fldName.MinWidth = 400
-        fldName.ReadOnly = True
         gvData.Columns.Add(fldName)
 
         Dim customer As New GridViewTextBoxColumn("Customer")
         customer.FieldName = "customer"
         customer.MinWidth = 150
-        customer.ReadOnly = True
         gvData.Columns.Add(customer)
 
         Dim destination As New GridViewTextBoxColumn("Destination")
@@ -171,16 +168,15 @@ Public Class frmPL
         Dim fldAddedBy As New GridViewTextBoxColumn("Added By")
         fldAddedBy.FieldName = "fldAddedBy"
         fldAddedBy.MinWidth = 150
-        fldAddedBy.ReadOnly = True
         gvData.Columns.Add(fldAddedBy)
 
         Dim dateAdded As New GridViewDateTimeColumn("Date Added")
         dateAdded.FieldName = "fldDateAdded"
         dateAdded.MinWidth = 150
         dateAdded.FormatString = "{0:MM/dd/yy - hh:mm tt}"
-        dateAdded.ReadOnly = True
         gvData.Columns.Add(dateAdded)
 
+        gvData.ReadOnly = True
         gvData.ShowFilteringRow = False
         gvData.EnableFiltering = True
         gvData.ShowGroupPanel = False
