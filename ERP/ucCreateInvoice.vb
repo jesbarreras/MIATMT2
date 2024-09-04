@@ -39,6 +39,7 @@ Public Class ucCreateInvoice
 
         If FrmCreateInvoice.txtId.Text <> String.Empty Then
 
+            lblLabel.Text = "Edit Invoice Header"
             cbbUpload.Text = "Edit Header"
 
             CommandBarStripElement1.Items.RemoveAt(0)

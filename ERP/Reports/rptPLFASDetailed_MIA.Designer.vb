@@ -703,7 +703,6 @@ Partial Class rptPLFASDetailed_MIA
         '
         'textBox18
         '
-        Me.textBox18.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox18.Name = "textBox18"
         Me.textBox18.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.302R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox18.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -765,7 +764,6 @@ Partial Class rptPLFASDetailed_MIA
         'textBox28
         '
         Me.textBox28.Format = "{0:N0}"
-        Me.textBox28.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox28.Name = "textBox28"
         Me.textBox28.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.365R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox28.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -778,7 +776,6 @@ Partial Class rptPLFASDetailed_MIA
         '
         'textBox30
         '
-        Me.textBox30.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox30.Name = "textBox30"
         Me.textBox30.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.313R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox30.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -787,11 +784,11 @@ Partial Class rptPLFASDetailed_MIA
         Me.textBox30.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
         Me.textBox30.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox30.StyleName = ""
-        Me.textBox30.Value = "= IIF(Fields.g_reset = ""1"",Fields.fldPalletNumber,"""")"
+        Me.textBox30.Value = "= IIF(Fields.fldDescription = ""NCV"",Fields.fldPalletNumber, IIF(Fields.g_reset = " &
+    """1"",Fields.fldPalletNumber,""""))"
         '
         'textBox32
         '
-        Me.textBox32.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox32.Name = "textBox32"
         Me.textBox32.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.177R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox32.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -800,11 +797,10 @@ Partial Class rptPLFASDetailed_MIA
         Me.textBox32.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
         Me.textBox32.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox32.StyleName = ""
-        Me.textBox32.Value = "= IIF(Fields.g_reset = ""1"",""/"","""")"
+        Me.textBox32.Value = "= IIF(Fields.fldDescription = ""NCV"",""/"", IIF(Fields.g_reset = ""1"",""/"",""""))"
         '
         'textBox34
         '
-        Me.textBox34.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox34.Name = "textBox34"
         Me.textBox34.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.333R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox34.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -813,7 +809,8 @@ Partial Class rptPLFASDetailed_MIA
         Me.textBox34.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
         Me.textBox34.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox34.StyleName = ""
-        Me.textBox34.Value = "= IIF(Fields.g_reset = ""1"", Fields.fldPalletNumberYear,"""")"
+        Me.textBox34.Value = "= IIF(Fields.fldDescription = ""NCV"",Fields.fldPalletNumberYear, IIF(Fields.g_rese" &
+    "t = ""1"", Fields.fldPalletNumberYear,""""))"
         '
         'textBox33
         '
@@ -1227,7 +1224,6 @@ Partial Class rptPLFASDetailed_MIA
         '
         'textBox75
         '
-        Me.textBox75.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox75.Name = "textBox75"
         Me.textBox75.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.584R), Telerik.Reporting.Drawing.Unit.Inch(0.162R))
         Me.textBox75.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -1237,8 +1233,7 @@ Partial Class rptPLFASDetailed_MIA
         Me.textBox75.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
         Me.textBox75.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox75.StyleName = ""
-        Me.textBox75.Value = "=IIF(SUM(Fields.g_reset) > 1, " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "SUM(Fields.g_reset)  + "" PALLET(S)"", " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "SUM(Fields" &
-    ".g_reset)  + "" PALLET""" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & ")"
+        Me.textBox75.Value = "=SUM(Fields.forSumUp) + "" PALLET(S)"""
         '
         'textBox40
         '

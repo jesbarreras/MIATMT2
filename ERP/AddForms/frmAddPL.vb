@@ -407,6 +407,7 @@ Public Class frmAddPL
             txtETADestination.Text = Convert.ToString(row.Item("fldETADestination"))
             ddShippedVia.Text = Convert.ToString(row.Item("fldShippedVia"))
             txtInspector.Text = Convert.ToString(row.Item("fldInspector"))
+            chkClosed.CheckAlignment = Convert.ToBoolean(row.Item("fldClosed"))
 
             bwLoadData.RunWorkerAsync()
 

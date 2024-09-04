@@ -163,6 +163,11 @@ Public Class frmPL
         fldInspector.MinWidth = 150
         gvData.Columns.Add(fldInspector)
 
+        Dim fldClosed As New GridViewCheckBoxColumn("Closed")
+        fldClosed.FieldName = "fldClosed"
+        fldClosed.MinWidth = 80
+        gvData.Columns.Add(fldClosed)
+
         Dim fldAddedBy As New GridViewTextBoxColumn("Added By")
         fldAddedBy.FieldName = "fldAddedBy"
         fldAddedBy.MinWidth = 150
@@ -255,11 +260,13 @@ Public Class frmPL
                                         T0.fldETADestination,
                                         T0.fldShippedVia,
                                         T0.fldInspector,
+                                        T0.fldClosed,
                                         T0.fldAddedBy,
                                         T0.fldDateAdded,
                                         (SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = T0.fldCustomerCode) AS customer
                                         FROM 
-                                        tblHeaderPL T0")
+                                        tblHeaderPL T0
+                                        ORDER BY T0.fldDateAdded DESC")
 
     End Sub
 

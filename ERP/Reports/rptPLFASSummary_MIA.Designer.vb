@@ -188,7 +188,6 @@ Partial Class rptPLFASSummary_MIA
         'textBox21
         '
         Me.textBox21.KeepTogether = True
-        Me.textBox21.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox21.Name = "textBox21"
         Me.textBox21.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.74R), Telerik.Reporting.Drawing.Unit.Inch(0.573R))
         Me.textBox21.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -232,7 +231,6 @@ Partial Class rptPLFASSummary_MIA
         'textBox25
         '
         Me.textBox25.KeepTogether = True
-        Me.textBox25.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox25.Name = "textBox25"
         Me.textBox25.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.385R), Telerik.Reporting.Drawing.Unit.Inch(0.573R))
         Me.textBox25.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -713,7 +711,6 @@ Partial Class rptPLFASSummary_MIA
         '
         'textBox20
         '
-        Me.textBox20.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox20.Name = "textBox20"
         Me.textBox20.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.542R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox20.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -725,7 +722,6 @@ Partial Class rptPLFASSummary_MIA
         '
         'textBox22
         '
-        Me.textBox22.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox22.Name = "textBox22"
         Me.textBox22.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.74R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox22.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -825,7 +821,6 @@ Partial Class rptPLFASSummary_MIA
         'textBox36
         '
         Me.textBox36.Format = "{0:N0}"
-        Me.textBox36.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox36.Name = "textBox36"
         Me.textBox36.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.364R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox36.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -1220,7 +1215,6 @@ Partial Class rptPLFASSummary_MIA
         '
         'textBox75
         '
-        Me.textBox75.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox75.Name = "textBox75"
         Me.textBox75.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.584R), Telerik.Reporting.Drawing.Unit.Inch(0.162R))
         Me.textBox75.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -1230,8 +1224,7 @@ Partial Class rptPLFASSummary_MIA
         Me.textBox75.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
         Me.textBox75.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox75.StyleName = ""
-        Me.textBox75.Value = "=IIF(COUNT(Fields.fldId) > 1, " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "COUNT(Fields.fldId)  + "" PALLET(S)"", " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "COUNT(Fiel" &
-    "ds.fldId)  + "" PALLET""" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & ")"
+        Me.textBox75.Value = "=SUM(Fields.forSumUp) + "" PALLET(S)"""
         '
         'textBox40
         '
@@ -1260,7 +1253,6 @@ Partial Class rptPLFASSummary_MIA
         '
         'textBox99
         '
-        Me.textBox99.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox99.Name = "textBox99"
         Me.textBox99.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.417R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox99.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid

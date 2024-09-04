@@ -783,7 +783,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
         'textBox36
         '
         Me.textBox36.Format = "{0:N0}"
-        Me.textBox36.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox36.Name = "textBox36"
         Me.textBox36.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.364R), Telerik.Reporting.Drawing.Unit.Inch(0.13R))
         Me.textBox36.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -1165,7 +1164,6 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         'textBox75
         '
-        Me.textBox75.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.textBox75.Name = "textBox75"
         Me.textBox75.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.584R), Telerik.Reporting.Drawing.Unit.Inch(0.162R))
         Me.textBox75.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
@@ -1175,8 +1173,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         Me.textBox75.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
         Me.textBox75.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox75.StyleName = ""
-        Me.textBox75.Value = "=IIF(COUNT(Fields.fldId) > 1, " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "COUNT(Fields.fldId)  + "" PALLET(S)"", " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "COUNT(Fiel" &
-    "ds.fldId)  + "" PALLET""" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & ")"
+        Me.textBox75.Value = "=SUM(Fields.forSumUp)  + "" PALLET(S)"""
         '
         'textBox40
         '
@@ -1283,7 +1280,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.textBox64.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0.987R))
         Me.textBox64.Name = "textBox64"
-        Me.textBox64.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.636R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox64.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.584R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox64.Style.Font.Bold = True
         Me.textBox64.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
         Me.textBox64.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
@@ -1408,7 +1405,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.TextBox43.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0.5R))
         Me.TextBox43.Name = "TextBox43"
-        Me.TextBox43.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.011R), Telerik.Reporting.Drawing.Unit.Inch(0.205R))
+        Me.TextBox43.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.157R), Telerik.Reporting.Drawing.Unit.Inch(0.205R))
         Me.TextBox43.Style.Font.Bold = True
         Me.TextBox43.Style.Font.Name = "Times New Roman"
         Me.TextBox43.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(9.0R)
@@ -1453,7 +1450,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.textBox4.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.636R), Telerik.Reporting.Drawing.Unit.Inch(1.1R))
         Me.textBox4.Name = "textBox4"
-        Me.textBox4.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.375R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox4.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.521R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox4.Style.Font.Bold = True
         Me.textBox4.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
         Me.textBox4.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
@@ -1464,7 +1461,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.textBox5.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.636R), Telerik.Reporting.Drawing.Unit.Inch(1.3R))
         Me.textBox5.Name = "textBox5"
-        Me.textBox5.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.375R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox5.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.521R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox5.Style.Font.Bold = True
         Me.textBox5.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
         Me.textBox5.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
@@ -1475,7 +1472,7 @@ Partial Class rptPLFASSummary_MIA_Rev2
         '
         Me.textBox6.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.636R), Telerik.Reporting.Drawing.Unit.Inch(1.505R))
         Me.textBox6.Name = "textBox6"
-        Me.textBox6.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.375R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
+        Me.textBox6.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.521R), Telerik.Reporting.Drawing.Unit.Inch(0.2R))
         Me.textBox6.Style.Font.Bold = True
         Me.textBox6.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
         Me.textBox6.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left

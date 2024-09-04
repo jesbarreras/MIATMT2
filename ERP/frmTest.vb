@@ -2,7 +2,6 @@
 Imports Telerik.WinControls.UI
 
 
-
 Partial Class FrmTest
     Private Sub FrmTest_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
