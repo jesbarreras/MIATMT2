@@ -503,6 +503,11 @@ Public Class frmAddPL
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
         gvData.DataSource = myData
+
+        If gvData.Rows.Count > 0 Then
+            mcbCustomer.ReadOnly = True
+        End If
+
     End Sub
 
     Private Sub cbbExportData_Click(sender As Object, e As EventArgs) Handles cbbExportData.Click

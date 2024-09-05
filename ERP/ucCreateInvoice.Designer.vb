@@ -22,40 +22,37 @@ Partial Class ucCreateInvoice
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem4 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem5 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem6 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem7 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem8 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem9 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem10 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem25 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem26 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem27 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem28 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem29 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem30 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim TableViewDefinition40 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition41 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition42 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition43 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition44 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition45 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition46 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition47 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition48 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition49 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition7 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition8 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition9 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition10 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim RadListDataItem11 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem12 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem13 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem14 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem15 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem16 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem17 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim TableViewDefinition50 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition51 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition11 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition12 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ucCreateInvoice))
-        Dim TableViewDefinition52 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition13 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
         Me.ddTradeTerms = New Telerik.WinControls.UI.RadDropDownList()
         Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
@@ -108,7 +105,6 @@ Partial Class ucCreateInvoice
         Me.lblNoOfPackages = New Telerik.WinControls.UI.RadLabel()
         Me.txtPCNo = New Telerik.WinControls.UI.RadTextBox()
         Me.mcbPreparedBy = New Telerik.WinControls.UI.RadMultiColumnComboBox()
-        Me.ddInvoiceUOM = New Telerik.WinControls.UI.RadDropDownList()
         Me.lblPreparedBy = New Telerik.WinControls.UI.RadLabel()
         Me.chkETDFEAP = New Telerik.WinControls.UI.RadCheckBox()
         Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
@@ -182,6 +178,7 @@ Partial Class ucCreateInvoice
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.txtUOM = New Telerik.WinControls.UI.RadTextBox()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
@@ -258,7 +255,6 @@ Partial Class ucCreateInvoice
         CType(Me.mcbPreparedBy, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbPreparedBy.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbPreparedBy.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.ddInvoiceUOM, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lblPreparedBy, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.chkETDFEAP, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -320,6 +316,7 @@ Partial Class ucCreateInvoice
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtUOM, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'RadCollapsiblePanel1
@@ -338,6 +335,7 @@ Partial Class ucCreateInvoice
         'RadCollapsiblePanel1.PanelContainer
         '
         Me.RadCollapsiblePanel1.PanelContainer.BackColor = System.Drawing.Color.WhiteSmoke
+        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtUOM)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.ddTradeTerms)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel10)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.ddActivity)
@@ -363,7 +361,6 @@ Partial Class ucCreateInvoice
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblNoOfPackages)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.txtPCNo)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.mcbPreparedBy)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.ddInvoiceUOM)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.lblPreparedBy)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.chkETDFEAP)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel5)
@@ -410,26 +407,26 @@ Partial Class ucCreateInvoice
         'ddTradeTerms
         '
         Me.ddTradeTerms.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest
-        RadListDataItem7.Text = "FOB MANILA"
-        RadListDataItem8.Text = "DDU FURMEX"
-        RadListDataItem9.Text = "DP FURMEX"
-        RadListDataItem10.Text = "DAP FACE Unhos"
-        RadListDataItem25.Text = "CIF Xingang"
-        RadListDataItem26.Text = "CIF LCB"
-        RadListDataItem27.Text = "CIF Penang"
-        RadListDataItem28.Text = "DDU/EX WORKS"
-        RadListDataItem29.Text = "CIF Jakarta"
-        RadListDataItem30.Text = "DDU Hongkong"
+        RadListDataItem1.Text = "FOB MANILA"
+        RadListDataItem2.Text = "DDU FURMEX"
+        RadListDataItem3.Text = "DP FURMEX"
+        RadListDataItem4.Text = "DAP FACE Unhos"
+        RadListDataItem5.Text = "CIF Xingang"
+        RadListDataItem6.Text = "CIF LCB"
+        RadListDataItem7.Text = "CIF Penang"
+        RadListDataItem8.Text = "DDU/EX WORKS"
+        RadListDataItem9.Text = "CIF Jakarta"
+        RadListDataItem10.Text = "DDU Hongkong"
+        Me.ddTradeTerms.Items.Add(RadListDataItem1)
+        Me.ddTradeTerms.Items.Add(RadListDataItem2)
+        Me.ddTradeTerms.Items.Add(RadListDataItem3)
+        Me.ddTradeTerms.Items.Add(RadListDataItem4)
+        Me.ddTradeTerms.Items.Add(RadListDataItem5)
+        Me.ddTradeTerms.Items.Add(RadListDataItem6)
         Me.ddTradeTerms.Items.Add(RadListDataItem7)
         Me.ddTradeTerms.Items.Add(RadListDataItem8)
         Me.ddTradeTerms.Items.Add(RadListDataItem9)
         Me.ddTradeTerms.Items.Add(RadListDataItem10)
-        Me.ddTradeTerms.Items.Add(RadListDataItem25)
-        Me.ddTradeTerms.Items.Add(RadListDataItem26)
-        Me.ddTradeTerms.Items.Add(RadListDataItem27)
-        Me.ddTradeTerms.Items.Add(RadListDataItem28)
-        Me.ddTradeTerms.Items.Add(RadListDataItem29)
-        Me.ddTradeTerms.Items.Add(RadListDataItem30)
         Me.ddTradeTerms.Location = New System.Drawing.Point(120, 819)
         Me.ddTradeTerms.Name = "ddTradeTerms"
         Me.ddTradeTerms.Size = New System.Drawing.Size(252, 24)
@@ -469,7 +466,7 @@ Partial Class ucCreateInvoice
         Me.mcbPackingList.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPackingList.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPackingList.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPackingList.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition40
+        Me.mcbPackingList.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.mcbPackingList.EditorControl.Name = "NestedRadGridView"
         Me.mcbPackingList.EditorControl.ReadOnly = True
         Me.mcbPackingList.EditorControl.ShowGroupPanel = False
@@ -617,7 +614,7 @@ Partial Class ucCreateInvoice
         Me.mcbAccountNo.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbAccountNo.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbAccountNo.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbAccountNo.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition41
+        Me.mcbAccountNo.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.mcbAccountNo.EditorControl.Name = "NestedRadGridView"
         Me.mcbAccountNo.EditorControl.ReadOnly = True
         Me.mcbAccountNo.EditorControl.ShowGroupPanel = False
@@ -711,7 +708,7 @@ Partial Class ucCreateInvoice
         Me.mcbFreightCondition.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbFreightCondition.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbFreightCondition.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbFreightCondition.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition42
+        Me.mcbFreightCondition.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.mcbFreightCondition.EditorControl.Name = "NestedRadGridView"
         Me.mcbFreightCondition.EditorControl.ReadOnly = True
         Me.mcbFreightCondition.EditorControl.ShowGroupPanel = False
@@ -765,7 +762,7 @@ Partial Class ucCreateInvoice
         Me.mcbBIRReference.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbBIRReference.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbBIRReference.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbBIRReference.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition43
+        Me.mcbBIRReference.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition4
         Me.mcbBIRReference.EditorControl.Name = "NestedRadGridView"
         Me.mcbBIRReference.EditorControl.ReadOnly = True
         Me.mcbBIRReference.EditorControl.ShowGroupPanel = False
@@ -831,7 +828,7 @@ Partial Class ucCreateInvoice
         Me.mcbCustomer2.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbCustomer2.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbCustomer2.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCustomer2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition44
+        Me.mcbCustomer2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition5
         Me.mcbCustomer2.EditorControl.Name = "NestedRadGridView"
         Me.mcbCustomer2.EditorControl.ReadOnly = True
         Me.mcbCustomer2.EditorControl.ShowGroupPanel = False
@@ -947,7 +944,7 @@ Partial Class ucCreateInvoice
         Me.mcbPIC2.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPIC2.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPIC2.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPIC2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition45
+        Me.mcbPIC2.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition6
         Me.mcbPIC2.EditorControl.Name = "NestedRadGridView"
         Me.mcbPIC2.EditorControl.ReadOnly = True
         Me.mcbPIC2.EditorControl.ShowGroupPanel = False
@@ -996,7 +993,7 @@ Partial Class ucCreateInvoice
         Me.mcbApprovedBy.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbApprovedBy.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbApprovedBy.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbApprovedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition46
+        Me.mcbApprovedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition7
         Me.mcbApprovedBy.EditorControl.Name = "NestedRadGridView"
         Me.mcbApprovedBy.EditorControl.ReadOnly = True
         Me.mcbApprovedBy.EditorControl.ShowGroupPanel = False
@@ -1025,7 +1022,7 @@ Partial Class ucCreateInvoice
         Me.mcbNotedBy.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbNotedBy.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbNotedBy.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbNotedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition47
+        Me.mcbNotedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition8
         Me.mcbNotedBy.EditorControl.Name = "NestedRadGridView"
         Me.mcbNotedBy.EditorControl.ReadOnly = True
         Me.mcbNotedBy.EditorControl.ShowGroupPanel = False
@@ -1062,7 +1059,7 @@ Partial Class ucCreateInvoice
         Me.mcbCheckedBy.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbCheckedBy.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbCheckedBy.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCheckedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition48
+        Me.mcbCheckedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition9
         Me.mcbCheckedBy.EditorControl.Name = "NestedRadGridView"
         Me.mcbCheckedBy.EditorControl.ReadOnly = True
         Me.mcbCheckedBy.EditorControl.ShowGroupPanel = False
@@ -1112,7 +1109,7 @@ Partial Class ucCreateInvoice
         Me.mcbPreparedBy.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPreparedBy.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPreparedBy.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPreparedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition49
+        Me.mcbPreparedBy.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition10
         Me.mcbPreparedBy.EditorControl.Name = "NestedRadGridView"
         Me.mcbPreparedBy.EditorControl.ReadOnly = True
         Me.mcbPreparedBy.EditorControl.ShowGroupPanel = False
@@ -1123,20 +1120,6 @@ Partial Class ucCreateInvoice
         Me.mcbPreparedBy.Size = New System.Drawing.Size(252, 24)
         Me.mcbPreparedBy.TabIndex = 32
         Me.mcbPreparedBy.TabStop = False
-        '
-        'ddInvoiceUOM
-        '
-        Me.ddInvoiceUOM.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem11.Text = "PC"
-        RadListDataItem12.Text = "KG"
-        RadListDataItem13.Text = "M"
-        Me.ddInvoiceUOM.Items.Add(RadListDataItem11)
-        Me.ddInvoiceUOM.Items.Add(RadListDataItem12)
-        Me.ddInvoiceUOM.Items.Add(RadListDataItem13)
-        Me.ddInvoiceUOM.Location = New System.Drawing.Point(119, 1028)
-        Me.ddInvoiceUOM.Name = "ddInvoiceUOM"
-        Me.ddInvoiceUOM.Size = New System.Drawing.Size(252, 24)
-        Me.ddInvoiceUOM.TabIndex = 29
         '
         'lblPreparedBy
         '
@@ -1189,11 +1172,11 @@ Partial Class ucCreateInvoice
         'ddShipVia
         '
         Me.ddShipVia.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem15.Text = "AIRFREIGHT"
-        RadListDataItem16.Text = "SEAFREIGHT"
-        Me.ddShipVia.Items.Add(RadListDataItem14)
-        Me.ddShipVia.Items.Add(RadListDataItem15)
-        Me.ddShipVia.Items.Add(RadListDataItem16)
+        RadListDataItem12.Text = "AIRFREIGHT"
+        RadListDataItem13.Text = "SEAFREIGHT"
+        Me.ddShipVia.Items.Add(RadListDataItem11)
+        Me.ddShipVia.Items.Add(RadListDataItem12)
+        Me.ddShipVia.Items.Add(RadListDataItem13)
         Me.ddShipVia.Location = New System.Drawing.Point(120, 975)
         Me.ddShipVia.Name = "ddShipVia"
         Me.ddShipVia.Size = New System.Drawing.Size(252, 24)
@@ -1230,13 +1213,13 @@ Partial Class ucCreateInvoice
         'ddCurrency
         '
         Me.ddCurrency.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem1.Text = "PHP"
-        RadListDataItem2.Text = "JPY"
-        RadListDataItem3.Text = "USD"
+        RadListDataItem14.Text = "PHP"
+        RadListDataItem15.Text = "JPY"
+        RadListDataItem16.Text = "USD"
         RadListDataItem17.Text = "EUR"
-        Me.ddCurrency.Items.Add(RadListDataItem1)
-        Me.ddCurrency.Items.Add(RadListDataItem2)
-        Me.ddCurrency.Items.Add(RadListDataItem3)
+        Me.ddCurrency.Items.Add(RadListDataItem14)
+        Me.ddCurrency.Items.Add(RadListDataItem15)
+        Me.ddCurrency.Items.Add(RadListDataItem16)
         Me.ddCurrency.Items.Add(RadListDataItem17)
         Me.ddCurrency.Location = New System.Drawing.Point(120, 897)
         Me.ddCurrency.Name = "ddCurrency"
@@ -1356,7 +1339,7 @@ Partial Class ucCreateInvoice
         Me.mcbCustomer1.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbCustomer1.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbCustomer1.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbCustomer1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition50
+        Me.mcbCustomer1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition11
         Me.mcbCustomer1.EditorControl.Name = "NestedRadGridView"
         Me.mcbCustomer1.EditorControl.ReadOnly = True
         Me.mcbCustomer1.EditorControl.ShowGroupPanel = False
@@ -1472,7 +1455,7 @@ Partial Class ucCreateInvoice
         Me.mcbPIC1.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbPIC1.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbPIC1.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbPIC1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition51
+        Me.mcbPIC1.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition12
         Me.mcbPIC1.EditorControl.Name = "NestedRadGridView"
         Me.mcbPIC1.EditorControl.ReadOnly = True
         Me.mcbPIC1.EditorControl.ShowGroupPanel = False
@@ -1887,7 +1870,7 @@ Partial Class ucCreateInvoice
         '
         '
         '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition52
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition13
         Me.gvData.Name = "gvData"
         Me.gvData.Size = New System.Drawing.Size(691, 1485)
         Me.gvData.TabIndex = 35
@@ -1898,6 +1881,14 @@ Partial Class ucCreateInvoice
         'bwSave
         '
         Me.bwSave.WorkerReportsProgress = True
+        '
+        'txtUOM
+        '
+        Me.txtUOM.Location = New System.Drawing.Point(119, 1029)
+        Me.txtUOM.Name = "txtUOM"
+        Me.txtUOM.ReadOnly = True
+        Me.txtUOM.Size = New System.Drawing.Size(252, 24)
+        Me.txtUOM.TabIndex = 29
         '
         'ucCreateInvoice
         '
@@ -1988,7 +1979,6 @@ Partial Class ucCreateInvoice
         CType(Me.mcbPreparedBy.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbPreparedBy.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbPreparedBy, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.ddInvoiceUOM, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lblPreparedBy, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.chkETDFEAP, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
@@ -2051,6 +2041,7 @@ Partial Class ucCreateInvoice
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtUOM, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -2077,7 +2068,6 @@ Partial Class ucCreateInvoice
     Friend WithEvents mcbCheckedBy As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents txtPCNo As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents mcbPreparedBy As Telerik.WinControls.UI.RadMultiColumnComboBox
-    Friend WithEvents ddInvoiceUOM As Telerik.WinControls.UI.RadDropDownList
     Friend WithEvents lblPreparedBy As Telerik.WinControls.UI.RadLabel
     Friend WithEvents chkETDFEAP As Telerik.WinControls.UI.RadCheckBox
     Friend WithEvents RadLabel5 As Telerik.WinControls.UI.RadLabel
@@ -2182,4 +2172,5 @@ Partial Class ucCreateInvoice
     Friend WithEvents RadLabel10 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents ddActivity As Telerik.WinControls.UI.RadDropDownList
     Friend WithEvents ddTradeTerms As Telerik.WinControls.UI.RadDropDownList
+    Friend WithEvents txtUOM As Telerik.WinControls.UI.RadTextBox
 End Class

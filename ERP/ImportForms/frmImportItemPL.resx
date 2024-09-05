@@ -272,6 +272,79 @@
   <metadata name="bwSave.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <data name="cbbRefresh.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAP3SURBVFhHxZfLa1NBFMazUwSLiPhY2IULN1rRrYKCIOhK
+        cC2IC935DwhSG6tofYNifYCgYPEBolRrajWmrba1LW361GrtO1Wbpm1iH3ncezzfJJNO5k5iRaQHflzI
+        3J7vTOfMN3NdC42rPfaSIr+9r8hvlRa1Wb6TbVaPu9WKLK+I22s8sVh+VXxykzfRucOXOLG33s5L/dm/
+        R3GXvc7tt26cbLXC7jYinaUVCQd5FTF709t4557a6NZUmr+Pwj5ayjMtdrdZ0yZhiakAyfJXCSrwJmp3
+        tdCKVNqFRWEHrWXhepOgjklYZ31lPLK7OrollT53uP12AYsPmcRMmARNrPLEEjtr7AMpGXOkZp5T/HQ7
+        0f0vcaoenqP3I7NUNxAkT1+ILnaGKb8qZhSXoIis/wmsea5/++UuixoDMxScjNDUVDhNIBDIoGEwSCs9
+        cWMBAMth7Ilkw5nFy77G6edEUniMnyjkYW+M7vYk6FjLNJ3tCNP7gXEKjI5S69CYUVgFjZmSTYbYalm6
+        3Ts0J4QnmdeDc2IJ1HE18erKOG18m3sZAHZHxhbFPleTSp58iwnxkVCE7nxOOMaBSUBlmeE3AJ8Q4nA4
+        k8lc77ZofDJMIebmJ7M4MCWXHG6cocHAd7r9aYrWvs7sC5iVcEzYqylxQ2BWzL68P+oYU1GT6qAf0g3K
+        /fHiW4i2vYumx2HbXIBVqic912GL2aPxzmhrrqMKquyqncvYHZISblj5Ds4OdL9PT/qIOxyzrx6ezfjd
+        hCqq4u3nXSFER8XzQc8EPf4yQXme+XdwgLnEqaYl9QxERQEoRB/TUUVVmoeCQriMRfF83htyvINT1IUj
+        VU/6gR0OBWTrfBU9qcpmb5QOcSOigCY2KH0cR7mxANmAt7iA8512xpiOnlTnaPO0KACWrY+JAkxLUMmG
+        I3fAOFvvRy5If0eiJ9XBGYECnvVOOMbEEqhNeIp5yesPYRQg7dfHB48qqqIn1fHBormAS1yIPiaaUN2G
+        8HcIqsCCr/BBpIqq6ElVYD5yF2x447To5DZUjOgCrzf8/kdq5qBpdMYhqqInVcHWg3ijoQGBMCKTFcN8
+        nvbFqD/4SzSiOqZjSgwOfkx2P9hfN+sYT1sxItthtBD0xOBI0zSNsPVC/Fr3lPGd9GGEyHUcq8CidWtW
+        k+IiUs5+L2de1TeeMS5xHMeIXBcSCfoBF5I6NipcUu7x1QyzPc/+3iIOnuSs8TzdHjGKA8eFBPGnKxku
+        IjAoHM/qLpGzlcIoZHvN/Imnk/VKhljIpbSElwEXlSreLTCo9uExqua9ftwfoVV8IzKJSnJeSmUs6rVc
+        xqJ+mMhY1E8zNRbt41SP//N57nL9Bn27WHNOg+RIAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="cbbExport.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="cbddOptions.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        wgAADsIBFShKgAAAAjtJREFUWEe9102rTVEcx/HteSITpZTckpIpY2/AWCkDDAxcpZSBoQF5DQwMZEC8
+        AkWhEHkFVyhFUp4lD3n4fk9n3ZbVf++13dY9v/rUvfue/97r7rPX2v/VLTE78Qyvp15iD2aWa/hTuI+Z
+        ZCXeohzAT6xHk2zGOezHCg9MsxrnUV48uYg1yLMbx7Fl8tuI+MEFpJM+ximcxd3psSF3cBKHcQW/4fEn
+        qA5iDk9RnrSV6iC8VVFhS2fQm11It2y57MVgLiEqbOEmqjmAqLiFeVRzAlFx6QecIQ/xfXqs5jQG4xyu
+        TbUvOIZ1SFmLI/iAqCa5h3KdWMxGXEZUmHzGDvTFaRytkrkLcMCLOQRv4y9EBbmjqOUgotrcJ1zHdnSv
+        EH2o9A0uxbW4dH9EdI7Sc0xep9EfS48wNk636Bwlrz16AA8wNjcQnaM0GYC3Ifpj6StWoRa/gneIzlGy
+        kem24SreI/pQzgesln2IanOuIbfwTxflA+YUiQoSB7kVfdmE2lfqNTYgjIuEi0VUmDjPXa7zRsWf/c9r
+        F7+N6kxyuYyKS656Pu0+cGO/c5f5anxhRMUteOeqGTuHl8JX/WBsFqLCVmx2bHp6Y7sUFbZk29cbG8bl
+        bEo9t2/MwTjP3XZZ4C2ztbbFttW25S5PWrKfsIW3lbdhScdt9UfvDRylt8pNRR7XCTcf+QVzblryee76
+        4ObGTY6bnSZx++U2rLy4C5TbtpnEjWg5ADesM4svkTewGbVReQG37P+ZrvsL5g02adpA9j0AAAAASUVO
+        RK5CYII=
+</value>
+  </data>
+  <metadata name="SaveFileDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>111, 17</value>
+  </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>41</value>
   </metadata>

@@ -1657,7 +1657,7 @@ Public Class ucCreateInvoice
                                             seForexUSD.Value,
                                             ddShipVia.Text,
                                             dtpSailOnOrAbout.Value,
-                                            ddInvoiceUOM.Text,
+                                            txtUOM.Text,
                                             txtNoOfPackages.Text,
                                             txtPackingStyle.Text,
                                             Convert.ToString(mcbPreparedBy.SelectedValue),
@@ -1775,7 +1775,7 @@ Public Class ucCreateInvoice
                                             seForexUSD.Value,
                                             ddShipVia.Text,
                                             dtpSailOnOrAbout.Value,
-                                            ddInvoiceUOM.Text,
+                                            txtUOM.Text,
                                             txtNoOfPackages.Text,
                                             txtPackingStyle.Text,
                                             Convert.ToString(mcbPreparedBy.SelectedValue),
@@ -1878,7 +1878,7 @@ Public Class ucCreateInvoice
             seForexUSD.Value = Convert.ToInt32(row.Item("fldForexUSD"))
             ddShipVia.Text = Convert.ToString(row.Item("fldShipVia"))
             dtpSailOnOrAbout.Value = Convert.ToDateTime(row.Item("fldSailingOnOrAbout"))
-            ddInvoiceUOM.Text = Convert.ToString(row.Item("fldInvoiceUOM"))
+            txtUOM.Text = Convert.ToString(row.Item("fldInvoiceUOM"))
             txtNoOfPackages.Text = Convert.ToString(row.Item("fldNoOfPackages"))
             txtPackingStyle.Text = Convert.ToString(row.Item("fldPackingStyle"))
             mcbPreparedBy.SelectedValue = Convert.ToString(row.Item("fldPreparedBy"))
@@ -2208,11 +2208,14 @@ Public Class ucCreateInvoice
             Dim dtPO As New DataTable
             dtPO.Columns.Add("PONo", GetType(String))
             dtPO.Columns.Add("Pallet", GetType(String))
+            dtPO.Columns.Add("UOM", GetType(String))
 
             For Each row As GridViewRowInfo In gvData.ChildRows
 
                 'If Convert.ToString(row.Cells("fldPONumber").Value).TrimStart.TrimEnd <> String.Empty Then
-                dtPO.Rows.Add(Convert.ToString(row.Cells("fldPONumber").Value), Convert.ToString(row.Cells("fldPalletNumber").Value) & Convert.ToString(row.Cells("fldPalletNumberYear").Value))
+                dtPO.Rows.Add(Convert.ToString(row.Cells("fldPONumber").Value),
+                              Convert.ToString(row.Cells("fldPalletNumber").Value) & Convert.ToString(row.Cells("fldPalletNumberYear").Value),
+                              Convert.ToString(row.Cells("fldUOM").Value))
                 'End If
 
             Next
@@ -2251,9 +2254,31 @@ Public Class ucCreateInvoice
 
             txtNoOfPackages.Text = result2.Count.ToString
 
+            'GET HOW MANY UOM
+            Dim result3 = (From T0 In dtPO.AsEnumerable
+                           Group By Keys = New With {
+                            Key .UOM = T0.Field(Of String)("UOM").ToUpper
+                          } Into G1 = Group
+                           Select New With {
+                            .UNIT = G1.Select(Function(i) i.Field(Of String)("UOM"))
+                         }).ToList
+
+            Dim UOMCollection As String = String.Empty
+
+            For Each r In result3
+                UOMCollection = UOMCollection & "," & Convert.ToString(r.UNIT.Max)
+            Next
+
+            If UOMCollection <> String.Empty Then
+                txtUOM.Text = UOMCollection.TrimStart(","c).TrimEnd(","c).TrimStart.TrimEnd
+            Else
+                txtUOM.Clear()
+            End If
+
         Else
             txtPONo.Clear()
             txtNoOfPackages.Clear()
+            txtUOM.Clear()
         End If
 
     End Sub
