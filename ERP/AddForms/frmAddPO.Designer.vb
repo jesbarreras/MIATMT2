@@ -877,7 +877,7 @@ Partial Class frmAddPO
         Me.RadCommandBar1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(973, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(973, 58)
         Me.RadCommandBar1.TabIndex = 31
         '
         'CommandBarRowElement1
@@ -1033,14 +1033,14 @@ Partial Class frmAddPO
         '
         Me.gvData.Controls.Add(Me.txtID)
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(430, 83)
+        Me.gvData.Location = New System.Drawing.Point(430, 58)
         Me.gvData.Margin = New System.Windows.Forms.Padding(4)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition5
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(973, 736)
+        Me.gvData.Size = New System.Drawing.Size(973, 761)
         Me.gvData.TabIndex = 33
         '
         'txtID

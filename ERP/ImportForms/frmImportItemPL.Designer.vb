@@ -27,7 +27,6 @@ Partial Class frmImportItemPL
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
@@ -73,13 +72,12 @@ Partial Class frmImportItemPL
         Me.RadCommandBar2 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement2 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement2 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbExport = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
         Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
-        Me.RadGridView1 = New Telerik.WinControls.UI.RadGridView()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -112,14 +110,11 @@ Partial Class frmImportItemPL
         CType(Me.lblPath, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvChecking, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvChecking.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.gvChecking.SuspendLayout()
         CType(Me.RadPageView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPageView1.SuspendLayout()
         Me.RadPageViewPage1.SuspendLayout()
         Me.RadPageViewPage2.SuspendLayout()
         CType(Me.RadCommandBar2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadGridView1.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -130,7 +125,7 @@ Partial Class frmImportItemPL
         Me.RadCommandBar1.Margin = New System.Windows.Forms.Padding(6)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1603, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1603, 83)
         Me.RadCommandBar1.TabIndex = 0
         '
         'CommandBarRowElement1
@@ -288,14 +283,14 @@ Partial Class frmImportItemPL
         Me.gvData.Controls.Add(Me.txtCustomer)
         Me.gvData.Controls.Add(Me.txtId)
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 298)
+        Me.gvData.Location = New System.Drawing.Point(0, 323)
         Me.gvData.Margin = New System.Windows.Forms.Padding(6)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1603, 663)
+        Me.gvData.Size = New System.Drawing.Size(1603, 638)
         Me.gvData.TabIndex = 2
         '
         'txtCustomer
@@ -336,7 +331,7 @@ Partial Class frmImportItemPL
         Me.RadPanel1.Controls.Add(Me.RadLabel13)
         Me.RadPanel1.Controls.Add(Me.ddPalletType)
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadPanel1.Location = New System.Drawing.Point(0, 116)
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 141)
         Me.RadPanel1.Margin = New System.Windows.Forms.Padding(6)
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(1603, 182)
@@ -547,7 +542,7 @@ Partial Class frmImportItemPL
         Me.panelPath.Controls.Add(Me.bePath)
         Me.panelPath.Controls.Add(Me.lblPath)
         Me.panelPath.Dock = System.Windows.Forms.DockStyle.Top
-        Me.panelPath.Location = New System.Drawing.Point(0, 58)
+        Me.panelPath.Location = New System.Drawing.Point(0, 83)
         Me.panelPath.Margin = New System.Windows.Forms.Padding(6)
         Me.panelPath.Name = "panelPath"
         Me.panelPath.Size = New System.Drawing.Size(1603, 58)
@@ -573,13 +568,12 @@ Partial Class frmImportItemPL
         '
         'gvChecking
         '
-        Me.gvChecking.Controls.Add(Me.RadGridView1)
         Me.gvChecking.Dock = System.Windows.Forms.DockStyle.Fill
         Me.gvChecking.Location = New System.Drawing.Point(0, 54)
         '
         '
         '
-        Me.gvChecking.MasterTemplate.ViewDefinition = TableViewDefinition6
+        Me.gvChecking.MasterTemplate.ViewDefinition = TableViewDefinition5
         Me.gvChecking.Name = "gvChecking"
         Me.gvChecking.Size = New System.Drawing.Size(1603, 931)
         Me.gvChecking.TabIndex = 43
@@ -592,7 +586,7 @@ Partial Class frmImportItemPL
         Me.RadPageView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.RadPageView1.Location = New System.Drawing.Point(0, 0)
         Me.RadPageView1.Name = "RadPageView1"
-        Me.RadPageView1.SelectedPage = Me.RadPageViewPage2
+        Me.RadPageView1.SelectedPage = Me.RadPageViewPage1
         Me.RadPageView1.Size = New System.Drawing.Size(1615, 1026)
         Me.RadPageView1.TabIndex = 38
         CType(Me.RadPageView1.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).StripButtons = Telerik.WinControls.UI.StripViewButtons.None
@@ -642,6 +636,15 @@ Partial Class frmImportItemPL
         Me.CommandBarStripElement2.Name = "CommandBarStripElement2"
         Me.CommandBarStripElement2.StretchHorizontally = True
         '
+        'cbbRefresh
+        '
+        Me.cbbRefresh.DisplayName = "Refresh"
+        Me.cbbRefresh.DrawText = True
+        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
+        Me.cbbRefresh.Name = "cbbRefresh"
+        Me.cbbRefresh.Text = "Refresh"
+        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
         'cbbExport
         '
         Me.cbbExport.DisplayName = "Export"
@@ -672,26 +675,6 @@ Partial Class frmImportItemPL
         Me.miEnableGrouping.CheckOnClick = True
         Me.miEnableGrouping.Name = "miEnableGrouping"
         Me.miEnableGrouping.Text = "Enable Grouping"
-        '
-        'cbbRefresh
-        '
-        Me.cbbRefresh.DisplayName = "Refresh"
-        Me.cbbRefresh.DrawText = True
-        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
-        Me.cbbRefresh.Name = "cbbRefresh"
-        Me.cbbRefresh.Text = "Refresh"
-        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'RadGridView1
-        '
-        Me.RadGridView1.Location = New System.Drawing.Point(1195, 295)
-        '
-        '
-        '
-        Me.RadGridView1.MasterTemplate.ViewDefinition = TableViewDefinition5
-        Me.RadGridView1.Name = "RadGridView1"
-        Me.RadGridView1.Size = New System.Drawing.Size(391, 400)
-        Me.RadGridView1.TabIndex = 39
         '
         'frmImportItemPL
         '
@@ -738,7 +721,6 @@ Partial Class frmImportItemPL
         CType(Me.lblPath, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvChecking.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvChecking, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.gvChecking.ResumeLayout(False)
         CType(Me.RadPageView1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadPageView1.ResumeLayout(False)
         Me.RadPageViewPage1.ResumeLayout(False)
@@ -746,8 +728,6 @@ Partial Class frmImportItemPL
         Me.RadPageViewPage2.ResumeLayout(False)
         Me.RadPageViewPage2.PerformLayout()
         CType(Me.RadCommandBar2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadGridView1.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadGridView1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
@@ -803,6 +783,5 @@ Partial Class frmImportItemPL
     Friend WithEvents miEnableGrouping As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents SaveFileDialog1 As SaveFileDialog
     Friend WithEvents cbbRefresh As Telerik.WinControls.UI.CommandBarButton
-    Friend WithEvents RadGridView1 As Telerik.WinControls.UI.RadGridView
 End Class
 

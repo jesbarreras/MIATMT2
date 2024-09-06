@@ -251,6 +251,11 @@ Public Class frmImportItemPL
 
     Private Sub readyGridChecking()
 
+        Dim rowIndex As New GridViewDecimalColumn("Row Index")
+        rowIndex.FieldName = "rowIndex"
+        rowIndex.IsVisible = False
+        gvChecking.Columns.Add(rowIndex)
+
         Dim ID As New GridViewTextBoxColumn("ID")
         ID.FieldName = "ID"
         ID.Width = 70
@@ -417,6 +422,8 @@ Public Class frmImportItemPL
         End If
 
         makeCheckingHistory()
+
+        assignPO()
 
     End Sub
 
@@ -1558,6 +1565,7 @@ Public Class frmImportItemPL
     Private Sub makeCheckingHistory()
 
         Dim tempTable As New DataTable
+        tempTable.Columns.Add("rowIndex", GetType(Integer))
         tempTable.Columns.Add("ID", GetType(String))
         tempTable.Columns.Add("PONo", GetType(String))
         tempTable.Columns.Add("partNo", GetType(String))
@@ -1575,6 +1583,7 @@ Public Class frmImportItemPL
         Dim usedQty As Integer
         Dim remQty As Integer
         Dim qtyStatus As String
+        Dim rowIndex As Integer = 0
 
         For Each row As DataRow In dtPOD.Rows
 
@@ -1611,7 +1620,9 @@ Public Class frmImportItemPL
                 qtyStatus = ""
             End If
 
-            tempTable.Rows.Add(Convert.ToString(row.Item("fldID")), Convert.ToString(row.Item("fldPONo")), Convert.ToString(row.Item("fldCustomerPartNo")), origQty, usedQty, remQty, qtyStatus, Convert.ToDateTime(row.Item("fldDateAdded")))
+            tempTable.Rows.Add(rowIndex, Convert.ToString(row.Item("fldID")), Convert.ToString(row.Item("fldPONo")), Convert.ToString(row.Item("fldCustomerPartNo")), origQty, usedQty, remQty, qtyStatus, Convert.ToDateTime(row.Item("fldDateAdded")))
+
+            rowIndex = rowIndex + 1
 
         Next
 
@@ -1619,15 +1630,106 @@ Public Class frmImportItemPL
 
         Dim r2 = (From T0 In tempTable.AsEnumerable Where T0("status") = "Pending" Or T0("status") = "Incomplete"
                   Select New With {
+                      .rowIndex = T0("rowIndex"),
                       .ID = T0("ID"),
                       .PONo = T0("PONo"),
                       .partNo = T0("partNo"),
+                      .POQty = T0("POQty"),
+                      .usedQty = T0("usedQty"),
+                      .remQty = T0("remQty"),
                       .status = T0("status")
                   }).ToList
 
         dtPOAssignment = Slipknot.convertToDatatable(r2)
 
-        RadGridView1.DataSource = dtPOAssignment
+        'RadGridView1.DataSource = dtPOAssignment
+    End Sub
+
+    Private Sub assignPO()
+
+        Dim foundRowIndex As Integer
+        Dim foundID As String = Nothing
+        Dim foundPO As String = Nothing
+
+        Dim partNo As String
+        Dim qty As Decimal
+
+        For Each row As GridViewRowInfo In gvData.Rows
+
+            partNo = Convert.ToString(row.Cells("partNo").Value)
+            qty = Convert.ToDecimal(row.Cells("quantity").Value)
+
+            Dim res = (From T0 In dtPOAssignment.AsEnumerable Where T0("partNo") = partNo And (T0("status") = "Pending" Or T0("status") = "Incomplete")
+                       Select New With {
+                        .rowIndex = T0("rowIndex"),
+                        .ID = T0("ID"),
+                        .PONo = T0("PONo")
+                    }).Take(1).ToList
+
+            If res.Count > 0 Then
+
+                For Each r In res
+                    foundRowIndex = r.rowIndex
+                    foundID = r.ID
+                    foundPO = r.PONo
+                Next
+
+            End If
+
+            'UPDATE VALUE TO HISTORY CHECKING GRID
+            '---<
+            row.Cells("PONumber").Value = foundPO
+
+            Dim newStatus As String = Nothing
+            Dim newUsedQty As Decimal = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) + qty
+            'Dim newRemQty As Decimal = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) - Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value)
+            Dim newRemQty As Decimal = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) - newUsedQty
+
+            gvChecking.Rows(foundRowIndex).Cells("usedQty").Value = newUsedQty
+            gvChecking.Rows(foundRowIndex).Cells("remQty").Value = newRemQty
+
+            If Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) <= 0 Then
+
+                newStatus = "Pending"
+
+            ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) < Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
+
+                newStatus = "Incomplete"
+
+            ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
+
+                newStatus = "Completed"
+
+            ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) > Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
+
+                newStatus = "Exceeded"
+
+            Else
+
+                newStatus = ""
+
+            End If
+
+            gvChecking.Rows(foundRowIndex).Cells("status").Value = newStatus
+
+            '>---
+
+            'UPDATE VALUE TO dtPOAssignment DATATABLE
+
+            For i As Integer = 0 To dtPOAssignment.Rows.Count - 1
+
+                If dtPOAssignment.Rows(i).Item("rowIndex") = foundRowIndex Then
+                    dtPOAssignment.Rows(i).Item("usedQty") = newUsedQty
+                    dtPOAssignment.Rows(i).Item("remQty") = newRemQty
+                    dtPOAssignment.Rows(i).Item("status") = newStatus
+                End If
+
+            Next
+
+        Next
+
+        'RadGridView1.DataSource = dtPOAssignment
+
     End Sub
 
     Private Sub gvChecking_CellFormatting(sender As Object, e As Telerik.WinControls.UI.CellFormattingEventArgs) Handles gvChecking.CellFormatting
@@ -1694,32 +1796,6 @@ Public Class frmImportItemPL
     Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
 
         makeCheckingHistory()
-
-    End Sub
-
-    Private Sub assignPO()
-
-        Dim partNo As String
-
-        For Each row As GridViewRowInfo In gvData.Rows
-
-            partNo = Convert.ToString(row.Cells("partNo").Value)
-
-            Dim res = (From T0 In dtPOAssignment.AsEnumerable Where T0("partNo") = partNo
-                       Select New With {
-                        .ID = T0("ID"),
-                        .PONo = T0("PONo")
-                    }).Take(1).ToList
-
-            If res.Count > 0 Then
-
-                For Each r In res
-
-                Next
-
-            End If
-
-        Next
 
     End Sub
 End Class
