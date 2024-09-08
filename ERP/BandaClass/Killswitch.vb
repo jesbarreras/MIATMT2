@@ -5162,6 +5162,62 @@ Public Class KillSwitch
         Return True
     End Function
 
+    Shared Function addOnGoingPL(ByVal custCode As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT 
+                                 INTO 
+                                 tblOngoingPL 
+                                 (fldCustCode)
+                                 VALUES
+                                 (@fldCustCode)"
+
+            myCmd.Parameters.AddWithValue("@fldCustCode", custCode)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function deleteOnGoingPL(ByVal custCode As String) As Boolean
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "DELETE FROM
+                                 tblOngoingPL 
+                                 WHERE                                 
+                                 fldCustCode = @fldCustCode"
+
+            myCmd.Parameters.AddWithValue("@fldCustCode", custCode)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
     '//
     Shared Function updateTemp(ByVal itemCode As String, ByVal desc As String) As Boolean
         Dim success As Boolean = True

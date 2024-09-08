@@ -266,6 +266,14 @@ Public Class frmAddPL
             Exit Sub
         End If
 
+        Dim checkOngoing As DataRow = Slipknot.rowSelectManual("SELECT fldCustCode FROM tblOngoingPL WHERE fldCustCode = '" & Convert.ToString(mcbCustomer.SelectedValue) & "' LIMIT 1")
+
+        If checkOngoing IsNot Nothing Then
+            RadMessageBox.Show("There's an ongoing packing list preparation for this customer", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(frmImportItemPL) Then
             frmImportItemPL.Focus()
         Else
@@ -333,6 +341,14 @@ Public Class frmAddPL
 
         If BulletForMyValentine.isRW("fldModPL") = False Then
             Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
+        Dim checkOngoing As DataRow = Slipknot.rowSelectManual("SELECT fldCustCode FROM tblOngoingPL WHERE fldCustCode = '" & Convert.ToString(mcbCustomer.SelectedValue) & "' LIMIT 1")
+
+        If checkOngoing IsNot Nothing Then
+            RadMessageBox.Show("There's an ongoing packing list preparation for this customer", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
             Exit Sub
         End If
@@ -559,4 +575,5 @@ Public Class frmAddPL
         End If
 
     End Sub
+
 End Class

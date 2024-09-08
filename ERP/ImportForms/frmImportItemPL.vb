@@ -41,6 +41,8 @@ Public Class frmImportItemPL
             containerComputation = Convert.ToDecimal(settings.Item("fldContainerComputation"))
         End If
 
+        CommandBarStripElement1.Items.RemoveAt(4)
+        CommandBarStripElement1.Items.RemoveAt(5)
     End Sub
 
     Private Sub readyGridCSV()
@@ -562,26 +564,28 @@ Public Class frmImportItemPL
         countGridError()
     End Sub
 
-    Private Sub cbbDeleteSelected_Click(sender As Object, e As EventArgs) Handles cbbDeleteSelected.Click
-        If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-            Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
-            Me.gvData.SelectedRows.CopyTo(rows, 0)
+    'TEMPORARY COMMENT
+    'Private Sub cbbDeleteSelected_Click(sender As Object, e As EventArgs) Handles cbbDeleteSelected.Click
+    '    If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+    '        Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
+    '        Me.gvData.SelectedRows.CopyTo(rows, 0)
 
-            For i As Integer = 0 To rows.Length - 1
-                Me.gvData.Rows.Remove(rows(i))
-            Next
+    '        For i As Integer = 0 To rows.Length - 1
+    '            Me.gvData.Rows.Remove(rows(i))
+    '        Next
 
-        End If
-    End Sub
+    '    End If
+    'End Sub
 
-    Private Sub cbbClearList_Click(sender As Object, e As EventArgs) Handles cbbClearList.Click
+    'TEMPORARY COMMENT
+    'Private Sub cbbClearList_Click(sender As Object, e As EventArgs) Handles cbbClearList.Click
 
-        If RadMessageBox.Show("Are you sure you want to clear the list?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-            gvData.DataSource = Nothing
+    '    If RadMessageBox.Show("Are you sure you want to clear the list?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+    '        gvData.DataSource = Nothing
 
-        End If
+    '    End If
 
-    End Sub
+    'End Sub
 
     Private Sub gvData_CellFormatting(sender As Object, e As Telerik.WinControls.UI.CellFormattingEventArgs) Handles gvData.CellFormatting
 
@@ -980,8 +984,8 @@ Public Class frmImportItemPL
                 bePath.Enabled = False
                 cbbStartImport.Enabled = False
                 cbbLoadCSVData.Enabled = False
-                cbbClearList.Enabled = False
-                cbbDeleteSelected.Enabled = False
+                'cbbClearList.Enabled = False
+                'cbbDeleteSelected.Enabled = False
                 cbbPutPONumber.Enabled = False
                 cbtgCustom.Enabled = False
 
@@ -1674,57 +1678,61 @@ Public Class frmImportItemPL
                     foundPO = r.PONo
                 Next
 
-            End If
+                'UPDATE VALUE TO HISTORY CHECKING GRID
+                '---<
+                row.Cells("PONumber").Value = foundPO
 
-            'UPDATE VALUE TO HISTORY CHECKING GRID
-            '---<
-            row.Cells("PONumber").Value = foundPO
-
-            Dim newStatus As String = Nothing
-            Dim newUsedQty As Decimal = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) + qty
-            'Dim newRemQty As Decimal = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) - Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value)
-            Dim newRemQty As Decimal = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) - newUsedQty
-
-            gvChecking.Rows(foundRowIndex).Cells("usedQty").Value = newUsedQty
-            gvChecking.Rows(foundRowIndex).Cells("remQty").Value = newRemQty
-
-            If Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) <= 0 Then
-
-                newStatus = "Pending"
-
-            ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) < Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
-
-                newStatus = "Incomplete"
-
-            ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
-
-                newStatus = "Completed"
-
-            ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) > Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
-
-                newStatus = "Exceeded"
-
-            Else
-
-                newStatus = ""
-
-            End If
-
-            gvChecking.Rows(foundRowIndex).Cells("status").Value = newStatus
-
-            '>---
-
-            'UPDATE VALUE TO dtPOAssignment DATATABLE
-
-            For i As Integer = 0 To dtPOAssignment.Rows.Count - 1
-
-                If dtPOAssignment.Rows(i).Item("rowIndex") = foundRowIndex Then
-                    dtPOAssignment.Rows(i).Item("usedQty") = newUsedQty
-                    dtPOAssignment.Rows(i).Item("remQty") = newRemQty
-                    dtPOAssignment.Rows(i).Item("status") = newStatus
+                If Convert.ToString(row.Cells("warning").Value) = "No Purchase Order (PO) exits for this Part Number" Then
+                    row.Cells("status").Value = String.Empty
+                    row.Cells("warning").Value = String.Empty
                 End If
 
-            Next
+                Dim newStatus As String = Nothing
+                Dim newUsedQty As Decimal = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) + qty
+                Dim newRemQty As Decimal = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) - newUsedQty
+
+                gvChecking.Rows(foundRowIndex).Cells("usedQty").Value = newUsedQty
+                gvChecking.Rows(foundRowIndex).Cells("remQty").Value = newRemQty
+
+                If Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) <= 0 Then
+
+                    newStatus = "Pending"
+
+                ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) < Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
+
+                    newStatus = "Incomplete"
+
+                ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
+
+                    newStatus = "Completed"
+
+                ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) > Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
+
+                    newStatus = "Exceeded"
+
+                Else
+
+                    newStatus = ""
+
+                End If
+
+                gvChecking.Rows(foundRowIndex).Cells("status").Value = newStatus
+
+                '>---
+
+                'UPDATE VALUE TO dtPOAssignment DATATABLE
+
+                For i As Integer = 0 To dtPOAssignment.Rows.Count - 1
+
+                    If dtPOAssignment.Rows(i).Item("rowIndex") = foundRowIndex Then
+                        dtPOAssignment.Rows(i).Item("usedQty") = newUsedQty
+                        dtPOAssignment.Rows(i).Item("remQty") = newRemQty
+                        dtPOAssignment.Rows(i).Item("status") = newStatus
+                    End If
+
+                Next
+
+            End If
 
         Next
 
@@ -1793,9 +1801,22 @@ Public Class frmImportItemPL
         RadProgressBarElement1.Value1 = e.ProgressPercentage
     End Sub
 
-    Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
+    'Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
 
-        makeCheckingHistory()
+    '    makeCheckingHistory()
 
+    'End Sub
+
+    Private Sub frmImportItemPL_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        If KillSwitch.addOnGoingPL(txtCustomer.Text) Then
+            ongoingPL = txtCustomer.Text
+        End If
     End Sub
+
+    Private Sub frmImportItemPL_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+        If KillSwitch.deleteOnGoingPL(txtCustomer.Text) Then
+            ongoingPL = Nothing
+        End If
+    End Sub
+
 End Class

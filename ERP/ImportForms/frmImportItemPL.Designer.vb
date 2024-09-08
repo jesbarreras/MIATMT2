@@ -36,11 +36,7 @@ Partial Class frmImportItemPL
         Me.cbbLoadCSVData = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbStartImport = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbDeleteSelected = New Telerik.WinControls.UI.CommandBarButton()
-        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbClearList = New Telerik.WinControls.UI.CommandBarButton()
         Me.lblError = New Telerik.WinControls.UI.CommandBarLabel()
-        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbPutPONumber = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
@@ -72,7 +68,6 @@ Partial Class frmImportItemPL
         Me.RadCommandBar2 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement2 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement2 = New Telerik.WinControls.UI.CommandBarStripElement()
-        Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbExport = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
         Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
@@ -137,7 +132,7 @@ Partial Class frmImportItemPL
         'CommandBarStripElement1
         '
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbtgCustom, Me.CommandBarSeparator4, Me.cbbLoadCSVData, Me.cbbStartImport, Me.CommandBarSeparator1, Me.cbbDeleteSelected, Me.CommandBarSeparator2, Me.cbbClearList, Me.lblError, Me.CommandBarSeparator3, Me.cbbPutPONumber})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbtgCustom, Me.CommandBarSeparator4, Me.cbbLoadCSVData, Me.cbbStartImport, Me.CommandBarSeparator1, Me.lblError, Me.cbbPutPONumber})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.OverflowMenuMaxSize = New System.Drawing.Size(608, 0)
         Me.CommandBarStripElement1.OverflowMenuMinSize = New System.Drawing.Size(112, 57)
@@ -186,34 +181,6 @@ Partial Class frmImportItemPL
         Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
-        'cbbDeleteSelected
-        '
-        Me.cbbDeleteSelected.AutoSize = False
-        Me.cbbDeleteSelected.Bounds = New System.Drawing.Rectangle(0, 0, 90, 52)
-        Me.cbbDeleteSelected.DisplayName = "Delete Selected"
-        Me.cbbDeleteSelected.DrawText = True
-        Me.cbbDeleteSelected.Image = CType(resources.GetObject("cbbDeleteSelected.Image"), System.Drawing.Image)
-        Me.cbbDeleteSelected.Name = "cbbDeleteSelected"
-        Me.cbbDeleteSelected.Text = "Delete Selected"
-        Me.cbbDeleteSelected.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'CommandBarSeparator2
-        '
-        Me.CommandBarSeparator2.DisplayName = "Separator 3"
-        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
-        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
-        '
-        'cbbClearList
-        '
-        Me.cbbClearList.AutoSize = False
-        Me.cbbClearList.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbClearList.DisplayName = "Clear List"
-        Me.cbbClearList.DrawText = True
-        Me.cbbClearList.Image = CType(resources.GetObject("cbbClearList.Image"), System.Drawing.Image)
-        Me.cbbClearList.Name = "cbbClearList"
-        Me.cbbClearList.Text = "Clear List"
-        Me.cbbClearList.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
         'lblError
         '
         Me.lblError.DisplayName = "Error Label"
@@ -221,12 +188,6 @@ Partial Class frmImportItemPL
         Me.lblError.ForeColor = System.Drawing.Color.FromArgb(CType(CType(211, Byte), Integer), CType(CType(27, Byte), Integer), CType(CType(27, Byte), Integer))
         Me.lblError.Name = "lblError"
         Me.lblError.Text = ""
-        '
-        'CommandBarSeparator3
-        '
-        Me.CommandBarSeparator3.DisplayName = "Separator 4"
-        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
-        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
         '
         'cbbPutPONumber
         '
@@ -632,21 +593,14 @@ Partial Class frmImportItemPL
         'CommandBarStripElement2
         '
         Me.CommandBarStripElement2.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement2.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.cbbExport, Me.cbddOptions})
+        Me.CommandBarStripElement2.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbExport, Me.cbddOptions})
         Me.CommandBarStripElement2.Name = "CommandBarStripElement2"
         Me.CommandBarStripElement2.StretchHorizontally = True
         '
-        'cbbRefresh
-        '
-        Me.cbbRefresh.DisplayName = "Refresh"
-        Me.cbbRefresh.DrawText = True
-        Me.cbbRefresh.Image = CType(resources.GetObject("cbbRefresh.Image"), System.Drawing.Image)
-        Me.cbbRefresh.Name = "cbbRefresh"
-        Me.cbbRefresh.Text = "Refresh"
-        Me.cbbRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
         'cbbExport
         '
+        Me.cbbExport.AutoSize = False
+        Me.cbbExport.Bounds = New System.Drawing.Rectangle(0, 0, 70, 48)
         Me.cbbExport.DisplayName = "Export"
         Me.cbbExport.DrawText = True
         Me.cbbExport.Image = CType(resources.GetObject("cbbExport.Image"), System.Drawing.Image)
@@ -744,9 +698,6 @@ Partial Class frmImportItemPL
     Friend WithEvents cbbLoadCSVData As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbStartImport As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator1 As Telerik.WinControls.UI.CommandBarSeparator
-    Friend WithEvents cbbDeleteSelected As Telerik.WinControls.UI.CommandBarButton
-    Friend WithEvents CommandBarSeparator2 As Telerik.WinControls.UI.CommandBarSeparator
-    Friend WithEvents cbbClearList As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents bwSave As System.ComponentModel.BackgroundWorker
     Friend WithEvents lblError As Telerik.WinControls.UI.CommandBarLabel
     Friend WithEvents RadPanel1 As Telerik.WinControls.UI.RadPanel
@@ -764,7 +715,6 @@ Partial Class frmImportItemPL
     Friend WithEvents panelPath As Telerik.WinControls.UI.RadPanel
     Friend WithEvents bePath As Telerik.WinControls.UI.RadBrowseEditor
     Friend WithEvents lblPath As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents CommandBarSeparator3 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbbPutPONumber As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents txtCustomer As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents txtId As Telerik.WinControls.UI.RadTextBox
@@ -782,6 +732,5 @@ Partial Class frmImportItemPL
     Friend WithEvents miEnableFiltering As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miEnableGrouping As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents SaveFileDialog1 As SaveFileDialog
-    Friend WithEvents cbbRefresh As Telerik.WinControls.UI.CommandBarButton
 End Class
 

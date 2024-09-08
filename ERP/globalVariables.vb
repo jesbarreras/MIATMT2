@@ -226,5 +226,6 @@ Module globalVariables
     'Public defectIDs As String
     Public formattedDate As String
     Public line As String
+    Public ongoingPL As String
 
 End Module
