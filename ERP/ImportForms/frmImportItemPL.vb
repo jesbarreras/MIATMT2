@@ -1577,9 +1577,9 @@ Public Class frmImportItemPL
         tempTable.Columns.Add("usedQty", GetType(Decimal))
         tempTable.Columns.Add("remQty", GetType(Decimal))
         tempTable.Columns.Add("status", GetType(String))
-        tempTable.Columns.Add("dateAdded", GetType(DateTime))
+        tempTable.Columns.Add("ETDFEAP", GetType(DateTime))
 
-        Dim dtPOD As DataTable = Slipknot.dbSelectManual("SELECT T0.fldID, T0.fldPONo, T0.fldCustomerPartNo, T0.fldQty, T1.fldDateAdded FROM tblPOD T0 LEFT JOIN tblPOH T1 ON T0.fldPONo = T1.fldPONo WHERE T1.fldCustomer = '" & txtCustomer.Text & "' ORDER BY T1.fldDateAdded ")
+        Dim dtPOD As DataTable = Slipknot.dbSelectManual("SELECT T0.fldID, T0.fldPONo, T0.fldCustomerPartNo, T0.fldQty, T1.fldETDFEAP FROM tblPOD T0 LEFT JOIN tblPOH T1 ON T0.fldPONo = T1.fldPONo WHERE T1.fldCustomer = '" & txtCustomer.Text & "' AND T1.fldETDFEAP IS NOT NULL ORDER BY T1.fldETDFEAP ")
 
         Dim dtItemPL As DataTable = Slipknot.dbSelectManual("SELECT fldPONumber, fldCustomerPartNumber, fldQty FROM tblItemPL WHERE fldPONumber IS NOT NULL AND fldCustCode = '" & txtCustomer.Text & "'")
 
@@ -1624,7 +1624,7 @@ Public Class frmImportItemPL
                 qtyStatus = ""
             End If
 
-            tempTable.Rows.Add(rowIndex, Convert.ToString(row.Item("fldID")), Convert.ToString(row.Item("fldPONo")), Convert.ToString(row.Item("fldCustomerPartNo")), origQty, usedQty, remQty, qtyStatus, Convert.ToDateTime(row.Item("fldDateAdded")))
+            tempTable.Rows.Add(rowIndex, Convert.ToString(row.Item("fldID")), Convert.ToString(row.Item("fldPONo")), Convert.ToString(row.Item("fldCustomerPartNo")), origQty, usedQty, remQty, qtyStatus, Convert.ToDateTime(row.Item("fldETDFEAP")))
 
             rowIndex = rowIndex + 1
 

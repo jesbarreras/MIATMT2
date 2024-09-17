@@ -22,30 +22,6 @@ Partial Class FrmManageUser
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim RadListDataItem153 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem154 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem155 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem156 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem157 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem158 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem159 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem160 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem161 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem162 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem163 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem164 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem165 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem166 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem167 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem168 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem169 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem170 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem171 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem172 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem173 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem174 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem175 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
-        Dim RadListDataItem176 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem1 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem2 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem3 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
@@ -195,6 +171,30 @@ Partial Class FrmManageUser
         Dim RadListDataItem147 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem148 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim RadListDataItem149 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem150 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem151 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem152 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem153 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem154 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem155 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem156 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem157 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem158 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem159 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem160 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem161 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem162 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem163 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem164 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem165 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem166 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem167 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem168 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem169 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem170 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem171 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem172 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
+        Dim RadListDataItem173 As Telerik.WinControls.UI.RadListDataItem = New Telerik.WinControls.UI.RadListDataItem()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmManageUser))
         Me.RadPageView1 = New Telerik.WinControls.UI.RadPageView()
         Me.pvpModules = New Telerik.WinControls.UI.RadPageViewPage()
@@ -541,12 +541,12 @@ Partial Class FrmManageUser
         'ddProductionOutputItems
         '
         Me.ddProductionOutputItems.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem153.Text = "RW"
-        RadListDataItem154.Text = "RO"
-        RadListDataItem155.Text = "NA"
-        Me.ddProductionOutputItems.Items.Add(RadListDataItem153)
-        Me.ddProductionOutputItems.Items.Add(RadListDataItem154)
-        Me.ddProductionOutputItems.Items.Add(RadListDataItem155)
+        RadListDataItem1.Text = "RW"
+        RadListDataItem2.Text = "RO"
+        RadListDataItem3.Text = "NA"
+        Me.ddProductionOutputItems.Items.Add(RadListDataItem1)
+        Me.ddProductionOutputItems.Items.Add(RadListDataItem2)
+        Me.ddProductionOutputItems.Items.Add(RadListDataItem3)
         Me.ddProductionOutputItems.Location = New System.Drawing.Point(221, 158)
         Me.ddProductionOutputItems.Name = "ddProductionOutputItems"
         Me.ddProductionOutputItems.Size = New System.Drawing.Size(77, 24)
@@ -563,12 +563,12 @@ Partial Class FrmManageUser
         'ddProductionOutputNewLine
         '
         Me.ddProductionOutputNewLine.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem156.Text = "RW"
-        RadListDataItem157.Text = "RO"
-        RadListDataItem158.Text = "NA"
-        Me.ddProductionOutputNewLine.Items.Add(RadListDataItem156)
-        Me.ddProductionOutputNewLine.Items.Add(RadListDataItem157)
-        Me.ddProductionOutputNewLine.Items.Add(RadListDataItem158)
+        RadListDataItem4.Text = "RW"
+        RadListDataItem5.Text = "RO"
+        RadListDataItem6.Text = "NA"
+        Me.ddProductionOutputNewLine.Items.Add(RadListDataItem4)
+        Me.ddProductionOutputNewLine.Items.Add(RadListDataItem5)
+        Me.ddProductionOutputNewLine.Items.Add(RadListDataItem6)
         Me.ddProductionOutputNewLine.Location = New System.Drawing.Point(221, 132)
         Me.ddProductionOutputNewLine.Name = "ddProductionOutputNewLine"
         Me.ddProductionOutputNewLine.Size = New System.Drawing.Size(77, 24)
@@ -593,12 +593,12 @@ Partial Class FrmManageUser
         'ddDailyReportSRC
         '
         Me.ddDailyReportSRC.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem159.Text = "RW"
-        RadListDataItem160.Text = "RO"
-        RadListDataItem161.Text = "NA"
-        Me.ddDailyReportSRC.Items.Add(RadListDataItem159)
-        Me.ddDailyReportSRC.Items.Add(RadListDataItem160)
-        Me.ddDailyReportSRC.Items.Add(RadListDataItem161)
+        RadListDataItem7.Text = "RW"
+        RadListDataItem8.Text = "RO"
+        RadListDataItem9.Text = "NA"
+        Me.ddDailyReportSRC.Items.Add(RadListDataItem7)
+        Me.ddDailyReportSRC.Items.Add(RadListDataItem8)
+        Me.ddDailyReportSRC.Items.Add(RadListDataItem9)
         Me.ddDailyReportSRC.Location = New System.Drawing.Point(221, 80)
         Me.ddDailyReportSRC.Name = "ddDailyReportSRC"
         Me.ddDailyReportSRC.Size = New System.Drawing.Size(77, 24)
@@ -607,12 +607,12 @@ Partial Class FrmManageUser
         'ddAndonReport
         '
         Me.ddAndonReport.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem162.Text = "RW"
-        RadListDataItem163.Text = "RO"
-        RadListDataItem164.Text = "NA"
-        Me.ddAndonReport.Items.Add(RadListDataItem162)
-        Me.ddAndonReport.Items.Add(RadListDataItem163)
-        Me.ddAndonReport.Items.Add(RadListDataItem164)
+        RadListDataItem10.Text = "RW"
+        RadListDataItem11.Text = "RO"
+        RadListDataItem12.Text = "NA"
+        Me.ddAndonReport.Items.Add(RadListDataItem10)
+        Me.ddAndonReport.Items.Add(RadListDataItem11)
+        Me.ddAndonReport.Items.Add(RadListDataItem12)
         Me.ddAndonReport.Location = New System.Drawing.Point(221, 288)
         Me.ddAndonReport.Name = "ddAndonReport"
         Me.ddAndonReport.Size = New System.Drawing.Size(77, 24)
@@ -629,12 +629,12 @@ Partial Class FrmManageUser
         'ddDailyRepIM
         '
         Me.ddDailyRepIM.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem165.Text = "RW"
-        RadListDataItem166.Text = "RO"
-        RadListDataItem167.Text = "NA"
-        Me.ddDailyRepIM.Items.Add(RadListDataItem165)
-        Me.ddDailyRepIM.Items.Add(RadListDataItem166)
-        Me.ddDailyRepIM.Items.Add(RadListDataItem167)
+        RadListDataItem13.Text = "RW"
+        RadListDataItem14.Text = "RO"
+        RadListDataItem15.Text = "NA"
+        Me.ddDailyRepIM.Items.Add(RadListDataItem13)
+        Me.ddDailyRepIM.Items.Add(RadListDataItem14)
+        Me.ddDailyRepIM.Items.Add(RadListDataItem15)
         Me.ddDailyRepIM.Location = New System.Drawing.Point(221, 262)
         Me.ddDailyRepIM.Name = "ddDailyRepIM"
         Me.ddDailyRepIM.Size = New System.Drawing.Size(77, 24)
@@ -651,12 +651,12 @@ Partial Class FrmManageUser
         'ddCountingReference
         '
         Me.ddCountingReference.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem168.Text = "RW"
-        RadListDataItem169.Text = "RO"
-        RadListDataItem170.Text = "NA"
-        Me.ddCountingReference.Items.Add(RadListDataItem168)
-        Me.ddCountingReference.Items.Add(RadListDataItem169)
-        Me.ddCountingReference.Items.Add(RadListDataItem170)
+        RadListDataItem16.Text = "RW"
+        RadListDataItem17.Text = "RO"
+        RadListDataItem18.Text = "NA"
+        Me.ddCountingReference.Items.Add(RadListDataItem16)
+        Me.ddCountingReference.Items.Add(RadListDataItem17)
+        Me.ddCountingReference.Items.Add(RadListDataItem18)
         Me.ddCountingReference.Location = New System.Drawing.Point(221, 210)
         Me.ddCountingReference.Name = "ddCountingReference"
         Me.ddCountingReference.Size = New System.Drawing.Size(77, 24)
@@ -673,12 +673,12 @@ Partial Class FrmManageUser
         'ddProductionOutputGroup
         '
         Me.ddProductionOutputGroup.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem171.Text = "RW"
-        RadListDataItem172.Text = "RO"
-        RadListDataItem173.Text = "NA"
-        Me.ddProductionOutputGroup.Items.Add(RadListDataItem171)
-        Me.ddProductionOutputGroup.Items.Add(RadListDataItem172)
-        Me.ddProductionOutputGroup.Items.Add(RadListDataItem173)
+        RadListDataItem19.Text = "RW"
+        RadListDataItem20.Text = "RO"
+        RadListDataItem21.Text = "NA"
+        Me.ddProductionOutputGroup.Items.Add(RadListDataItem19)
+        Me.ddProductionOutputGroup.Items.Add(RadListDataItem20)
+        Me.ddProductionOutputGroup.Items.Add(RadListDataItem21)
         Me.ddProductionOutputGroup.Location = New System.Drawing.Point(221, 106)
         Me.ddProductionOutputGroup.Name = "ddProductionOutputGroup"
         Me.ddProductionOutputGroup.Size = New System.Drawing.Size(77, 24)
@@ -695,12 +695,12 @@ Partial Class FrmManageUser
         'ddInventoryMonitoring
         '
         Me.ddInventoryMonitoring.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem174.Text = "RW"
-        RadListDataItem175.Text = "RO"
-        RadListDataItem176.Text = "NA"
-        Me.ddInventoryMonitoring.Items.Add(RadListDataItem174)
-        Me.ddInventoryMonitoring.Items.Add(RadListDataItem175)
-        Me.ddInventoryMonitoring.Items.Add(RadListDataItem176)
+        RadListDataItem22.Text = "RW"
+        RadListDataItem23.Text = "RO"
+        RadListDataItem24.Text = "NA"
+        Me.ddInventoryMonitoring.Items.Add(RadListDataItem22)
+        Me.ddInventoryMonitoring.Items.Add(RadListDataItem23)
+        Me.ddInventoryMonitoring.Items.Add(RadListDataItem24)
         Me.ddInventoryMonitoring.Location = New System.Drawing.Point(221, 184)
         Me.ddInventoryMonitoring.Name = "ddInventoryMonitoring"
         Me.ddInventoryMonitoring.Size = New System.Drawing.Size(77, 24)
@@ -717,12 +717,12 @@ Partial Class FrmManageUser
         'ddLineIssuance
         '
         Me.ddLineIssuance.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem1.Text = "RW"
-        RadListDataItem2.Text = "RO"
-        RadListDataItem3.Text = "NA"
-        Me.ddLineIssuance.Items.Add(RadListDataItem1)
-        Me.ddLineIssuance.Items.Add(RadListDataItem2)
-        Me.ddLineIssuance.Items.Add(RadListDataItem3)
+        RadListDataItem25.Text = "RW"
+        RadListDataItem26.Text = "RO"
+        RadListDataItem27.Text = "NA"
+        Me.ddLineIssuance.Items.Add(RadListDataItem25)
+        Me.ddLineIssuance.Items.Add(RadListDataItem26)
+        Me.ddLineIssuance.Items.Add(RadListDataItem27)
         Me.ddLineIssuance.Location = New System.Drawing.Point(221, 54)
         Me.ddLineIssuance.Name = "ddLineIssuance"
         Me.ddLineIssuance.Size = New System.Drawing.Size(77, 24)
@@ -739,12 +739,12 @@ Partial Class FrmManageUser
         'ddInventoryTransfer
         '
         Me.ddInventoryTransfer.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem4.Text = "RW"
-        RadListDataItem5.Text = "RO"
-        RadListDataItem6.Text = "NA"
-        Me.ddInventoryTransfer.Items.Add(RadListDataItem4)
-        Me.ddInventoryTransfer.Items.Add(RadListDataItem5)
-        Me.ddInventoryTransfer.Items.Add(RadListDataItem6)
+        RadListDataItem28.Text = "RW"
+        RadListDataItem29.Text = "RO"
+        RadListDataItem30.Text = "NA"
+        Me.ddInventoryTransfer.Items.Add(RadListDataItem28)
+        Me.ddInventoryTransfer.Items.Add(RadListDataItem29)
+        Me.ddInventoryTransfer.Items.Add(RadListDataItem30)
         Me.ddInventoryTransfer.Location = New System.Drawing.Point(221, 28)
         Me.ddInventoryTransfer.Name = "ddInventoryTransfer"
         Me.ddInventoryTransfer.Size = New System.Drawing.Size(77, 24)
@@ -761,12 +761,12 @@ Partial Class FrmManageUser
         'ddKanbanCreator
         '
         Me.ddKanbanCreator.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem7.Text = "RW"
-        RadListDataItem8.Text = "RO"
-        RadListDataItem9.Text = "NA"
-        Me.ddKanbanCreator.Items.Add(RadListDataItem7)
-        Me.ddKanbanCreator.Items.Add(RadListDataItem8)
-        Me.ddKanbanCreator.Items.Add(RadListDataItem9)
+        RadListDataItem31.Text = "RW"
+        RadListDataItem32.Text = "RO"
+        RadListDataItem33.Text = "NA"
+        Me.ddKanbanCreator.Items.Add(RadListDataItem31)
+        Me.ddKanbanCreator.Items.Add(RadListDataItem32)
+        Me.ddKanbanCreator.Items.Add(RadListDataItem33)
         Me.ddKanbanCreator.Location = New System.Drawing.Point(221, 236)
         Me.ddKanbanCreator.Name = "ddKanbanCreator"
         Me.ddKanbanCreator.Size = New System.Drawing.Size(77, 24)
@@ -806,12 +806,12 @@ Partial Class FrmManageUser
         'ddInvoice
         '
         Me.ddInvoice.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem10.Text = "RW"
-        RadListDataItem11.Text = "RO"
-        RadListDataItem12.Text = "NA"
-        Me.ddInvoice.Items.Add(RadListDataItem10)
-        Me.ddInvoice.Items.Add(RadListDataItem11)
-        Me.ddInvoice.Items.Add(RadListDataItem12)
+        RadListDataItem34.Text = "RW"
+        RadListDataItem35.Text = "RO"
+        RadListDataItem36.Text = "NA"
+        Me.ddInvoice.Items.Add(RadListDataItem34)
+        Me.ddInvoice.Items.Add(RadListDataItem35)
+        Me.ddInvoice.Items.Add(RadListDataItem36)
         Me.ddInvoice.Location = New System.Drawing.Point(153, 158)
         Me.ddInvoice.Name = "ddInvoice"
         Me.ddInvoice.Size = New System.Drawing.Size(77, 24)
@@ -828,12 +828,12 @@ Partial Class FrmManageUser
         'ddPL
         '
         Me.ddPL.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem13.Text = "RW"
-        RadListDataItem14.Text = "RO"
-        RadListDataItem15.Text = "NA"
-        Me.ddPL.Items.Add(RadListDataItem13)
-        Me.ddPL.Items.Add(RadListDataItem14)
-        Me.ddPL.Items.Add(RadListDataItem15)
+        RadListDataItem37.Text = "RW"
+        RadListDataItem38.Text = "RO"
+        RadListDataItem39.Text = "NA"
+        Me.ddPL.Items.Add(RadListDataItem37)
+        Me.ddPL.Items.Add(RadListDataItem38)
+        Me.ddPL.Items.Add(RadListDataItem39)
         Me.ddPL.Location = New System.Drawing.Point(153, 132)
         Me.ddPL.Name = "ddPL"
         Me.ddPL.Size = New System.Drawing.Size(77, 24)
@@ -874,12 +874,12 @@ Partial Class FrmManageUser
         'ddPO
         '
         Me.ddPO.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem16.Text = "RW"
-        RadListDataItem17.Text = "RO"
-        RadListDataItem18.Text = "NA"
-        Me.ddPO.Items.Add(RadListDataItem16)
-        Me.ddPO.Items.Add(RadListDataItem17)
-        Me.ddPO.Items.Add(RadListDataItem18)
+        RadListDataItem40.Text = "RW"
+        RadListDataItem41.Text = "RO"
+        RadListDataItem42.Text = "NA"
+        Me.ddPO.Items.Add(RadListDataItem40)
+        Me.ddPO.Items.Add(RadListDataItem41)
+        Me.ddPO.Items.Add(RadListDataItem42)
         Me.ddPO.Location = New System.Drawing.Point(153, 106)
         Me.ddPO.Name = "ddPO"
         Me.ddPO.Size = New System.Drawing.Size(77, 24)
@@ -888,12 +888,12 @@ Partial Class FrmManageUser
         'ddShiftRequirements
         '
         Me.ddShiftRequirements.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem19.Text = "RW"
-        RadListDataItem20.Text = "RO"
-        RadListDataItem21.Text = "NA"
-        Me.ddShiftRequirements.Items.Add(RadListDataItem19)
-        Me.ddShiftRequirements.Items.Add(RadListDataItem20)
-        Me.ddShiftRequirements.Items.Add(RadListDataItem21)
+        RadListDataItem43.Text = "RW"
+        RadListDataItem44.Text = "RO"
+        RadListDataItem45.Text = "NA"
+        Me.ddShiftRequirements.Items.Add(RadListDataItem43)
+        Me.ddShiftRequirements.Items.Add(RadListDataItem44)
+        Me.ddShiftRequirements.Items.Add(RadListDataItem45)
         Me.ddShiftRequirements.Location = New System.Drawing.Point(153, 80)
         Me.ddShiftRequirements.Name = "ddShiftRequirements"
         Me.ddShiftRequirements.Size = New System.Drawing.Size(77, 24)
@@ -902,12 +902,12 @@ Partial Class FrmManageUser
         'ddDemandSource
         '
         Me.ddDemandSource.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem22.Text = "RW"
-        RadListDataItem23.Text = "RO"
-        RadListDataItem24.Text = "NA"
-        Me.ddDemandSource.Items.Add(RadListDataItem22)
-        Me.ddDemandSource.Items.Add(RadListDataItem23)
-        Me.ddDemandSource.Items.Add(RadListDataItem24)
+        RadListDataItem46.Text = "RW"
+        RadListDataItem47.Text = "RO"
+        RadListDataItem48.Text = "NA"
+        Me.ddDemandSource.Items.Add(RadListDataItem46)
+        Me.ddDemandSource.Items.Add(RadListDataItem47)
+        Me.ddDemandSource.Items.Add(RadListDataItem48)
         Me.ddDemandSource.Location = New System.Drawing.Point(153, 54)
         Me.ddDemandSource.Name = "ddDemandSource"
         Me.ddDemandSource.Size = New System.Drawing.Size(77, 24)
@@ -916,12 +916,12 @@ Partial Class FrmManageUser
         'ddShipmentCalendar
         '
         Me.ddShipmentCalendar.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem25.Text = "RW"
-        RadListDataItem26.Text = "RO"
-        RadListDataItem27.Text = "NA"
-        Me.ddShipmentCalendar.Items.Add(RadListDataItem25)
-        Me.ddShipmentCalendar.Items.Add(RadListDataItem26)
-        Me.ddShipmentCalendar.Items.Add(RadListDataItem27)
+        RadListDataItem49.Text = "RW"
+        RadListDataItem50.Text = "RO"
+        RadListDataItem51.Text = "NA"
+        Me.ddShipmentCalendar.Items.Add(RadListDataItem49)
+        Me.ddShipmentCalendar.Items.Add(RadListDataItem50)
+        Me.ddShipmentCalendar.Items.Add(RadListDataItem51)
         Me.ddShipmentCalendar.Location = New System.Drawing.Point(153, 28)
         Me.ddShipmentCalendar.Name = "ddShipmentCalendar"
         Me.ddShipmentCalendar.Size = New System.Drawing.Size(77, 24)
@@ -953,12 +953,12 @@ Partial Class FrmManageUser
         'ddCostTable
         '
         Me.ddCostTable.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem28.Text = "RW"
-        RadListDataItem29.Text = "RO"
-        RadListDataItem30.Text = "NA"
-        Me.ddCostTable.Items.Add(RadListDataItem28)
-        Me.ddCostTable.Items.Add(RadListDataItem29)
-        Me.ddCostTable.Items.Add(RadListDataItem30)
+        RadListDataItem52.Text = "RW"
+        RadListDataItem53.Text = "RO"
+        RadListDataItem54.Text = "NA"
+        Me.ddCostTable.Items.Add(RadListDataItem52)
+        Me.ddCostTable.Items.Add(RadListDataItem53)
+        Me.ddCostTable.Items.Add(RadListDataItem54)
         Me.ddCostTable.Location = New System.Drawing.Point(153, 53)
         Me.ddCostTable.Name = "ddCostTable"
         Me.ddCostTable.Size = New System.Drawing.Size(77, 24)
@@ -975,12 +975,12 @@ Partial Class FrmManageUser
         'ddBOMProvider
         '
         Me.ddBOMProvider.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem31.Text = "RW"
-        RadListDataItem32.Text = "RO"
-        RadListDataItem33.Text = "NA"
-        Me.ddBOMProvider.Items.Add(RadListDataItem31)
-        Me.ddBOMProvider.Items.Add(RadListDataItem32)
-        Me.ddBOMProvider.Items.Add(RadListDataItem33)
+        RadListDataItem55.Text = "RW"
+        RadListDataItem56.Text = "RO"
+        RadListDataItem57.Text = "NA"
+        Me.ddBOMProvider.Items.Add(RadListDataItem55)
+        Me.ddBOMProvider.Items.Add(RadListDataItem56)
+        Me.ddBOMProvider.Items.Add(RadListDataItem57)
         Me.ddBOMProvider.Location = New System.Drawing.Point(153, 27)
         Me.ddBOMProvider.Name = "ddBOMProvider"
         Me.ddBOMProvider.Size = New System.Drawing.Size(77, 24)
@@ -1038,12 +1038,12 @@ Partial Class FrmManageUser
         'ddQRCode
         '
         Me.ddQRCode.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem34.Text = "RW"
-        RadListDataItem35.Text = "RO"
-        RadListDataItem36.Text = "NA"
-        Me.ddQRCode.Items.Add(RadListDataItem34)
-        Me.ddQRCode.Items.Add(RadListDataItem35)
-        Me.ddQRCode.Items.Add(RadListDataItem36)
+        RadListDataItem58.Text = "RW"
+        RadListDataItem59.Text = "RO"
+        RadListDataItem60.Text = "NA"
+        Me.ddQRCode.Items.Add(RadListDataItem58)
+        Me.ddQRCode.Items.Add(RadListDataItem59)
+        Me.ddQRCode.Items.Add(RadListDataItem60)
         Me.ddQRCode.Location = New System.Drawing.Point(334, 343)
         Me.ddQRCode.Name = "ddQRCode"
         Me.ddQRCode.Size = New System.Drawing.Size(77, 24)
@@ -1060,12 +1060,12 @@ Partial Class FrmManageUser
         'ddItemCost
         '
         Me.ddItemCost.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem37.Text = "RW"
-        RadListDataItem38.Text = "RO"
-        RadListDataItem39.Text = "NA"
-        Me.ddItemCost.Items.Add(RadListDataItem37)
-        Me.ddItemCost.Items.Add(RadListDataItem38)
-        Me.ddItemCost.Items.Add(RadListDataItem39)
+        RadListDataItem61.Text = "RW"
+        RadListDataItem62.Text = "RO"
+        RadListDataItem63.Text = "NA"
+        Me.ddItemCost.Items.Add(RadListDataItem61)
+        Me.ddItemCost.Items.Add(RadListDataItem62)
+        Me.ddItemCost.Items.Add(RadListDataItem63)
         Me.ddItemCost.Location = New System.Drawing.Point(334, 316)
         Me.ddItemCost.Name = "ddItemCost"
         Me.ddItemCost.Size = New System.Drawing.Size(77, 24)
@@ -1082,12 +1082,12 @@ Partial Class FrmManageUser
         'ddJournalEntry
         '
         Me.ddJournalEntry.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem40.Text = "RW"
-        RadListDataItem41.Text = "RO"
-        RadListDataItem42.Text = "NA"
-        Me.ddJournalEntry.Items.Add(RadListDataItem40)
-        Me.ddJournalEntry.Items.Add(RadListDataItem41)
-        Me.ddJournalEntry.Items.Add(RadListDataItem42)
+        RadListDataItem64.Text = "RW"
+        RadListDataItem65.Text = "RO"
+        RadListDataItem66.Text = "NA"
+        Me.ddJournalEntry.Items.Add(RadListDataItem64)
+        Me.ddJournalEntry.Items.Add(RadListDataItem65)
+        Me.ddJournalEntry.Items.Add(RadListDataItem66)
         Me.ddJournalEntry.Location = New System.Drawing.Point(334, 288)
         Me.ddJournalEntry.Name = "ddJournalEntry"
         Me.ddJournalEntry.Size = New System.Drawing.Size(77, 24)
@@ -1104,12 +1104,12 @@ Partial Class FrmManageUser
         'ddBusinessPartners
         '
         Me.ddBusinessPartners.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem43.Text = "RW"
-        RadListDataItem44.Text = "RO"
-        RadListDataItem45.Text = "NA"
-        Me.ddBusinessPartners.Items.Add(RadListDataItem43)
-        Me.ddBusinessPartners.Items.Add(RadListDataItem44)
-        Me.ddBusinessPartners.Items.Add(RadListDataItem45)
+        RadListDataItem67.Text = "RW"
+        RadListDataItem68.Text = "RO"
+        RadListDataItem69.Text = "NA"
+        Me.ddBusinessPartners.Items.Add(RadListDataItem67)
+        Me.ddBusinessPartners.Items.Add(RadListDataItem68)
+        Me.ddBusinessPartners.Items.Add(RadListDataItem69)
         Me.ddBusinessPartners.Location = New System.Drawing.Point(334, 261)
         Me.ddBusinessPartners.Name = "ddBusinessPartners"
         Me.ddBusinessPartners.Size = New System.Drawing.Size(77, 24)
@@ -1126,12 +1126,12 @@ Partial Class FrmManageUser
         'ddGLAccounts
         '
         Me.ddGLAccounts.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem46.Text = "RW"
-        RadListDataItem47.Text = "RO"
-        RadListDataItem48.Text = "NA"
-        Me.ddGLAccounts.Items.Add(RadListDataItem46)
-        Me.ddGLAccounts.Items.Add(RadListDataItem47)
-        Me.ddGLAccounts.Items.Add(RadListDataItem48)
+        RadListDataItem70.Text = "RW"
+        RadListDataItem71.Text = "RO"
+        RadListDataItem72.Text = "NA"
+        Me.ddGLAccounts.Items.Add(RadListDataItem70)
+        Me.ddGLAccounts.Items.Add(RadListDataItem71)
+        Me.ddGLAccounts.Items.Add(RadListDataItem72)
         Me.ddGLAccounts.Location = New System.Drawing.Point(334, 235)
         Me.ddGLAccounts.Name = "ddGLAccounts"
         Me.ddGLAccounts.Size = New System.Drawing.Size(77, 24)
@@ -1148,12 +1148,12 @@ Partial Class FrmManageUser
         'ddRMPriceList
         '
         Me.ddRMPriceList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem49.Text = "RW"
-        RadListDataItem50.Text = "RO"
-        RadListDataItem51.Text = "NA"
-        Me.ddRMPriceList.Items.Add(RadListDataItem49)
-        Me.ddRMPriceList.Items.Add(RadListDataItem50)
-        Me.ddRMPriceList.Items.Add(RadListDataItem51)
+        RadListDataItem73.Text = "RW"
+        RadListDataItem74.Text = "RO"
+        RadListDataItem75.Text = "NA"
+        Me.ddRMPriceList.Items.Add(RadListDataItem73)
+        Me.ddRMPriceList.Items.Add(RadListDataItem74)
+        Me.ddRMPriceList.Items.Add(RadListDataItem75)
         Me.ddRMPriceList.Location = New System.Drawing.Point(115, 262)
         Me.ddRMPriceList.Name = "ddRMPriceList"
         Me.ddRMPriceList.Size = New System.Drawing.Size(77, 24)
@@ -1170,12 +1170,12 @@ Partial Class FrmManageUser
         'ddLineGroupSharing
         '
         Me.ddLineGroupSharing.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem52.Text = "RW"
-        RadListDataItem53.Text = "RO"
-        RadListDataItem54.Text = "NA"
-        Me.ddLineGroupSharing.Items.Add(RadListDataItem52)
-        Me.ddLineGroupSharing.Items.Add(RadListDataItem53)
-        Me.ddLineGroupSharing.Items.Add(RadListDataItem54)
+        RadListDataItem76.Text = "RW"
+        RadListDataItem77.Text = "RO"
+        RadListDataItem78.Text = "NA"
+        Me.ddLineGroupSharing.Items.Add(RadListDataItem76)
+        Me.ddLineGroupSharing.Items.Add(RadListDataItem77)
+        Me.ddLineGroupSharing.Items.Add(RadListDataItem78)
         Me.ddLineGroupSharing.Location = New System.Drawing.Point(334, 157)
         Me.ddLineGroupSharing.Name = "ddLineGroupSharing"
         Me.ddLineGroupSharing.Size = New System.Drawing.Size(77, 24)
@@ -1192,12 +1192,12 @@ Partial Class FrmManageUser
         'ddMaterialPriceList
         '
         Me.ddMaterialPriceList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem55.Text = "RW"
-        RadListDataItem56.Text = "RO"
-        RadListDataItem57.Text = "NA"
-        Me.ddMaterialPriceList.Items.Add(RadListDataItem55)
-        Me.ddMaterialPriceList.Items.Add(RadListDataItem56)
-        Me.ddMaterialPriceList.Items.Add(RadListDataItem57)
+        RadListDataItem79.Text = "RW"
+        RadListDataItem80.Text = "RO"
+        RadListDataItem81.Text = "NA"
+        Me.ddMaterialPriceList.Items.Add(RadListDataItem79)
+        Me.ddMaterialPriceList.Items.Add(RadListDataItem80)
+        Me.ddMaterialPriceList.Items.Add(RadListDataItem81)
         Me.ddMaterialPriceList.Location = New System.Drawing.Point(115, 340)
         Me.ddMaterialPriceList.Name = "ddMaterialPriceList"
         Me.ddMaterialPriceList.Size = New System.Drawing.Size(77, 24)
@@ -1214,12 +1214,12 @@ Partial Class FrmManageUser
         'ddLinePerWarehouse
         '
         Me.ddLinePerWarehouse.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem58.Text = "RW"
-        RadListDataItem59.Text = "RO"
-        RadListDataItem60.Text = "NA"
-        Me.ddLinePerWarehouse.Items.Add(RadListDataItem58)
-        Me.ddLinePerWarehouse.Items.Add(RadListDataItem59)
-        Me.ddLinePerWarehouse.Items.Add(RadListDataItem60)
+        RadListDataItem82.Text = "RW"
+        RadListDataItem83.Text = "RO"
+        RadListDataItem84.Text = "NA"
+        Me.ddLinePerWarehouse.Items.Add(RadListDataItem82)
+        Me.ddLinePerWarehouse.Items.Add(RadListDataItem83)
+        Me.ddLinePerWarehouse.Items.Add(RadListDataItem84)
         Me.ddLinePerWarehouse.Location = New System.Drawing.Point(334, 183)
         Me.ddLinePerWarehouse.Name = "ddLinePerWarehouse"
         Me.ddLinePerWarehouse.Size = New System.Drawing.Size(77, 24)
@@ -1236,12 +1236,12 @@ Partial Class FrmManageUser
         'ddWarehousing
         '
         Me.ddWarehousing.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem61.Text = "RW"
-        RadListDataItem62.Text = "RO"
-        RadListDataItem63.Text = "NA"
-        Me.ddWarehousing.Items.Add(RadListDataItem61)
-        Me.ddWarehousing.Items.Add(RadListDataItem62)
-        Me.ddWarehousing.Items.Add(RadListDataItem63)
+        RadListDataItem85.Text = "RW"
+        RadListDataItem86.Text = "RO"
+        RadListDataItem87.Text = "NA"
+        Me.ddWarehousing.Items.Add(RadListDataItem85)
+        Me.ddWarehousing.Items.Add(RadListDataItem86)
+        Me.ddWarehousing.Items.Add(RadListDataItem87)
         Me.ddWarehousing.Location = New System.Drawing.Point(334, 209)
         Me.ddWarehousing.Name = "ddWarehousing"
         Me.ddWarehousing.Size = New System.Drawing.Size(77, 24)
@@ -1258,12 +1258,12 @@ Partial Class FrmManageUser
         'ddBOMMasterData
         '
         Me.ddBOMMasterData.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem64.Text = "RW"
-        RadListDataItem65.Text = "RO"
-        RadListDataItem66.Text = "NA"
-        Me.ddBOMMasterData.Items.Add(RadListDataItem64)
-        Me.ddBOMMasterData.Items.Add(RadListDataItem65)
-        Me.ddBOMMasterData.Items.Add(RadListDataItem66)
+        RadListDataItem88.Text = "RW"
+        RadListDataItem89.Text = "RO"
+        RadListDataItem90.Text = "NA"
+        Me.ddBOMMasterData.Items.Add(RadListDataItem88)
+        Me.ddBOMMasterData.Items.Add(RadListDataItem89)
+        Me.ddBOMMasterData.Items.Add(RadListDataItem90)
         Me.ddBOMMasterData.Location = New System.Drawing.Point(115, 314)
         Me.ddBOMMasterData.Name = "ddBOMMasterData"
         Me.ddBOMMasterData.Size = New System.Drawing.Size(77, 24)
@@ -1280,12 +1280,12 @@ Partial Class FrmManageUser
         'ddItemCodeHistory
         '
         Me.ddItemCodeHistory.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem67.Text = "RW"
-        RadListDataItem68.Text = "RO"
-        RadListDataItem69.Text = "NA"
-        Me.ddItemCodeHistory.Items.Add(RadListDataItem67)
-        Me.ddItemCodeHistory.Items.Add(RadListDataItem68)
-        Me.ddItemCodeHistory.Items.Add(RadListDataItem69)
+        RadListDataItem91.Text = "RW"
+        RadListDataItem92.Text = "RO"
+        RadListDataItem93.Text = "NA"
+        Me.ddItemCodeHistory.Items.Add(RadListDataItem91)
+        Me.ddItemCodeHistory.Items.Add(RadListDataItem92)
+        Me.ddItemCodeHistory.Items.Add(RadListDataItem93)
         Me.ddItemCodeHistory.Location = New System.Drawing.Point(115, 288)
         Me.ddItemCodeHistory.Name = "ddItemCodeHistory"
         Me.ddItemCodeHistory.Size = New System.Drawing.Size(77, 24)
@@ -1302,12 +1302,12 @@ Partial Class FrmManageUser
         'ddItemPerProcess
         '
         Me.ddItemPerProcess.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem70.Text = "RW"
-        RadListDataItem71.Text = "RO"
-        RadListDataItem72.Text = "NA"
-        Me.ddItemPerProcess.Items.Add(RadListDataItem70)
-        Me.ddItemPerProcess.Items.Add(RadListDataItem71)
-        Me.ddItemPerProcess.Items.Add(RadListDataItem72)
+        RadListDataItem94.Text = "RW"
+        RadListDataItem95.Text = "RO"
+        RadListDataItem96.Text = "NA"
+        Me.ddItemPerProcess.Items.Add(RadListDataItem94)
+        Me.ddItemPerProcess.Items.Add(RadListDataItem95)
+        Me.ddItemPerProcess.Items.Add(RadListDataItem96)
         Me.ddItemPerProcess.Location = New System.Drawing.Point(115, 235)
         Me.ddItemPerProcess.Name = "ddItemPerProcess"
         Me.ddItemPerProcess.Size = New System.Drawing.Size(77, 24)
@@ -1324,12 +1324,12 @@ Partial Class FrmManageUser
         'ddItemPerModel
         '
         Me.ddItemPerModel.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem73.Text = "RW"
-        RadListDataItem74.Text = "RO"
-        RadListDataItem75.Text = "NA"
-        Me.ddItemPerModel.Items.Add(RadListDataItem73)
-        Me.ddItemPerModel.Items.Add(RadListDataItem74)
-        Me.ddItemPerModel.Items.Add(RadListDataItem75)
+        RadListDataItem97.Text = "RW"
+        RadListDataItem98.Text = "RO"
+        RadListDataItem99.Text = "NA"
+        Me.ddItemPerModel.Items.Add(RadListDataItem97)
+        Me.ddItemPerModel.Items.Add(RadListDataItem98)
+        Me.ddItemPerModel.Items.Add(RadListDataItem99)
         Me.ddItemPerModel.Location = New System.Drawing.Point(115, 209)
         Me.ddItemPerModel.Name = "ddItemPerModel"
         Me.ddItemPerModel.Size = New System.Drawing.Size(77, 24)
@@ -1346,12 +1346,12 @@ Partial Class FrmManageUser
         'ddItemPerCustomer
         '
         Me.ddItemPerCustomer.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem76.Text = "RW"
-        RadListDataItem77.Text = "RO"
-        RadListDataItem78.Text = "NA"
-        Me.ddItemPerCustomer.Items.Add(RadListDataItem76)
-        Me.ddItemPerCustomer.Items.Add(RadListDataItem77)
-        Me.ddItemPerCustomer.Items.Add(RadListDataItem78)
+        RadListDataItem100.Text = "RW"
+        RadListDataItem101.Text = "RO"
+        RadListDataItem102.Text = "NA"
+        Me.ddItemPerCustomer.Items.Add(RadListDataItem100)
+        Me.ddItemPerCustomer.Items.Add(RadListDataItem101)
+        Me.ddItemPerCustomer.Items.Add(RadListDataItem102)
         Me.ddItemPerCustomer.Location = New System.Drawing.Point(115, 183)
         Me.ddItemPerCustomer.Name = "ddItemPerCustomer"
         Me.ddItemPerCustomer.Size = New System.Drawing.Size(77, 24)
@@ -1368,12 +1368,12 @@ Partial Class FrmManageUser
         'ddItemMasterData
         '
         Me.ddItemMasterData.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem79.Text = "RW"
-        RadListDataItem80.Text = "RO"
-        RadListDataItem81.Text = "NA"
-        Me.ddItemMasterData.Items.Add(RadListDataItem79)
-        Me.ddItemMasterData.Items.Add(RadListDataItem80)
-        Me.ddItemMasterData.Items.Add(RadListDataItem81)
+        RadListDataItem103.Text = "RW"
+        RadListDataItem104.Text = "RO"
+        RadListDataItem105.Text = "NA"
+        Me.ddItemMasterData.Items.Add(RadListDataItem103)
+        Me.ddItemMasterData.Items.Add(RadListDataItem104)
+        Me.ddItemMasterData.Items.Add(RadListDataItem105)
         Me.ddItemMasterData.Location = New System.Drawing.Point(115, 157)
         Me.ddItemMasterData.Name = "ddItemMasterData"
         Me.ddItemMasterData.Size = New System.Drawing.Size(77, 24)
@@ -1425,12 +1425,12 @@ Partial Class FrmManageUser
         'ddProcessComponentList
         '
         Me.ddProcessComponentList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem82.Text = "RW"
-        RadListDataItem83.Text = "RO"
-        RadListDataItem84.Text = "NA"
-        Me.ddProcessComponentList.Items.Add(RadListDataItem82)
-        Me.ddProcessComponentList.Items.Add(RadListDataItem83)
-        Me.ddProcessComponentList.Items.Add(RadListDataItem84)
+        RadListDataItem106.Text = "RW"
+        RadListDataItem107.Text = "RO"
+        RadListDataItem108.Text = "NA"
+        Me.ddProcessComponentList.Items.Add(RadListDataItem106)
+        Me.ddProcessComponentList.Items.Add(RadListDataItem107)
+        Me.ddProcessComponentList.Items.Add(RadListDataItem108)
         Me.ddProcessComponentList.Location = New System.Drawing.Point(501, 28)
         Me.ddProcessComponentList.Name = "ddProcessComponentList"
         Me.ddProcessComponentList.Size = New System.Drawing.Size(77, 24)
@@ -1447,12 +1447,12 @@ Partial Class FrmManageUser
         'ddOutputType
         '
         Me.ddOutputType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem85.Text = "RW"
-        RadListDataItem86.Text = "RO"
-        RadListDataItem87.Text = "NA"
-        Me.ddOutputType.Items.Add(RadListDataItem85)
-        Me.ddOutputType.Items.Add(RadListDataItem86)
-        Me.ddOutputType.Items.Add(RadListDataItem87)
+        RadListDataItem109.Text = "RW"
+        RadListDataItem110.Text = "RO"
+        RadListDataItem111.Text = "NA"
+        Me.ddOutputType.Items.Add(RadListDataItem109)
+        Me.ddOutputType.Items.Add(RadListDataItem110)
+        Me.ddOutputType.Items.Add(RadListDataItem111)
         Me.ddOutputType.Location = New System.Drawing.Point(284, 80)
         Me.ddOutputType.Name = "ddOutputType"
         Me.ddOutputType.Size = New System.Drawing.Size(77, 24)
@@ -1469,12 +1469,12 @@ Partial Class FrmManageUser
         'ddWarehouseCodeList
         '
         Me.ddWarehouseCodeList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem88.Text = "RW"
-        RadListDataItem89.Text = "RO"
-        RadListDataItem90.Text = "NA"
-        Me.ddWarehouseCodeList.Items.Add(RadListDataItem88)
-        Me.ddWarehouseCodeList.Items.Add(RadListDataItem89)
-        Me.ddWarehouseCodeList.Items.Add(RadListDataItem90)
+        RadListDataItem112.Text = "RW"
+        RadListDataItem113.Text = "RO"
+        RadListDataItem114.Text = "NA"
+        Me.ddWarehouseCodeList.Items.Add(RadListDataItem112)
+        Me.ddWarehouseCodeList.Items.Add(RadListDataItem113)
+        Me.ddWarehouseCodeList.Items.Add(RadListDataItem114)
         Me.ddWarehouseCodeList.Location = New System.Drawing.Point(501, 106)
         Me.ddWarehouseCodeList.Name = "ddWarehouseCodeList"
         Me.ddWarehouseCodeList.Size = New System.Drawing.Size(77, 24)
@@ -1507,12 +1507,12 @@ Partial Class FrmManageUser
         'ddUOMList
         '
         Me.ddUOMList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem91.Text = "RW"
-        RadListDataItem92.Text = "RO"
-        RadListDataItem93.Text = "NA"
-        Me.ddUOMList.Items.Add(RadListDataItem91)
-        Me.ddUOMList.Items.Add(RadListDataItem92)
-        Me.ddUOMList.Items.Add(RadListDataItem93)
+        RadListDataItem115.Text = "RW"
+        RadListDataItem116.Text = "RO"
+        RadListDataItem117.Text = "NA"
+        Me.ddUOMList.Items.Add(RadListDataItem115)
+        Me.ddUOMList.Items.Add(RadListDataItem116)
+        Me.ddUOMList.Items.Add(RadListDataItem117)
         Me.ddUOMList.Location = New System.Drawing.Point(501, 80)
         Me.ddUOMList.Name = "ddUOMList"
         Me.ddUOMList.Size = New System.Drawing.Size(77, 24)
@@ -1521,12 +1521,12 @@ Partial Class FrmManageUser
         'ddShiftList
         '
         Me.ddShiftList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem94.Text = "RW"
-        RadListDataItem95.Text = "RO"
-        RadListDataItem96.Text = "NA"
-        Me.ddShiftList.Items.Add(RadListDataItem94)
-        Me.ddShiftList.Items.Add(RadListDataItem95)
-        Me.ddShiftList.Items.Add(RadListDataItem96)
+        RadListDataItem118.Text = "RW"
+        RadListDataItem119.Text = "RO"
+        RadListDataItem120.Text = "NA"
+        Me.ddShiftList.Items.Add(RadListDataItem118)
+        Me.ddShiftList.Items.Add(RadListDataItem119)
+        Me.ddShiftList.Items.Add(RadListDataItem120)
         Me.ddShiftList.Location = New System.Drawing.Point(501, 54)
         Me.ddShiftList.Name = "ddShiftList"
         Me.ddShiftList.Size = New System.Drawing.Size(77, 24)
@@ -1535,12 +1535,12 @@ Partial Class FrmManageUser
         'ddProcessList
         '
         Me.ddProcessList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem97.Text = "RW"
-        RadListDataItem98.Text = "RO"
-        RadListDataItem99.Text = "NA"
-        Me.ddProcessList.Items.Add(RadListDataItem97)
-        Me.ddProcessList.Items.Add(RadListDataItem98)
-        Me.ddProcessList.Items.Add(RadListDataItem99)
+        RadListDataItem121.Text = "RW"
+        RadListDataItem122.Text = "RO"
+        RadListDataItem123.Text = "NA"
+        Me.ddProcessList.Items.Add(RadListDataItem121)
+        Me.ddProcessList.Items.Add(RadListDataItem122)
+        Me.ddProcessList.Items.Add(RadListDataItem123)
         Me.ddProcessList.Location = New System.Drawing.Point(284, 106)
         Me.ddProcessList.Name = "ddProcessList"
         Me.ddProcessList.Size = New System.Drawing.Size(77, 24)
@@ -1573,12 +1573,12 @@ Partial Class FrmManageUser
         'ddModelList
         '
         Me.ddModelList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem100.Text = "RW"
-        RadListDataItem101.Text = "RO"
-        RadListDataItem102.Text = "NA"
-        Me.ddModelList.Items.Add(RadListDataItem100)
-        Me.ddModelList.Items.Add(RadListDataItem101)
-        Me.ddModelList.Items.Add(RadListDataItem102)
+        RadListDataItem124.Text = "RW"
+        RadListDataItem125.Text = "RO"
+        RadListDataItem126.Text = "NA"
+        Me.ddModelList.Items.Add(RadListDataItem124)
+        Me.ddModelList.Items.Add(RadListDataItem125)
+        Me.ddModelList.Items.Add(RadListDataItem126)
         Me.ddModelList.Location = New System.Drawing.Point(284, 54)
         Me.ddModelList.Name = "ddModelList"
         Me.ddModelList.Size = New System.Drawing.Size(77, 24)
@@ -1587,12 +1587,12 @@ Partial Class FrmManageUser
         'ddMakerList
         '
         Me.ddMakerList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem103.Text = "RW"
-        RadListDataItem104.Text = "RO"
-        RadListDataItem105.Text = "NA"
-        Me.ddMakerList.Items.Add(RadListDataItem103)
-        Me.ddMakerList.Items.Add(RadListDataItem104)
-        Me.ddMakerList.Items.Add(RadListDataItem105)
+        RadListDataItem127.Text = "RW"
+        RadListDataItem128.Text = "RO"
+        RadListDataItem129.Text = "NA"
+        Me.ddMakerList.Items.Add(RadListDataItem127)
+        Me.ddMakerList.Items.Add(RadListDataItem128)
+        Me.ddMakerList.Items.Add(RadListDataItem129)
         Me.ddMakerList.Location = New System.Drawing.Point(284, 28)
         Me.ddMakerList.Name = "ddMakerList"
         Me.ddMakerList.Size = New System.Drawing.Size(77, 24)
@@ -1601,12 +1601,12 @@ Partial Class FrmManageUser
         'ddMachineList
         '
         Me.ddMachineList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem106.Text = "RW"
-        RadListDataItem107.Text = "RO"
-        RadListDataItem108.Text = "NA"
-        Me.ddMachineList.Items.Add(RadListDataItem106)
-        Me.ddMachineList.Items.Add(RadListDataItem107)
-        Me.ddMachineList.Items.Add(RadListDataItem108)
+        RadListDataItem130.Text = "RW"
+        RadListDataItem131.Text = "RO"
+        RadListDataItem132.Text = "NA"
+        Me.ddMachineList.Items.Add(RadListDataItem130)
+        Me.ddMachineList.Items.Add(RadListDataItem131)
+        Me.ddMachineList.Items.Add(RadListDataItem132)
         Me.ddMachineList.Location = New System.Drawing.Point(90, 106)
         Me.ddMachineList.Name = "ddMachineList"
         Me.ddMachineList.Size = New System.Drawing.Size(77, 24)
@@ -1639,12 +1639,12 @@ Partial Class FrmManageUser
         'ddLineList
         '
         Me.ddLineList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem109.Text = "RW"
-        RadListDataItem110.Text = "RO"
-        RadListDataItem111.Text = "NA"
-        Me.ddLineList.Items.Add(RadListDataItem109)
-        Me.ddLineList.Items.Add(RadListDataItem110)
-        Me.ddLineList.Items.Add(RadListDataItem111)
+        RadListDataItem133.Text = "RW"
+        RadListDataItem134.Text = "RO"
+        RadListDataItem135.Text = "NA"
+        Me.ddLineList.Items.Add(RadListDataItem133)
+        Me.ddLineList.Items.Add(RadListDataItem134)
+        Me.ddLineList.Items.Add(RadListDataItem135)
         Me.ddLineList.Location = New System.Drawing.Point(90, 80)
         Me.ddLineList.Name = "ddLineList"
         Me.ddLineList.Size = New System.Drawing.Size(77, 24)
@@ -1653,12 +1653,12 @@ Partial Class FrmManageUser
         'ddCustomerList
         '
         Me.ddCustomerList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem112.Text = "RW"
-        RadListDataItem113.Text = "RO"
-        RadListDataItem114.Text = "NA"
-        Me.ddCustomerList.Items.Add(RadListDataItem112)
-        Me.ddCustomerList.Items.Add(RadListDataItem113)
-        Me.ddCustomerList.Items.Add(RadListDataItem114)
+        RadListDataItem136.Text = "RW"
+        RadListDataItem137.Text = "RO"
+        RadListDataItem138.Text = "NA"
+        Me.ddCustomerList.Items.Add(RadListDataItem136)
+        Me.ddCustomerList.Items.Add(RadListDataItem137)
+        Me.ddCustomerList.Items.Add(RadListDataItem138)
         Me.ddCustomerList.Location = New System.Drawing.Point(90, 54)
         Me.ddCustomerList.Name = "ddCustomerList"
         Me.ddCustomerList.Size = New System.Drawing.Size(77, 24)
@@ -1667,12 +1667,12 @@ Partial Class FrmManageUser
         'ddCategoryList
         '
         Me.ddCategoryList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem115.Text = "RW"
-        RadListDataItem116.Text = "RO"
-        RadListDataItem117.Text = "NA"
-        Me.ddCategoryList.Items.Add(RadListDataItem115)
-        Me.ddCategoryList.Items.Add(RadListDataItem116)
-        Me.ddCategoryList.Items.Add(RadListDataItem117)
+        RadListDataItem139.Text = "RW"
+        RadListDataItem140.Text = "RO"
+        RadListDataItem141.Text = "NA"
+        Me.ddCategoryList.Items.Add(RadListDataItem139)
+        Me.ddCategoryList.Items.Add(RadListDataItem140)
+        Me.ddCategoryList.Items.Add(RadListDataItem141)
         Me.ddCategoryList.Location = New System.Drawing.Point(90, 28)
         Me.ddCategoryList.Name = "ddCategoryList"
         Me.ddCategoryList.Size = New System.Drawing.Size(77, 24)
@@ -1717,12 +1717,12 @@ Partial Class FrmManageUser
         'ddIMHorizontalProcessingKanban
         '
         Me.ddIMHorizontalProcessingKanban.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem118.Text = "RW"
-        RadListDataItem119.Text = "RO"
-        RadListDataItem120.Text = "NA"
-        Me.ddIMHorizontalProcessingKanban.Items.Add(RadListDataItem118)
-        Me.ddIMHorizontalProcessingKanban.Items.Add(RadListDataItem119)
-        Me.ddIMHorizontalProcessingKanban.Items.Add(RadListDataItem120)
+        RadListDataItem142.Text = "RW"
+        RadListDataItem143.Text = "RO"
+        RadListDataItem144.Text = "NA"
+        Me.ddIMHorizontalProcessingKanban.Items.Add(RadListDataItem142)
+        Me.ddIMHorizontalProcessingKanban.Items.Add(RadListDataItem143)
+        Me.ddIMHorizontalProcessingKanban.Items.Add(RadListDataItem144)
         Me.ddIMHorizontalProcessingKanban.Location = New System.Drawing.Point(188, 145)
         Me.ddIMHorizontalProcessingKanban.Name = "ddIMHorizontalProcessingKanban"
         Me.ddIMHorizontalProcessingKanban.Size = New System.Drawing.Size(77, 24)
@@ -1731,12 +1731,12 @@ Partial Class FrmManageUser
         'ddLCSProducer
         '
         Me.ddLCSProducer.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem121.Text = "RW"
-        RadListDataItem122.Text = "RO"
-        RadListDataItem123.Text = "NA"
-        Me.ddLCSProducer.Items.Add(RadListDataItem121)
-        Me.ddLCSProducer.Items.Add(RadListDataItem122)
-        Me.ddLCSProducer.Items.Add(RadListDataItem123)
+        RadListDataItem145.Text = "RW"
+        RadListDataItem146.Text = "RO"
+        RadListDataItem147.Text = "NA"
+        Me.ddLCSProducer.Items.Add(RadListDataItem145)
+        Me.ddLCSProducer.Items.Add(RadListDataItem146)
+        Me.ddLCSProducer.Items.Add(RadListDataItem147)
         Me.ddLCSProducer.Location = New System.Drawing.Point(188, 15)
         Me.ddLCSProducer.Name = "ddLCSProducer"
         Me.ddLCSProducer.Size = New System.Drawing.Size(77, 24)
@@ -1753,12 +1753,12 @@ Partial Class FrmManageUser
         'ddFFCLotManager
         '
         Me.ddFFCLotManager.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem124.Text = "RW"
-        RadListDataItem125.Text = "RO"
-        RadListDataItem126.Text = "NA"
-        Me.ddFFCLotManager.Items.Add(RadListDataItem124)
-        Me.ddFFCLotManager.Items.Add(RadListDataItem125)
-        Me.ddFFCLotManager.Items.Add(RadListDataItem126)
+        RadListDataItem148.Text = "RW"
+        RadListDataItem149.Text = "RO"
+        RadListDataItem150.Text = "NA"
+        Me.ddFFCLotManager.Items.Add(RadListDataItem148)
+        Me.ddFFCLotManager.Items.Add(RadListDataItem149)
+        Me.ddFFCLotManager.Items.Add(RadListDataItem150)
         Me.ddFFCLotManager.Location = New System.Drawing.Point(188, 223)
         Me.ddFFCLotManager.Name = "ddFFCLotManager"
         Me.ddFFCLotManager.Size = New System.Drawing.Size(77, 24)
@@ -1767,12 +1767,12 @@ Partial Class FrmManageUser
         'ddIMVerticalProcessingKanban
         '
         Me.ddIMVerticalProcessingKanban.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem127.Text = "RW"
-        RadListDataItem128.Text = "RO"
-        RadListDataItem129.Text = "NA"
-        Me.ddIMVerticalProcessingKanban.Items.Add(RadListDataItem127)
-        Me.ddIMVerticalProcessingKanban.Items.Add(RadListDataItem128)
-        Me.ddIMVerticalProcessingKanban.Items.Add(RadListDataItem129)
+        RadListDataItem151.Text = "RW"
+        RadListDataItem152.Text = "RO"
+        RadListDataItem153.Text = "NA"
+        Me.ddIMVerticalProcessingKanban.Items.Add(RadListDataItem151)
+        Me.ddIMVerticalProcessingKanban.Items.Add(RadListDataItem152)
+        Me.ddIMVerticalProcessingKanban.Items.Add(RadListDataItem153)
         Me.ddIMVerticalProcessingKanban.Location = New System.Drawing.Point(188, 119)
         Me.ddIMVerticalProcessingKanban.Name = "ddIMVerticalProcessingKanban"
         Me.ddIMVerticalProcessingKanban.Size = New System.Drawing.Size(77, 24)
@@ -1805,12 +1805,12 @@ Partial Class FrmManageUser
         'ddResinInfo
         '
         Me.ddResinInfo.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem130.Text = "RW"
-        RadListDataItem131.Text = "RO"
-        RadListDataItem132.Text = "NA"
-        Me.ddResinInfo.Items.Add(RadListDataItem130)
-        Me.ddResinInfo.Items.Add(RadListDataItem131)
-        Me.ddResinInfo.Items.Add(RadListDataItem132)
+        RadListDataItem154.Text = "RW"
+        RadListDataItem155.Text = "RO"
+        RadListDataItem156.Text = "NA"
+        Me.ddResinInfo.Items.Add(RadListDataItem154)
+        Me.ddResinInfo.Items.Add(RadListDataItem155)
+        Me.ddResinInfo.Items.Add(RadListDataItem156)
         Me.ddResinInfo.Location = New System.Drawing.Point(188, 41)
         Me.ddResinInfo.Name = "ddResinInfo"
         Me.ddResinInfo.Size = New System.Drawing.Size(77, 24)
@@ -1819,12 +1819,12 @@ Partial Class FrmManageUser
         'ddResinWithdrawalKanban
         '
         Me.ddResinWithdrawalKanban.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem133.Text = "RW"
-        RadListDataItem134.Text = "RO"
-        RadListDataItem135.Text = "NA"
-        Me.ddResinWithdrawalKanban.Items.Add(RadListDataItem133)
-        Me.ddResinWithdrawalKanban.Items.Add(RadListDataItem134)
-        Me.ddResinWithdrawalKanban.Items.Add(RadListDataItem135)
+        RadListDataItem157.Text = "RW"
+        RadListDataItem158.Text = "RO"
+        RadListDataItem159.Text = "NA"
+        Me.ddResinWithdrawalKanban.Items.Add(RadListDataItem157)
+        Me.ddResinWithdrawalKanban.Items.Add(RadListDataItem158)
+        Me.ddResinWithdrawalKanban.Items.Add(RadListDataItem159)
         Me.ddResinWithdrawalKanban.Location = New System.Drawing.Point(188, 67)
         Me.ddResinWithdrawalKanban.Name = "ddResinWithdrawalKanban"
         Me.ddResinWithdrawalKanban.Size = New System.Drawing.Size(77, 24)
@@ -1841,12 +1841,12 @@ Partial Class FrmManageUser
         'ddBSSAssyProcessingKanban
         '
         Me.ddBSSAssyProcessingKanban.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem136.Text = "RW"
-        RadListDataItem137.Text = "RO"
-        RadListDataItem138.Text = "NA"
-        Me.ddBSSAssyProcessingKanban.Items.Add(RadListDataItem136)
-        Me.ddBSSAssyProcessingKanban.Items.Add(RadListDataItem137)
-        Me.ddBSSAssyProcessingKanban.Items.Add(RadListDataItem138)
+        RadListDataItem160.Text = "RW"
+        RadListDataItem161.Text = "RO"
+        RadListDataItem162.Text = "NA"
+        Me.ddBSSAssyProcessingKanban.Items.Add(RadListDataItem160)
+        Me.ddBSSAssyProcessingKanban.Items.Add(RadListDataItem161)
+        Me.ddBSSAssyProcessingKanban.Items.Add(RadListDataItem162)
         Me.ddBSSAssyProcessingKanban.Location = New System.Drawing.Point(188, 171)
         Me.ddBSSAssyProcessingKanban.Name = "ddBSSAssyProcessingKanban"
         Me.ddBSSAssyProcessingKanban.Size = New System.Drawing.Size(77, 24)
@@ -1871,12 +1871,12 @@ Partial Class FrmManageUser
         'ddIMLCS
         '
         Me.ddIMLCS.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem139.Text = "RW"
-        RadListDataItem140.Text = "RO"
-        RadListDataItem141.Text = "NA"
-        Me.ddIMLCS.Items.Add(RadListDataItem139)
-        Me.ddIMLCS.Items.Add(RadListDataItem140)
-        Me.ddIMLCS.Items.Add(RadListDataItem141)
+        RadListDataItem163.Text = "RW"
+        RadListDataItem164.Text = "RO"
+        RadListDataItem165.Text = "NA"
+        Me.ddIMLCS.Items.Add(RadListDataItem163)
+        Me.ddIMLCS.Items.Add(RadListDataItem164)
+        Me.ddIMLCS.Items.Add(RadListDataItem165)
         Me.ddIMLCS.Location = New System.Drawing.Point(188, 249)
         Me.ddIMLCS.Name = "ddIMLCS"
         Me.ddIMLCS.Size = New System.Drawing.Size(77, 24)
@@ -1885,12 +1885,12 @@ Partial Class FrmManageUser
         'ddIMMachineLabel
         '
         Me.ddIMMachineLabel.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem142.Text = "RW"
-        RadListDataItem143.Text = "RO"
-        RadListDataItem144.Text = "NA"
-        Me.ddIMMachineLabel.Items.Add(RadListDataItem142)
-        Me.ddIMMachineLabel.Items.Add(RadListDataItem143)
-        Me.ddIMMachineLabel.Items.Add(RadListDataItem144)
+        RadListDataItem166.Text = "RW"
+        RadListDataItem167.Text = "RO"
+        RadListDataItem168.Text = "NA"
+        Me.ddIMMachineLabel.Items.Add(RadListDataItem166)
+        Me.ddIMMachineLabel.Items.Add(RadListDataItem167)
+        Me.ddIMMachineLabel.Items.Add(RadListDataItem168)
         Me.ddIMMachineLabel.Location = New System.Drawing.Point(188, 93)
         Me.ddIMMachineLabel.Name = "ddIMMachineLabel"
         Me.ddIMMachineLabel.Size = New System.Drawing.Size(77, 24)
@@ -1915,12 +1915,12 @@ Partial Class FrmManageUser
         'ddFGKanbanCreator
         '
         Me.ddFGKanbanCreator.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem145.Text = "RW"
-        RadListDataItem146.Text = "RO"
-        RadListDataItem147.Text = "NA"
-        Me.ddFGKanbanCreator.Items.Add(RadListDataItem145)
-        Me.ddFGKanbanCreator.Items.Add(RadListDataItem146)
-        Me.ddFGKanbanCreator.Items.Add(RadListDataItem147)
+        RadListDataItem169.Text = "RW"
+        RadListDataItem170.Text = "RO"
+        RadListDataItem171.Text = "NA"
+        Me.ddFGKanbanCreator.Items.Add(RadListDataItem169)
+        Me.ddFGKanbanCreator.Items.Add(RadListDataItem170)
+        Me.ddFGKanbanCreator.Items.Add(RadListDataItem171)
         Me.ddFGKanbanCreator.Location = New System.Drawing.Point(188, 197)
         Me.ddFGKanbanCreator.Name = "ddFGKanbanCreator"
         Me.ddFGKanbanCreator.Size = New System.Drawing.Size(77, 24)
@@ -1988,10 +1988,10 @@ Partial Class FrmManageUser
         'ddUserType
         '
         Me.ddUserType.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        RadListDataItem148.Text = "ADMINISTRATOR"
-        RadListDataItem149.Text = "LIMITED"
-        Me.ddUserType.Items.Add(RadListDataItem148)
-        Me.ddUserType.Items.Add(RadListDataItem149)
+        RadListDataItem172.Text = "ADMINISTRATOR"
+        RadListDataItem173.Text = "LIMITED"
+        Me.ddUserType.Items.Add(RadListDataItem172)
+        Me.ddUserType.Items.Add(RadListDataItem173)
         Me.ddUserType.Location = New System.Drawing.Point(90, 63)
         Me.ddUserType.Name = "ddUserType"
         Me.ddUserType.Size = New System.Drawing.Size(198, 24)

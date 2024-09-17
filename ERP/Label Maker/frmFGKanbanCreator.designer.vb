@@ -121,7 +121,7 @@ Partial Class frmFGKanbanCreator
         Me.RadCommandBar2.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar2.Name = "RadCommandBar2"
         Me.RadCommandBar2.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement2})
-        Me.RadCommandBar2.Size = New System.Drawing.Size(1197, 31)
+        Me.RadCommandBar2.Size = New System.Drawing.Size(1197, 56)
         Me.RadCommandBar2.TabIndex = 18
         '
         'CommandBarRowElement2
@@ -378,13 +378,13 @@ Partial Class frmFGKanbanCreator
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 455)
+        Me.gvData.Location = New System.Drawing.Point(0, 480)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1197, 568)
+        Me.gvData.Size = New System.Drawing.Size(1197, 543)
         Me.gvData.TabIndex = 2
         '
         'RadStatusStrip1
@@ -412,7 +412,7 @@ Partial Class frmFGKanbanCreator
         'RadCommandBar1
         '
         Me.RadCommandBar1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadCommandBar1.Location = New System.Drawing.Point(0, 400)
+        Me.RadCommandBar1.Location = New System.Drawing.Point(0, 425)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
         Me.RadCommandBar1.Size = New System.Drawing.Size(1197, 55)
@@ -548,7 +548,7 @@ Partial Class frmFGKanbanCreator
         Me.RadPanel1.Controls.Add(Me.RadLabel5)
         Me.RadPanel1.Controls.Add(Me.gvMasterlist)
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadPanel1.Location = New System.Drawing.Point(0, 31)
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 56)
         Me.RadPanel1.Name = "RadPanel1"
         Me.RadPanel1.Size = New System.Drawing.Size(1197, 369)
         Me.RadPanel1.TabIndex = 2

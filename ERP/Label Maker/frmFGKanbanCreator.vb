@@ -464,7 +464,7 @@ Public Class frmFGKanbanCreator
 
     Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAdd.Click
 
-        If BulletForMyValentine.isRW("fldModKanbanCreator") = False Then
+        If BulletForMyValentine.isRW("fldLabelFGKanbanCreator") = False Then
             Slapshock.NoAccessToFunctionMessage()
 
             Exit Sub

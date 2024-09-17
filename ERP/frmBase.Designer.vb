@@ -224,11 +224,11 @@ Partial Class frmBase
         'RadPageViewPage1
         '
         Me.RadPageViewPage1.Controls.Add(Me.treeModules)
-        Me.RadPageViewPage1.ItemSize = New System.Drawing.SizeF(111.0!, 26.0!)
-        Me.RadPageViewPage1.Location = New System.Drawing.Point(8, 33)
+        Me.RadPageViewPage1.ItemSize = New System.Drawing.SizeF(109.0!, 28.0!)
+        Me.RadPageViewPage1.Location = New System.Drawing.Point(10, 37)
         Me.RadPageViewPage1.Margin = New System.Windows.Forms.Padding(546)
         Me.RadPageViewPage1.Name = "RadPageViewPage1"
-        Me.RadPageViewPage1.Size = New System.Drawing.Size(233, 725)
+        Me.RadPageViewPage1.Size = New System.Drawing.Size(228, 718)
         Me.RadPageViewPage1.Text = "Modules"
         Me.RadPageViewPage1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter
         '
@@ -383,7 +383,7 @@ Partial Class frmBase
         RadTreeNode41.Text = "Labels"
         Me.treeModules.Nodes.AddRange(New Telerik.WinControls.UI.RadTreeNode() {RadTreeNode1, RadTreeNode5, RadTreeNode9, RadTreeNode12, RadTreeNode19, RadTreeNode25, RadTreeNode37, RadTreeNode41})
         Me.treeModules.RightToLeft = System.Windows.Forms.RightToLeft.No
-        Me.treeModules.Size = New System.Drawing.Size(233, 725)
+        Me.treeModules.Size = New System.Drawing.Size(228, 718)
         Me.treeModules.SpacingBetweenNodes = -1
         Me.treeModules.TabIndex = 0
         Me.treeModules.ThemeName = "VisualStudio2012Dark"
@@ -403,7 +403,7 @@ Partial Class frmBase
         'RadPageViewPage2
         '
         Me.RadPageViewPage2.Controls.Add(Me.tvMasterData)
-        Me.RadPageViewPage2.ItemSize = New System.Drawing.SizeF(130.0!, 26.0!)
+        Me.RadPageViewPage2.ItemSize = New System.Drawing.SizeF(126.0!, 28.0!)
         Me.RadPageViewPage2.Location = New System.Drawing.Point(8, 33)
         Me.RadPageViewPage2.Margin = New System.Windows.Forms.Padding(546)
         Me.RadPageViewPage2.Name = "RadPageViewPage2"
