@@ -85,6 +85,8 @@ Partial Class frmIMLCS
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwOperation = New System.ComponentModel.BackgroundWorker()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
+        Me.txtCavity = New Telerik.WinControls.UI.RadTextBox()
+        Me.RadLabel6 = New Telerik.WinControls.UI.RadLabel()
         CType(Me.RadPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadPanel1.SuspendLayout()
         CType(Me.seCount, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -131,6 +133,8 @@ Partial Class frmIMLCS
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtCavity, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -144,12 +148,12 @@ Partial Class frmIMLCS
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
         Me.RadPanel1.Location = New System.Drawing.Point(0, 0)
         Me.RadPanel1.Name = "RadPanel1"
-        Me.RadPanel1.Size = New System.Drawing.Size(1148, 281)
+        Me.RadPanel1.Size = New System.Drawing.Size(1148, 293)
         Me.RadPanel1.TabIndex = 0
         '
         'seCount
         '
-        Me.seCount.Location = New System.Drawing.Point(436, 198)
+        Me.seCount.Location = New System.Drawing.Point(436, 208)
         Me.seCount.Maximum = New Decimal(New Integer() {999999, 0, 0, 0})
         Me.seCount.Name = "seCount"
         Me.seCount.ShowUpDownButtons = False
@@ -159,7 +163,7 @@ Partial Class frmIMLCS
         '
         'RadLabel4
         '
-        Me.RadLabel4.Location = New System.Drawing.Point(391, 201)
+        Me.RadLabel4.Location = New System.Drawing.Point(391, 211)
         Me.RadLabel4.Name = "RadLabel4"
         Me.RadLabel4.Size = New System.Drawing.Size(39, 18)
         Me.RadLabel4.TabIndex = 25
@@ -311,6 +315,8 @@ Partial Class frmIMLCS
         'RadGroupBox1
         '
         Me.RadGroupBox1.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me.RadGroupBox1.Controls.Add(Me.txtCavity)
+        Me.RadGroupBox1.Controls.Add(Me.RadLabel6)
         Me.RadGroupBox1.Controls.Add(Me.mcbItemCode)
         Me.RadGroupBox1.Controls.Add(Me.txtRemarks)
         Me.RadGroupBox1.Controls.Add(Me.txtLotNo)
@@ -333,7 +339,7 @@ Partial Class frmIMLCS
         Me.RadGroupBox1.HeaderText = "1st"
         Me.RadGroupBox1.Location = New System.Drawing.Point(12, 12)
         Me.RadGroupBox1.Name = "RadGroupBox1"
-        Me.RadGroupBox1.Size = New System.Drawing.Size(319, 256)
+        Me.RadGroupBox1.Size = New System.Drawing.Size(319, 271)
         Me.RadGroupBox1.TabIndex = 0
         Me.RadGroupBox1.Text = "1st"
         '
@@ -565,19 +571,19 @@ Partial Class frmIMLCS
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 364)
+        Me.gvData.Location = New System.Drawing.Point(0, 376)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1148, 217)
+        Me.gvData.Size = New System.Drawing.Size(1148, 205)
         Me.gvData.TabIndex = 2
         '
         'RadCommandBar1
         '
         Me.RadCommandBar1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadCommandBar1.Location = New System.Drawing.Point(0, 281)
+        Me.RadCommandBar1.Location = New System.Drawing.Point(0, 293)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
         Me.RadCommandBar1.Size = New System.Drawing.Size(1148, 83)
@@ -717,6 +723,21 @@ Partial Class frmIMLCS
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
         '
+        'txtCavity
+        '
+        Me.txtCavity.Location = New System.Drawing.Point(99, 241)
+        Me.txtCavity.Name = "txtCavity"
+        Me.txtCavity.Size = New System.Drawing.Size(207, 24)
+        Me.txtCavity.TabIndex = 9
+        '
+        'RadLabel6
+        '
+        Me.RadLabel6.Location = New System.Drawing.Point(55, 244)
+        Me.RadLabel6.Name = "RadLabel6"
+        Me.RadLabel6.Size = New System.Drawing.Size(39, 18)
+        Me.RadLabel6.TabIndex = 50
+        Me.RadLabel6.Text = "Cavity:"
+        '
         'frmIMLCS
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -778,6 +799,8 @@ Partial Class frmIMLCS
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtCavity, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel6, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -843,5 +866,7 @@ Partial Class frmIMLCS
     Friend WithEvents RadLabel3 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents seCount As Telerik.WinControls.UI.RadSpinEditor
     Friend WithEvents RadLabel4 As Telerik.WinControls.UI.RadLabel
+    Friend WithEvents txtCavity As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents RadLabel6 As Telerik.WinControls.UI.RadLabel
 End Class
 

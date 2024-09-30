@@ -92,7 +92,7 @@ Partial Class rptIMLCS
         Me.textBox1.Style.Font.Bold = True
         Me.textBox1.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center
         Me.textBox1.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.textBox1.Value = "(NEW DIE)"
+        Me.textBox1.Value = "=""Cav: "" + Fields.fldCavity"
         '
         'textBox2
         '

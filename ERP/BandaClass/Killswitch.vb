@@ -5014,6 +5014,7 @@ Public Class KillSwitch
                              ByVal reworkingOptr As String,
                              ByVal vacuumOptr As String,
                              ByVal remarks1 As String,
+                             ByVal cavity As String,
                              ByVal partNo2 As String,
                              ByVal lotNo2 As String,
                              ByVal stdQty2 As Decimal,
@@ -5030,7 +5031,7 @@ Public Class KillSwitch
             conn.Open()
             myCmd.Connection = conn
 
-            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldPartNo, fldLotNo, fldStdQty, fldActualQty1, fldOperator1, fldVisualInspector, fldReworkOperator, fldVacuumOperator, fldRemarks, fldCustomerPartNo, fldLotNo2, fldCustomQty, fldActualQty2, fldOperator2, fldRemarks2, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldPartNo, @fldLotNo, @fldStdQty, @fldActualQty1, @fldOperator1, @fldVisualInspector, @fldReworkOperator, @fldVacuumOperator, @fldRemarks, @fldCustomerPartNo, @fldLotNo2, @fldCustomQty, @fldActualQty2, @fldOperator2, @fldRemarks2, @fldDateAdded, @fldAddedBy)"
+            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldPartNo, fldLotNo, fldStdQty, fldActualQty1, fldOperator1, fldVisualInspector, fldReworkOperator, fldVacuumOperator, fldRemarks, fldCavity, fldCustomerPartNo, fldLotNo2, fldCustomQty, fldActualQty2, fldOperator2, fldRemarks2, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldPartNo, @fldLotNo, @fldStdQty, @fldActualQty1, @fldOperator1, @fldVisualInspector, @fldReworkOperator, @fldVacuumOperator, @fldRemarks, @fldCavity, @fldCustomerPartNo, @fldLotNo2, @fldCustomQty, @fldActualQty2, @fldOperator2, @fldRemarks2, @fldDateAdded, @fldAddedBy)"
             myCmd.Parameters.AddWithValue("@fldType", "IM LCS")
             myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
             myCmd.Parameters.AddWithValue("@fldLotNo", lotNo.TrimStart.TrimEnd)
@@ -5041,6 +5042,7 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldReworkOperator", reworkingOptr.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldVacuumOperator", vacuumOptr.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldRemarks", remarks1.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldCavity", cavity.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldCustomerPartNo", partNo2)
             myCmd.Parameters.AddWithValue("@fldLotNo2", lotNo2.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldCustomQty", stdQty2)

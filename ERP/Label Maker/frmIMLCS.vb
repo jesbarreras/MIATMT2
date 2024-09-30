@@ -75,6 +75,11 @@ Public Class frmIMLCS
         fldRemarks.Width = 150
         gvData.Columns.Add(fldRemarks)
 
+        Dim fldCavity As New GridViewTextBoxColumn("Cavity")
+        fldCavity.FieldName = "fldCavity"
+        fldCavity.Width = 90
+        gvData.Columns.Add(fldCavity)
+
         Dim fldCustomerPartNo As New GridViewTextBoxColumn("Part No.")
         fldCustomerPartNo.FieldName = "fldCustomerPartNo"
         fldCustomerPartNo.Width = 100
@@ -246,6 +251,7 @@ Public Class frmIMLCS
                                           T0.fldReworkOperator,
                                           T0.fldVacuumOperator,
                                           T0.fldRemarks,
+                                          T0.fldCavity,
                                           T0.fldCustomerPartNo,
                                           T0.fldLotNo2,
                                           T0.fldCustomQty,
@@ -334,7 +340,7 @@ Public Class frmIMLCS
 
         For i As Integer = 0 To seCount.Value - 1
 
-            KillSwitch.addIMLCS(mcbItemCode.SelectedValue, txtLotNo.Text, seStdQty.Value, seActualQty.Value, txtOperator.Text, txtVisualInsp.Text, txtReworkingQptr.Text, txtVacuumOptr.Text, txtRemarks.Text, mcbItemCode2.SelectedValue, txtLotNo2.Text, seStdQty2.Value, seActualQty2.Value, txtOperator2.Text, txtRemarks2.Text)
+            KillSwitch.addIMLCS(mcbItemCode.SelectedValue, txtLotNo.Text, seStdQty.Value, seActualQty.Value, txtOperator.Text, txtVisualInsp.Text, txtReworkingQptr.Text, txtVacuumOptr.Text, txtRemarks.Text, txtCavity.Text, mcbItemCode2.SelectedValue, txtLotNo2.Text, seStdQty2.Value, seActualQty2.Value, txtOperator2.Text, txtRemarks2.Text)
 
         Next
 
@@ -350,6 +356,7 @@ Public Class frmIMLCS
         txtReworkingQptr.Clear()
         txtVacuumOptr.Clear()
         txtRemarks.Clear()
+        txtCavity.Clear()
         txtLotNo2.Clear()
         seStdQty2.Value = 0
         seActualQty2.Value = 0
