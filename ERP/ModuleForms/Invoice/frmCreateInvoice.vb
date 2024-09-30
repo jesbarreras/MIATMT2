@@ -6,10 +6,16 @@ Imports Telerik.WinControls.UI
 
 Public Class FrmCreateInvoice
 
-    Private inv As New ucCreateInvoice
+    Private inv
     Private Sub FrmCreateInvoice_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
+
+        If txtType.Text = 1 Then
+            inv = New ucCreateInvoice
+        Else
+            inv = New ucCreateInvoiceTriangle
+        End If
 
         Me.Controls.Add(inv)
         Me.Dock = DockStyle.Fill

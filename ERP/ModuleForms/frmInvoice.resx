@@ -142,18 +142,18 @@
         AAAASUVORK5CYII=
 </value>
   </data>
-  <data name="cbbAddInvoice.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="cbddAdd.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAA
-        4wAAAOMBD+bfpwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAHVSURBVFhHzZc9
-        TsNAEIXdwRGgp6XAFh0CWo7AfbgD6SggFiJUFAGKxLILFHEEJCRQJFAEaYzCT7XM809ie18khyzZWPoS
-        Zz0zb2LPzq4dpVQtNtrtla3O+YHb9RtC6Hb8B/n+SEjPQ1yDDWxZDAYdLOJFp+te0DyW4LGgahLDB74s
-        ZhE6CPaDk1X5Z0dutzkiAjURX4mBWEwD0MHt4GJNAvT0gH+mh5hMSxvwwrNNr+v3SZC5QEzEruqVfiDL
-        /xDPQezqnRifJM+85m3fjVrq8P66xE7YoraEXrEmxgmkBUcdNG4GT+JSPq5eH6ktRbTEZZIApsss1R68
-        9aFZOm4Hz9SW0xzlUzRNIJ3nxJAzfwJSD6Ipbk7S4WRgliZjJAEhhraTtVdmMBVDCShoO3KC3k4NpmEq
-        AaGBBLCIaBcx1VDtEKvy/vOVyU6OwfcntUUMxGIaQojph5VMu4i5bepALKYBbdwBLKnaxYUkINpLkMAS
-        PAJahHvRZVJEd8MXjSEpQhQms0UMxGIaghSh7WlovRFZb8Xia3cxwof15Rhgk8CNdYxvSID1LRmwuinN
-        sbotz0GW4mTnxSQnqYmkMC28mhXBdMn6xGJfTquga2Vt2+DruXJ+ASGXTNZq6lu2AAAAAElFTkSuQmCC
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHWSURBVFhHzVfLSsNAFM1OP0H3rgShDrgTu/YT/B//Id11
+        YRPBunJRtWpiuhDxEwRBKShBu1F8reI9MxOq05s6MdHxwKGluXPOdObeOxPPFgu93kzjeHtdnIQtEYUJ
+        fV6KXvtJEt/Vby3EIFYPqw6RbM2LKPCX++EjmWQ2VLGBj7FapjyacXuW/tHmYhQ8cyY2lGNJA1pa1g4r
+        8c5c46hzzon+hNCCppafDnHaWRL9cMgJVSI0SVvb8MAsf8U8J2kXrgT2yXbZ1wbdbONi/wtXky4baxIe
+        bE4gWbgBHA/S68zE3t0VG8uSvLStAsqlTLbH90NtO8ZhesPGcpRen0tU1iwTWMSqE1AMfGmOrlWmyYB1
+        TACesmPK9soETGM9K0AJSd5IPvR2NqCIdU0A3rT/dIgwD1FqyHaYmXx4f9W2Y6RvL2wsNKDFeRATrABO
+        somHqO26AC3OA96ePE6Zh38yAfL+BxNwvgUFSdgc7MokOhvdTnDEJCESk4uFBrQ4D6JMQrdl6LwROW/F
+        gNPDCHB+HAOUEO4uJIDzKxng9FKaw+m1PAdmabsdNoTWt//cBPYJyVKmOkzKsaRRuOc2QLmgZss0KxVb
+        8eXUBLqWbNvq7Kjp9dzzPgD+BlUgRdnu9QAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="cbbEditInvoice.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

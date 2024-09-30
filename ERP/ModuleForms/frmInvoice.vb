@@ -341,22 +341,6 @@ Public Class FrmInvoice
         End If
     End Sub
 
-    Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAddInvoice.Click
-
-        If BulletForMyValentine.isRW("fldModInvoice") = False Then
-            Slapshock.NoAccessToFunctionMessage()
-
-            Exit Sub
-        End If
-
-        If Slipknot.IsFormOpen(FrmCreateInvoice) Then
-            FrmCreateInvoice.Focus()
-        Else
-            FrmCreateInvoice.Show(Me)
-        End If
-
-    End Sub
-
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
 
         myData = Slipknot.dbSelectManual("SELECT 
@@ -1126,6 +1110,40 @@ Public Class FrmInvoice
             Dim frm As New FrmReport
             FrmReport.Show()
 
+        End If
+
+    End Sub
+
+    Private Sub miAddLocal_Click(sender As Object, e As EventArgs) Handles miAddLocal.Click
+
+        If BulletForMyValentine.isRW("fldModInvoice") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
+        If Slipknot.IsFormOpen(FrmCreateInvoice) Then
+            FrmCreateInvoice.Focus()
+        Else
+            FrmCreateInvoice.txtType.Text = 1
+            FrmCreateInvoice.Show(Me)
+        End If
+
+    End Sub
+
+    Private Sub miAddTriangularTrade_Click(sender As Object, e As EventArgs) Handles miAddTriangularTrade.Click
+
+        If BulletForMyValentine.isRW("fldModInvoice") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
+        If Slipknot.IsFormOpen(FrmCreateInvoice) Then
+            FrmCreateInvoice.Focus()
+        Else
+            FrmCreateInvoice.txtType.Text = 2
+            FrmCreateInvoice.Show(Me)
         End If
 
     End Sub

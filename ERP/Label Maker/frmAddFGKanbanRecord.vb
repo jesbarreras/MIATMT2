@@ -134,11 +134,15 @@ Public Class frmAddFGKanbanRecord
                                                 T0.fldId,
                                                 T1.fldCustomerPartNo,
                                                 T0.fldNewItemCode AS fldItemCode,
-                                                
-   
+                                                T1.fldModelCode,
+                                                T1.fldStdQty,
+                                                T0.fldCustomerCode,
+                                                T2.fldPartName,
+                                                T2.fldCategory
                                                 FROM
                                                 tblPartNoHistory T0
                                                 LEFT JOIN tblItemMasterPerCustomer T1 ON T0.fldItemCode = T1.fldItemCode AND T0.fldCustomerCode = T1.fldCustomerCode
+                                                LEFT JOIN tblItemMasterData T2 ON T0.fldItemCode = T2.fldItemCode                                                
                                                 ) 
                                             X 
                                             ORDER BY X.fldCustomerPartNo ASC
