@@ -51,6 +51,9 @@ Partial Class rptIMLCS
         Me.barcode2 = New Telerik.Reporting.Barcode()
         Me.textBox33 = New Telerik.Reporting.TextBox()
         Me.textBox31 = New Telerik.Reporting.TextBox()
+        Me.TextBox35 = New Telerik.Reporting.TextBox()
+        Me.TextBox36 = New Telerik.Reporting.TextBox()
+        Me.TextBox37 = New Telerik.Reporting.TextBox()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         '
         'sqlDataSource1
@@ -70,7 +73,7 @@ Partial Class rptIMLCS
         '
         'panel1
         '
-        Me.panel1.Items.AddRange(New Telerik.Reporting.ReportItemBase() {Me.panel2, Me.textBox4, Me.textBox5, Me.textBox6, Me.textBox7, Me.textBox8, Me.textBox9, Me.textBox10, Me.textBox11, Me.textBox12, Me.textBox13, Me.textBox14, Me.textBox15, Me.textBox16, Me.textBox17, Me.textBox18, Me.textBox19, Me.panel3, Me.textBox23, Me.textBox22, Me.textBox24, Me.textBox25, Me.textBox26, Me.textBox27, Me.textBox28, Me.textBox29, Me.textBox30, Me.panel4, Me.panel5, Me.textBox33, Me.textBox31})
+        Me.panel1.Items.AddRange(New Telerik.Reporting.ReportItemBase() {Me.panel2, Me.textBox4, Me.textBox5, Me.textBox6, Me.textBox7, Me.textBox8, Me.textBox9, Me.textBox10, Me.textBox11, Me.textBox12, Me.textBox13, Me.textBox14, Me.textBox15, Me.textBox16, Me.textBox17, Me.textBox18, Me.textBox19, Me.panel3, Me.textBox23, Me.textBox22, Me.textBox24, Me.textBox25, Me.textBox26, Me.textBox27, Me.textBox28, Me.textBox29, Me.textBox30, Me.panel4, Me.panel5, Me.textBox33, Me.textBox31, Me.TextBox35, Me.TextBox36, Me.TextBox37})
         Me.panel1.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(0R))
         Me.panel1.Name = "panel1"
         Me.panel1.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.8R), Telerik.Reporting.Drawing.Unit.Inch(3.494R))
@@ -196,7 +199,7 @@ Partial Class rptIMLCS
         '
         Me.textBox10.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(1.649R))
         Me.textBox10.Name = "textBox10"
-        Me.textBox10.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.171R))
+        Me.textBox10.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.136R))
         Me.textBox10.Style.Font.Bold = False
         Me.textBox10.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(9.0R)
         Me.textBox10.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
@@ -205,14 +208,14 @@ Partial Class rptIMLCS
         '
         'textBox11
         '
-        Me.textBox11.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(1.82R))
+        Me.textBox11.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(1.785R))
         Me.textBox11.Name = "textBox11"
-        Me.textBox11.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.258R))
+        Me.textBox11.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.14R))
         Me.textBox11.Style.Font.Bold = False
         Me.textBox11.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(9.0R)
         Me.textBox11.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
         Me.textBox11.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.textBox11.Value = "REMARKS:"
+        Me.textBox11.Value = "Remarks:"
         '
         'textBox12
         '
@@ -292,7 +295,7 @@ Partial Class rptIMLCS
         '
         Me.textBox18.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(1.649R))
         Me.textBox18.Name = "textBox18"
-        Me.textBox18.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.7R), Telerik.Reporting.Drawing.Unit.Inch(0.171R))
+        Me.textBox18.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.7R), Telerik.Reporting.Drawing.Unit.Inch(0.136R))
         Me.textBox18.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid
         Me.textBox18.Style.Font.Bold = False
         Me.textBox18.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(9.0R)
@@ -302,9 +305,9 @@ Partial Class rptIMLCS
         '
         'textBox19
         '
-        Me.textBox19.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(1.82R))
+        Me.textBox19.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(1.785R))
         Me.textBox19.Name = "textBox19"
-        Me.textBox19.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.7R), Telerik.Reporting.Drawing.Unit.Inch(0.258R))
+        Me.textBox19.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.7R), Telerik.Reporting.Drawing.Unit.Inch(0.14R))
         Me.textBox19.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid
         Me.textBox19.Style.Font.Bold = False
         Me.textBox19.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(9.0R)
@@ -394,14 +397,15 @@ Partial Class rptIMLCS
         Me.textBox26.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(9.0R)
         Me.textBox26.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
         Me.textBox26.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
-        Me.textBox26.Value = "REMARKS:"
+        Me.textBox26.Value = "Remarks:"
         '
         'textBox27
         '
-        Me.textBox27.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(3.375R))
+        Me.textBox27.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(3.375R))
         Me.textBox27.Name = "textBox27"
-        Me.textBox27.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.8R), Telerik.Reporting.Drawing.Unit.Inch(0.119R))
+        Me.textBox27.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.6R), Telerik.Reporting.Drawing.Unit.Inch(0.119R))
         Me.textBox27.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.textBox27.Style.BorderStyle.Left = Telerik.Reporting.Drawing.BorderType.None
         Me.textBox27.Style.Font.Bold = False
         Me.textBox27.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
         Me.textBox27.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Right
@@ -485,10 +489,10 @@ Partial Class rptIMLCS
         '
         'textBox33
         '
-        Me.textBox33.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(3.216R))
+        Me.textBox33.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(3.201R))
         Me.textBox33.Name = "textBox33"
-        Me.textBox33.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.7R), Telerik.Reporting.Drawing.Unit.Inch(0.151R))
-        Me.textBox33.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.textBox33.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.7R), Telerik.Reporting.Drawing.Unit.Inch(0.166R))
+        Me.textBox33.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.None
         Me.textBox33.Style.Font.Bold = False
         Me.textBox33.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(9.0R)
         Me.textBox33.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
@@ -499,13 +503,50 @@ Partial Class rptIMLCS
         '
         Me.textBox31.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(3.03R))
         Me.textBox31.Name = "textBox31"
-        Me.textBox31.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.7R), Telerik.Reporting.Drawing.Unit.Inch(0.186R))
+        Me.textBox31.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.7R), Telerik.Reporting.Drawing.Unit.Inch(0.171R))
         Me.textBox31.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid
         Me.textBox31.Style.Font.Bold = False
         Me.textBox31.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(9.0R)
         Me.textBox31.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
         Me.textBox31.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
         Me.textBox31.Value = "= Fields.fldOperator2"
+        '
+        'TextBox35
+        '
+        Me.TextBox35.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(3.375R))
+        Me.TextBox35.Name = "TextBox35"
+        Me.TextBox35.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.119R))
+        Me.TextBox35.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.None
+        Me.TextBox35.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox35.Style.BorderStyle.Right = Telerik.Reporting.Drawing.BorderType.None
+        Me.TextBox35.Style.Font.Bold = False
+        Me.TextBox35.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(4.0R)
+        Me.TextBox35.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
+        Me.TextBox35.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Bottom
+        Me.TextBox35.Value = "= Fields.fldId"
+        '
+        'TextBox36
+        '
+        Me.TextBox36.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0R), Telerik.Reporting.Drawing.Unit.Inch(1.925R))
+        Me.TextBox36.Name = "TextBox36"
+        Me.TextBox36.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(0.153R))
+        Me.TextBox36.Style.Font.Bold = False
+        Me.TextBox36.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(9.0R)
+        Me.TextBox36.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
+        Me.TextBox36.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
+        Me.TextBox36.Value = "Machine No.:"
+        '
+        'TextBox37
+        '
+        Me.TextBox37.Location = New Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.2R), Telerik.Reporting.Drawing.Unit.Inch(1.925R))
+        Me.TextBox37.Name = "TextBox37"
+        Me.TextBox37.Size = New Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.7R), Telerik.Reporting.Drawing.Unit.Inch(0.153R))
+        Me.TextBox37.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid
+        Me.TextBox37.Style.Font.Bold = False
+        Me.TextBox37.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8.0R)
+        Me.TextBox37.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left
+        Me.TextBox37.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Middle
+        Me.TextBox37.Value = "= Fields.fldMachineNo"
         '
         'rptIMLCS
         '
@@ -575,4 +616,7 @@ Partial Class rptIMLCS
     Friend WithEvents barcode2 As Telerik.Reporting.Barcode
     Friend WithEvents textBox33 As Telerik.Reporting.TextBox
     Friend WithEvents textBox31 As Telerik.Reporting.TextBox
+    Friend WithEvents TextBox35 As Telerik.Reporting.TextBox
+    Friend WithEvents TextBox36 As Telerik.Reporting.TextBox
+    Friend WithEvents TextBox37 As Telerik.Reporting.TextBox
 End Class

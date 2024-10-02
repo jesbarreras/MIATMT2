@@ -12,6 +12,7 @@ Public Class frmIMLCS
         Slipknot.changeTheme(Me)
 
         loadDropDown()
+        loadMachineNo()
 
         readyGrid()
     End Sub
@@ -79,6 +80,21 @@ Public Class frmIMLCS
         fldCavity.FieldName = "fldCavity"
         fldCavity.Width = 90
         gvData.Columns.Add(fldCavity)
+
+        Dim fldMachineNo As New GridViewTextBoxColumn("Machine No.")
+        fldMachineNo.FieldName = "fldMachineNo"
+        fldMachineNo.Width = 90
+        gvData.Columns.Add(fldMachineNo)
+
+        Dim fldSequence As New GridViewTextBoxColumn("Sequence")
+        fldSequence.FieldName = "fldSeq"
+        fldSequence.Width = 90
+        gvData.Columns.Add(fldSequence)
+
+        Dim fldShift As New GridViewTextBoxColumn("Shift")
+        fldShift.FieldName = "fldShift"
+        fldShift.Width = 90
+        gvData.Columns.Add(fldShift)
 
         Dim fldCustomerPartNo As New GridViewTextBoxColumn("Part No.")
         fldCustomerPartNo.FieldName = "fldCustomerPartNo"
@@ -158,6 +174,9 @@ Public Class frmIMLCS
         view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldReworkOperator")
         view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldVacuumOperator")
         view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldRemarks")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldCavity")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldSequence")
+        view.ColumnGroups(1).Rows(0).ColumnNames.Add("fldShift")
 
         view.ColumnGroups.Add(New GridViewColumnGroup("2nd"))
         view.ColumnGroups(2).Rows.Add(New GridViewColumnGroupRow())
@@ -252,6 +271,9 @@ Public Class frmIMLCS
                                           T0.fldVacuumOperator,
                                           T0.fldRemarks,
                                           T0.fldCavity,
+                                          T0.fldMachineNo,
+                                          T0.fldSeq,
+                                          T0.fldShift,
                                           T0.fldCustomerPartNo,
                                           T0.fldLotNo2,
                                           T0.fldCustomQty,
@@ -338,9 +360,9 @@ Public Class frmIMLCS
             Exit Sub
         End If
 
-        For i As Integer = 0 To seCount.Value - 1
+        For i As Integer = 1 To seCount.Value
 
-            KillSwitch.addIMLCS(mcbItemCode.SelectedValue, txtLotNo.Text, seStdQty.Value, seActualQty.Value, txtOperator.Text, txtVisualInsp.Text, txtReworkingQptr.Text, txtVacuumOptr.Text, txtRemarks.Text, txtCavity.Text, mcbItemCode2.SelectedValue, txtLotNo2.Text, seStdQty2.Value, seActualQty2.Value, txtOperator2.Text, txtRemarks2.Text)
+            KillSwitch.addIMLCS(mcbItemCode.SelectedValue, txtLotNo.Text & " " & i & ddShift.Text, seStdQty.Value, seActualQty.Value, txtOperator.Text, txtVisualInsp.Text, txtReworkingQptr.Text, txtVacuumOptr.Text, txtRemarks.Text, txtCavity.Text, mcbMachineNo.SelectedValue, i, ddShift.Text, mcbItemCode2.SelectedValue, txtLotNo.Text & " " & i & ddShift.Text, seStdQty2.Value, seActualQty2.Value, txtOperator2.Text, txtRemarks2.Text)
 
         Next
 
@@ -357,7 +379,6 @@ Public Class frmIMLCS
         txtVacuumOptr.Clear()
         txtRemarks.Clear()
         txtCavity.Clear()
-        txtLotNo2.Clear()
         seStdQty2.Value = 0
         seActualQty2.Value = 0
         txtOperator2.Clear()
@@ -459,6 +480,33 @@ Public Class frmIMLCS
 
         Dim frm As New FrmReport
         frm.Show()
+
+    End Sub
+
+    Private Sub loadMachineNo()
+
+        'LOAD MACHINES
+        Dim dtMachines As DataTable = Slipknot.dbSelectManual("SELECT fldMachineName FROM tblMachineList")
+
+        Dim fldMachineName As New GridViewTextBoxColumn("Machine name")
+        fldMachineName.FieldName = "fldMachineName"
+        fldMachineName.Width = 160
+        mcbMachineNo.MultiColumnComboBoxElement.Columns.Add(fldMachineName)
+
+        mcbMachineNo.DataSource = dtMachines
+        mcbMachineNo.ValueMember = "fldMachineName"
+        mcbMachineNo.DisplayMember = "fldMachineName"
+        mcbMachineNo.MultiColumnComboBoxElement.DropDownWidth = 630
+
+        'mcbCustomerPartNo.MultiColumnComboBoxElement.AutoSizeMode = RadAutoSizeMode.Auto
+        'mcbCustomerPartNo.MultiColumnComboBoxElement.AutoSizeDropDownToBestFit = True
+        mcbMachineNo.AutoFilter = True
+        mcbMachineNo.AutoCompleteMode = AutoCompleteMode.SuggestAppend
+
+        Dim machineName As New FilterDescriptor()
+        machineName.PropertyName = "fldMachineName"
+        machineName.Operator = FilterOperator.Contains
+        mcbMachineNo.EditorControl.MasterTemplate.FilterDescriptors.Add(machineName)
 
     End Sub
 

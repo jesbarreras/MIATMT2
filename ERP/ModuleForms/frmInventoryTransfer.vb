@@ -341,7 +341,10 @@ Public Class frmInventoryTransfer
 
         Dim itemCode As String
         Dim transferredQty As Decimal
-        Dim shift As String = Convert.ToString(mcbShift.SelectedValue)
+        Dim UID As String = Nothing
+        Dim lotNo As String = Nothing
+        Dim othQty As String = Nothing
+        Dim machineNo As String = Nothing
 
         If rbtnManual.IsChecked Then
             itemCode = mcbItemCode.SelectedValue
@@ -353,16 +356,16 @@ Public Class frmInventoryTransfer
                 itemCode = txtBarcode.Text.Substring(0, Convert.ToInt32(mcbBarcodeType.EditorControl.CurrentRow.Cells("fldSpace1").Value)).TrimStart.TrimEnd
                 transferredQty = seReceivedQty.Value
 
-                'If chkRunningQty.Checked = False Then
-                '    qty = seOutputQty.Value
-                'Else
-                '    Dim rowQty As DataRow = Slipknot.rowSelectManual("SELECT fldStdQty FROM tblItemMasterPerCustomer WHERE fldItemCode = '" & partNo & "' LIMIT 1")
+            ElseIf Convert.ToString(mcbBarcodeType.SelectedValue) = "IM LCS" Then
 
-                '    If rowQty IsNot Nothing Then
-                '        qty = Convert.ToDecimal(rowQty.Item("fldStdQty"))
-                '    End If
+                itemCode = txtBarcode.Text.Substring(145, 25).TrimStart.TrimEnd
+                transferredQty = txtBarcode.Text.Substring(170, 10)
 
-                'End If
+                UID = txtBarcode.Text.Substring(211, 11)
+                lotNo = txtBarcode.Text.Substring(25, 30)
+                othQty = txtBarcode.Text.Substring(55, 10)
+                machineNo = txtBarcode.Text.Substring(200, 11)
+
             Else
                 itemCode = txtBarcode.Text.Substring(0, 20).TrimStart.TrimEnd
                 transferredQty = txtBarcode.Text.Substring(40, 10)
@@ -374,14 +377,7 @@ Public Class frmInventoryTransfer
 
         If BulletForMyValentine.checkItemCodeIfExist(itemCode) Then
 
-            Slipknot.addParameter("parItemCode", itemCode)
-            Slipknot.addParameter("parFrom", mcbFrom.SelectedValue)
-            Slipknot.addParameter("parTo", mcbTo.SelectedValue)
-            Slipknot.addParameter("parTransferredQty", transferredQty)
-            Slipknot.addParameter("parShift", mcbShift.SelectedValue)
-            Slipknot.addParameter("parAddedBy", currentUser.Item("fldUsername"))
-
-            If Slipknot.dbAED("SP_InsertInventoryTransfer") Then
+            If KillSwitch.InsertInventoryTransfer(itemCode, mcbFrom.SelectedValue, mcbTo.SelectedValue, transferredQty, mcbShift.SelectedValue, UID, mcbBarcodeType.SelectedValue, lotNo, othQty, machineNo) Then
 
                 If rbtnBarcode.IsChecked Then
                     txtBarcode.Clear()
@@ -391,10 +387,32 @@ Public Class frmInventoryTransfer
                 If bwLoadData.IsBusy = False Then
                     bwLoadData.RunWorkerAsync()
                 End If
+
             End If
 
+            'Slipknot.addParameter("parItemCode", itemCode)
+            'Slipknot.addParameter("parFrom", mcbFrom.SelectedValue)
+            'Slipknot.addParameter("parTo", mcbTo.SelectedValue)
+            'Slipknot.addParameter("parTransferredQty", transferredQty)
+            'Slipknot.addParameter("parShift", mcbShift.SelectedValue)
+            'Slipknot.addParameter("parAddedBy", currentUser.Item("fldUsername"))
+
+            'If Slipknot.dbAED("SP_InsertInventoryTransfer") Then
+
+            '    If rbtnBarcode.IsChecked Then
+            '        txtBarcode.Clear()
+            '        txtBarcode.Focus()
+            '    End If
+
+            '    If bwLoadData.IsBusy = False Then
+            '        bwLoadData.RunWorkerAsync()
+            '    End If
+            'End If
+
+
+
         Else
-            RadMessageBox.Show("Item code not found!", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+                RadMessageBox.Show("Item code not found!", "WARNING", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
         End If
 
     End Sub

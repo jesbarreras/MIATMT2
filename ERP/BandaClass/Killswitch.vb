@@ -5015,6 +5015,9 @@ Public Class KillSwitch
                              ByVal vacuumOptr As String,
                              ByVal remarks1 As String,
                              ByVal cavity As String,
+                             ByVal machineNo As String,
+                             ByVal seq As Integer,
+                             ByVal shift As String,
                              ByVal partNo2 As String,
                              ByVal lotNo2 As String,
                              ByVal stdQty2 As Decimal,
@@ -5031,7 +5034,7 @@ Public Class KillSwitch
             conn.Open()
             myCmd.Connection = conn
 
-            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldPartNo, fldLotNo, fldStdQty, fldActualQty1, fldOperator1, fldVisualInspector, fldReworkOperator, fldVacuumOperator, fldRemarks, fldCavity, fldCustomerPartNo, fldLotNo2, fldCustomQty, fldActualQty2, fldOperator2, fldRemarks2, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldPartNo, @fldLotNo, @fldStdQty, @fldActualQty1, @fldOperator1, @fldVisualInspector, @fldReworkOperator, @fldVacuumOperator, @fldRemarks, @fldCavity, @fldCustomerPartNo, @fldLotNo2, @fldCustomQty, @fldActualQty2, @fldOperator2, @fldRemarks2, @fldDateAdded, @fldAddedBy)"
+            myCmd.CommandText = "INSERT INTO tblLabels (fldType, fldPartNo, fldLotNo, fldStdQty, fldActualQty1, fldOperator1, fldVisualInspector, fldReworkOperator, fldVacuumOperator, fldRemarks, fldCavity, fldMachineNo, fldSeq, fldShift, fldCustomerPartNo, fldLotNo2, fldCustomQty, fldActualQty2, fldOperator2, fldRemarks2, fldDateAdded, fldAddedBy) VALUES (@fldType, @fldPartNo, @fldLotNo, @fldStdQty, @fldActualQty1, @fldOperator1, @fldVisualInspector, @fldReworkOperator, @fldVacuumOperator, @fldRemarks, @fldCavity, @fldMachineNo, @fldSeq, @fldShift, @fldCustomerPartNo, @fldLotNo2, @fldCustomQty, @fldActualQty2, @fldOperator2, @fldRemarks2, @fldDateAdded, @fldAddedBy)"
             myCmd.Parameters.AddWithValue("@fldType", "IM LCS")
             myCmd.Parameters.AddWithValue("@fldPartNo", partNo)
             myCmd.Parameters.AddWithValue("@fldLotNo", lotNo.TrimStart.TrimEnd)
@@ -5043,6 +5046,9 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldVacuumOperator", vacuumOptr.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldRemarks", remarks1.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldCavity", cavity.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldMachineNo", machineNo)
+            myCmd.Parameters.AddWithValue("@fldSeq", seq)
+            myCmd.Parameters.AddWithValue("@fldShift", shift)
             myCmd.Parameters.AddWithValue("@fldCustomerPartNo", partNo2)
             myCmd.Parameters.AddWithValue("@fldLotNo2", lotNo2.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldCustomQty", stdQty2)
@@ -5208,6 +5214,108 @@ Public Class KillSwitch
                                  fldCustCode = @fldCustCode"
 
             myCmd.Parameters.AddWithValue("@fldCustCode", custCode)
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+            RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+        End Try
+
+        Return success
+    End Function
+
+    Shared Function InsertInventoryTransfer(
+        ByVal ItemCode As String,
+        ByVal FromWhse As String,
+        ByVal ToWhse As String,
+        ByVal TransferredQty As Decimal,
+        ByVal Shift As String,
+        ByVal UID As String,
+        ByVal LabelType As String,
+        ByVal LotNo As String,
+        ByVal OthQty As String,
+        ByVal MachineNo As String) As Boolean
+
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO
+                                 tblInventoryTransfer
+                                 (
+                                 fldItemCode,
+                                 fldFrom,
+                                 fldTo,
+                                 fldTransferedQty,
+                                 fldShiftCode,
+                                 fldUID,
+                                 fldLabelType,
+                                 fldLotNo,
+                                 fldOthQty,
+                                 fldMachineNo,                                 
+                                 fldDateAdded,
+                                 fldAddedBy
+                                 )
+                                 VALUES
+                                 (
+                                 @fldItemCode,
+                                 @fldFrom,
+                                 @fldTo,
+                                 @fldTransferedQty,
+                                 @fldShiftCode,
+                                 @fldUID,
+                                 @fldLabelType,
+                                 @fldLotNo,
+                                 @fldOthQty,
+                                 @fldMachineNo,          
+                                 now(),
+                                 @fldAddedBy
+                                )"
+
+            myCmd.Parameters.AddWithValue("@fldItemCode", ItemCode)
+            myCmd.Parameters.AddWithValue("@fldFrom", FromWhse)
+            myCmd.Parameters.AddWithValue("@fldTo", ToWhse)
+            myCmd.Parameters.AddWithValue("@fldTransferedQty", TransferredQty)
+            myCmd.Parameters.AddWithValue("@fldShiftCode", Shift)
+
+            If UID = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldUID", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldUID", UID)
+            End If
+
+            If LabelType = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldLabelType", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldLabelType", LabelType)
+            End If
+
+            If LotNo = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldLotNo", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldLotNo", LotNo)
+            End If
+
+            If OthQty = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldOthQty", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldOthQty", OthQty)
+            End If
+
+            If MachineNo = String.Empty Then
+                myCmd.Parameters.AddWithValue("@fldMachineNo", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldMachineNo", MachineNo)
+            End If
+
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", Convert.ToString(currentUser.Item("fldUsername")))
 
             myCmd.ExecuteNonQuery()
 

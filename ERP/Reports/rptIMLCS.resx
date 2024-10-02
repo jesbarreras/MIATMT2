@@ -130,6 +130,7 @@ T0.fldReworkOperator,
 T0.fldVacuumOperator,
 T0.fldRemarks,
 T0.fldCavity,
+T0.fldMachineNo,
 T0.fldCustomerPartNo,
 T0.fldLotNo2,
 T0.fldCustomQty,
@@ -151,19 +152,20 @@ IF(length(fldLotNo2) &gt;= 30, SUBSTRING(fldLotNo2, 1, 30), concat(fldLotNo2, sp
 IF(length(fldCustomQty) &gt;= 10, SUBSTRING(fldCustomQty, 1, 10), concat(fldCustomQty, space(10 - length(fldCustomQty))) ) AS qrStdQty2,
 IF(length(fldActualQty2) &gt;= 10, SUBSTRING(fldActualQty2, 1, 10), concat(fldActualQty2, space(10 - length(fldActualQty2))) ) AS qrActualQty2,
 IF(length(fldOperator2) &gt;= 20, SUBSTRING(fldOperator2, 1, 20), concat(fldOperator2, space(20 - length(fldOperator2))) ) AS qrOperator2,
+IF(length(fldId) &gt;= 11, SUBSTRING(fldId, 1, 11), concat(fldId, space(11 - length(fldId))) ) AS qrID,
+IF(length(fldMachineNo) &gt;= 11, SUBSTRING(fldMachineNo, 1, 11), concat(fldMachineNo, space(11 - length(fldMachineNo))) ) AS qrMachineNo,
 concat((SELECT qrPartNo), 
        (SELECT qrLotNo), 
-       (SELECT qrStdQty1), 
        (SELECT qrActualQty1), 
        (SELECT qrOperator1), 
        (SELECT qrVisualInspector), 
        (SELECT qrReworkingOptr), 
        (SELECT qrVacuumOptr),
        (SELECT qrPartNo2),
-       (SELECT qrLotNo2),
-       (SELECT qrStdQty2),
        (SELECT qrActualQty2),
-       (SELECT qrOperator2)) AS qrCode
+       (SELECT qrOperator2),
+       (SELECT qrMachineNo),
+       (SELECT qrID)) AS qrCode
 FROM 
 tblLabels T0
 WHERE FIND_IN_SET(T0.fldId, @parId)
