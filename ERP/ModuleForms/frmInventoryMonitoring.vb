@@ -69,9 +69,11 @@ Public Class FrmInventoryMonitoring
         fldInventoryDate.FieldName = "fldInventoryDate"
         fldInventoryDate.Width = 170
         fldInventoryDate.Format = DateTimePickerFormat.Custom
-        fldInventoryDate.CustomFormat = "MMM dd, yyyy HH:mm"
+        fldInventoryDate.CustomFormat = "MMM dd, yyyy hh:mm tt"
         gvData.Columns.Add(fldInventoryDate)
-        gvData.Columns("fldInventoryDate").FormatString = "{0:MMM dd, yyyy HH:mm}"
+        gvData.Columns("fldInventoryDate").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gvData.Columns("fldInventoryDate").ExcelExportType = DisplayFormatType.LongDateTime
+        gvData.Columns("fldInventoryDate").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
 
         Dim fldInventoryBy As New GridViewTextBoxColumn("LAST INVENTORY BY")
         fldInventoryBy.FieldName = "fldInventoryBy"

@@ -94,9 +94,11 @@ Public Class frmInventoryTransfer
         fldLastDateUpdate.FieldName = "fldLastDateUpdate"
         fldLastDateUpdate.Width = 170
         fldLastDateUpdate.Format = DateTimePickerFormat.Custom
-        fldLastDateUpdate.CustomFormat = "MMM dd, yyyy HH:mm"
+        fldLastDateUpdate.CustomFormat = "MMM dd, yyyy hh:mm tt"
         gvData.Columns.Add(fldLastDateUpdate)
-        gvData.Columns("fldLastDateUpdate").FormatString = "{0:MMM dd, yyyy HH:mm}"
+        gvData.Columns("fldLastDateUpdate").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gvData.Columns("fldLastDateUpdate").ExcelExportType = DisplayFormatType.LongDateTime
+        gvData.Columns("fldLastDateUpdates").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
 
         Dim fldLastUpdatedBy As New GridViewTextBoxColumn("LAST UPDATE BY")
         fldLastUpdatedBy.FieldName = "fldLastUpdatedBy"
