@@ -59,7 +59,6 @@ Partial Class ucCreateInvoice
         Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
         Me.ddActivity = New Telerik.WinControls.UI.RadDropDownList()
         Me.mcbPackingList = New Telerik.WinControls.UI.RadMultiColumnComboBox()
-        Me.chkTriangularTrade = New Telerik.WinControls.UI.RadCheckBox()
         Me.panelBankAccount = New Telerik.WinControls.UI.RadGroupBox()
         Me.txtSwiftCode = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel36 = New Telerik.WinControls.UI.RadLabel()
@@ -189,7 +188,6 @@ Partial Class ucCreateInvoice
         CType(Me.mcbPackingList, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbPackingList.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbPackingList.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkTriangularTrade, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.panelBankAccount, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.panelBankAccount.SuspendLayout()
         CType(Me.txtSwiftCode, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -340,7 +338,6 @@ Partial Class ucCreateInvoice
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel10)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.ddActivity)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.mcbPackingList)
-        Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.chkTriangularTrade)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.panelBankAccount)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.seNoOfDays)
         Me.RadCollapsiblePanel1.PanelContainer.Controls.Add(Me.RadLabel30)
@@ -443,7 +440,7 @@ Partial Class ucCreateInvoice
         'RadLabel10
         '
         Me.RadLabel10.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.RadLabel10.Location = New System.Drawing.Point(39, 139)
+        Me.RadLabel10.Location = New System.Drawing.Point(39, 115)
         Me.RadLabel10.Name = "RadLabel10"
         Me.RadLabel10.Size = New System.Drawing.Size(73, 18)
         Me.RadLabel10.TabIndex = 1
@@ -452,7 +449,7 @@ Partial Class ucCreateInvoice
         'ddActivity
         '
         Me.ddActivity.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
-        Me.ddActivity.Location = New System.Drawing.Point(116, 136)
+        Me.ddActivity.Location = New System.Drawing.Point(116, 112)
         Me.ddActivity.Name = "ddActivity"
         Me.ddActivity.Size = New System.Drawing.Size(273, 24)
         Me.ddActivity.TabIndex = 72
@@ -485,14 +482,6 @@ Partial Class ucCreateInvoice
         Me.mcbPackingList.Size = New System.Drawing.Size(273, 24)
         Me.mcbPackingList.TabIndex = 0
         Me.mcbPackingList.TabStop = False
-        '
-        'chkTriangularTrade
-        '
-        Me.chkTriangularTrade.Location = New System.Drawing.Point(116, 114)
-        Me.chkTriangularTrade.Name = "chkTriangularTrade"
-        Me.chkTriangularTrade.Size = New System.Drawing.Size(105, 18)
-        Me.chkTriangularTrade.TabIndex = 71
-        Me.chkTriangularTrade.Text = "Triangular Trade"
         '
         'panelBankAccount
         '
@@ -1699,7 +1688,7 @@ Partial Class ucCreateInvoice
         Me.RadCommandBar1.Margin = New System.Windows.Forms.Padding(4)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(691, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(691, 58)
         Me.RadCommandBar1.TabIndex = 33
         '
         'CommandBarRowElement1
@@ -1874,13 +1863,13 @@ Partial Class ucCreateInvoice
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(455, 83)
+        Me.gvData.Location = New System.Drawing.Point(455, 58)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition13
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(691, 1460)
+        Me.gvData.Size = New System.Drawing.Size(691, 1485)
         Me.gvData.TabIndex = 35
         '
         'bwLoadData
@@ -1911,7 +1900,6 @@ Partial Class ucCreateInvoice
         CType(Me.mcbPackingList.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbPackingList.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbPackingList, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkTriangularTrade, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.panelBankAccount, System.ComponentModel.ISupportInitialize).EndInit()
         Me.panelBankAccount.ResumeLayout(False)
         Me.panelBankAccount.PerformLayout()
@@ -2161,7 +2149,6 @@ Partial Class ucCreateInvoice
     Friend WithEvents CommandBarSeparator4 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents RadProgressBarElement1 As Telerik.WinControls.UI.RadProgressBarElement
     Friend WithEvents gvData As Telerik.WinControls.UI.RadGridView
-    Friend WithEvents chkTriangularTrade As Telerik.WinControls.UI.RadCheckBox
     Friend WithEvents bwLoadData As System.ComponentModel.BackgroundWorker
     Friend WithEvents bwSave As System.ComponentModel.BackgroundWorker
     Friend WithEvents cbbOptions As Telerik.WinControls.UI.CommandBarDropDownButton

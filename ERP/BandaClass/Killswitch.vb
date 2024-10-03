@@ -4310,7 +4310,6 @@ Public Class KillSwitch
     Shared Function addInvoiceHeader(ByVal PLID As String,
                                      ByVal invoiceNo As String,
                                      ByVal invoiceDate As Date,
-                                     ByVal triangularTrade As Boolean,
                                      ByVal activity As String,
                                      ByVal customer1 As String,
                                      ByVal compName1 As String,
@@ -4378,8 +4377,7 @@ Public Class KillSwitch
                                     fldInvoiceNo,
                                     fldInvoiceDate,
                                     fldActivity,
-                                    fldCustomer,
-                                    fldTriangularTrade,
+                                    fldCustomer,                                    
                                     fldShippedTo,
                                     fldShippedToCompName,
                                     fldShippedToPIC,
@@ -4438,8 +4436,7 @@ Public Class KillSwitch
                                     @fldInvoiceNo,
                                     @fldInvoiceDate,
                                     @fldActivity,
-                                    @fldCustomer,
-                                    @fldTriangularTrade,
+                                    @fldCustomer,                                    
                                     @fldShippedTo,
                                     @fldShippedToCompName,
                                     @fldShippedToPIC,
@@ -4498,7 +4495,6 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldInvoiceDate", invoiceDate)
             myCmd.Parameters.AddWithValue("@fldActivity", activity)
             myCmd.Parameters.AddWithValue("@fldCustomer", customer1)
-            myCmd.Parameters.AddWithValue("@fldTriangularTrade", triangularTrade)
             myCmd.Parameters.AddWithValue("@fldShippedTo", customer1)
             myCmd.Parameters.AddWithValue("@fldShippedToCompName", compName1)
             myCmd.Parameters.AddWithValue("@fldShippedToPIC", PIC1)
@@ -4675,7 +4671,8 @@ Public Class KillSwitch
 
             myCmd.CommandText = "INSERT INTO 
                                  tblInvoice 
-                                 (                                    
+                                 (           
+                                    fldTriangularTrade,
                                     fldInvoiceNo,
                                     fldInvoiceDate,
                                     fldActivity,
@@ -4703,8 +4700,7 @@ Public Class KillSwitch
                                     fldTerms,                                    
                                     fldTradeTerms,                                    
                                     fldNoOfDays,
-                                    fldCurrency,
-                                    fldForex,                                    
+                                    fldCurrency,                                                          
                                     fldShipVia,
                                     fldSailingOnOrAbout,
                                     fldInvoiceUOM,
@@ -4715,6 +4711,7 @@ Public Class KillSwitch
                                  )
                                  VALUES
                                  (
+                                    @fldTriangularTrade,
                                     @fldInvoiceNo,
                                     @fldInvoiceDate,
                                     @fldActivity,
@@ -4742,8 +4739,7 @@ Public Class KillSwitch
                                     @fldTerms,                                    
                                     @fldTradeTerms,                                    
                                     @fldNoOfDays,
-                                    @fldCurrency,
-                                    @fldForex,                                    
+                                    @fldCurrency,                                                                    
                                     @fldShipVia,
                                     @fldSailingOnOrAbout,
                                     @fldInvoiceUOM,
@@ -4753,6 +4749,7 @@ Public Class KillSwitch
                                     @fldAddedBy
                                  )"
 
+            myCmd.Parameters.AddWithValue("@fldTriangularTrade", True)
             myCmd.Parameters.AddWithValue("@fldInvoiceNo", invoiceNo.TrimStart.TrimEnd)
             myCmd.Parameters.AddWithValue("@fldInvoiceDate", invoiceDate)
             myCmd.Parameters.AddWithValue("@fldActivity", activity)
@@ -4865,7 +4862,6 @@ Public Class KillSwitch
 
     Shared Function editInvoiceHeader(ByVal id As String,
                                      ByVal invoiceDate As Date,
-                                     ByVal triangularTrade As Boolean,
                                      ByVal customer1 As String,
                                      ByVal compName1 As String,
                                      ByVal PIC1 As String,
@@ -4929,8 +4925,7 @@ Public Class KillSwitch
                                  tblInvoice 
                                  SET                                    
                                     fldInvoiceDate = @fldInvoiceDate,
-                                    fldCustomer = @fldCustomer,
-                                    fldTriangularTrade = @fldTriangularTrade,                                    
+                                    fldCustomer = @fldCustomer,                                    
                                     fldShippedTo = @fldShippedTo,
                                     fldShippedToCompName = @fldShippedToCompName,
                                     fldShippedToPIC = @fldShippedToPIC,
@@ -4987,7 +4982,6 @@ Public Class KillSwitch
             myCmd.Parameters.AddWithValue("@fldID", id)
             myCmd.Parameters.AddWithValue("@fldInvoiceDate", invoiceDate)
             myCmd.Parameters.AddWithValue("@fldCustomer", customer1)
-            myCmd.Parameters.AddWithValue("@fldTriangularTrade", triangularTrade)
             myCmd.Parameters.AddWithValue("@fldShippedTo", customer1)
             myCmd.Parameters.AddWithValue("@fldShippedToCompName", compName1)
             myCmd.Parameters.AddWithValue("@fldShippedToPIC", PIC1)

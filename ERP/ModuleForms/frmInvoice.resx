@@ -144,16 +144,16 @@
   </data>
   <data name="cbddAdd.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHWSURBVFhHzVfLSsNAFM1OP0H3rgShDrgTu/YT/B//Id11
-        YRPBunJRtWpiuhDxEwRBKShBu1F8reI9MxOq05s6MdHxwKGluXPOdObeOxPPFgu93kzjeHtdnIQtEYUJ
-        fV6KXvtJEt/Vby3EIFYPqw6RbM2LKPCX++EjmWQ2VLGBj7FapjyacXuW/tHmYhQ8cyY2lGNJA1pa1g4r
-        8c5c46hzzon+hNCCppafDnHaWRL9cMgJVSI0SVvb8MAsf8U8J2kXrgT2yXbZ1wbdbONi/wtXky4baxIe
-        bE4gWbgBHA/S68zE3t0VG8uSvLStAsqlTLbH90NtO8ZhesPGcpRen0tU1iwTWMSqE1AMfGmOrlWmyYB1
-        TACesmPK9soETGM9K0AJSd5IPvR2NqCIdU0A3rT/dIgwD1FqyHaYmXx4f9W2Y6RvL2wsNKDFeRATrABO
-        somHqO26AC3OA96ePE6Zh38yAfL+BxNwvgUFSdgc7MokOhvdTnDEJCESk4uFBrQ4D6JMQrdl6LwROW/F
-        gNPDCHB+HAOUEO4uJIDzKxng9FKaw+m1PAdmabsdNoTWt//cBPYJyVKmOkzKsaRRuOc2QLmgZss0KxVb
-        8eXUBLqWbNvq7Kjp9dzzPgD+BlUgRdnu9QAAAABJRU5ErkJggg==
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        wgAADsIBFShKgAAAAdZJREFUWEfNV8tKw0AUzU4/QfeuBKEOuBO79hP8H/8h3XVhE8G6clG1amK6EPET
+        BEEpKEG7UXyt4j0zE6rTmzox0fHAoaW5c8505t47E88WC73eTON4e12chC0RhQl9Xope+0kS39VvLcQg
+        Vg+rDpFszYso8Jf74SOZZDZUsYGPsVqmPJpxe5b+0eZiFDxzJjaUY0kDWlrWDivxzlzjqHPOif6E0IKm
+        lp8OcdpZEv1wyAlVIjRJW9vwwCx/xTwnaReuBPbJdtnXBt1s42L/C1eTLhtrEh5sTiBZuAEcD9LrzMTe
+        3RUby5K8tK0CyqVMtsf3Q207xmF6w8ZylF6fS1TWLBNYxKoTUAx8aY6uVabJgHVMAJ6yY8r2ygRMYz0r
+        QAlJ3kg+9HY2oIh1TQDetP90iDAPUWrIdpiZfHh/1bZjpG8vbCw0oMV5EBOsAE6yiYeo7boALc4D3p48
+        TpmHfzIB8v4HE3C+BQVJ2BzsyiQ6G91OcMQkIRKTi4UGtDgPokxCt2XovBE5b8WA08MIcH4cA5QQ7i4k
+        gPMrGeD0UprD6bU8B2Zpux02hNa3/9wE9gnJUqY6TMqxpFG45zZAuaBmyzQrFVvx5dQEupZs2+rsqOn1
+        3PM+AP4GVSBF2e71AAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="cbbEditInvoice.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

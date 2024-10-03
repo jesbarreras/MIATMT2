@@ -47,6 +47,11 @@ Partial Class ucCreateInvoiceTriangle
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ucCreateInvoiceTriangle))
         Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
+        Me.seInvoiceNo = New Telerik.WinControls.UI.RadSpinEditor()
+        Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
+        Me.dtpInvoiceDate = New Telerik.WinControls.UI.RadDateTimePicker()
+        Me.txtActivity = New Telerik.WinControls.UI.RadTextBox()
+        Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel2 = New Telerik.WinControls.UI.RadLabel()
         Me.txtUOM = New Telerik.WinControls.UI.RadTextBox()
         Me.ddTradeTerms = New Telerik.WinControls.UI.RadDropDownList()
@@ -112,7 +117,6 @@ Partial Class ucCreateInvoiceTriangle
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
         Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbDeleteRow = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbUpload = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbExportData = New Telerik.WinControls.UI.CommandBarButton()
@@ -128,14 +132,14 @@ Partial Class ucCreateInvoiceTriangle
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.bwSave = New System.ComponentModel.BackgroundWorker()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.dtpInvoiceDate = New Telerik.WinControls.UI.RadDateTimePicker()
-        Me.RadLabel5 = New Telerik.WinControls.UI.RadLabel()
-        Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
-        Me.txtActivity = New Telerik.WinControls.UI.RadTextBox()
-        Me.seInvoiceNo = New Telerik.WinControls.UI.RadSpinEditor()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
+        CType(Me.seInvoiceNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dtpInvoiceDate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtActivity, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtUOM, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ddTradeTerms, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -212,11 +216,6 @@ Partial Class ucCreateInvoiceTriangle
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.dtpInvoiceDate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtActivity, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.seInvoiceNo, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'RadCollapsiblePanel1
@@ -277,6 +276,56 @@ Partial Class ucCreateInvoiceTriangle
         Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(436, 1567)
         Me.RadCollapsiblePanel1.TabIndex = 32
         '
+        'seInvoiceNo
+        '
+        Me.seInvoiceNo.Location = New System.Drawing.Point(116, 77)
+        Me.seInvoiceNo.Maximum = New Decimal(New Integer() {1410065407, 2, 0, 0})
+        Me.seInvoiceNo.Name = "seInvoiceNo"
+        Me.seInvoiceNo.ShowUpDownButtons = False
+        Me.seInvoiceNo.Size = New System.Drawing.Size(129, 24)
+        Me.seInvoiceNo.TabIndex = 1
+        Me.seInvoiceNo.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'RadLabel10
+        '
+        Me.RadLabel10.BackColor = System.Drawing.Color.Transparent
+        Me.RadLabel10.Location = New System.Drawing.Point(68, 133)
+        Me.RadLabel10.Name = "RadLabel10"
+        Me.RadLabel10.Size = New System.Drawing.Size(45, 18)
+        Me.RadLabel10.TabIndex = 2
+        Me.RadLabel10.Text = "Activity:"
+        '
+        'dtpInvoiceDate
+        '
+        Me.dtpInvoiceDate.CalendarSize = New System.Drawing.Size(290, 320)
+        Me.dtpInvoiceDate.CustomFormat = "MMM dd, yyyy"
+        Me.dtpInvoiceDate.Enabled = False
+        Me.dtpInvoiceDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+        Me.dtpInvoiceDate.Location = New System.Drawing.Point(116, 104)
+        Me.dtpInvoiceDate.Name = "dtpInvoiceDate"
+        Me.dtpInvoiceDate.Size = New System.Drawing.Size(252, 24)
+        Me.dtpInvoiceDate.TabIndex = 2
+        Me.dtpInvoiceDate.TabStop = False
+        Me.dtpInvoiceDate.Text = "Aug 25, 2020"
+        Me.dtpInvoiceDate.Value = New Date(2020, 8, 25, 10, 11, 53, 631)
+        '
+        'txtActivity
+        '
+        Me.txtActivity.Enabled = False
+        Me.txtActivity.Location = New System.Drawing.Point(116, 131)
+        Me.txtActivity.Name = "txtActivity"
+        Me.txtActivity.Size = New System.Drawing.Size(252, 24)
+        Me.txtActivity.TabIndex = 3
+        '
+        'RadLabel5
+        '
+        Me.RadLabel5.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadLabel5.Location = New System.Drawing.Point(43, 107)
+        Me.RadLabel5.Name = "RadLabel5"
+        Me.RadLabel5.Size = New System.Drawing.Size(71, 18)
+        Me.RadLabel5.TabIndex = 10
+        Me.RadLabel5.Text = "Invoice Date:"
+        '
         'RadLabel2
         '
         Me.RadLabel2.BackColor = System.Drawing.Color.Transparent
@@ -288,6 +337,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         'txtUOM
         '
+        Me.txtUOM.Enabled = False
         Me.txtUOM.Location = New System.Drawing.Point(119, 874)
         Me.txtUOM.Name = "txtUOM"
         Me.txtUOM.ReadOnly = True
@@ -297,6 +347,7 @@ Partial Class ucCreateInvoiceTriangle
         'ddTradeTerms
         '
         Me.ddTradeTerms.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest
+        Me.ddTradeTerms.Enabled = False
         RadListDataItem1.Text = "FOB MANILA"
         RadListDataItem2.Text = "DDU FURMEX"
         RadListDataItem3.Text = "DP FURMEX"
@@ -353,6 +404,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         'seNoOfDays
         '
+        Me.seNoOfDays.Enabled = False
         Me.seNoOfDays.Location = New System.Drawing.Point(120, 768)
         Me.seNoOfDays.Maximum = New Decimal(New Integer() {1215752191, 23, 0, 0})
         Me.seNoOfDays.Name = "seNoOfDays"
@@ -382,6 +434,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         Me.dtpETACustomer.CalendarSize = New System.Drawing.Size(290, 320)
         Me.dtpETACustomer.CustomFormat = "MMM dd, yyyy"
+        Me.dtpETACustomer.Enabled = False
         Me.dtpETACustomer.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpETACustomer.Location = New System.Drawing.Point(120, 664)
         Me.dtpETACustomer.Name = "dtpETACustomer"
@@ -402,6 +455,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         'txtPackingStyle
         '
+        Me.txtPackingStyle.Enabled = False
         Me.txtPackingStyle.Location = New System.Drawing.Point(119, 926)
         Me.txtPackingStyle.Name = "txtPackingStyle"
         Me.txtPackingStyle.Size = New System.Drawing.Size(252, 24)
@@ -434,6 +488,7 @@ Partial Class ucCreateInvoiceTriangle
         Me.panelSoldTo.Controls.Add(Me.mcbPIC2)
         Me.panelSoldTo.Controls.Add(Me.txtCompName2)
         Me.panelSoldTo.Controls.Add(Me.RadLabel8)
+        Me.panelSoldTo.Enabled = False
         Me.panelSoldTo.HeaderMargin = New System.Windows.Forms.Padding(2)
         Me.panelSoldTo.HeaderText = "SOLD TO:"
         Me.panelSoldTo.Location = New System.Drawing.Point(6, 384)
@@ -621,6 +676,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         'txtNoOfPackages
         '
+        Me.txtNoOfPackages.Enabled = False
         Me.txtNoOfPackages.Location = New System.Drawing.Point(119, 900)
         Me.txtNoOfPackages.Name = "txtNoOfPackages"
         Me.txtNoOfPackages.ReadOnly = True
@@ -648,6 +704,7 @@ Partial Class ucCreateInvoiceTriangle
         'ddShipVia
         '
         Me.ddShipVia.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        Me.ddShipVia.Enabled = False
         RadListDataItem12.Text = "AIRFREIGHT"
         RadListDataItem13.Text = "SEAFREIGHT"
         Me.ddShipVia.Items.Add(RadListDataItem11)
@@ -662,6 +719,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         Me.dtpSailOnOrAbout.CalendarSize = New System.Drawing.Size(290, 320)
         Me.dtpSailOnOrAbout.CustomFormat = "MMM dd, yyyy"
+        Me.dtpSailOnOrAbout.Enabled = False
         Me.dtpSailOnOrAbout.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpSailOnOrAbout.Location = New System.Drawing.Point(119, 847)
         Me.dtpSailOnOrAbout.Name = "dtpSailOnOrAbout"
@@ -674,6 +732,7 @@ Partial Class ucCreateInvoiceTriangle
         'ddCurrency
         '
         Me.ddCurrency.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList
+        Me.ddCurrency.Enabled = False
         RadListDataItem14.Text = "PHP"
         RadListDataItem15.Text = "JPY"
         RadListDataItem16.Text = "USD"
@@ -733,6 +792,7 @@ Partial Class ucCreateInvoiceTriangle
         Me.panelShipTo.Controls.Add(Me.mcbPIC1)
         Me.panelShipTo.Controls.Add(Me.txtCompName1)
         Me.panelShipTo.Controls.Add(Me.RadLabel11)
+        Me.panelShipTo.Enabled = False
         Me.panelShipTo.HeaderMargin = New System.Windows.Forms.Padding(2)
         Me.panelShipTo.HeaderText = "SHIP TO / DELIVER TO:"
         Me.panelShipTo.Location = New System.Drawing.Point(6, 163)
@@ -957,6 +1017,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         Me.dtpETDManila.CalendarSize = New System.Drawing.Size(290, 320)
         Me.dtpETDManila.CustomFormat = "MMM dd, yyyy"
+        Me.dtpETDManila.Enabled = False
         Me.dtpETDManila.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpETDManila.Location = New System.Drawing.Point(120, 612)
         Me.dtpETDManila.Name = "dtpETDManila"
@@ -968,6 +1029,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         'txtPaymentTerms
         '
+        Me.txtPaymentTerms.Enabled = False
         Me.txtPaymentTerms.Location = New System.Drawing.Point(120, 716)
         Me.txtPaymentTerms.Multiline = True
         Me.txtPaymentTerms.Name = "txtPaymentTerms"
@@ -982,6 +1044,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         Me.dtpETDFEAP.CalendarSize = New System.Drawing.Size(290, 320)
         Me.dtpETDFEAP.CustomFormat = "MMM dd, yyyy"
+        Me.dtpETDFEAP.Enabled = False
         Me.dtpETDFEAP.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpETDFEAP.Location = New System.Drawing.Point(120, 638)
         Me.dtpETDFEAP.Name = "dtpETDFEAP"
@@ -1011,6 +1074,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         'txtPONo
         '
+        Me.txtPONo.Enabled = False
         Me.txtPONo.Location = New System.Drawing.Point(120, 690)
         Me.txtPONo.Multiline = True
         Me.txtPONo.Name = "txtPONo"
@@ -1046,7 +1110,7 @@ Partial Class ucCreateInvoiceTriangle
         '
         Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbDeleteRow, Me.cbbUpload, Me.CommandBarSeparator2, Me.cbbExportData, Me.cbbOptions})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbUpload, Me.CommandBarSeparator2, Me.cbbExportData, Me.cbbOptions})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.OverflowMenuMaxSize = New System.Drawing.Size(405, 0)
         Me.CommandBarStripElement1.OverflowMenuMinSize = New System.Drawing.Size(75, 38)
@@ -1076,20 +1140,6 @@ Partial Class ucCreateInvoiceTriangle
         Me.CommandBarSeparator1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarSeparator1.UseCompatibleTextRendering = False
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
-        '
-        'cbbDeleteRow
-        '
-        Me.cbbDeleteRow.AutoSize = False
-        Me.cbbDeleteRow.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbbDeleteRow.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbDeleteRow.DisplayName = "Delete Row"
-        Me.cbbDeleteRow.DrawText = True
-        Me.cbbDeleteRow.Image = CType(resources.GetObject("cbbDeleteRow.Image"), System.Drawing.Image)
-        Me.cbbDeleteRow.Name = "cbbDeleteRow"
-        Me.cbbDeleteRow.Text = "Delete Row"
-        Me.cbbDeleteRow.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbDeleteRow.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbDeleteRow.UseCompatibleTextRendering = False
         '
         'cbbUpload
         '
@@ -1220,56 +1270,6 @@ Partial Class ucCreateInvoiceTriangle
         '
         Me.bwSave.WorkerReportsProgress = True
         '
-        'dtpInvoiceDate
-        '
-        Me.dtpInvoiceDate.CalendarSize = New System.Drawing.Size(290, 320)
-        Me.dtpInvoiceDate.CustomFormat = "MMM dd, yyyy"
-        Me.dtpInvoiceDate.Enabled = False
-        Me.dtpInvoiceDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpInvoiceDate.Location = New System.Drawing.Point(116, 104)
-        Me.dtpInvoiceDate.Name = "dtpInvoiceDate"
-        Me.dtpInvoiceDate.Size = New System.Drawing.Size(252, 24)
-        Me.dtpInvoiceDate.TabIndex = 2
-        Me.dtpInvoiceDate.TabStop = False
-        Me.dtpInvoiceDate.Text = "Aug 25, 2020"
-        Me.dtpInvoiceDate.Value = New Date(2020, 8, 25, 10, 11, 53, 631)
-        '
-        'RadLabel5
-        '
-        Me.RadLabel5.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.RadLabel5.Location = New System.Drawing.Point(43, 107)
-        Me.RadLabel5.Name = "RadLabel5"
-        Me.RadLabel5.Size = New System.Drawing.Size(71, 18)
-        Me.RadLabel5.TabIndex = 10
-        Me.RadLabel5.Text = "Invoice Date:"
-        '
-        'RadLabel10
-        '
-        Me.RadLabel10.BackColor = System.Drawing.Color.Transparent
-        Me.RadLabel10.Location = New System.Drawing.Point(68, 133)
-        Me.RadLabel10.Name = "RadLabel10"
-        Me.RadLabel10.Size = New System.Drawing.Size(45, 18)
-        Me.RadLabel10.TabIndex = 2
-        Me.RadLabel10.Text = "Activity:"
-        '
-        'txtActivity
-        '
-        Me.txtActivity.Enabled = False
-        Me.txtActivity.Location = New System.Drawing.Point(116, 131)
-        Me.txtActivity.Name = "txtActivity"
-        Me.txtActivity.Size = New System.Drawing.Size(252, 24)
-        Me.txtActivity.TabIndex = 3
-        '
-        'seInvoiceNo
-        '
-        Me.seInvoiceNo.Location = New System.Drawing.Point(116, 77)
-        Me.seInvoiceNo.Maximum = New Decimal(New Integer() {1410065407, 2, 0, 0})
-        Me.seInvoiceNo.Name = "seInvoiceNo"
-        Me.seInvoiceNo.ShowUpDownButtons = False
-        Me.seInvoiceNo.Size = New System.Drawing.Size(129, 24)
-        Me.seInvoiceNo.TabIndex = 1
-        Me.seInvoiceNo.TextAlignment = System.Windows.Forms.HorizontalAlignment.Right
-        '
         'ucCreateInvoiceTriangle
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1284,6 +1284,11 @@ Partial Class ucCreateInvoiceTriangle
         Me.RadCollapsiblePanel1.PanelContainer.PerformLayout()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadCollapsiblePanel1.ResumeLayout(False)
+        CType(Me.seInvoiceNo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dtpInvoiceDate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtActivity, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtUOM, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ddTradeTerms, System.ComponentModel.ISupportInitialize).EndInit()
@@ -1362,11 +1367,6 @@ Partial Class ucCreateInvoiceTriangle
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.dtpInvoiceDate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtActivity, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.seInvoiceNo, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1434,7 +1434,6 @@ Partial Class ucCreateInvoiceTriangle
     Friend WithEvents CommandBarStripElement1 As Telerik.WinControls.UI.CommandBarStripElement
     Friend WithEvents cbbRefresh As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator1 As Telerik.WinControls.UI.CommandBarSeparator
-    Friend WithEvents cbbDeleteRow As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbUpload As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator2 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbbExportData As Telerik.WinControls.UI.CommandBarButton

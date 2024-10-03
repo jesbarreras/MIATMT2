@@ -12,8 +12,6 @@ Public Class ucCreateInvoiceTriangle
 
         Slipknot.changeTheme(Me)
 
-        loadInvoiceNo()
-
         loadShippedTo()
         loadSoldTo()
 
@@ -34,11 +32,13 @@ Public Class ucCreateInvoiceTriangle
 
             readyGridInvoiceItem()
 
-            loadData()
-
             mcbInvoiceNo.ReadOnly = True
 
+            loadDataHeader(FrmCreateInvoice.txtId.Text)
+            loadDataItem(FrmCreateInvoice.txtId.Text)
+
         Else
+            loadInvoiceNo()
 
             txtPaymentTerms.Text = "T.T. Remittance within 90 days after B/L date"
             seNoOfDays.Value = 90
@@ -508,48 +508,6 @@ Public Class ucCreateInvoiceTriangle
 
     Private Sub bwLoadData_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadData.DoWork
 
-        'myData = Slipknot.dbSelectManual("
-        '                                  SELECT 
-        '                                  T0.fldID,
-        '                                  T0.fldType,
-        '                                  T0.fldHeaderID,
-        '                                  T0.fldPONumber,
-        '                                  T0.fldDescription,
-        '                                  T0.fldItemID,
-        '                                  T0.fldCustomerPartNumber,
-        '                                  T0.fldPartName,
-        '                                  T0.fldModelCode,
-        '                                  T0.fldQtyPerBoxID,
-        '                                  T0.fldNetWeight,
-        '                                  T0.fldGrossWeight,
-        '                                  T0.fldM3,
-        '                                  T0.fldL,
-        '                                  T0.fldW,
-        '                                  T0.fldH,
-        '                                  T0.fldNoOfBox,
-        '                                  T0.fldLotNumber,
-        '                                  T0.fldPalletNumber,
-        '                                  T0.fldPalletNumberYear,
-        '                                  T0.fldPalletID,
-        '                                  T0.fldContainerID,
-        '                                  T0.fldQty,
-        '                                  T0.fldUOM,
-        '                                  T0.fldContainerPalletNumber,
-        '                                  T0.fldECINumber,
-        '                                  T0.fldTimesDelivered,
-        '                                  T0.fldECIDescription,
-        '                                  T0.fldRemarks,
-        '                                  T0.fldLCSID,
-        '                                  T0.fldCSVFileName,
-        '                                  T0.fldDateUploadedToFSIB,
-        '                                  T0.fldCustCode,
-        '                                  T0.fldEmpAdded,
-        '                                  T0.fldDateAdded,
-        '                                  CONCAT(T0.fldPalletNumber, ' / ', T0.fldPalletNumberYear) AS palletNo                                          
-        '                                  FROM tblItemPL T0
-        '                                  WHERE fldHeaderID = '" & Convert.ToString(mcbInvoiceNo.SelectedValue) & "'                                                         
-        '                                  ")
-
         myData = Slipknot.dbSelectManual("
                                           SELECT 
                                           T0.fldID,
@@ -576,7 +534,7 @@ Public Class ucCreateInvoiceTriangle
                                           T0.fldPalletNumberYear,
                                           (SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = T1.fldCustomer LIMIT 1) AS customer
                                           FROM tblActual T0
-                                          LEFT JOIN tblInvoice T1 ON T0.fldInvoiceID = T1.fldID
+                                          LEFT JOIN tblInvoice T1 ON T0.fldInvoiceID = T1.fldInvoiceNo
                                           WHERE T1.fldInvoiceNo = '" & Convert.ToString(mcbInvoiceNo.SelectedValue) & "'
                                           ")
 
@@ -585,68 +543,9 @@ Public Class ucCreateInvoiceTriangle
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
         gvData.DataSource = myData
 
-        Dim result = (From T0 In myData.AsEnumerable
-                      Group By Keys = New With {
-                          Key .fldDescription = T0.Field(Of String)("fldDescription")
-                          } Into G1 = Group
-                      Select New With {
-                           .itemActivity = G1.Select(Function(i) i.Field(Of String)("fldDescription"))
-                      }).ToList
-
-        'For Each r In result
-        '    ddActivity.Items.Add(r.itemActivity.Max)
-        'Next
-
-        '//
-
         getPONumbersAndPallets()
 
-        Dim row As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblInvoice WHERE fldInvoiceNo = '" & mcbInvoiceNo.SelectedValue & "'")
-
-        If row IsNot Nothing Then
-
-            dtpInvoiceDate.Value = Convert.ToDateTime(row.Item("fldInvoiceDate"))
-            txtActivity.Text = Convert.ToString(row.Item("fldActivity"))
-
-            If IsDBNull(row.Item("fldETDManila")) Then
-                dtpETDManila.NullableValue = Nothing
-                dtpETDManila.SetToNullValue()
-            Else
-                dtpETDManila.Value = Convert.ToDateTime(row.Item("fldETDManila"))
-            End If
-
-            If IsDBNull(row.Item("fldETDFEAP")) Then
-                dtpETDFEAP.NullableValue = Nothing
-                dtpETDFEAP.SetToNullValue()
-            Else
-                dtpETDFEAP.Value = Convert.ToDateTime(row.Item("fldETDFEAP"))
-            End If
-
-            If IsDBNull(row.Item("fldETACustomer")) Then
-                dtpETACustomer.NullableValue = Nothing
-                dtpETACustomer.SetToNullValue()
-            Else
-                dtpETACustomer.Value = Convert.ToDateTime(row.Item("fldETACustomer"))
-            End If
-
-            txtPONo.Text = Convert.ToString(row.Item("fldPONo"))
-            txtPaymentTerms.Text = Convert.ToString(row.Item("fldTerms"))
-            ddTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
-
-            If IsDBNull(row.Item("fldNoOfDays")) Then
-                seNoOfDays.Value = 0
-            Else
-                seNoOfDays.Value = Convert.ToInt32(row.Item("fldNoOfDays"))
-            End If
-
-            ddCurrency.Text = Convert.ToString(row.Item("fldCurrency"))
-            ddShipVia.Text = Convert.ToString(row.Item("fldShipVia"))
-            dtpSailOnOrAbout.Value = Convert.ToDateTime(row.Item("fldSailingOnOrAbout"))
-            txtUOM.Text = Convert.ToString(row.Item("fldInvoiceUOM"))
-            txtNoOfPackages.Text = Convert.ToString(row.Item("fldNoOfPackages"))
-            txtPackingStyle.Text = Convert.ToString(row.Item("fldPackingStyle"))
-
-        End If
+        loadDataHeader(mcbInvoiceNo.SelectedValue)
     End Sub
 
     Private Sub loadShippedTo()
@@ -991,7 +890,6 @@ Public Class ucCreateInvoiceTriangle
             If RadMessageBox.Show("Are you sure want to save the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 
                 cbbRefresh.Enabled = False
-                cbbDeleteRow.Enabled = False
                 cbbUpload.Enabled = False
                 cbbExportData.Enabled = False
                 cbbOptions.Enabled = False
@@ -1010,18 +908,6 @@ Public Class ucCreateInvoiceTriangle
                 Dim etdFeap As Nullable(Of Date) = dtpETDFEAP.Value
                 Dim etaCustomer As Nullable(Of Date) = dtpETACustomer.Value
 
-                'If chkETDManila.Checked = False Then
-                '    etdMnl = Nothing
-                'End If
-
-                'If chkETDFEAP.Checked = False Then
-                '    etdFeap = Nothing
-                'End If
-
-                'If chkETACustomer.Checked = False Then
-                '    etaCustomer = Nothing
-                'End If
-
                 If KillSwitch.addInvoiceHeaderTriangularTrade(seInvoiceNo.Value,
                                                               dtpInvoiceDate.Value,
                                                               txtActivity.Text,
@@ -1033,14 +919,14 @@ Public Class ucCreateInvoiceTriangle
                                                               txtAddress1.Text,
                                                               txtTelNo1.Text,
                                                               txtFaxNo1.Text,
-                                                              soldTo,
-                                                              soldToCompName,
-                                                              soldToPIC,
-                                                              soldToPos,
-                                                              soldToDept,
-                                                              soldToAddress,
-                                                              soldToTelNo,
-                                                              soldToFaxNo,
+                                                              Convert.ToString(mcbCustomer2.SelectedValue),
+                                                              txtCompName2.Text,
+                                                              Convert.ToString(mcbPIC2.SelectedValue),
+                                                              Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value),
+                                                              txtDept2.Text,
+                                                              txtAddress2.Text,
+                                                              txtTelNo2.Text,
+                                                              txtFaxNo2.Text,
                                                               etdMnl,
                                                               etdFeap,
                                                               etaCustomer,
@@ -1073,7 +959,6 @@ Public Class ucCreateInvoiceTriangle
             If RadMessageBox.Show("Are you sure want to save the data?", "Confirmation", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
 
                 cbbRefresh.Enabled = False
-                cbbDeleteRow.Enabled = False
                 cbbUpload.Enabled = False
                 cbbExportData.Enabled = False
                 RadCollapsiblePanel1.Enabled = False
@@ -1181,68 +1066,54 @@ Public Class ucCreateInvoiceTriangle
 
     End Sub
 
-    Private Sub loadData()
+    Private Sub loadDataHeader(ByVal invoiceNo As String)
 
-        Dim row As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblInvoice WHERE fldId = '" & FrmCreateInvoice.txtId.Text & "'")
+        Dim row As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblInvoice WHERE fldInvoiceNo = '" & invoiceNo & "'")
 
         If row IsNot Nothing Then
 
-            mcbInvoiceNo.SelectedValue = Convert.ToInt32(row.Item("fldPLID"))
-            mcbCustomer1.SelectedValue = Convert.ToString(row.Item("fldShippedTo"))
-            txtCompName1.Text = Convert.ToString(row.Item("fldShippedToCompName"))
-            mcbPIC1.SelectedValue = Convert.ToString(row.Item("fldShippedToPIC"))
-            txtDept1.Text = Convert.ToString(row.Item("fldShippedToDept"))
-            txtAddress1.Text = Convert.ToString(row.Item("fldShippedToAddress"))
-            txtTelNo1.Text = Convert.ToString(row.Item("fldShippedToTelNo"))
-            txtFaxNo1.Text = Convert.ToString(row.Item("fldShippedToFaxNo"))
-            mcbCustomer2.SelectedValue = Convert.ToString(row.Item("fldSoldTo"))
-            txtCompName2.Text = Convert.ToString(row.Item("fldSoldToCompName"))
-            mcbPIC2.SelectedValue = Convert.ToString(row.Item("fldSoldToPIC"))
-            txtDept2.Text = Convert.ToString(row.Item("fldSoldToDept"))
-            txtAddress2.Text = Convert.ToString(row.Item("fldSoldToAddress"))
-            txtTelNo2.Text = Convert.ToString(row.Item("fldSoldToTelNo"))
-            txtFaxNo2.Text = Convert.ToString(row.Item("fldSoldToFaxNo"))
+            If FrmCreateInvoice.txtId.Text <> String.Empty Then
+                lblInvoiceNo.Visible = False
+                mcbInvoiceNo.Visible = False
 
-            'If IsDBNull(row.Item("fldETDManila")) = False Then
+                seInvoiceNo.Enabled = False
+                seInvoiceNo.Value = Convert.ToString(row.Item("fldInvoiceNo"))
+            End If
 
-            '    dtpETDManila.Value = Convert.ToDateTime(row.Item("fldETDManila"))
-            '    chkETDManila.Checked = True
+            dtpInvoiceDate.Value = Convert.ToDateTime(row.Item("fldInvoiceDate"))
+            txtActivity.Text = Convert.ToString(row.Item("fldActivity"))
 
-            'Else
+            If IsDBNull(row.Item("fldETDManila")) Then
+                dtpETDManila.NullableValue = Nothing
+                dtpETDManila.SetToNullValue()
+            Else
+                dtpETDManila.Value = Convert.ToDateTime(row.Item("fldETDManila"))
+            End If
 
-            '    dtpETDManila.Value = Nothing
-            '    chkETDManila.Checked = False
+            If IsDBNull(row.Item("fldETDFEAP")) Then
+                dtpETDFEAP.NullableValue = Nothing
+                dtpETDFEAP.SetToNullValue()
+            Else
+                dtpETDFEAP.Value = Convert.ToDateTime(row.Item("fldETDFEAP"))
+            End If
 
-            'End If
-
-            'If IsDBNull(row.Item("fldETDFEAP")) = False Then
-
-            '    dtpETDFEAP.Value = Convert.ToDateTime(row.Item("fldETDFEAP"))
-            '    chkETDFEAP.Checked = True
-
-            'Else
-
-            '    dtpETDFEAP.Value = Nothing
-            '    chkETDFEAP.Checked = False
-
-            'End If
-
-            'If IsDBNull(row.Item("fldETACustomer")) = False Then
-
-            '    dtpETACustomer.Value = Convert.ToDateTime(row.Item("fldETACustomer"))
-            '    chkETACustomer.Checked = True
-
-            'Else
-
-            '    dtpETACustomer.Value = Nothing
-            '    chkETACustomer.Checked = False
-
-            'End If
+            If IsDBNull(row.Item("fldETACustomer")) Then
+                dtpETACustomer.NullableValue = Nothing
+                dtpETACustomer.SetToNullValue()
+            Else
+                dtpETACustomer.Value = Convert.ToDateTime(row.Item("fldETACustomer"))
+            End If
 
             txtPONo.Text = Convert.ToString(row.Item("fldPONo"))
             txtPaymentTerms.Text = Convert.ToString(row.Item("fldTerms"))
             ddTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
-            seNoOfDays.Value = Convert.ToInt32(row.Item("fldNoOfDays"))
+
+            If IsDBNull(row.Item("fldNoOfDays")) Then
+                seNoOfDays.Value = 0
+            Else
+                seNoOfDays.Value = Convert.ToInt32(row.Item("fldNoOfDays"))
+            End If
+
             ddCurrency.Text = Convert.ToString(row.Item("fldCurrency"))
             ddShipVia.Text = Convert.ToString(row.Item("fldShipVia"))
             dtpSailOnOrAbout.Value = Convert.ToDateTime(row.Item("fldSailingOnOrAbout"))
@@ -1250,41 +1121,15 @@ Public Class ucCreateInvoiceTriangle
             txtNoOfPackages.Text = Convert.ToString(row.Item("fldNoOfPackages"))
             txtPackingStyle.Text = Convert.ToString(row.Item("fldPackingStyle"))
 
-            'Dim dtItems As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblActual WHERE fldInvoiceID = '" & seInvoiceNo.Value & "'")
-
-            'gvData.DataSource = dtItems
-
         End If
 
     End Sub
 
-    'Private Sub chkETACustomer_ToggleStateChanged(sender As Object, args As StateChangedEventArgs)
+    Private Sub loadDataItem(ByVal invoiceNo As String)
 
-    '    If chkETACustomer.Checked Then
-    '        dtpETACustomer.Enabled = True
-    '    Else
-    '        dtpETACustomer.Enabled = False
-    '        dtpETACustomer.Value = Nothing
-    '    End If
+        Dim dtItems As DataTable = Slipknot.dbSelectManual("SELECT * FROM tblActual WHERE fldInvoiceID = '" & invoiceNo & "'")
 
-    'End Sub
-
-    Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click
-
-        If BulletForMyValentine.isRW("fldModInvoice") = False Then
-            Slapshock.NoAccessToFunctionMessage()
-
-            Exit Sub
-        End If
-
-        If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-            Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
-            Me.gvData.SelectedRows.CopyTo(rows, 0)
-
-            For i As Integer = 0 To rows.Length - 1
-                Me.gvData.Rows.Remove(rows(i))
-            Next
-        End If
+        gvData.DataSource = dtItems
 
     End Sub
 
@@ -1396,31 +1241,31 @@ Public Class ucCreateInvoiceTriangle
             fldPartNo = Slapshock.getItemCode(fldCustomerPartNo, Convert.ToString(mcbCustomer1.EditorControl.CurrentRow.Cells("fldCustomerName").Value))
             fldUnitPrice = Slapshock.getUnitPrice(fldCustomerPartNo)
 
-            'If KillSwitch.addInvoiceItem(seInvoiceNo.Value,
-            '                             fldReferenceNo,
-            '                             fldCustomerPartNo,
-            '                             fldPartNo,
-            '                             fldPartName,
-            '                             fldQuantity,
-            '                             fldUnitPrice,
-            '                             fldUnit,
-            '                             fldDescription,
-            '                             fldModelCode,
-            '                             fldNetWeight,
-            '                             fldGrossWeight,
-            '                             fldM3,
-            '                             fldL,
-            '                             fldW,
-            '                             fldH,
-            '                             fldNoOfBox,
-            '                             fldLotNumber,
-            '                             fldPalletNumber,
-            '                             fldPalletNumberYear) Then
-            '    lineStat = "OK"
-            'Else
-            '    lineStat = "NG"
+            If KillSwitch.addInvoiceItem(seInvoiceNo.Value,
+                                         fldReferenceNo,
+                                         fldCustomerPartNo,
+                                         fldPartNo,
+                                         fldPartName,
+                                         fldQuantity,
+                                         fldUnitPrice,
+                                         fldUnit,
+                                         fldDescription,
+                                         fldModelCode,
+                                         fldNetWeight,
+                                         fldGrossWeight,
+                                         fldM3,
+                                         fldL,
+                                         fldW,
+                                         fldH,
+                                         fldNoOfBox,
+                                         fldLotNumber,
+                                         fldPalletNumber,
+                                         fldPalletNumberYear) Then
+                lineStat = "OK"
+            Else
+                lineStat = "NG"
 
-            'End If
+            End If
 
             Dim percent As Double = counter / gvData.ChildRows.Count * 100
             lineNo = counter

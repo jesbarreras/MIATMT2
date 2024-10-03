@@ -1593,20 +1593,16 @@ Public Class ucCreateInvoice
 
                 Dim accountNo As String = mcbAccountNo.SelectedValue
 
-                If chkTriangularTrade.Checked = False Then
+                accountNo = Nothing
 
-                    accountNo = Nothing
-
-                    soldTo = mcbCustomer2.SelectedValue
-                    soldToCompName = txtCompName2.Text
-                    soldToPIC = Convert.ToString(mcbPIC2.SelectedValue)
-                    soldToPos = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
-                    soldToDept = txtDept2.Text
-                    soldToAddress = txtAddress2.Text
-                    soldToTelNo = txtTelNo2.Text
-                    soldToFaxNo = txtFaxNo2.Text
-
-                End If
+                soldTo = mcbCustomer2.SelectedValue
+                soldToCompName = txtCompName2.Text
+                soldToPIC = Convert.ToString(mcbPIC2.SelectedValue)
+                soldToPos = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
+                soldToDept = txtDept2.Text
+                soldToAddress = txtAddress2.Text
+                soldToTelNo = txtTelNo2.Text
+                soldToFaxNo = txtFaxNo2.Text
 
                 If chkETDManila.Checked = False Then
                     etdMnl = Nothing
@@ -1622,8 +1618,7 @@ Public Class ucCreateInvoice
 
                 If KillSwitch.addInvoiceHeader(mcbPackingList.SelectedValue,
                                             seInvoiceNo.Value,
-                                            dtpInvoiceDate.Value,
-                                            chkTriangularTrade.Checked,
+                                            dtpInvoiceDate.Value,                                            
                                             ddActivity.Text,
                                             mcbCustomer1.SelectedValue,
                                             txtCompName1.Text,
@@ -1713,20 +1708,16 @@ Public Class ucCreateInvoice
 
                 Dim accountNo As String = mcbAccountNo.SelectedValue
 
-                If chkTriangularTrade.Checked = False Then
+                accountNo = Nothing
 
-                    accountNo = Nothing
-
-                    soldTo = mcbCustomer2.SelectedValue
-                    soldToCompName = txtCompName2.Text
-                    soldToPIC = Convert.ToString(mcbPIC2.SelectedValue)
-                    soldToPos = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
-                    soldToDept = txtDept2.Text
-                    soldToAddress = txtAddress2.Text
-                    soldToTelNo = txtTelNo2.Text
-                    soldToFaxNo = txtFaxNo2.Text
-
-                End If
+                soldTo = mcbCustomer2.SelectedValue
+                soldToCompName = txtCompName2.Text
+                soldToPIC = Convert.ToString(mcbPIC2.SelectedValue)
+                soldToPos = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
+                soldToDept = txtDept2.Text
+                soldToAddress = txtAddress2.Text
+                soldToTelNo = txtTelNo2.Text
+                soldToFaxNo = txtFaxNo2.Text
 
                 If chkETDManila.Checked = False Then
                     etdMnl = Nothing
@@ -1742,7 +1733,6 @@ Public Class ucCreateInvoice
 
                 If KillSwitch.editInvoiceHeader(FrmCreateInvoice.txtId.Text,
                                             dtpInvoiceDate.Value,
-                                            chkTriangularTrade.Checked,
                                             mcbCustomer1.SelectedValue,
                                             txtCompName1.Text,
                                             mcbPIC1.SelectedValue,
@@ -1812,7 +1802,6 @@ Public Class ucCreateInvoice
             mcbPackingList.SelectedValue = Convert.ToInt32(row.Item("fldPLID"))
             seInvoiceNo.Value = Convert.ToString(row.Item("fldInvoiceNo"))
             dtpInvoiceDate.Value = Convert.ToDateTime(row.Item("fldInvoiceDate"))
-            chkTriangularTrade.Checked = Convert.ToBoolean(row.Item("fldTriangularTrade"))
             ddActivity.Text = Convert.ToString(row.Item("fldActivity"))
             mcbCustomer1.SelectedValue = Convert.ToString(row.Item("fldShippedTo"))
             txtCompName1.Text = Convert.ToString(row.Item("fldShippedToCompName"))
@@ -1903,23 +1892,6 @@ Public Class ucCreateInvoice
         Else
             dtpETACustomer.Enabled = False
             dtpETACustomer.Value = Nothing
-        End If
-
-    End Sub
-
-    Private Sub chkTriangularTrade_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles chkTriangularTrade.ToggleStateChanged
-
-        If chkTriangularTrade.Checked Then
-            mcbPIC2.SelectedIndex = -1
-            mcbCustomer2.SelectedIndex = -1
-
-            panelSoldTo.Enabled = False
-            panelBankAccount.Enabled = True
-        Else
-            mcbAccountNo.SelectedIndex = -1
-
-            panelSoldTo.Enabled = True
-            panelBankAccount.Enabled = False
         End If
 
     End Sub

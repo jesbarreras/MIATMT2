@@ -34,6 +34,9 @@ Partial Class FrmInvoice
         Me.cbhTo = New Telerik.WinControls.UI.CommandBarHostItem()
         Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
+        Me.cbddAdd = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miAddLocal = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miAddTriangularTrade = New Telerik.WinControls.UI.RadMenuItem()
         Me.cbbEditInvoice = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
@@ -64,9 +67,6 @@ Partial Class FrmInvoice
         Me.miViewItems = New Telerik.WinControls.UI.RadMenuItem()
         Me.miEditInvoice = New Telerik.WinControls.UI.RadMenuItem()
         Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
-        Me.cbddAdd = New Telerik.WinControls.UI.CommandBarDropDownButton()
-        Me.miAddLocal = New Telerik.WinControls.UI.RadMenuItem()
-        Me.miAddTriangularTrade = New Telerik.WinControls.UI.RadMenuItem()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -153,6 +153,26 @@ Partial Class FrmInvoice
         Me.CommandBarSeparator1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarSeparator1.UseCompatibleTextRendering = False
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
+        '
+        'cbddAdd
+        '
+        Me.cbddAdd.DisplayName = "Add"
+        Me.cbddAdd.DrawText = True
+        Me.cbddAdd.Image = CType(resources.GetObject("cbddAdd.Image"), System.Drawing.Image)
+        Me.cbddAdd.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miAddLocal, Me.miAddTriangularTrade})
+        Me.cbddAdd.Name = "cbddAdd"
+        Me.cbddAdd.Text = "Add"
+        Me.cbddAdd.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'miAddLocal
+        '
+        Me.miAddLocal.Name = "miAddLocal"
+        Me.miAddLocal.Text = "Local"
+        '
+        'miAddTriangularTrade
+        '
+        Me.miAddTriangularTrade.Name = "miAddTriangularTrade"
+        Me.miAddTriangularTrade.Text = "Triangular Trade"
         '
         'cbbEditInvoice
         '
@@ -403,26 +423,6 @@ Partial Class FrmInvoice
         Me.miEditInvoice.Name = "miEditInvoice"
         Me.miEditInvoice.Text = "Edit Invoice"
         Me.miEditInvoice.UseCompatibleTextRendering = False
-        '
-        'cbddAdd
-        '
-        Me.cbddAdd.DisplayName = "Add"
-        Me.cbddAdd.DrawText = True
-        Me.cbddAdd.Image = CType(resources.GetObject("cbddAdd.Image"), System.Drawing.Image)
-        Me.cbddAdd.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miAddLocal, Me.miAddTriangularTrade})
-        Me.cbddAdd.Name = "cbddAdd"
-        Me.cbddAdd.Text = "Add"
-        Me.cbddAdd.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'miAddLocal
-        '
-        Me.miAddLocal.Name = "miAddLocal"
-        Me.miAddLocal.Text = "Local"
-        '
-        'miAddTriangularTrade
-        '
-        Me.miAddTriangularTrade.Name = "miAddTriangularTrade"
-        Me.miAddTriangularTrade.Text = "Triangular Trade"
         '
         'FrmInvoice
         '

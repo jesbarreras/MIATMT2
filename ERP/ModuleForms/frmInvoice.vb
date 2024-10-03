@@ -270,10 +270,8 @@ Public Class FrmInvoice
         gvData.EnableFiltering = True
         gvData.ShowFilteringRow = False
         gvData.ShowGroupPanel = False
-        gvData.MultiSelect = True
 
         gvData.TableElement.RowHeight = 25
-
 
         Dim view As New ColumnGroupsViewDefinition()
 
@@ -437,8 +435,16 @@ Public Class FrmInvoice
             If Slipknot.IsFormOpen(FrmCreateInvoice) Then
                 FrmCreateInvoice.Focus()
             Else
-                FrmCreateInvoice.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+
+                If Convert.ToBoolean(gvData.CurrentRow.Cells("fldTriangularTrade").Value) = False Then
+                    FrmCreateInvoice.txtType.Text = 1
+                Else
+                    FrmCreateInvoice.txtType.Text = 2
+                End If
+
+                FrmCreateInvoice.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldInvoiceNo").Value)
                 FrmCreateInvoice.Show(Me)
+
             End If
 
         End If
