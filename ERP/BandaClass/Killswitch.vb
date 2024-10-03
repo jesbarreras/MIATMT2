@@ -4631,6 +4631,238 @@ Public Class KillSwitch
 
     End Function
 
+    Shared Function addInvoiceHeaderTriangularTrade(ByVal invoiceNo As String,
+                                     ByVal invoiceDate As Date,
+                                     ByVal activity As String,
+                                     ByVal customer1 As String,
+                                     ByVal compName1 As String,
+                                     ByVal PIC1 As String,
+                                     ByVal PIC1Pos As String,
+                                     ByVal dept1 As String,
+                                     ByVal address1 As String,
+                                     ByVal telNo1 As String,
+                                     ByVal faxNo1 As String,
+                                     ByVal customer2 As String,
+                                     ByVal compName2 As String,
+                                     ByVal PIC2 As String,
+                                     ByVal PIC2Pos As String,
+                                     ByVal dept2 As String,
+                                     ByVal address2 As String,
+                                     ByVal telNo2 As String,
+                                     ByVal faxNo2 As String,
+                                     ByVal etdMnl As Nullable(Of Date),
+                                     ByVal etdFEAP As Nullable(Of Date),
+                                     ByVal ETACustomer As Nullable(Of Date),
+                                     ByVal poNo As String,
+                                     ByVal paymentTerms As String,
+                                     ByVal tradeTerms As String,
+                                     ByVal noOfDays As Integer,
+                                     ByVal currency As String,
+                                     ByVal shippedVia As String,
+                                     ByVal sailingOnOrAbout As Date,
+                                     ByVal invoiceUOM As String,
+                                     ByVal noOfPackages As String,
+                                     ByVal packingStyle As String
+                                     ) As Boolean
+
+        Dim success As Boolean = True
+        Dim myCmd As New MySqlCommand
+        Dim conn As New MySql.Data.MySqlClient.MySqlConnection(ConnString)
+
+        Try
+            conn.Open()
+            myCmd.Connection = conn
+
+            myCmd.CommandText = "INSERT INTO 
+                                 tblInvoice 
+                                 (                                    
+                                    fldInvoiceNo,
+                                    fldInvoiceDate,
+                                    fldActivity,
+                                    fldCustomer,                                    
+                                    fldShippedTo,
+                                    fldShippedToCompName,
+                                    fldShippedToPIC,
+                                    fldShippedToPos,
+                                    fldShippedToDept,
+                                    fldShippedToAddress,
+                                    fldShippedToTelNo,
+                                    fldShippedToFaxNo,
+                                    fldSoldTo,
+                                    fldSoldToCompName,
+                                    fldSoldToPIC,
+                                    fldSoldToPos,
+                                    fldSoldToDept,
+                                    fldSoldToAddress,
+                                    fldSoldToTelNo,
+                                    fldSoldToFaxNo,
+                                    fldETDFEAP,
+                                    fldETDManila,                                    
+                                    fldETACustomer,                                    
+                                    fldPONo,                                    
+                                    fldTerms,                                    
+                                    fldTradeTerms,                                    
+                                    fldNoOfDays,
+                                    fldCurrency,
+                                    fldForex,                                    
+                                    fldShipVia,
+                                    fldSailingOnOrAbout,
+                                    fldInvoiceUOM,
+                                    fldNoOfPackages,
+                                    fldPackingStyle,                                    
+                                    fldDateAdded,
+                                    fldAddedBy
+                                 )
+                                 VALUES
+                                 (
+                                    @fldInvoiceNo,
+                                    @fldInvoiceDate,
+                                    @fldActivity,
+                                    @fldCustomer,                                    
+                                    @fldShippedTo,
+                                    @fldShippedToCompName,
+                                    @fldShippedToPIC,
+                                    @fldShippedToPos,
+                                    @fldShippedToDept,
+                                    @fldShippedToAddress,
+                                    @fldShippedToTelNo,
+                                    @fldShippedToFaxNo,
+                                    @fldSoldTo,
+                                    @fldSoldToCompName,
+                                    @fldSoldToPIC,
+                                    @fldSoldToPos,
+                                    @fldSoldToDept,
+                                    @fldSoldToAddress,
+                                    @fldSoldToTelNo,
+                                    @fldSoldToFaxNo,
+                                    @fldETDFEAP,
+                                    @fldETDManila,                                    
+                                    @fldETACustomer,                                    
+                                    @fldPONo,                                    
+                                    @fldTerms,                                    
+                                    @fldTradeTerms,                                    
+                                    @fldNoOfDays,
+                                    @fldCurrency,
+                                    @fldForex,                                    
+                                    @fldShipVia,
+                                    @fldSailingOnOrAbout,
+                                    @fldInvoiceUOM,
+                                    @fldNoOfPackages,
+                                    @fldPackingStyle,                                    
+                                    @fldDateAdded,
+                                    @fldAddedBy
+                                 )"
+
+            myCmd.Parameters.AddWithValue("@fldInvoiceNo", invoiceNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldInvoiceDate", invoiceDate)
+            myCmd.Parameters.AddWithValue("@fldActivity", activity)
+            myCmd.Parameters.AddWithValue("@fldCustomer", customer1)
+            myCmd.Parameters.AddWithValue("@fldShippedTo", customer1)
+            myCmd.Parameters.AddWithValue("@fldShippedToCompName", compName1)
+            myCmd.Parameters.AddWithValue("@fldShippedToPIC", PIC1)
+            myCmd.Parameters.AddWithValue("@fldShippedToPos", PIC1Pos)
+            myCmd.Parameters.AddWithValue("@fldShippedToDept", dept1)
+            myCmd.Parameters.AddWithValue("@fldShippedToAddress", address1)
+            myCmd.Parameters.AddWithValue("@fldShippedToTelNo", telNo1)
+            myCmd.Parameters.AddWithValue("@fldShippedToFaxNo", faxNo1)
+
+            If customer2 Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldSoldTo", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSoldTo", customer2)
+            End If
+
+            If compName2 Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldSoldToCompName", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSoldToCompName", compName2)
+            End If
+
+            If PIC2 Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldSoldToPIC", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSoldToPIC", PIC2)
+            End If
+
+            If PIC2Pos Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldSoldToPos", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSoldToPos", PIC2Pos)
+            End If
+
+            If dept2 Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldSoldToDept", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSoldToDept", dept2)
+            End If
+
+            If address2 Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldSoldToAddress", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSoldToAddress", address2)
+            End If
+
+            If telNo2 Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldSoldToTelNo", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSoldToTelNo", telNo2)
+            End If
+
+            If faxNo2 Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldSoldToFaxNo", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldSoldToFaxNo", faxNo2)
+            End If
+
+            If etdFEAP Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldETDFEAP", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldETDFEAP", etdFEAP)
+            End If
+
+            If etdMnl Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldETDManila", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldETDManila", etdMnl)
+            End If
+
+            If ETACustomer Is Nothing Then
+                myCmd.Parameters.AddWithValue("@fldETACustomer", DBNull.Value)
+            Else
+                myCmd.Parameters.AddWithValue("@fldETACustomer", ETACustomer)
+            End If
+
+            myCmd.Parameters.AddWithValue("@fldPONo", poNo.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTerms", paymentTerms.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldTradeTerms", tradeTerms.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldNoOfDays", noOfDays)
+            myCmd.Parameters.AddWithValue("@fldCurrency", currency)
+            myCmd.Parameters.AddWithValue("@fldShipVia", shippedVia)
+            myCmd.Parameters.AddWithValue("@fldSailingOnOrAbout", sailingOnOrAbout)
+            myCmd.Parameters.AddWithValue("@fldInvoiceUOM", invoiceUOM)
+            myCmd.Parameters.AddWithValue("@fldNoOfPackages", noOfPackages)
+            myCmd.Parameters.AddWithValue("@fldPackingStyle", packingStyle.TrimStart.TrimEnd)
+            myCmd.Parameters.AddWithValue("@fldDateAdded", Now)
+            myCmd.Parameters.AddWithValue("@fldAddedBy", globalVariables.currentUser("fldUsername"))
+
+            myCmd.ExecuteNonQuery()
+
+            conn.Close()
+        Catch ex As Exception
+            success = False
+
+            If aedType = 0 Then
+                RadMessageBox.Show(ex.Message & "(Function Error)", "Error", MessageBoxButtons.OK, RadMessageIcon.Error)
+            Else
+                errorMessage = ex.Message
+            End If
+
+        End Try
+
+        Return success
+
+    End Function
+
     Shared Function editInvoiceHeader(ByVal id As String,
                                      ByVal invoiceDate As Date,
                                      ByVal triangularTrade As Boolean,

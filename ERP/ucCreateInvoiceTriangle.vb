@@ -375,23 +375,23 @@ Public Class ucCreateInvoiceTriangle
         gvData.TableElement.RowHeight = 25
 
     End Sub
-    Private Sub cbETDManila_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles chkETDManila.ToggleStateChanged
-        If chkETDManila.Checked Then
-            dtpETDManila.Enabled = True
-        Else
-            dtpETDManila.Enabled = False
-            dtpETDManila.Value = Nothing
-        End If
-    End Sub
+    'Private Sub cbETDManila_ToggleStateChanged(sender As Object, args As StateChangedEventArgs)
+    '    If chkETDManila.Checked Then
+    '        dtpETDManila.Enabled = True
+    '    Else
+    '        dtpETDManila.Enabled = False
+    '        dtpETDManila.Value = Nothing
+    '    End If
+    'End Sub
 
-    Private Sub cbATDFEAP_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles chkETDFEAP.ToggleStateChanged
-        If chkETDFEAP.Checked Then
-            dtpETDFEAP.Enabled = True
-        Else
-            dtpETDFEAP.Enabled = False
-            dtpETDFEAP.Value = Nothing
-        End If
-    End Sub
+    'Private Sub cbATDFEAP_ToggleStateChanged(sender As Object, args As StateChangedEventArgs)
+    '    If chkETDFEAP.Checked Then
+    '        dtpETDFEAP.Enabled = True
+    '    Else
+    '        dtpETDFEAP.Enabled = False
+    '        dtpETDFEAP.Value = Nothing
+    '    End If
+    'End Sub
 
     'Private Sub drpCurrency_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles drpCurrency.SelectedIndexChanged
 
@@ -497,7 +497,6 @@ Public Class ucCreateInvoiceTriangle
                 mcbCustomer2.SelectedIndex = -1
                 gvData.DataSource = Nothing
 
-
                 'dtpETDFEAP.Value = Nothing
 
                 txtPONo.Clear()
@@ -601,6 +600,53 @@ Public Class ucCreateInvoiceTriangle
         '//
 
         getPONumbersAndPallets()
+
+        Dim row As DataRow = Slipknot.rowSelectManual("SELECT * FROM tblInvoice WHERE fldInvoiceNo = '" & mcbInvoiceNo.SelectedValue & "'")
+
+        If row IsNot Nothing Then
+
+            dtpInvoiceDate.Value = Convert.ToDateTime(row.Item("fldInvoiceDate"))
+            txtActivity.Text = Convert.ToString(row.Item("fldActivity"))
+
+            If IsDBNull(row.Item("fldETDManila")) Then
+                dtpETDManila.NullableValue = Nothing
+                dtpETDManila.SetToNullValue()
+            Else
+                dtpETDManila.Value = Convert.ToDateTime(row.Item("fldETDManila"))
+            End If
+
+            If IsDBNull(row.Item("fldETDFEAP")) Then
+                dtpETDFEAP.NullableValue = Nothing
+                dtpETDFEAP.SetToNullValue()
+            Else
+                dtpETDFEAP.Value = Convert.ToDateTime(row.Item("fldETDFEAP"))
+            End If
+
+            If IsDBNull(row.Item("fldETACustomer")) Then
+                dtpETACustomer.NullableValue = Nothing
+                dtpETACustomer.SetToNullValue()
+            Else
+                dtpETACustomer.Value = Convert.ToDateTime(row.Item("fldETACustomer"))
+            End If
+
+            txtPONo.Text = Convert.ToString(row.Item("fldPONo"))
+            txtPaymentTerms.Text = Convert.ToString(row.Item("fldTerms"))
+            ddTradeTerms.Text = Convert.ToString(row.Item("fldTradeTerms"))
+
+            If IsDBNull(row.Item("fldNoOfDays")) Then
+                seNoOfDays.Value = 0
+            Else
+                seNoOfDays.Value = Convert.ToInt32(row.Item("fldNoOfDays"))
+            End If
+
+            ddCurrency.Text = Convert.ToString(row.Item("fldCurrency"))
+            ddShipVia.Text = Convert.ToString(row.Item("fldShipVia"))
+            dtpSailOnOrAbout.Value = Convert.ToDateTime(row.Item("fldSailingOnOrAbout"))
+            txtUOM.Text = Convert.ToString(row.Item("fldInvoiceUOM"))
+            txtNoOfPackages.Text = Convert.ToString(row.Item("fldNoOfPackages"))
+            txtPackingStyle.Text = Convert.ToString(row.Item("fldPackingStyle"))
+
+        End If
     End Sub
 
     Private Sub loadShippedTo()
@@ -964,76 +1010,54 @@ Public Class ucCreateInvoiceTriangle
                 Dim etdFeap As Nullable(Of Date) = dtpETDFEAP.Value
                 Dim etaCustomer As Nullable(Of Date) = dtpETACustomer.Value
 
-                If chkETDManila.Checked = False Then
-                    etdMnl = Nothing
-                End If
-
-                If chkETDFEAP.Checked = False Then
-                    etdFeap = Nothing
-                End If
-
-                If chkETACustomer.Checked = False Then
-                    etaCustomer = Nothing
-                End If
-
-                'If KillSwitch.addInvoiceHeader(mcbInvoiceNo.SelectedValue,
-                '                            seInvoiceNo.Value,
-                '                            dtpInvoiceDate.Value,
-                '                            chkTriangularTrade.Checked,
-                '                            ddActivity.Text,
-                '                            mcbCustomer1.SelectedValue,
-                '                            txtCompName1.Text,
-                '                            mcbPIC1.SelectedValue,
-                '                            Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldDesignation").Value),
-                '                            txtDept1.Text,
-                '                            txtAddress1.Text,
-                '                            txtTelNo1.Text,
-                '                            txtFaxNo1.Text,
-                '                            soldTo,
-                '                            soldToCompName,
-                '                            soldToPIC,
-                '                            soldToPos,
-                '                            soldToDept,
-                '                            soldToAddress,
-                '                            soldToTelNo,
-                '                            soldToFaxNo,
-                '                            etdMnl,
-                '                            etdFeap,
-                '                            etaCustomer,
-                '                            txtDRNo.Text,
-                '                            txtPONo.Text,
-                '                            txtPCNo.Text,
-                '                            txtPaymentTerms.Text,
-                '                            txtFreightTerms.Text,
-                '                            ddTradeTerms.Text,
-                '                            mcbFreightCondition.SelectedValue,
-                '                            seNoOfDays.Value,
-                '                            ddCurrency.Text,
-                '                            seForexJPY.Value,
-                '                            seForexUSD.Value,
-                '                            ddShipVia.Text,
-                '                            dtpSailOnOrAbout.Value,
-                '                            txtUOM.Text,
-                '                            txtNoOfPackages.Text,
-                '                            txtPackingStyle.Text,
-                '                            Convert.ToString(mcbPreparedBy.SelectedValue),
-                '                            Convert.ToString(mcbPreparedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
-                '                            Convert.ToString(mcbPreparedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
-                '                            Convert.ToString(mcbCheckedBy.SelectedValue),
-                '                            Convert.ToString(mcbCheckedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
-                '                            Convert.ToString(mcbCheckedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
-                '                            Convert.ToString(mcbNotedBy.SelectedValue),
-                '                            Convert.ToString(mcbNotedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
-                '                            Convert.ToString(mcbNotedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
-                '                            Convert.ToString(mcbApprovedBy.SelectedValue),
-                '                            Convert.ToString(mcbApprovedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
-                '                            Convert.ToString(mcbApprovedBy.EditorControl.CurrentRow.Cells("fldEmpJobTitle").Value),
-                '                            mcbBIRReference.SelectedValue,
-                '                            accountNo) Then
-
-                '    bwSave.RunWorkerAsync()
-
+                'If chkETDManila.Checked = False Then
+                '    etdMnl = Nothing
                 'End If
+
+                'If chkETDFEAP.Checked = False Then
+                '    etdFeap = Nothing
+                'End If
+
+                'If chkETACustomer.Checked = False Then
+                '    etaCustomer = Nothing
+                'End If
+
+                If KillSwitch.addInvoiceHeaderTriangularTrade(seInvoiceNo.Value,
+                                                              dtpInvoiceDate.Value,
+                                                              txtActivity.Text,
+                                                              mcbCustomer1.SelectedValue,
+                                                              txtCompName1.Text,
+                                                              mcbPIC1.SelectedValue,
+                                                              Convert.ToString(mcbPIC1.EditorControl.CurrentRow.Cells("fldDesignation").Value),
+                                                              txtDept1.Text,
+                                                              txtAddress1.Text,
+                                                              txtTelNo1.Text,
+                                                              txtFaxNo1.Text,
+                                                              soldTo,
+                                                              soldToCompName,
+                                                              soldToPIC,
+                                                              soldToPos,
+                                                              soldToDept,
+                                                              soldToAddress,
+                                                              soldToTelNo,
+                                                              soldToFaxNo,
+                                                              etdMnl,
+                                                              etdFeap,
+                                                              etaCustomer,
+                                                              txtPONo.Text,
+                                                              txtPaymentTerms.Text,
+                                                              ddTradeTerms.Text,
+                                                              seNoOfDays.Value,
+                                                              ddCurrency.Text,
+                                                              ddShipVia.Text,
+                                                              dtpSailOnOrAbout.Value,
+                                                              txtUOM.Text,
+                                                              txtNoOfPackages.Text,
+                                                              txtPackingStyle.Text) Then
+
+                    bwSave.RunWorkerAsync()
+
+                End If
 
             End If
 
@@ -1082,17 +1106,17 @@ Public Class ucCreateInvoiceTriangle
 
                 'End If
 
-                If chkETDManila.Checked = False Then
-                    etdMnl = Nothing
-                End If
+                'If chkETDManila.Checked = False Then
+                '    etdMnl = Nothing
+                'End If
 
-                If chkETDFEAP.Checked = False Then
-                    etdFeap = Nothing
-                End If
+                'If chkETDFEAP.Checked = False Then
+                '    etdFeap = Nothing
+                'End If
 
-                If chkETACustomer.Checked = False Then
-                    etaCustomer = Nothing
-                End If
+                'If chkETACustomer.Checked = False Then
+                '    etaCustomer = Nothing
+                'End If
 
                 'If KillSwitch.editInvoiceHeader(FrmCreateInvoice.txtId.Text,
                 '                            dtpInvoiceDate.Value,
@@ -1179,41 +1203,41 @@ Public Class ucCreateInvoiceTriangle
             txtTelNo2.Text = Convert.ToString(row.Item("fldSoldToTelNo"))
             txtFaxNo2.Text = Convert.ToString(row.Item("fldSoldToFaxNo"))
 
-            If IsDBNull(row.Item("fldETDManila")) = False Then
+            'If IsDBNull(row.Item("fldETDManila")) = False Then
 
-                dtpETDManila.Value = Convert.ToDateTime(row.Item("fldETDManila"))
-                chkETDManila.Checked = True
+            '    dtpETDManila.Value = Convert.ToDateTime(row.Item("fldETDManila"))
+            '    chkETDManila.Checked = True
 
-            Else
+            'Else
 
-                dtpETDManila.Value = Nothing
-                chkETDManila.Checked = False
+            '    dtpETDManila.Value = Nothing
+            '    chkETDManila.Checked = False
 
-            End If
+            'End If
 
-            If IsDBNull(row.Item("fldETDFEAP")) = False Then
+            'If IsDBNull(row.Item("fldETDFEAP")) = False Then
 
-                dtpETDFEAP.Value = Convert.ToDateTime(row.Item("fldETDFEAP"))
-                chkETDFEAP.Checked = True
+            '    dtpETDFEAP.Value = Convert.ToDateTime(row.Item("fldETDFEAP"))
+            '    chkETDFEAP.Checked = True
 
-            Else
+            'Else
 
-                dtpETDFEAP.Value = Nothing
-                chkETDFEAP.Checked = False
+            '    dtpETDFEAP.Value = Nothing
+            '    chkETDFEAP.Checked = False
 
-            End If
+            'End If
 
-            If IsDBNull(row.Item("fldETACustomer")) = False Then
+            'If IsDBNull(row.Item("fldETACustomer")) = False Then
 
-                dtpETACustomer.Value = Convert.ToDateTime(row.Item("fldETACustomer"))
-                chkETACustomer.Checked = True
+            '    dtpETACustomer.Value = Convert.ToDateTime(row.Item("fldETACustomer"))
+            '    chkETACustomer.Checked = True
 
-            Else
+            'Else
 
-                dtpETACustomer.Value = Nothing
-                chkETACustomer.Checked = False
+            '    dtpETACustomer.Value = Nothing
+            '    chkETACustomer.Checked = False
 
-            End If
+            'End If
 
             txtPONo.Text = Convert.ToString(row.Item("fldPONo"))
             txtPaymentTerms.Text = Convert.ToString(row.Item("fldTerms"))
@@ -1234,16 +1258,16 @@ Public Class ucCreateInvoiceTriangle
 
     End Sub
 
-    Private Sub chkETACustomer_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles chkETACustomer.ToggleStateChanged
+    'Private Sub chkETACustomer_ToggleStateChanged(sender As Object, args As StateChangedEventArgs)
 
-        If chkETACustomer.Checked Then
-            dtpETACustomer.Enabled = True
-        Else
-            dtpETACustomer.Enabled = False
-            dtpETACustomer.Value = Nothing
-        End If
+    '    If chkETACustomer.Checked Then
+    '        dtpETACustomer.Enabled = True
+    '    Else
+    '        dtpETACustomer.Enabled = False
+    '        dtpETACustomer.Value = Nothing
+    '    End If
 
-    End Sub
+    'End Sub
 
     Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click
 
@@ -1585,4 +1609,5 @@ Public Class ucCreateInvoiceTriangle
         End If
 
     End Sub
+
 End Class
