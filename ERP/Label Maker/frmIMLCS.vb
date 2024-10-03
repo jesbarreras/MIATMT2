@@ -360,7 +360,7 @@ Public Class frmIMLCS
             Exit Sub
         End If
 
-        For i As Integer = 1 To seCount.Value
+        For i As Integer = seFrom.Value To seTo.Value
 
             KillSwitch.addIMLCS(mcbItemCode.SelectedValue, txtLotNo.Text & " " & i & ddShift.Text, seStdQty.Value, seActualQty.Value, txtOperator.Text, txtVisualInsp.Text, txtReworkingQptr.Text, txtVacuumOptr.Text, txtRemarks.Text, txtCavity.Text, mcbMachineNo.SelectedValue, i, ddShift.Text, mcbItemCode2.SelectedValue, txtLotNo.Text & " " & i & ddShift.Text, seStdQty2.Value, seActualQty2.Value, txtOperator2.Text, txtRemarks2.Text)
 
