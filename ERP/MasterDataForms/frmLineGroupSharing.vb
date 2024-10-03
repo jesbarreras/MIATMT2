@@ -4,6 +4,7 @@ Imports Telerik.WinControls
 Imports System.ComponentModel
 Imports System.Text.RegularExpressions
 Imports Telerik.WinControls.Data
+Imports Telerik.WinControls.UI.Export
 
 
 Public Class FrmLineGroupSharing
@@ -184,9 +185,11 @@ Public Class FrmLineGroupSharing
         dateAdded.FieldName = "fldDateAdded"
         dateAdded.Width = 150
         dateAdded.Format = DateTimePickerFormat.Custom
-        dateAdded.CustomFormat = "MMM dd, yyyy HH:mm"
+        dateAdded.CustomFormat = "MMM dd, yyyy hh:mm tt"
         gvData.Columns.Add(dateAdded)
-        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy HH:mm}"
+        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gvData.Columns("fldDateAdded").ExcelExportType = DisplayFormatType.LongDateTime
+        gvData.Columns("fldDateAdded").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
 
         Dim addedBy As New GridViewTextBoxColumn("Added By")
         addedBy.FieldName = "fldAddedBy"

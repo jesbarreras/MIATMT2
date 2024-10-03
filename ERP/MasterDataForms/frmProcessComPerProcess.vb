@@ -260,24 +260,26 @@ Public Class FrmProcessComPerProcess
         fldDateAdded.FieldName = "fldDateAdded"
         fldDateAdded.Width = 150
         fldDateAdded.Format = DateTimePickerFormat.Custom
-        fldDateAdded.CustomFormat = "MMM dd, yyyy HH:mm"
+        fldDateAdded.CustomFormat = "MMM dd, yyyy hh:mm tt"
         gridView.Columns.Add(fldDateAdded)
-        gridView.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy HH:mm}"
+        gridView.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gridView.Columns("fldDateAdded").ExcelExportType = DisplayFormatType.LongDateTime
+        gridView.Columns("fldDateAdded").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
 
         Dim fldAddedBy As New GridViewTextBoxColumn("Added By")
         fldAddedBy.FieldName = "fldAddedBy"
         fldAddedBy.Width = 100
         gridView.Columns.Add(fldAddedBy)
 
-        gvData.ReadOnly = True
-        gvData.AllowAddNewRow = False
-        gvData.AllowDeleteRow = False
-        gvData.EnableFiltering = True
-        gvData.ShowFilteringRow = False
-        gvData.ShowGroupPanel = False
-        gvData.MultiSelect = True
+        gridView.ReadOnly = True
+        gridView.AllowAddNewRow = False
+        gridView.AllowDeleteRow = False
+        gridView.EnableFiltering = True
+        gridView.ShowFilteringRow = False
+        gridView.ShowGroupPanel = False
+        gridView.MultiSelect = True
 
-        gvData.TableElement.RowHeight = 25
+        gridView.TableElement.RowHeight = 25
 
     End Sub
 
