@@ -85,9 +85,12 @@ Public Class FrmProductionOutput
         fldDateAdded.FieldName = "fldDateAdded"
         fldDateAdded.Width = 150
         fldDateAdded.Format = DateTimePickerFormat.Custom
-        fldDateAdded.CustomFormat = "MMM dd, yyyy HH:mm"
+        fldDateAdded.CustomFormat = "MMM dd, yyyy hh:mm tt"
         gvData.Columns.Add(fldDateAdded)
-        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy HH:mm}"
+        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gvData.Columns("fldDateAdded").ExcelExportType = DisplayFormatType.LongDateTime
+        gvData.Columns("fldDateAdded").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
+
 
         Dim fldAddedBy As New GridViewTextBoxColumn("ADDED BY")
         fldAddedBy.FieldName = "fldEmpAdded"
@@ -98,9 +101,11 @@ Public Class FrmProductionOutput
         fldLastDateUpdate.FieldName = "fldLastUpdate"
         fldLastDateUpdate.Width = 170
         fldLastDateUpdate.Format = DateTimePickerFormat.Custom
-        fldLastDateUpdate.CustomFormat = "MMM dd, yyyy HH:mm"
-        gvData.Columns.Add(fldLastDateUpdate)
-        gvData.Columns("fldLastUpdate").FormatString = "{0:MMM dd, yyyy HH:mm}"
+        fldLastDateUpdate.CustomFormat = "MMM dd, yyyy hh:mm tt"
+        gvData.Columns.Add(fldDateAdded)
+        gvData.Columns("fldLastUpdate").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gvData.Columns("fldLastUpdate").ExcelExportType = DisplayFormatType.LongDateTime
+        gvData.Columns("fldLastUpdate").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
 
         Dim fldLastUpdatedBy As New GridViewTextBoxColumn("LAST UPDATE BY")
         fldLastUpdatedBy.FieldName = "fldLastUpdateBy"

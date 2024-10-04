@@ -166,8 +166,12 @@ Public Class frmPL
         Dim dateAdded As New GridViewDateTimeColumn("Date Added")
         dateAdded.FieldName = "fldDateAdded"
         dateAdded.MinWidth = 150
-        dateAdded.FormatString = "{0:MM/dd/yy - hh:mm tt}"
+        dateAdded.CustomFormat = "MMM dd, yyyy hh:mm tt"
         gvData.Columns.Add(dateAdded)
+        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gvData.Columns("fldDateAdded").ExcelExportType = DisplayFormatType.LongDateTime
+        gvData.Columns("fldDateAdded").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
+
 
         Dim fldUpdatedBy As New GridViewTextBoxColumn("Updated By")
         fldUpdatedBy.FieldName = "fldUpdatedBy"
@@ -177,8 +181,11 @@ Public Class frmPL
         Dim fldDateUpdated As New GridViewDateTimeColumn("Date Updated")
         fldDateUpdated.FieldName = "fldDateUpdated"
         fldDateUpdated.MinWidth = 150
-        fldDateUpdated.FormatString = "{0:MM/dd/yy - hh:mm tt}"
+        fldDateUpdated.CustomFormat = "MMM dd, yyyy hh:mm tt"
         gvData.Columns.Add(fldDateUpdated)
+        gvData.Columns("fldDateUpdated").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gvData.Columns("fldDateUpdated").ExcelExportType = DisplayFormatType.LongDateTime
+        gvData.Columns("fldDateUpdated").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
 
         gvData.ReadOnly = True
         gvData.ShowFilteringRow = False
