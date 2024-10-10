@@ -432,6 +432,11 @@ Public Class FrmReport
                     uriReportSource.Uri = "MIA/rptPriceRep4"
 
                     ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
+                Case 20
+                    Me.Text = "Daily Report"
+                    uriReportSource.Uri = "MIA/rptBSSDailyReportBook"
+
+                    ReportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview
 
                 Case "Daily Report Shift"
 

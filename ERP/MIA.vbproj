@@ -650,9 +650,7 @@
     <Compile Include="BSS\frmProdNewLineBase.Designer.vb">
       <DependentUpon>frmProdNewLineBase.vb</DependentUpon>
     </Compile>
-    <Compile Include="BSS\frmProdNewLineBase.vb">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="BSS\frmProdNewLineBase.vb" />
     <Compile Include="BSS\frmProdNewLineBaseLine3.Designer.vb">
       <DependentUpon>frmProdNewLineBaseLine3.vb</DependentUpon>
     </Compile>
