@@ -4,6 +4,7 @@ Imports Telerik.WinControls
 Imports System.Text.RegularExpressions
 Imports System.Data
 Imports Telerik.WinForms.Controls.Spreadsheet.Dialogs
+Imports Telerik.WinControls.UI.Export
 
 Public Class FrmInvoice
     Private myData As DataTable = Nothing
@@ -255,9 +256,12 @@ Public Class FrmInvoice
         fldDateAdded.FieldName = "fldDateAdded"
         fldDateAdded.Width = 150
         fldDateAdded.Format = DateTimePickerFormat.Custom
-        fldDateAdded.CustomFormat = "MMM dd, yyyy HH:mm"
+        fldDateAdded.CustomFormat = "MMM dd, yyyy hh:mm tt"
         gvData.Columns.Add(fldDateAdded)
-        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy HH:mm}"
+        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gvData.Columns("fldDateAdded").ExcelExportType = DisplayFormatType.LongDateTime
+        gvData.Columns("fldDateAdded").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
+
 
         Dim fldAddedBy As New GridViewTextBoxColumn("Added By")
         fldAddedBy.FieldName = "fldAddedBy"
@@ -270,10 +274,8 @@ Public Class FrmInvoice
         gvData.EnableFiltering = True
         gvData.ShowFilteringRow = False
         gvData.ShowGroupPanel = False
-        gvData.MultiSelect = True
 
         gvData.TableElement.RowHeight = 25
-
 
         Dim view As New ColumnGroupsViewDefinition()
 
@@ -339,22 +341,6 @@ Public Class FrmInvoice
         If bwLoadData.IsBusy = False Then
             bwLoadData.RunWorkerAsync()
         End If
-    End Sub
-
-    Private Sub cbbAdd_Click(sender As Object, e As EventArgs) Handles cbbAddInvoice.Click
-
-        If BulletForMyValentine.isRW("fldModInvoice") = False Then
-            Slapshock.NoAccessToFunctionMessage()
-
-            Exit Sub
-        End If
-
-        If Slipknot.IsFormOpen(FrmCreateInvoice) Then
-            FrmCreateInvoice.Focus()
-        Else
-            FrmCreateInvoice.Show(Me)
-        End If
-
     End Sub
 
     Private Sub bwLoadData_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoadData.DoWork
@@ -453,8 +439,16 @@ Public Class FrmInvoice
             If Slipknot.IsFormOpen(FrmCreateInvoice) Then
                 FrmCreateInvoice.Focus()
             Else
-                FrmCreateInvoice.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldId").Value)
+
+                If Convert.ToBoolean(gvData.CurrentRow.Cells("fldTriangularTrade").Value) = False Then
+                    FrmCreateInvoice.txtType.Text = 1
+                Else
+                    FrmCreateInvoice.txtType.Text = 2
+                End If
+
+                FrmCreateInvoice.txtId.Text = Convert.ToString(gvData.CurrentRow.Cells("fldInvoiceNo").Value)
                 FrmCreateInvoice.Show(Me)
+
             End If
 
         End If
@@ -1126,6 +1120,40 @@ Public Class FrmInvoice
             Dim frm As New FrmReport
             FrmReport.Show()
 
+        End If
+
+    End Sub
+
+    Private Sub miAddLocal_Click(sender As Object, e As EventArgs) Handles miAddLocal.Click
+
+        If BulletForMyValentine.isRW("fldModInvoice") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
+        If Slipknot.IsFormOpen(FrmCreateInvoice) Then
+            FrmCreateInvoice.Focus()
+        Else
+            FrmCreateInvoice.txtType.Text = 1
+            FrmCreateInvoice.Show(Me)
+        End If
+
+    End Sub
+
+    Private Sub miAddTriangularTrade_Click(sender As Object, e As EventArgs) Handles miAddTriangularTrade.Click
+
+        If BulletForMyValentine.isRW("fldModInvoice") = False Then
+            Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
+        If Slipknot.IsFormOpen(FrmCreateInvoice) Then
+            FrmCreateInvoice.Focus()
+        Else
+            FrmCreateInvoice.txtType.Text = 2
+            FrmCreateInvoice.Show(Me)
         End If
 
     End Sub

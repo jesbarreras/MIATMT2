@@ -1216,6 +1216,8 @@ Public Class frmBase
             End If
         End If
 
+        KillSwitch.deleteOnGoingPL(ongoingPL)
+
     End Sub
 
     Private Sub cddTheme_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles cddTheme.SelectedIndexChanged
@@ -1254,6 +1256,7 @@ Public Class frmBase
     End Sub
 
     Private Sub bwFormOpener_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwFormOpener.RunWorkerCompleted
+
         txtSearch.Text = String.Empty
 
         Select Case formNameToOpen
@@ -1418,6 +1421,7 @@ Public Class frmBase
             Case "nodeIMLCS"
                 openIMLCS()
         End Select
+
     End Sub
 
     Private Sub frmBase_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown

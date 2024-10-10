@@ -1,8 +1,11 @@
 ﻿Imports System.ComponentModel
 Imports System.IO
+Imports Google.Protobuf.WellKnownTypes
 Imports MySql.Data.MySqlClient
 Imports Telerik.WinControls
+Imports Telerik.WinControls.Export
 Imports Telerik.WinControls.UI
+Imports Telerik.WinControls.UI.Export
 Imports Telerik.WinControls.UI.Export.ExcelML
 Imports Telerik.Windows.Documents.Fixed.FormatProviders.Pdf.Model.Elements.Fonts
 Imports Telerik.Windows.Documents.Spreadsheet.FormatProviders.TextBased
@@ -16,10 +19,12 @@ Public Class frmImportItemPL
     Private Note As String = Nothing
     Private UOM As String = Nothing
     Private fileToCopy As String
+    Private dtPOAssignment As DataTable
     Private Sub frmImportItemSpecs_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Slipknot.changeTheme(Me)
 
         readyGridCSV()
+        readyGridChecking()
 
         loadBoxType()
         loadPalletType()
@@ -35,6 +40,9 @@ Public Class frmImportItemPL
             airlineMeasurement = Convert.ToDecimal(settings.Item("fldAirlineMeasurement"))
             containerComputation = Convert.ToDecimal(settings.Item("fldContainerComputation"))
         End If
+
+        CommandBarStripElement1.Items.RemoveAt(4)
+        CommandBarStripElement1.Items.RemoveAt(5)
     End Sub
 
     Private Sub readyGridCSV()
@@ -243,6 +251,94 @@ Public Class frmImportItemPL
 
     End Sub
 
+    Private Sub readyGridChecking()
+
+        Dim rowIndex As New GridViewDecimalColumn("Row Index")
+        rowIndex.FieldName = "rowIndex"
+        rowIndex.IsVisible = False
+        gvChecking.Columns.Add(rowIndex)
+
+        Dim ID As New GridViewTextBoxColumn("ID")
+        ID.FieldName = "ID"
+        ID.Width = 70
+        ID.IsVisible = False
+        gvChecking.Columns.Add(ID)
+
+        Dim PONo As New GridViewTextBoxColumn("PO Number")
+        PONo.FieldName = "PONo"
+        PONo.Width = 120
+        gvChecking.Columns.Add(PONo)
+
+        Dim partNo As New GridViewTextBoxColumn("Customer Part No.")
+        partNo.FieldName = "partNo"
+        partNo.Width = 200
+        gvChecking.Columns.Add(partNo)
+
+        Dim POQty As New GridViewDecimalColumn("PO Qty")
+        POQty.FieldName = "POQty"
+        POQty.ReadOnly = True
+        POQty.Width = 80
+        gvChecking.Columns.Add(POQty)
+
+        Dim usedQty As New GridViewDecimalColumn("Used Qty")
+        usedQty.FieldName = "usedQty"
+        usedQty.Width = 100
+        gvChecking.Columns.Add(usedQty)
+
+        Dim remQty As New GridViewDecimalColumn("Remaining Qty")
+        remQty.FieldName = "remQty"
+        remQty.Width = 100
+        remQty.ReadOnly = True
+        gvChecking.Columns.Add(remQty)
+
+        Dim status As New GridViewTextBoxColumn("Status")
+        status.FieldName = "status"
+        status.Width = 120
+        status.IsPinned = True
+        status.PinPosition = PinnedColumnPosition.Right
+        gvChecking.Columns.Add(status)
+
+        Dim dateAdded As New GridViewDateTimeColumn("Date Added")
+        dateAdded.FieldName = "dateAdded"
+        dateAdded.Width = 150
+        dateAdded.Format = DateTimePickerFormat.Custom
+        dateAdded.CustomFormat = "MMM dd, yyyy HH:mm"
+        dateAdded.IsPinned = True
+        dateAdded.PinPosition = PinnedColumnPosition.Right
+        gvChecking.Columns.Add(dateAdded)
+        gvChecking.Columns("dateAdded").FormatString = "{0:MMM dd, yyyy HH:mm}"
+
+        gvChecking.ReadOnly = True
+        gvChecking.EnableCustomSorting = False
+        gvChecking.EnableSorting = False
+        gvChecking.AllowAddNewRow = False
+        gvChecking.AllowDeleteRow = False
+        gvChecking.AllowColumnReorder = False
+        gvChecking.AllowRowReorder = False
+        gvChecking.EnableGrouping = True
+        gvChecking.ShowGroupPanel = False
+        gvChecking.EnableFiltering = True
+        gvChecking.ShowFilteringRow = False
+        gvChecking.MultiSelect = False
+
+    End Sub
+
+    Private Sub miEnableFiltering_Click(sender As Object, e As EventArgs) Handles miEnableFiltering.Click
+        If miEnableFiltering.IsChecked Then
+            gvChecking.ShowFilteringRow = True
+        Else
+            gvChecking.ShowFilteringRow = False
+        End If
+    End Sub
+
+    Private Sub miEnableGrouping_Click(sender As Object, e As EventArgs) Handles miEnableGrouping.Click
+        If miEnableGrouping.IsChecked Then
+            gvChecking.ShowGroupPanel = True
+        Else
+            gvChecking.ShowGroupPanel = False
+        End If
+    End Sub
+
     Private Sub cbbPaste_Click(sender As Object, e As EventArgs) Handles cbbLoadCSVData.Click
 
         If cbtgCustom.ToggleState = Enumerations.ToggleState.On Then
@@ -326,6 +422,10 @@ Public Class frmImportItemPL
             End If
 
         End If
+
+        makeCheckingHistory()
+
+        assignPO()
 
     End Sub
 
@@ -464,28 +564,30 @@ Public Class frmImportItemPL
         countGridError()
     End Sub
 
-    Private Sub cbbDeleteSelected_Click(sender As Object, e As EventArgs) Handles cbbDeleteSelected.Click
-        If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-            Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
-            Me.gvData.SelectedRows.CopyTo(rows, 0)
+    'TEMPORARY COMMENT
+    'Private Sub cbbDeleteSelected_Click(sender As Object, e As EventArgs) Handles cbbDeleteSelected.Click
+    '    If RadMessageBox.Show("Are you sure you want to delete " & gvData.SelectedRows.Count & " selected row(s)?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+    '        Dim rows As GridViewDataRowInfo() = New GridViewDataRowInfo(Me.gvData.SelectedRows.Count - 1) {}
+    '        Me.gvData.SelectedRows.CopyTo(rows, 0)
 
-            For i As Integer = 0 To rows.Length - 1
-                Me.gvData.Rows.Remove(rows(i))
-            Next
+    '        For i As Integer = 0 To rows.Length - 1
+    '            Me.gvData.Rows.Remove(rows(i))
+    '        Next
 
-        End If
-    End Sub
+    '    End If
+    'End Sub
 
-    Private Sub cbbClearList_Click(sender As Object, e As EventArgs) Handles cbbClearList.Click
+    'TEMPORARY COMMENT
+    'Private Sub cbbClearList_Click(sender As Object, e As EventArgs) Handles cbbClearList.Click
 
-        If RadMessageBox.Show("Are you sure you want to clear the list?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
-            gvData.DataSource = Nothing
+    '    If RadMessageBox.Show("Are you sure you want to clear the list?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+    '        gvData.DataSource = Nothing
 
-        End If
+    '    End If
 
-    End Sub
+    'End Sub
 
-    Private Sub gvData_CellFormatting(sender As Object, e As CellFormattingEventArgs) Handles gvData.CellFormatting
+    Private Sub gvData_CellFormatting(sender As Object, e As Telerik.WinControls.UI.CellFormattingEventArgs) Handles gvData.CellFormatting
 
         If (e.CellElement.ColumnInfo.Name = "status" And Convert.ToString(e.CellElement.RowInfo.Cells("status").Value) = "OK") Then
             e.CellElement.DrawFill = True
@@ -758,7 +860,8 @@ Public Class frmImportItemPL
 
             End If
 
-            Dim success As Boolean = KillSwitch.addItemPL(
+            If KillSwitch.checkPOitem(PONumber, PartNo) Then
+                Dim success As Boolean = KillSwitch.addItemPL(
                                         PLID,
                                         rowType,
                                         PONumber,
@@ -789,8 +892,11 @@ Public Class frmImportItemPL
                                         DateUploadedToFSIB,
                                         CustomerCode)
 
-            If success Then
-                lineStat = "OK"
+                If success Then
+                    lineStat = "OK"
+                Else
+                    lineStat = "NG"
+                End If
             Else
                 lineStat = "NG"
             End If
@@ -878,8 +984,8 @@ Public Class frmImportItemPL
                 bePath.Enabled = False
                 cbbStartImport.Enabled = False
                 cbbLoadCSVData.Enabled = False
-                cbbClearList.Enabled = False
-                cbbDeleteSelected.Enabled = False
+                'cbbClearList.Enabled = False
+                'cbbDeleteSelected.Enabled = False
                 cbbPutPONumber.Enabled = False
                 cbtgCustom.Enabled = False
 
@@ -1460,19 +1566,257 @@ Public Class frmImportItemPL
 
     End Sub
 
-    'Private Function getCategory(ByVal customerPartNo As String) As String
+    Private Sub makeCheckingHistory()
 
-    '    getCategory = Nothing
+        Dim tempTable As New DataTable
+        tempTable.Columns.Add("rowIndex", GetType(Integer))
+        tempTable.Columns.Add("ID", GetType(String))
+        tempTable.Columns.Add("PONo", GetType(String))
+        tempTable.Columns.Add("partNo", GetType(String))
+        tempTable.Columns.Add("POQty", GetType(Decimal))
+        tempTable.Columns.Add("usedQty", GetType(Decimal))
+        tempTable.Columns.Add("remQty", GetType(Decimal))
+        tempTable.Columns.Add("status", GetType(String))
+        tempTable.Columns.Add("ETDFEAP", GetType(DateTime))
 
-    '    Dim row As DataRow = Slipknot.rowSelectManual("SELECT 
-    '                                                       (SELECT fldCategory FROM tblItemMasterData WHERE fldItemCode = tblItemMasterPerCustomer.fldItemCode) AS category 
-    '                                                   FROM tblItemMasterPerCustomer WHERE fldCustomerPartNo = '" & customerPartNo & "' LIMIT 1")
+        Dim dtPOD As DataTable = Slipknot.dbSelectManual("SELECT T0.fldID, T0.fldPONo, T0.fldCustomerPartNo, T0.fldQty, T1.fldETDFEAP FROM tblPOD T0 LEFT JOIN tblPOH T1 ON T0.fldPONo = T1.fldPONo WHERE T1.fldCustomer = '" & txtCustomer.Text & "' AND T1.fldETDFEAP IS NOT NULL ORDER BY T1.fldETDFEAP ")
 
-    '    If row IsNot Nothing Then
-    '        getCategory = Convert.ToString(row.Item("category"))
-    '    End If
+        Dim dtItemPL As DataTable = Slipknot.dbSelectManual("SELECT fldPONumber, fldCustomerPartNumber, fldQty FROM tblItemPL WHERE fldPONumber IS NOT NULL AND fldCustCode = '" & txtCustomer.Text & "'")
 
-    '    Return getCategory
-    'End Function
+        Dim origQty As Integer
+        Dim usedQty As Integer
+        Dim remQty As Integer
+        Dim qtyStatus As String
+        Dim rowIndex As Integer = 0
+
+        For Each row As DataRow In dtPOD.Rows
+
+            origQty = Convert.ToInt32(row.Item("fldQty"))
+
+            Dim result = (From T0 In dtItemPL.AsEnumerable
+                          Where T0("fldPONumber") = Convert.ToString(row.Item("fldPONo")) And T0("fldCustomerPartNumber") = Convert.ToString(row.Item("fldCustomerPartNo"))
+                          Group By Keys = New With {
+                                  Key .fldPONumber = T0.Field(Of String)("fldPONumber")
+                                  } Into G1 = Group
+                          Select New With {
+                              .usedQty = G1.Sum(Function(T0) T0.Field(Of Integer)("fldQty"))
+                          }).ToList
+
+            If result.Count > 0 Then
+                For Each r In result
+                    usedQty = r.usedQty
+                Next
+            Else
+                usedQty = 0
+            End If
+
+            remQty = origQty - usedQty
+
+            If usedQty <= 0 Then
+                qtyStatus = "Pending"
+            ElseIf usedQty < origQty Then
+                qtyStatus = "Incomplete"
+            ElseIf usedQty = origQty Then
+                qtyStatus = "Completed"
+            ElseIf usedQty > origQty Then
+                qtyStatus = "Exceeded"
+            Else
+                qtyStatus = ""
+            End If
+
+            tempTable.Rows.Add(rowIndex, Convert.ToString(row.Item("fldID")), Convert.ToString(row.Item("fldPONo")), Convert.ToString(row.Item("fldCustomerPartNo")), origQty, usedQty, remQty, qtyStatus, Convert.ToDateTime(row.Item("fldETDFEAP")))
+
+            rowIndex = rowIndex + 1
+
+        Next
+
+        gvChecking.DataSource = tempTable
+
+        Dim r2 = (From T0 In tempTable.AsEnumerable Where T0("status") = "Pending" Or T0("status") = "Incomplete"
+                  Select New With {
+                      .rowIndex = T0("rowIndex"),
+                      .ID = T0("ID"),
+                      .PONo = T0("PONo"),
+                      .partNo = T0("partNo"),
+                      .POQty = T0("POQty"),
+                      .usedQty = T0("usedQty"),
+                      .remQty = T0("remQty"),
+                      .status = T0("status")
+                  }).ToList
+
+        dtPOAssignment = Slipknot.convertToDatatable(r2)
+
+        'RadGridView1.DataSource = dtPOAssignment
+    End Sub
+
+    Private Sub assignPO()
+
+        Dim foundRowIndex As Integer
+        Dim foundID As String = Nothing
+        Dim foundPO As String = Nothing
+
+        Dim partNo As String
+        Dim qty As Decimal
+
+        For Each row As GridViewRowInfo In gvData.Rows
+
+            partNo = Convert.ToString(row.Cells("partNo").Value)
+            qty = Convert.ToDecimal(row.Cells("quantity").Value)
+
+            Dim res = (From T0 In dtPOAssignment.AsEnumerable Where T0("partNo") = partNo And (T0("status") = "Pending" Or T0("status") = "Incomplete")
+                       Select New With {
+                        .rowIndex = T0("rowIndex"),
+                        .ID = T0("ID"),
+                        .PONo = T0("PONo")
+                    }).Take(1).ToList
+
+            If res.Count > 0 Then
+
+                For Each r In res
+                    foundRowIndex = r.rowIndex
+                    foundID = r.ID
+                    foundPO = r.PONo
+                Next
+
+                'UPDATE VALUE TO HISTORY CHECKING GRID
+                '---<
+                row.Cells("PONumber").Value = foundPO
+
+                If Convert.ToString(row.Cells("warning").Value) = "No Purchase Order (PO) exits for this Part Number" Then
+                    row.Cells("status").Value = String.Empty
+                    row.Cells("warning").Value = String.Empty
+                End If
+
+                Dim newStatus As String = Nothing
+                Dim newUsedQty As Decimal = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) + qty
+                Dim newRemQty As Decimal = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) - newUsedQty
+
+                gvChecking.Rows(foundRowIndex).Cells("usedQty").Value = newUsedQty
+                gvChecking.Rows(foundRowIndex).Cells("remQty").Value = newRemQty
+
+                If Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) <= 0 Then
+
+                    newStatus = "Pending"
+
+                ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) < Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
+
+                    newStatus = "Incomplete"
+
+                ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) = Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
+
+                    newStatus = "Completed"
+
+                ElseIf Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("usedQty").Value) > Convert.ToDecimal(gvChecking.Rows(foundRowIndex).Cells("POQty").Value) Then
+
+                    newStatus = "Exceeded"
+
+                Else
+
+                    newStatus = ""
+
+                End If
+
+                gvChecking.Rows(foundRowIndex).Cells("status").Value = newStatus
+
+                '>---
+
+                'UPDATE VALUE TO dtPOAssignment DATATABLE
+
+                For i As Integer = 0 To dtPOAssignment.Rows.Count - 1
+
+                    If dtPOAssignment.Rows(i).Item("rowIndex") = foundRowIndex Then
+                        dtPOAssignment.Rows(i).Item("usedQty") = newUsedQty
+                        dtPOAssignment.Rows(i).Item("remQty") = newRemQty
+                        dtPOAssignment.Rows(i).Item("status") = newStatus
+                    End If
+
+                Next
+
+            End If
+
+        Next
+
+        'RadGridView1.DataSource = dtPOAssignment
+
+    End Sub
+
+    Private Sub gvChecking_CellFormatting(sender As Object, e As Telerik.WinControls.UI.CellFormattingEventArgs) Handles gvChecking.CellFormatting
+
+        If e.CellElement.RowInfo.Cells("status").Value = "Pending" And e.CellElement.ColumnInfo.Name = "status" Then
+            e.CellElement.DrawFill = True
+            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+            e.CellElement.BackColor = Color.Red
+            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+        ElseIf e.CellElement.RowInfo.Cells("status").Value = "Incomplete" And e.CellElement.ColumnInfo.Name = "status" Then
+            e.CellElement.DrawFill = True
+            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+            e.CellElement.BackColor = Color.Orange
+            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+        ElseIf e.CellElement.RowInfo.Cells("status").Value = "Completed" And e.CellElement.ColumnInfo.Name = "status" Then
+            e.CellElement.DrawFill = True
+            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+            e.CellElement.BackColor = Color.Green
+            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+        ElseIf e.CellElement.RowInfo.Cells("status").Value = "Exceeded" And e.CellElement.ColumnInfo.Name = "status" Then
+            e.CellElement.DrawFill = True
+            e.CellElement.GradientStyle = Telerik.WinControls.GradientStyles.Solid
+            e.CellElement.BackColor = Color.Blue
+            e.CellElement.Font = New Font("Arial", 10, FontStyle.Bold)
+        Else
+            e.CellElement.DrawFill = False
+            e.CellElement.BackColor = DefaultBackColor
+        End If
+
+    End Sub
+
+    Private Sub cbbExport_Click(sender As Object, e As EventArgs) Handles cbbExport.Click
+
+        If gvChecking.ChildRows.Count > 0 Then
+
+            Dim spreadStreamExport As New GridViewSpreadStreamExport(Me.gvChecking)
+            spreadStreamExport.HiddenColumnOption = HiddenOption.DoNotExport
+            spreadStreamExport.HiddenRowOption = HiddenOption.DoNotExport
+            spreadStreamExport.ExportVisualSettings = My.Settings.setExportVisualSettings
+
+            SaveFileDialog1.Filter = "Excel files (*.xlsx)|*.xlsx|All files (*.*)|*.*"
+            SaveFileDialog1.FilterIndex = 1
+            SaveFileDialog1.RestoreDirectory = True
+
+            If SaveFileDialog1.ShowDialog = DialogResult.OK Then
+                AddHandler spreadStreamExport.AsyncExportProgressChanged, AddressOf SpreadStreamExport_AsyncExportProgressChanged
+                AddHandler spreadStreamExport.AsyncExportCompleted, AddressOf SpreadStreamExport_AsyncExportCompleted
+                spreadStreamExport.RunExportAsync(SaveFileDialog1.FileName, New SpreadStreamExportRenderer())
+            End If
+
+        End If
+
+    End Sub
+
+    Private Sub SpreadStreamExport_AsyncExportCompleted(ByVal sender As Object, ByVal e As AsyncCompletedEventArgs)
+        RadMessageBox.Show("Export Completed", "INFORMATION", MessageBoxButtons.OK, RadMessageIcon.Info)
+    End Sub
+
+    Private Sub SpreadStreamExport_AsyncExportProgressChanged(ByVal sender As Object, ByVal e As ProgressChangedEventArgs)
+        RadProgressBarElement1.Text = e.ProgressPercentage & "%"
+        RadProgressBarElement1.Value1 = e.ProgressPercentage
+    End Sub
+
+    'Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
+
+    '    makeCheckingHistory()
+
+    'End Sub
+
+    Private Sub frmImportItemPL_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        If KillSwitch.addOnGoingPL(txtCustomer.Text) Then
+            ongoingPL = txtCustomer.Text
+        End If
+    End Sub
+
+    Private Sub frmImportItemPL_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+        If KillSwitch.deleteOnGoingPL(txtCustomer.Text) Then
+            ongoingPL = Nothing
+        End If
+    End Sub
 
 End Class

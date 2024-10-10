@@ -99,7 +99,8 @@ Public Class frmAddFGKanbanRecord
                                         (SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = X.fldCustomerCode LIMIT 1) AS customerName,
                                         (SELECT fldCodeID FROM tblCustomer WHERE fldCustomerCode = X.fldCustomerCode LIMIT 1) AS codeID
                                         FROM
-                                                (SELECT 
+                                                (
+                                                SELECT 
                                                 T0.fldId,                                                
                                                 T0.fldCustomerPartNo, 
                                                 T0.fldItemCode,
@@ -125,7 +126,24 @@ Public Class frmAddFGKanbanRecord
                                                 T1.fldCategory
                                                 FROM
                                                 tblItemMasterPerCustomer T0
-                                                LEFT JOIN tblItemMasterData T1 ON T0.fldItemCode = T1.fldItemCode) 
+                                                LEFT JOIN tblItemMasterData T1 ON T0.fldItemCode = T1.fldItemCode
+
+                                                UNION ALL 
+
+                                                SELECT
+                                                T0.fldId,
+                                                T1.fldCustomerPartNo,
+                                                T0.fldNewItemCode AS fldItemCode,
+                                                T1.fldModelCode,
+                                                T1.fldStdQty,
+                                                T0.fldCustomerCode,
+                                                T2.fldPartName,
+                                                T2.fldCategory
+                                                FROM
+                                                tblPartNoHistory T0
+                                                LEFT JOIN tblItemMasterPerCustomer T1 ON T0.fldItemCode = T1.fldItemCode AND T0.fldCustomerCode = T1.fldCustomerCode
+                                                LEFT JOIN tblItemMasterData T2 ON T0.fldItemCode = T2.fldItemCode                                                
+                                                ) 
                                             X 
                                             ORDER BY X.fldCustomerPartNo ASC
                                             ")

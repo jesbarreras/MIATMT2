@@ -34,7 +34,9 @@ Partial Class FrmInvoice
         Me.cbhTo = New Telerik.WinControls.UI.CommandBarHostItem()
         Me.cbbRefresh = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbAddInvoice = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbddAdd = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miAddLocal = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miAddTriangularTrade = New Telerik.WinControls.UI.RadMenuItem()
         Me.cbbEditInvoice = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbDelete = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
@@ -78,7 +80,7 @@ Partial Class FrmInvoice
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1366, 83)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1366, 58)
         Me.RadCommandBar1.TabIndex = 1
         '
         'CommandBarRowElement1
@@ -95,7 +97,7 @@ Partial Class FrmInvoice
         '
         Me.CommandBarStripElement1.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.CommandBarLabel1, Me.cbhFrom, Me.CommandBarLabel2, Me.cbhTo, Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbbAddInvoice, Me.cbbEditInvoice, Me.cbbDelete, Me.CommandBarSeparator2, Me.cbbdReport, Me.cbbPriceSource, Me.cbbViewPriceSource, Me.CommandBarSeparator3, Me.cbddOptions})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.CommandBarLabel1, Me.cbhFrom, Me.CommandBarLabel2, Me.cbhTo, Me.cbbRefresh, Me.CommandBarSeparator1, Me.cbddAdd, Me.cbbEditInvoice, Me.cbbDelete, Me.CommandBarSeparator2, Me.cbbdReport, Me.cbbPriceSource, Me.cbbViewPriceSource, Me.CommandBarSeparator3, Me.cbddOptions})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.StretchHorizontally = True
         Me.CommandBarStripElement1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
@@ -152,19 +154,25 @@ Partial Class FrmInvoice
         Me.CommandBarSeparator1.UseCompatibleTextRendering = False
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
-        'cbbAddInvoice
+        'cbddAdd
         '
-        Me.cbbAddInvoice.AutoSize = False
-        Me.cbbAddInvoice.Bounds = New System.Drawing.Rectangle(0, 0, 79, 52)
-        Me.cbbAddInvoice.DisabledTextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbAddInvoice.DisplayName = "Add Invoice"
-        Me.cbbAddInvoice.DrawText = True
-        Me.cbbAddInvoice.Image = CType(resources.GetObject("cbbAddInvoice.Image"), System.Drawing.Image)
-        Me.cbbAddInvoice.Name = "cbbAddInvoice"
-        Me.cbbAddInvoice.Text = "Add Invoice"
-        Me.cbbAddInvoice.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        Me.cbbAddInvoice.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.cbbAddInvoice.UseCompatibleTextRendering = False
+        Me.cbddAdd.DisplayName = "Add"
+        Me.cbddAdd.DrawText = True
+        Me.cbddAdd.Image = CType(resources.GetObject("cbddAdd.Image"), System.Drawing.Image)
+        Me.cbddAdd.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miAddLocal, Me.miAddTriangularTrade})
+        Me.cbddAdd.Name = "cbddAdd"
+        Me.cbddAdd.Text = "Add"
+        Me.cbddAdd.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'miAddLocal
+        '
+        Me.miAddLocal.Name = "miAddLocal"
+        Me.miAddLocal.Text = "Local"
+        '
+        'miAddTriangularTrade
+        '
+        Me.miAddTriangularTrade.Name = "miAddTriangularTrade"
+        Me.miAddTriangularTrade.Text = "Triangular Trade"
         '
         'cbbEditInvoice
         '
@@ -354,7 +362,7 @@ Partial Class FrmInvoice
         Me.gvData.AutoScroll = True
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
         Me.gvData.Font = New System.Drawing.Font("Segoe UI", 8.25!)
-        Me.gvData.Location = New System.Drawing.Point(0, 83)
+        Me.gvData.Location = New System.Drawing.Point(0, 58)
         '
         '
         '
@@ -366,7 +374,7 @@ Partial Class FrmInvoice
         Me.gvData.Name = "gvData"
         Me.gvData.ReadOnly = True
         Me.gvData.ShowGroupPanel = False
-        Me.gvData.Size = New System.Drawing.Size(1366, 460)
+        Me.gvData.Size = New System.Drawing.Size(1366, 485)
         Me.gvData.TabIndex = 2
         '
         'bwLoadData
@@ -443,7 +451,6 @@ Partial Class FrmInvoice
     Friend WithEvents CommandBarStripElement1 As Telerik.WinControls.UI.CommandBarStripElement
     Friend WithEvents cbbRefresh As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator1 As Telerik.WinControls.UI.CommandBarSeparator
-    Friend WithEvents cbbAddInvoice As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbEditInvoice As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbDelete As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator2 As Telerik.WinControls.UI.CommandBarSeparator
@@ -478,5 +485,8 @@ Partial Class FrmInvoice
     Friend WithEvents miLocal As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miExport As Telerik.WinControls.UI.RadMenuItem
     Friend WithEvents miTriangularTrade As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents cbddAdd As Telerik.WinControls.UI.CommandBarDropDownButton
+    Friend WithEvents miAddLocal As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents miAddTriangularTrade As Telerik.WinControls.UI.RadMenuItem
 End Class
 

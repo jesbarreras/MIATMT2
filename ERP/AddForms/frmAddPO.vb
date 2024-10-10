@@ -750,12 +750,14 @@ Public Class frmAddPO
                     Me.gvData.SelectedRows.CopyTo(rows, 0)
 
                     Dim id As String
+                    Dim customerPartNo As String
 
                     For i As Integer = 0 To rows.Length - 1
 
                         id = Convert.ToString(rows(i).Cells("fldId").Value)
+                        customerPartNo = Convert.ToString(rows(i).Cells("fldCustomerPartNo").Value)
 
-                        KillSwitch.deletePOItem(id)
+                        KillSwitch.deletePOItem(id, txtPONo.Text, customerPartNo)
 
                     Next
 

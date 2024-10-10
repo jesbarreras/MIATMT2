@@ -2,9 +2,17 @@
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
 Public Class FrmAssignPalletNo
+
+    Private checkInv As DataRow
     Private Sub FrmAssignPalletNo_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         Slipknot.changeTheme(Me)
+
+        checkInv = Slipknot.rowSelectManual("SELECT fldId FROM tblHeaderPL WHERE fldId = '" & txtId.Text & "' AND fldClosed = 1 ")
+
+        If checkInv IsNot Nothing Then
+            btnAdd.Enabled = False
+        End If
 
         dtpYear.Format = DateTimePickerFormat.Custom
         dtpYear.CustomFormat = "yyyy"
@@ -44,16 +52,18 @@ Public Class FrmAssignPalletNo
         used.Width = 50
         gvData.Columns.Add(used)
 
-        Dim fldDelete As New GridViewCommandColumn("")
-        fldDelete.HeaderText = ""
-        fldDelete.FieldName = "fldDelete"
-        fldDelete.Width = 80
-        fldDelete.UseDefaultText = True
-        fldDelete.DefaultText = "Delete"
-        fldDelete.TextAlignment = ContentAlignment.MiddleCenter
-        gvData.Columns.Add(fldDelete)
+        If checkInv Is Nothing Then
+            Dim fldDelete As New GridViewCommandColumn("")
+            fldDelete.HeaderText = ""
+            fldDelete.FieldName = "fldDelete"
+            fldDelete.Width = 80
+            fldDelete.UseDefaultText = True
+            fldDelete.DefaultText = "Delete"
+            fldDelete.TextAlignment = ContentAlignment.MiddleCenter
+            gvData.Columns.Add(fldDelete)
 
-        AddHandler gvData.CommandCellClick, AddressOf deleteRow
+            AddHandler gvData.CommandCellClick, AddressOf deleteRow
+        End If
 
         gvData.ReadOnly = True
         gvData.AllowAddNewRow = False

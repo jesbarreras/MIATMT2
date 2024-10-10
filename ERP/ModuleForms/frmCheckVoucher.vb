@@ -1,6 +1,7 @@
 ﻿Imports System.ComponentModel
 Imports Telerik.WinControls
 Imports Telerik.WinControls.UI
+Imports Telerik.WinControls.UI.Export
 Public Class FrmCheckVoucher
 
     Private myData As DataTable
@@ -116,9 +117,11 @@ Public Class FrmCheckVoucher
         fldDateAdded.FieldName = "fldDateAdded"
         fldDateAdded.Width = 150
         fldDateAdded.Format = DateTimePickerFormat.Custom
-        fldDateAdded.CustomFormat = "MMM dd, yyyy HH:mm"
+        fldDateAdded.CustomFormat = "MMM dd, yyyy hh:mm tt"
         gvData.Columns.Add(fldDateAdded)
-        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy HH:mm}"
+        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gvData.Columns("fldDateAdded").ExcelExportType = DisplayFormatType.LongDateTime
+        gvData.Columns("fldDateAdded").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
 
         Dim fldAddedBy As New GridViewTextBoxColumn("Added By")
         fldAddedBy.FieldName = "fldAddedBy"

@@ -30,9 +30,11 @@ Public Class frmCategoryList
         fldDateAdded.FieldName = "fldDateAdded"
         fldDateAdded.Width = 150
         fldDateAdded.Format = DateTimePickerFormat.Custom
-        fldDateAdded.CustomFormat = "MMM dd, yyyy HH:mm tt"
+        fldDateAdded.CustomFormat = "MMM dd, yyyy hh:mm tt"
         gvData.Columns.Add(fldDateAdded)
-        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy HH:mm tt}"
+        gvData.Columns("fldDateAdded").FormatString = "{0:MMM dd, yyyy hh:mm tt}"
+        gvData.Columns("fldDateAdded").ExcelExportType = DisplayFormatType.LongDateTime
+        gvData.Columns("fldDateAdded").ExcelExportFormatString = "{0:MMM dd, yyyy hh:mm tt}"
 
         Dim fldAddedBy As New GridViewTextBoxColumn("Added By")
         fldAddedBy.FieldName = "fldAddedBy"

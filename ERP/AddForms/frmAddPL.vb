@@ -266,6 +266,14 @@ Public Class frmAddPL
             Exit Sub
         End If
 
+        Dim checkOngoing As DataRow = Slipknot.rowSelectManual("SELECT fldCustCode FROM tblOngoingPL WHERE fldCustCode = '" & Convert.ToString(mcbCustomer.SelectedValue) & "' LIMIT 1")
+
+        If checkOngoing IsNot Nothing Then
+            RadMessageBox.Show("There's an ongoing packing list preparation for this customer", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
+
+            Exit Sub
+        End If
+
         If Slipknot.IsFormOpen(frmImportItemPL) Then
             frmImportItemPL.Focus()
         Else
@@ -288,7 +296,38 @@ Public Class frmAddPL
             Exit Sub
         End If
 
-        If KillSwitch.editHeaderPL(txtID.Text, txtPLName.Text, mcbCustomer.SelectedValue, txtDestination.Text, txtContainer.Text, dtpDate.Value, dtpETD.Value, txtETADestination.Text, ddShippedVia.Text, txtInspector.Text) Then
+        If chkClosed.Checked Then
+            If RadMessageBox.Show("You are about to close this packing list, after closing no further editing is allowed are you sure you want to continue?", "CONFIRMATION", MessageBoxButtons.YesNo, RadMessageIcon.Question) = DialogResult.Yes Then
+                updatePL()
+                disableControls()
+            End If
+        Else
+            updatePL()
+        End If
+
+    End Sub
+
+    Private Sub disableControls()
+
+        txtPLName.Enabled = False
+        mcbCustomer.Enabled = False
+        txtDestination.Enabled = False
+        txtContainer.Enabled = False
+        dtpDate.Enabled = False
+        dtpETD.Enabled = False
+        txtETADestination.Enabled = False
+        ddShippedVia.Enabled = False
+        txtInspector.Enabled = False
+        chkClosed.Enabled = False
+        cbbAddNormalItems.Enabled = False
+        cbbAddNVC.Enabled = False
+        cbbDeleteRow.Enabled = False
+        cbbEdit.Enabled = False
+
+    End Sub
+
+    Private Sub updatePL()
+        If KillSwitch.editHeaderPL(txtID.Text, txtPLName.Text, mcbCustomer.SelectedValue, txtDestination.Text, txtContainer.Text, dtpDate.Value, dtpETD.Value, txtETADestination.Text, ddShippedVia.Text, txtInspector.Text, chkClosed.Checked) Then
 
             If frmPL.bwLoadData.IsBusy = False Then
                 frmPL.bwLoadData.RunWorkerAsync()
@@ -296,13 +335,20 @@ Public Class frmAddPL
 
             RadMessageBox.Show("Data updated successfully", "Info", MessageBoxButtons.OK, RadMessageIcon.Info)
         End If
-
     End Sub
 
     Private Sub cbbDeleteRow_Click(sender As Object, e As EventArgs) Handles cbbDeleteRow.Click
 
         If BulletForMyValentine.isRW("fldModPL") = False Then
             Slapshock.NoAccessToFunctionMessage()
+
+            Exit Sub
+        End If
+
+        Dim checkOngoing As DataRow = Slipknot.rowSelectManual("SELECT fldCustCode FROM tblOngoingPL WHERE fldCustCode = '" & Convert.ToString(mcbCustomer.SelectedValue) & "' LIMIT 1")
+
+        If checkOngoing IsNot Nothing Then
+            RadMessageBox.Show("There's an ongoing packing list preparation for this customer", "Warning", MessageBoxButtons.OK, RadMessageIcon.Exclamation)
 
             Exit Sub
         End If
@@ -407,9 +453,13 @@ Public Class frmAddPL
             txtETADestination.Text = Convert.ToString(row.Item("fldETADestination"))
             ddShippedVia.Text = Convert.ToString(row.Item("fldShippedVia"))
             txtInspector.Text = Convert.ToString(row.Item("fldInspector"))
-            chkClosed.CheckAlignment = Convert.ToBoolean(row.Item("fldClosed"))
+            chkClosed.Checked = Convert.ToBoolean(row.Item("fldClosed"))
 
             bwLoadData.RunWorkerAsync()
+
+            If chkClosed.Checked Then
+                disableControls()
+            End If
 
         End If
 
@@ -469,6 +519,11 @@ Public Class frmAddPL
 
     Private Sub bwLoadData_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwLoadData.RunWorkerCompleted
         gvData.DataSource = myData
+
+        If gvData.Rows.Count > 0 Then
+            mcbCustomer.ReadOnly = True
+        End If
+
     End Sub
 
     Private Sub cbbExportData_Click(sender As Object, e As EventArgs) Handles cbbExportData.Click
@@ -520,4 +575,5 @@ Public Class frmAddPL
         End If
 
     End Sub
+
 End Class

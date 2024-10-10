@@ -30,6 +30,7 @@ Partial Class frmAddPL
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmAddPL))
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCollapsiblePanel1 = New Telerik.WinControls.UI.RadCollapsiblePanel()
+        Me.chkClosed = New Telerik.WinControls.UI.RadCheckBox()
         Me.txtInspector = New Telerik.WinControls.UI.RadTextBox()
         Me.RadLabel10 = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel9 = New Telerik.WinControls.UI.RadLabel()
@@ -71,10 +72,10 @@ Partial Class frmAddPL
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.bwLoadData = New System.ComponentModel.BackgroundWorker()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.chkClosed = New Telerik.WinControls.UI.RadCheckBox()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.RadCollapsiblePanel1.PanelContainer.SuspendLayout()
         Me.RadCollapsiblePanel1.SuspendLayout()
+        CType(Me.chkClosed, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtInspector, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel9, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -101,7 +102,6 @@ Partial Class frmAddPL
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkClosed, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -144,6 +144,16 @@ Partial Class frmAddPL
         Me.RadCollapsiblePanel1.PanelContainer.Size = New System.Drawing.Size(369, 938)
         Me.RadCollapsiblePanel1.Size = New System.Drawing.Size(394, 940)
         Me.RadCollapsiblePanel1.TabIndex = 30
+        '
+        'chkClosed
+        '
+        Me.chkClosed.BackColor = System.Drawing.Color.Black
+        Me.chkClosed.ForeColor = System.Drawing.Color.White
+        Me.chkClosed.Location = New System.Drawing.Point(109, 296)
+        Me.chkClosed.Name = "chkClosed"
+        Me.chkClosed.Size = New System.Drawing.Size(57, 18)
+        Me.chkClosed.TabIndex = 9
+        Me.chkClosed.Text = "Closed"
         '
         'txtInspector
         '
@@ -532,14 +542,6 @@ Partial Class frmAddPL
         'bwLoadData
         '
         '
-        'chkClosed
-        '
-        Me.chkClosed.Location = New System.Drawing.Point(109, 296)
-        Me.chkClosed.Name = "chkClosed"
-        Me.chkClosed.Size = New System.Drawing.Size(57, 18)
-        Me.chkClosed.TabIndex = 9
-        Me.chkClosed.Text = "Closed"
-        '
         'frmAddPL
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -557,6 +559,7 @@ Partial Class frmAddPL
         Me.RadCollapsiblePanel1.PanelContainer.PerformLayout()
         CType(Me.RadCollapsiblePanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.RadCollapsiblePanel1.ResumeLayout(False)
+        CType(Me.chkClosed, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtInspector, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel10, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadLabel9, System.ComponentModel.ISupportInitialize).EndInit()
@@ -583,7 +586,6 @@ Partial Class frmAddPL
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkClosed, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

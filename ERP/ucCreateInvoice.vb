@@ -28,11 +28,8 @@ Public Class ucCreateInvoice
 
         loadBankAccounts()
 
-        dtpInvoiceDate.Value = Today
         dtpETDManila.Value = Today
-        dtpETDFEAP.Value = Today
 
-        dtpATACustomer.Value = Today
         dtpSailOnOrAbout.Value = Today
 
         'drpCurrency.SelectedIndex = drpCurrency.FindStringExact("JPY")
@@ -410,15 +407,6 @@ Public Class ucCreateInvoice
         End If
     End Sub
 
-    Private Sub cbATACustomer_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles chkATACustomer.ToggleStateChanged
-        If chkATACustomer.Checked Then
-            dtpATACustomer.Enabled = True
-        Else
-            dtpATACustomer.Enabled = False
-            dtpATACustomer.Value = Nothing
-        End If
-    End Sub
-
     'Private Sub drpCurrency_SelectedIndexChanged(sender As Object, e As UI.Data.PositionChangedEventArgs) Handles drpCurrency.SelectedIndexChanged
 
     '    If drpCurrency.Text = "JPY" Then
@@ -675,7 +663,8 @@ Public Class ucCreateInvoice
         }
         mcb.MultiColumnComboBoxElement.Columns.Add(Descr)
 
-        Dim dtFreightCondition As DataTable = SAP.fetchSapDbTable("SELECT FldValue, Descr FROM dbo.UFD1 WHERE FieldID = 8") 'SAP.dbSelect("SP_SelectAllFreightCondition")
+        Dim dtFreightCondition As DataTable = SAP.fetchSapDbTable("SELECT MAX(FldValue) AS FldValue, Descr FROM dbo.UFD1 WHERE FieldID = 8 GROUP BY Descr") 'SAP.dbSelect("SP_SelectAllFreightCondition")
+        'Dim dtFreightCondition As DataTable = SAP.fetchSapDbTable("SELECT FldValue, Descr FROM dbo.UFD1 WHERE FieldID = 8 ") 'SAP.dbSelect("SP_SelectAllFreightCondition")
 
         mcb.DataSource = dtFreightCondition
         mcb.DisplayMember = "Descr"
@@ -685,11 +674,19 @@ Public Class ucCreateInvoice
         mcb.AutoFilter = True
         mcb.AutoCompleteMode = AutoCompleteMode.Suggest
 
-        Dim desc As New FilterDescriptor With {
-            .PropertyName = "Descr",
-            .Operator = FilterOperator.Contains
-        }
-        mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(desc)
+        'Dim desc As New FilterDescriptor With {
+        '    .PropertyName = "Descr",
+        '    .Operator = FilterOperator.Contains
+        '}
+        'mcb.EditorControl.MasterTemplate.FilterDescriptors.Add(desc)
+
+        Dim compositeFilter As New CompositeFilterDescriptor()
+        Dim filterName As New FilterDescriptor("Descr", FilterOperator.Contains, "")
+        Dim filterID As New FilterDescriptor("FldValue", FilterOperator.Contains, "")
+        compositeFilter.FilterDescriptors.Add(filterName)
+        compositeFilter.FilterDescriptors.Add(filterID)
+        compositeFilter.LogicalOperator = FilterLogicalOperator.Or
+        mcb.MultiColumnComboBoxElement.EditorControl.FilterDescriptors.Add(compositeFilter)
 
         mcb.SelectedIndex = -1
         mcb.Text = String.Empty
@@ -955,7 +952,7 @@ Public Class ucCreateInvoice
     Private Sub loadPackingList()
 
         Dim dt As DataTable = Slipknot.dbSelectManual("SELECT 
-                                                       T0.fldID, 
+                                                       CONVERT(T0.fldID, CHAR) AS fldID, 
                                                        T0.fldName,
                                                        T0.fldDestination,
                                                        T0.fldDate,
@@ -964,9 +961,9 @@ Public Class ucCreateInvoice
                                                        T0.fldShippedVia,
                                                        T0.fldCustomerCode,
                                                        (SELECT fldCustomerName FROM tblCustomer WHERE fldCustomerCode = T0.fldCustomerCode LIMIT 1) AS customer
-                                                       FROM tblHeaderPL T0")
+                                                       FROM tblHeaderPL T0 WHERE T0.fldClosed = 1")
 
-        Dim fldID As New GridViewDecimalColumn("ID")
+        Dim fldID As New GridViewTextBoxColumn("ID")
         fldID.FieldName = "fldID"
         fldID.IsVisible = True
         mcbPackingList.MultiColumnComboBoxElement.Columns.Add(fldID)
@@ -1032,10 +1029,13 @@ Public Class ucCreateInvoice
         mcbPackingList.AutoFilter = True
         mcbPackingList.AutoCompleteMode = AutoCompleteMode.Suggest
 
-        Dim filterName As New FilterDescriptor()
-        filterName.PropertyName = "fldName"
-        filterName.Operator = FilterOperator.Contains
-        mcbPackingList.EditorControl.MasterTemplate.FilterDescriptors.Add(filterName)
+        Dim compositeFilter As New CompositeFilterDescriptor()
+        Dim filterName As New FilterDescriptor("fldName", FilterOperator.Contains, "")
+        Dim filterID As New FilterDescriptor("fldID", FilterOperator.Contains, "")
+        compositeFilter.FilterDescriptors.Add(filterName)
+        compositeFilter.FilterDescriptors.Add(filterID)
+        compositeFilter.LogicalOperator = FilterLogicalOperator.Or
+        Me.mcbPackingList.MultiColumnComboBoxElement.EditorControl.FilterDescriptors.Add(compositeFilter)
 
     End Sub
 
@@ -1048,11 +1048,19 @@ Public Class ucCreateInvoice
 
                     mcbCustomer1.SelectedValue = Convert.ToString(mcbPackingList.EditorControl.CurrentRow.Cells("fldCustomerCode").Value)
 
+                    dtpInvoiceDate.Value = Convert.ToDateTime(mcbPackingList.EditorControl.CurrentRow.Cells("fldETD").Value)
+                    dtpETDFEAP.Value = Convert.ToDateTime(mcbPackingList.EditorControl.CurrentRow.Cells("fldETD").Value)
+
                     bwLoadData.RunWorkerAsync()
                 End If
             Else
                 mcbCustomer1.SelectedIndex = -1
                 gvData.DataSource = Nothing
+
+                dtpInvoiceDate.Value = Nothing
+                dtpETDFEAP.Value = Nothing
+
+                txtPONo.Clear()
             End If
 
         End If
@@ -1123,6 +1131,9 @@ Public Class ucCreateInvoice
             ddActivity.Items.Add(r.itemActivity.Max)
         Next
 
+        '//
+
+        getPONumbersAndPallets()
     End Sub
 
     Private Sub loadShippedTo()
@@ -1578,25 +1589,20 @@ Public Class ucCreateInvoice
 
                 Dim etdMnl As Nullable(Of Date) = dtpETDManila.Value
                 Dim etdFeap As Nullable(Of Date) = dtpETDFEAP.Value
-                Dim ataCustomer As Nullable(Of Date) = dtpATACustomer.Value
                 Dim etaCustomer As Nullable(Of Date) = dtpETACustomer.Value
 
                 Dim accountNo As String = mcbAccountNo.SelectedValue
 
-                If chkTriangularTrade.Checked = False Then
+                accountNo = Nothing
 
-                    accountNo = Nothing
-
-                    soldTo = mcbCustomer2.SelectedValue
-                    soldToCompName = txtCompName2.Text
-                    soldToPIC = Convert.ToString(mcbPIC2.SelectedValue)
-                    soldToPos = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
-                    soldToDept = txtDept2.Text
-                    soldToAddress = txtAddress2.Text
-                    soldToTelNo = txtTelNo2.Text
-                    soldToFaxNo = txtFaxNo2.Text
-
-                End If
+                soldTo = mcbCustomer2.SelectedValue
+                soldToCompName = txtCompName2.Text
+                soldToPIC = Convert.ToString(mcbPIC2.SelectedValue)
+                soldToPos = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
+                soldToDept = txtDept2.Text
+                soldToAddress = txtAddress2.Text
+                soldToTelNo = txtTelNo2.Text
+                soldToFaxNo = txtFaxNo2.Text
 
                 If chkETDManila.Checked = False Then
                     etdMnl = Nothing
@@ -1606,18 +1612,13 @@ Public Class ucCreateInvoice
                     etdFeap = Nothing
                 End If
 
-                If chkATACustomer.Checked = False Then
-                    ataCustomer = Nothing
-                End If
-
                 If chkETACustomer.Checked = False Then
                     etaCustomer = Nothing
                 End If
 
                 If KillSwitch.addInvoiceHeader(mcbPackingList.SelectedValue,
                                             seInvoiceNo.Value,
-                                            dtpInvoiceDate.Value,
-                                            chkTriangularTrade.Checked,
+                                            dtpInvoiceDate.Value,                                            
                                             ddActivity.Text,
                                             mcbCustomer1.SelectedValue,
                                             txtCompName1.Text,
@@ -1637,7 +1638,6 @@ Public Class ucCreateInvoice
                                             soldToFaxNo,
                                             etdMnl,
                                             etdFeap,
-                                            ataCustomer,
                                             etaCustomer,
                                             txtDRNo.Text,
                                             txtPONo.Text,
@@ -1652,8 +1652,8 @@ Public Class ucCreateInvoice
                                             seForexUSD.Value,
                                             ddShipVia.Text,
                                             dtpSailOnOrAbout.Value,
-                                            ddInvoiceUOM.Text,
-                                            seNoOfDays.Value,
+                                            txtUOM.Text,
+                                            txtNoOfPackages.Text,
                                             txtPackingStyle.Text,
                                             Convert.ToString(mcbPreparedBy.SelectedValue),
                                             Convert.ToString(mcbPreparedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
@@ -1704,25 +1704,20 @@ Public Class ucCreateInvoice
 
                 Dim etdMnl As Nullable(Of Date) = dtpETDManila.Value
                 Dim etdFeap As Nullable(Of Date) = dtpETDFEAP.Value
-                Dim ataCustomer As Nullable(Of Date) = dtpATACustomer.Value
                 Dim etaCustomer As Nullable(Of Date) = dtpETACustomer.Value
 
                 Dim accountNo As String = mcbAccountNo.SelectedValue
 
-                If chkTriangularTrade.Checked = False Then
+                accountNo = Nothing
 
-                    accountNo = Nothing
-
-                    soldTo = mcbCustomer2.SelectedValue
-                    soldToCompName = txtCompName2.Text
-                    soldToPIC = Convert.ToString(mcbPIC2.SelectedValue)
-                    soldToPos = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
-                    soldToDept = txtDept2.Text
-                    soldToAddress = txtAddress2.Text
-                    soldToTelNo = txtTelNo2.Text
-                    soldToFaxNo = txtFaxNo2.Text
-
-                End If
+                soldTo = mcbCustomer2.SelectedValue
+                soldToCompName = txtCompName2.Text
+                soldToPIC = Convert.ToString(mcbPIC2.SelectedValue)
+                soldToPos = Convert.ToString(mcbPIC2.EditorControl.CurrentRow.Cells("fldDesignation").Value)
+                soldToDept = txtDept2.Text
+                soldToAddress = txtAddress2.Text
+                soldToTelNo = txtTelNo2.Text
+                soldToFaxNo = txtFaxNo2.Text
 
                 If chkETDManila.Checked = False Then
                     etdMnl = Nothing
@@ -1732,17 +1727,12 @@ Public Class ucCreateInvoice
                     etdFeap = Nothing
                 End If
 
-                If chkATACustomer.Checked = False Then
-                    ataCustomer = Nothing
-                End If
-
                 If chkETACustomer.Checked = False Then
                     etaCustomer = Nothing
                 End If
 
                 If KillSwitch.editInvoiceHeader(FrmCreateInvoice.txtId.Text,
                                             dtpInvoiceDate.Value,
-                                            chkTriangularTrade.Checked,
                                             mcbCustomer1.SelectedValue,
                                             txtCompName1.Text,
                                             mcbPIC1.SelectedValue,
@@ -1761,7 +1751,6 @@ Public Class ucCreateInvoice
                                             soldToFaxNo,
                                             etdMnl,
                                             etdFeap,
-                                            ataCustomer,
                                             etaCustomer,
                                             txtDRNo.Text,
                                             txtPONo.Text,
@@ -1776,8 +1765,8 @@ Public Class ucCreateInvoice
                                             seForexUSD.Value,
                                             ddShipVia.Text,
                                             dtpSailOnOrAbout.Value,
-                                            ddInvoiceUOM.Text,
-                                            seNoOfDays.Value,
+                                            txtUOM.Text,
+                                            txtNoOfPackages.Text,
                                             txtPackingStyle.Text,
                                             Convert.ToString(mcbPreparedBy.SelectedValue),
                                             Convert.ToString(mcbPreparedBy.EditorControl.CurrentRow.Cells("fldEmpFullName").Value),
@@ -1813,7 +1802,6 @@ Public Class ucCreateInvoice
             mcbPackingList.SelectedValue = Convert.ToInt32(row.Item("fldPLID"))
             seInvoiceNo.Value = Convert.ToString(row.Item("fldInvoiceNo"))
             dtpInvoiceDate.Value = Convert.ToDateTime(row.Item("fldInvoiceDate"))
-            chkTriangularTrade.Checked = Convert.ToBoolean(row.Item("fldTriangularTrade"))
             ddActivity.Text = Convert.ToString(row.Item("fldActivity"))
             mcbCustomer1.SelectedValue = Convert.ToString(row.Item("fldShippedTo"))
             txtCompName1.Text = Convert.ToString(row.Item("fldShippedToCompName"))
@@ -1854,18 +1842,6 @@ Public Class ucCreateInvoice
 
             End If
 
-            If IsDBNull(row.Item("fldATACustomer")) = False Then
-
-                dtpATACustomer.Value = Convert.ToDateTime(row.Item("fldATACustomer"))
-                chkATACustomer.Checked = True
-
-            Else
-
-                dtpATACustomer.Value = Nothing
-                chkATACustomer.Checked = False
-
-            End If
-
             If IsDBNull(row.Item("fldETACustomer")) = False Then
 
                 dtpETACustomer.Value = Convert.ToDateTime(row.Item("fldETACustomer"))
@@ -1891,7 +1867,7 @@ Public Class ucCreateInvoice
             seForexUSD.Value = Convert.ToInt32(row.Item("fldForexUSD"))
             ddShipVia.Text = Convert.ToString(row.Item("fldShipVia"))
             dtpSailOnOrAbout.Value = Convert.ToDateTime(row.Item("fldSailingOnOrAbout"))
-            ddInvoiceUOM.Text = Convert.ToString(row.Item("fldInvoiceUOM"))
+            txtUOM.Text = Convert.ToString(row.Item("fldInvoiceUOM"))
             txtNoOfPackages.Text = Convert.ToString(row.Item("fldNoOfPackages"))
             txtPackingStyle.Text = Convert.ToString(row.Item("fldPackingStyle"))
             mcbPreparedBy.SelectedValue = Convert.ToString(row.Item("fldPreparedBy"))
@@ -1916,23 +1892,6 @@ Public Class ucCreateInvoice
         Else
             dtpETACustomer.Enabled = False
             dtpETACustomer.Value = Nothing
-        End If
-
-    End Sub
-
-    Private Sub chkTriangularTrade_ToggleStateChanged(sender As Object, args As StateChangedEventArgs) Handles chkTriangularTrade.ToggleStateChanged
-
-        If chkTriangularTrade.Checked Then
-            mcbPIC2.SelectedIndex = -1
-            mcbCustomer2.SelectedIndex = -1
-
-            panelSoldTo.Enabled = False
-            panelBankAccount.Enabled = True
-        Else
-            mcbAccountNo.SelectedIndex = -1
-
-            panelSoldTo.Enabled = True
-            panelBankAccount.Enabled = False
         End If
 
     End Sub
@@ -2207,9 +2166,93 @@ Public Class ucCreateInvoice
             gvData.FilterDescriptors.Add(activityFilter)
         End If
 
+        getPONumbersAndPallets()
+
     End Sub
 
     Private Sub gvData_FilterChanged(sender As Object, e As GridViewCollectionChangedEventArgs) Handles gvData.FilterChanged
         leCountRec.Text = gvData.ChildRows.Count.ToString
     End Sub
+
+    Private Sub getPONumbersAndPallets()
+
+        If gvData.ChildRows.Count > 0 Then
+            Dim dtPO As New DataTable
+            dtPO.Columns.Add("PONo", GetType(String))
+            dtPO.Columns.Add("Pallet", GetType(String))
+            dtPO.Columns.Add("UOM", GetType(String))
+
+            For Each row As GridViewRowInfo In gvData.ChildRows
+
+                'If Convert.ToString(row.Cells("fldPONumber").Value).TrimStart.TrimEnd <> String.Empty Then
+                dtPO.Rows.Add(Convert.ToString(row.Cells("fldPONumber").Value),
+                              Convert.ToString(row.Cells("fldPalletNumber").Value) & Convert.ToString(row.Cells("fldPalletNumberYear").Value),
+                              Convert.ToString(row.Cells("fldUOM").Value))
+                'End If
+
+            Next
+
+            'GET NUMBER OF PO's
+
+            Dim result = (From T0 In dtPO.AsEnumerable
+                          Group By Keys = New With {
+                            Key .PONo = T0.Field(Of String)("PONo")
+                          } Into G1 = Group
+                          Select New With {
+                            .PONumber = G1.Select(Function(i) i.Field(Of String)("PONo"))
+                         }).ToList
+
+            Dim poNoCollection As String = String.Empty
+
+            For Each r In result
+                poNoCollection = poNoCollection & "," & Convert.ToString(r.PONumber.Max)
+            Next
+
+            If poNoCollection <> String.Empty Then
+                txtPONo.Text = poNoCollection.TrimStart(","c).TrimEnd(","c).TrimStart.TrimEnd
+            Else
+                txtPONo.Clear()
+            End If
+
+            'GET HOW MANY PALLETS
+
+            Dim result2 = (From T0 In dtPO.AsEnumerable
+                           Group By Keys = New With {
+                            Key .pallet = T0.Field(Of String)("Pallet")
+                          } Into G1 = Group
+                           Select New With {
+                            .palletNo = G1.Select(Function(i) i.Field(Of String)("Pallet"))
+                         }).ToList
+
+            txtNoOfPackages.Text = result2.Count.ToString
+
+            'GET HOW MANY UOM
+            Dim result3 = (From T0 In dtPO.AsEnumerable
+                           Group By Keys = New With {
+                            Key .UOM = T0.Field(Of String)("UOM").ToUpper
+                          } Into G1 = Group
+                           Select New With {
+                            .UNIT = G1.Select(Function(i) i.Field(Of String)("UOM"))
+                         }).ToList
+
+            Dim UOMCollection As String = String.Empty
+
+            For Each r In result3
+                UOMCollection = UOMCollection & "," & Convert.ToString(r.UNIT.Max)
+            Next
+
+            If UOMCollection <> String.Empty Then
+                txtUOM.Text = UOMCollection.TrimStart(","c).TrimEnd(","c).TrimStart.TrimEnd
+            Else
+                txtUOM.Clear()
+            End If
+
+        Else
+            txtPONo.Clear()
+            txtNoOfPackages.Clear()
+            txtUOM.Clear()
+        End If
+
+    End Sub
+
 End Class

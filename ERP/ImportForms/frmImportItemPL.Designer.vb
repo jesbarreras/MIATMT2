@@ -27,6 +27,7 @@ Partial Class frmImportItemPL
         Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.RadCommandBar1 = New Telerik.WinControls.UI.RadCommandBar()
         Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.CommandBarStripElement1 = New Telerik.WinControls.UI.CommandBarStripElement()
@@ -35,11 +36,7 @@ Partial Class frmImportItemPL
         Me.cbbLoadCSVData = New Telerik.WinControls.UI.CommandBarButton()
         Me.cbbStartImport = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarSeparator1 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbDeleteSelected = New Telerik.WinControls.UI.CommandBarButton()
-        Me.CommandBarSeparator2 = New Telerik.WinControls.UI.CommandBarSeparator()
-        Me.cbbClearList = New Telerik.WinControls.UI.CommandBarButton()
         Me.lblError = New Telerik.WinControls.UI.CommandBarLabel()
-        Me.CommandBarSeparator3 = New Telerik.WinControls.UI.CommandBarSeparator()
         Me.cbbPutPONumber = New Telerik.WinControls.UI.CommandBarButton()
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
@@ -64,6 +61,18 @@ Partial Class frmImportItemPL
         Me.panelPath = New Telerik.WinControls.UI.RadPanel()
         Me.bePath = New Telerik.WinControls.UI.RadBrowseEditor()
         Me.lblPath = New Telerik.WinControls.UI.RadLabel()
+        Me.gvChecking = New Telerik.WinControls.UI.RadGridView()
+        Me.RadPageView1 = New Telerik.WinControls.UI.RadPageView()
+        Me.RadPageViewPage1 = New Telerik.WinControls.UI.RadPageViewPage()
+        Me.RadPageViewPage2 = New Telerik.WinControls.UI.RadPageViewPage()
+        Me.RadCommandBar2 = New Telerik.WinControls.UI.RadCommandBar()
+        Me.CommandBarRowElement2 = New Telerik.WinControls.UI.CommandBarRowElement()
+        Me.CommandBarStripElement2 = New Telerik.WinControls.UI.CommandBarStripElement()
+        Me.cbbExport = New Telerik.WinControls.UI.CommandBarButton()
+        Me.cbddOptions = New Telerik.WinControls.UI.CommandBarDropDownButton()
+        Me.miEnableFiltering = New Telerik.WinControls.UI.RadMenuItem()
+        Me.miEnableGrouping = New Telerik.WinControls.UI.RadMenuItem()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -94,6 +103,13 @@ Partial Class frmImportItemPL
         Me.panelPath.SuspendLayout()
         CType(Me.bePath, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lblPath, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.gvChecking, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.gvChecking.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadPageView1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.RadPageView1.SuspendLayout()
+        Me.RadPageViewPage1.SuspendLayout()
+        Me.RadPageViewPage2.SuspendLayout()
+        CType(Me.RadCommandBar2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -104,7 +120,7 @@ Partial Class frmImportItemPL
         Me.RadCommandBar1.Margin = New System.Windows.Forms.Padding(6)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(1615, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(1603, 83)
         Me.RadCommandBar1.TabIndex = 0
         '
         'CommandBarRowElement1
@@ -116,7 +132,7 @@ Partial Class frmImportItemPL
         'CommandBarStripElement1
         '
         Me.CommandBarStripElement1.DisplayName = "Tool Bar"
-        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbtgCustom, Me.CommandBarSeparator4, Me.cbbLoadCSVData, Me.cbbStartImport, Me.CommandBarSeparator1, Me.cbbDeleteSelected, Me.CommandBarSeparator2, Me.cbbClearList, Me.lblError, Me.CommandBarSeparator3, Me.cbbPutPONumber})
+        Me.CommandBarStripElement1.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbtgCustom, Me.CommandBarSeparator4, Me.cbbLoadCSVData, Me.cbbStartImport, Me.CommandBarSeparator1, Me.lblError, Me.cbbPutPONumber})
         Me.CommandBarStripElement1.Name = "CommandBarStripElement1"
         Me.CommandBarStripElement1.OverflowMenuMaxSize = New System.Drawing.Size(608, 0)
         Me.CommandBarStripElement1.OverflowMenuMinSize = New System.Drawing.Size(112, 57)
@@ -165,34 +181,6 @@ Partial Class frmImportItemPL
         Me.CommandBarSeparator1.Name = "CommandBarSeparator1"
         Me.CommandBarSeparator1.VisibleInOverflowMenu = False
         '
-        'cbbDeleteSelected
-        '
-        Me.cbbDeleteSelected.AutoSize = False
-        Me.cbbDeleteSelected.Bounds = New System.Drawing.Rectangle(0, 0, 90, 52)
-        Me.cbbDeleteSelected.DisplayName = "Delete Selected"
-        Me.cbbDeleteSelected.DrawText = True
-        Me.cbbDeleteSelected.Image = CType(resources.GetObject("cbbDeleteSelected.Image"), System.Drawing.Image)
-        Me.cbbDeleteSelected.Name = "cbbDeleteSelected"
-        Me.cbbDeleteSelected.Text = "Delete Selected"
-        Me.cbbDeleteSelected.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
-        'CommandBarSeparator2
-        '
-        Me.CommandBarSeparator2.DisplayName = "Separator 3"
-        Me.CommandBarSeparator2.Name = "CommandBarSeparator2"
-        Me.CommandBarSeparator2.VisibleInOverflowMenu = False
-        '
-        'cbbClearList
-        '
-        Me.cbbClearList.AutoSize = False
-        Me.cbbClearList.Bounds = New System.Drawing.Rectangle(0, 0, 86, 52)
-        Me.cbbClearList.DisplayName = "Clear List"
-        Me.cbbClearList.DrawText = True
-        Me.cbbClearList.Image = CType(resources.GetObject("cbbClearList.Image"), System.Drawing.Image)
-        Me.cbbClearList.Name = "cbbClearList"
-        Me.cbbClearList.Text = "Clear List"
-        Me.cbbClearList.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
-        '
         'lblError
         '
         Me.lblError.DisplayName = "Error Label"
@@ -200,12 +188,6 @@ Partial Class frmImportItemPL
         Me.lblError.ForeColor = System.Drawing.Color.FromArgb(CType(CType(211, Byte), Integer), CType(CType(27, Byte), Integer), CType(CType(27, Byte), Integer))
         Me.lblError.Name = "lblError"
         Me.lblError.Text = ""
-        '
-        'CommandBarSeparator3
-        '
-        Me.CommandBarSeparator3.DisplayName = "Separator 4"
-        Me.CommandBarSeparator3.Name = "CommandBarSeparator3"
-        Me.CommandBarSeparator3.VisibleInOverflowMenu = False
         '
         'cbbPutPONumber
         '
@@ -219,10 +201,10 @@ Partial Class frmImportItemPL
         'RadStatusStrip1
         '
         Me.RadStatusStrip1.Items.AddRange(New Telerik.WinControls.RadItem() {Me.RadLabelElement1, Me.leCountRec, Me.RadProgressBarElement1})
-        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 1002)
+        Me.RadStatusStrip1.Location = New System.Drawing.Point(0, 961)
         Me.RadStatusStrip1.Margin = New System.Windows.Forms.Padding(6)
         Me.RadStatusStrip1.Name = "RadStatusStrip1"
-        Me.RadStatusStrip1.Size = New System.Drawing.Size(1615, 24)
+        Me.RadStatusStrip1.Size = New System.Drawing.Size(1603, 24)
         Me.RadStatusStrip1.TabIndex = 1
         '
         'RadLabelElement1
@@ -262,19 +244,19 @@ Partial Class frmImportItemPL
         Me.gvData.Controls.Add(Me.txtCustomer)
         Me.gvData.Controls.Add(Me.txtId)
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 297)
+        Me.gvData.Location = New System.Drawing.Point(0, 323)
         Me.gvData.Margin = New System.Windows.Forms.Padding(6)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(1615, 705)
+        Me.gvData.Size = New System.Drawing.Size(1603, 638)
         Me.gvData.TabIndex = 2
         '
         'txtCustomer
         '
-        Me.txtCustomer.Location = New System.Drawing.Point(18, 57)
+        Me.txtCustomer.Location = New System.Drawing.Point(9, 48)
         Me.txtCustomer.Margin = New System.Windows.Forms.Padding(6)
         Me.txtCustomer.Name = "txtCustomer"
         Me.txtCustomer.Size = New System.Drawing.Size(112, 24)
@@ -283,7 +265,7 @@ Partial Class frmImportItemPL
         '
         'txtId
         '
-        Me.txtId.Location = New System.Drawing.Point(18, 21)
+        Me.txtId.Location = New System.Drawing.Point(9, 12)
         Me.txtId.Margin = New System.Windows.Forms.Padding(6)
         Me.txtId.Name = "txtId"
         Me.txtId.Size = New System.Drawing.Size(112, 24)
@@ -310,10 +292,10 @@ Partial Class frmImportItemPL
         Me.RadPanel1.Controls.Add(Me.RadLabel13)
         Me.RadPanel1.Controls.Add(Me.ddPalletType)
         Me.RadPanel1.Dock = System.Windows.Forms.DockStyle.Top
-        Me.RadPanel1.Location = New System.Drawing.Point(0, 115)
+        Me.RadPanel1.Location = New System.Drawing.Point(0, 141)
         Me.RadPanel1.Margin = New System.Windows.Forms.Padding(6)
         Me.RadPanel1.Name = "RadPanel1"
-        Me.RadPanel1.Size = New System.Drawing.Size(1615, 182)
+        Me.RadPanel1.Size = New System.Drawing.Size(1603, 182)
         Me.RadPanel1.TabIndex = 36
         '
         'mcbPalletSizePreset
@@ -521,10 +503,10 @@ Partial Class frmImportItemPL
         Me.panelPath.Controls.Add(Me.bePath)
         Me.panelPath.Controls.Add(Me.lblPath)
         Me.panelPath.Dock = System.Windows.Forms.DockStyle.Top
-        Me.panelPath.Location = New System.Drawing.Point(0, 58)
+        Me.panelPath.Location = New System.Drawing.Point(0, 83)
         Me.panelPath.Margin = New System.Windows.Forms.Padding(6)
         Me.panelPath.Name = "panelPath"
-        Me.panelPath.Size = New System.Drawing.Size(1615, 57)
+        Me.panelPath.Size = New System.Drawing.Size(1603, 58)
         Me.panelPath.TabIndex = 37
         Me.panelPath.Visible = False
         '
@@ -545,16 +527,115 @@ Partial Class frmImportItemPL
         Me.lblPath.TabIndex = 1
         Me.lblPath.Text = "File Path:"
         '
+        'gvChecking
+        '
+        Me.gvChecking.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.gvChecking.Location = New System.Drawing.Point(0, 54)
+        '
+        '
+        '
+        Me.gvChecking.MasterTemplate.ViewDefinition = TableViewDefinition5
+        Me.gvChecking.Name = "gvChecking"
+        Me.gvChecking.Size = New System.Drawing.Size(1603, 931)
+        Me.gvChecking.TabIndex = 43
+        '
+        'RadPageView1
+        '
+        Me.RadPageView1.Controls.Add(Me.RadPageViewPage1)
+        Me.RadPageView1.Controls.Add(Me.RadPageViewPage2)
+        Me.RadPageView1.DefaultPage = Me.RadPageViewPage1
+        Me.RadPageView1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.RadPageView1.Location = New System.Drawing.Point(0, 0)
+        Me.RadPageView1.Name = "RadPageView1"
+        Me.RadPageView1.SelectedPage = Me.RadPageViewPage1
+        Me.RadPageView1.Size = New System.Drawing.Size(1615, 1026)
+        Me.RadPageView1.TabIndex = 38
+        CType(Me.RadPageView1.GetChildAt(0), Telerik.WinControls.UI.RadPageViewStripElement).StripButtons = Telerik.WinControls.UI.StripViewButtons.None
+        '
+        'RadPageViewPage1
+        '
+        Me.RadPageViewPage1.Controls.Add(Me.gvData)
+        Me.RadPageViewPage1.Controls.Add(Me.RadPanel1)
+        Me.RadPageViewPage1.Controls.Add(Me.panelPath)
+        Me.RadPageViewPage1.Controls.Add(Me.RadCommandBar1)
+        Me.RadPageViewPage1.Controls.Add(Me.RadStatusStrip1)
+        Me.RadPageViewPage1.ItemSize = New System.Drawing.SizeF(71.0!, 29.0!)
+        Me.RadPageViewPage1.Location = New System.Drawing.Point(6, 35)
+        Me.RadPageViewPage1.Name = "RadPageViewPage1"
+        Me.RadPageViewPage1.Size = New System.Drawing.Size(1603, 985)
+        Me.RadPageViewPage1.Text = "Uploading"
+        '
+        'RadPageViewPage2
+        '
+        Me.RadPageViewPage2.Controls.Add(Me.gvChecking)
+        Me.RadPageViewPage2.Controls.Add(Me.RadCommandBar2)
+        Me.RadPageViewPage2.ItemSize = New System.Drawing.SizeF(107.0!, 29.0!)
+        Me.RadPageViewPage2.Location = New System.Drawing.Point(6, 35)
+        Me.RadPageViewPage2.Name = "RadPageViewPage2"
+        Me.RadPageViewPage2.Size = New System.Drawing.Size(1603, 985)
+        Me.RadPageViewPage2.Text = "History Checking"
+        '
+        'RadCommandBar2
+        '
+        Me.RadCommandBar2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.RadCommandBar2.Location = New System.Drawing.Point(0, 0)
+        Me.RadCommandBar2.Name = "RadCommandBar2"
+        Me.RadCommandBar2.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement2})
+        Me.RadCommandBar2.Size = New System.Drawing.Size(1603, 54)
+        Me.RadCommandBar2.TabIndex = 44
+        '
+        'CommandBarRowElement2
+        '
+        Me.CommandBarRowElement2.MinSize = New System.Drawing.Size(25, 25)
+        Me.CommandBarRowElement2.Name = "CommandBarRowElement2"
+        Me.CommandBarRowElement2.Strips.AddRange(New Telerik.WinControls.UI.CommandBarStripElement() {Me.CommandBarStripElement2})
+        '
+        'CommandBarStripElement2
+        '
+        Me.CommandBarStripElement2.DisplayName = "Tool Bar"
+        Me.CommandBarStripElement2.Items.AddRange(New Telerik.WinControls.UI.RadCommandBarBaseItem() {Me.cbbExport, Me.cbddOptions})
+        Me.CommandBarStripElement2.Name = "CommandBarStripElement2"
+        Me.CommandBarStripElement2.StretchHorizontally = True
+        '
+        'cbbExport
+        '
+        Me.cbbExport.AutoSize = False
+        Me.cbbExport.Bounds = New System.Drawing.Rectangle(0, 0, 70, 48)
+        Me.cbbExport.DisplayName = "Export"
+        Me.cbbExport.DrawText = True
+        Me.cbbExport.Image = CType(resources.GetObject("cbbExport.Image"), System.Drawing.Image)
+        Me.cbbExport.Name = "cbbExport"
+        Me.cbbExport.Text = "Export"
+        Me.cbbExport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'cbddOptions
+        '
+        Me.cbddOptions.DisplayName = "Options"
+        Me.cbddOptions.DrawText = True
+        Me.cbddOptions.Image = CType(resources.GetObject("cbddOptions.Image"), System.Drawing.Image)
+        Me.cbddOptions.Items.AddRange(New Telerik.WinControls.RadItem() {Me.miEnableFiltering, Me.miEnableGrouping})
+        Me.cbddOptions.Name = "cbddOptions"
+        Me.cbddOptions.Text = "Options"
+        Me.cbddOptions.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        '
+        'miEnableFiltering
+        '
+        Me.miEnableFiltering.CheckOnClick = True
+        Me.miEnableFiltering.Name = "miEnableFiltering"
+        Me.miEnableFiltering.Text = "Enable Filtering"
+        '
+        'miEnableGrouping
+        '
+        Me.miEnableGrouping.CheckOnClick = True
+        Me.miEnableGrouping.Name = "miEnableGrouping"
+        Me.miEnableGrouping.Text = "Enable Grouping"
+        '
         'frmImportItemPL
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1615, 1026)
-        Me.Controls.Add(Me.gvData)
-        Me.Controls.Add(Me.RadStatusStrip1)
-        Me.Controls.Add(Me.RadPanel1)
-        Me.Controls.Add(Me.panelPath)
-        Me.Controls.Add(Me.RadCommandBar1)
+        Me.Controls.Add(Me.RadPageView1)
         Me.Name = "frmImportItemPL"
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
@@ -592,9 +673,17 @@ Partial Class frmImportItemPL
         Me.panelPath.PerformLayout()
         CType(Me.bePath, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lblPath, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.gvChecking.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.gvChecking, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadPageView1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.RadPageView1.ResumeLayout(False)
+        Me.RadPageViewPage1.ResumeLayout(False)
+        Me.RadPageViewPage1.PerformLayout()
+        Me.RadPageViewPage2.ResumeLayout(False)
+        Me.RadPageViewPage2.PerformLayout()
+        CType(Me.RadCommandBar2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
 
@@ -609,9 +698,6 @@ Partial Class frmImportItemPL
     Friend WithEvents cbbLoadCSVData As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents cbbStartImport As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents CommandBarSeparator1 As Telerik.WinControls.UI.CommandBarSeparator
-    Friend WithEvents cbbDeleteSelected As Telerik.WinControls.UI.CommandBarButton
-    Friend WithEvents CommandBarSeparator2 As Telerik.WinControls.UI.CommandBarSeparator
-    Friend WithEvents cbbClearList As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents bwSave As System.ComponentModel.BackgroundWorker
     Friend WithEvents lblError As Telerik.WinControls.UI.CommandBarLabel
     Friend WithEvents RadPanel1 As Telerik.WinControls.UI.RadPanel
@@ -629,11 +715,22 @@ Partial Class frmImportItemPL
     Friend WithEvents panelPath As Telerik.WinControls.UI.RadPanel
     Friend WithEvents bePath As Telerik.WinControls.UI.RadBrowseEditor
     Friend WithEvents lblPath As Telerik.WinControls.UI.RadLabel
-    Friend WithEvents CommandBarSeparator3 As Telerik.WinControls.UI.CommandBarSeparator
     Friend WithEvents cbbPutPONumber As Telerik.WinControls.UI.CommandBarButton
     Friend WithEvents txtCustomer As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents txtId As Telerik.WinControls.UI.RadTextBox
     Friend WithEvents cbtgCustom As Telerik.WinControls.UI.CommandBarToggleButton
     Friend WithEvents CommandBarSeparator4 As Telerik.WinControls.UI.CommandBarSeparator
+    Friend WithEvents gvChecking As Telerik.WinControls.UI.RadGridView
+    Friend WithEvents RadPageView1 As Telerik.WinControls.UI.RadPageView
+    Friend WithEvents RadPageViewPage1 As Telerik.WinControls.UI.RadPageViewPage
+    Friend WithEvents RadPageViewPage2 As Telerik.WinControls.UI.RadPageViewPage
+    Friend WithEvents RadCommandBar2 As Telerik.WinControls.UI.RadCommandBar
+    Friend WithEvents CommandBarRowElement2 As Telerik.WinControls.UI.CommandBarRowElement
+    Friend WithEvents CommandBarStripElement2 As Telerik.WinControls.UI.CommandBarStripElement
+    Friend WithEvents cbbExport As Telerik.WinControls.UI.CommandBarButton
+    Friend WithEvents cbddOptions As Telerik.WinControls.UI.CommandBarDropDownButton
+    Friend WithEvents miEnableFiltering As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents miEnableGrouping As Telerik.WinControls.UI.RadMenuItem
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
 End Class
 

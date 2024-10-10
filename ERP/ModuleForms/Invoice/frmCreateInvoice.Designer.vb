@@ -24,23 +24,34 @@ Partial Class FrmCreateInvoice
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmCreateInvoice))
         Me.txtId = New Telerik.WinControls.UI.RadTextBox()
+        Me.txtType = New Telerik.WinControls.UI.RadTextBox()
         CType(Me.txtId, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtType, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'txtId
         '
-        Me.txtId.Location = New System.Drawing.Point(102, 45)
+        Me.txtId.Location = New System.Drawing.Point(29, 23)
         Me.txtId.Name = "txtId"
         Me.txtId.Size = New System.Drawing.Size(100, 24)
         Me.txtId.TabIndex = 0
         Me.txtId.Visible = False
+        '
+        'txtType
+        '
+        Me.txtType.Location = New System.Drawing.Point(149, 23)
+        Me.txtType.Name = "txtType"
+        Me.txtType.Size = New System.Drawing.Size(55, 24)
+        Me.txtType.TabIndex = 1
+        Me.txtType.Visible = False
         '
         'FrmCreateInvoice
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1567, 1187)
+        Me.Controls.Add(Me.txtType)
         Me.Controls.Add(Me.txtId)
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "FrmCreateInvoice"
@@ -48,6 +59,7 @@ Partial Class FrmCreateInvoice
         Me.Text = "Create Invoice"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         CType(Me.txtId, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtType, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -55,5 +67,6 @@ Partial Class FrmCreateInvoice
     End Sub
 
     Friend WithEvents txtId As Telerik.WinControls.UI.RadTextBox
+    Friend WithEvents txtType As Telerik.WinControls.UI.RadTextBox
 End Class
 
