@@ -257,7 +257,7 @@ Partial Class ucPostProcess
         Me.btnEditt.Location = New System.Drawing.Point(0, 80)
         Me.btnEditt.Name = "btnEditt"
         Me.btnEditt.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement3})
-        Me.btnEditt.Size = New System.Drawing.Size(1058, 82)
+        Me.btnEditt.Size = New System.Drawing.Size(1058, 57)
         Me.btnEditt.TabIndex = 123
         Me.btnEditt.ThemeName = "CrystalDark"
         '

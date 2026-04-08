@@ -47,20 +47,20 @@
 
         gvData_Click(Me, Nothing)
 
-        For i As Integer = 0 To gvData.Rows.Count - 1
+        'For i As Integer = 0 To gvData.Rows.Count - 1
 
-            If Not IsDBNull(gvData.Rows(i).Cells("fldId").Value) Then
+        '    If Not IsDBNull(gvData.Rows(i).Cells("fldId").Value) Then
 
-                For j As Integer = 0 To gvRm.Rows.Count - 1
+        '        For j As Integer = 0 To gvRm.Rows.Count - 1
 
-                    Slipknot.addParameter("parColumnId", gvRm.Rows(j).Cells("fldColumnId").Value)
-                    Slipknot.addParameter("parStockId", gvData.Rows(i).Cells("fldId").Value)
-                    Slipknot.addParameter("parLot", "")
-                    Slipknot.dbAED("SP_InsertProdNewLineLot")
+        '            Slipknot.addParameter("parColumnId", gvRm.Rows(j).Cells("fldColumnId").Value)
+        '            Slipknot.addParameter("parStockId", gvData.Rows(i).Cells("fldId").Value)
+        '            Slipknot.addParameter("parLot", "")
+        '            Slipknot.dbAED("SP_InsertProdNewLineLot")
 
-                Next
-            End If
-        Next
+        '        Next
+        '    End If
+        'Next
 
         gvData.Select()
     End Sub
@@ -82,6 +82,8 @@
             Slipknot.addParameter("parHourlyType", HourlyStatType)
             gvRm.DataSource = Slipknot.dbSelect("SP_SelectProdNewLineLot")
 
+
+
         End If
     End Sub
     Private Sub gvRm_CellEndEdit(sender As Object, e As Telerik.WinControls.UI.GridViewCellEventArgs) Handles gvRm.CellEndEdit
@@ -90,6 +92,7 @@
         Slipknot.addParameter("parStockId", forData.getRgvRow("fldId"))
         Slipknot.addParameter("parLot", fordata2.getRgvRow("fldLot"))
         Slipknot.dbAED("SP_UpdateProdNewLineLot")
+
     End Sub
     Private Sub btnDuplicate_Click(sender As Object, e As EventArgs) Handles btnDuplicate.Click
         CopyLotId = forData.getRgvRow("fldId")

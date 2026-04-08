@@ -74,7 +74,6 @@ Partial Class FrmBSSTL
         '
         'ddlCategory
         '
-        Me.ddlCategory.DropDownAnimationEnabled = True
         RadListDataItem1.Text = "Team Leader"
         RadListDataItem2.Text = "Sub Team Leader"
         RadListDataItem3.Text = "Operator"
@@ -130,13 +129,13 @@ Partial Class FrmBSSTL
         'gvData
         '
         Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 156)
+        Me.gvData.Location = New System.Drawing.Point(0, 181)
         '
         '
         '
         Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(763, 279)
+        Me.gvData.Size = New System.Drawing.Size(763, 254)
         Me.gvData.TabIndex = 87
         '
         'RadCommandBar1
@@ -145,7 +144,7 @@ Partial Class FrmBSSTL
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 102)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(763, 54)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(763, 79)
         Me.RadCommandBar1.TabIndex = 136
         '
         'CommandBarRowElement1

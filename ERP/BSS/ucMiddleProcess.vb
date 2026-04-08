@@ -46,7 +46,6 @@
         forAutoStock = New forAutoStock(txtBoxNo, txtActual)
 
         ForBSS.ReloadTable("MIDDLE", rgvHourlyStat, 0, "SP_SelectProdOutputHourlyStat")
-
         Slipknot.addParameter("parHourlyType", "MIDDLE")
         Slipknot.addParameter("parType", "CheckBy")
         Dim CheckedBy As DataTable = Slipknot.dbSelect("SP_SelectProdOutputLoadDropDown")
@@ -79,7 +78,8 @@
     End Sub
     Private Sub rgvHourlyStat_Click(sender As Object, e As EventArgs) Handles rgvHourlyStat.Click
         HourlyStatType = "MIDDLE"
-
+        mcbTimeShift.Text = rgvHourlyStat.CurrentRow.Cells("fldShift").Value.ToString()
+        hourlyIdMiddle = rgvHourlyStat.CurrentRow.Cells("fldTmtHourlyId").Value
         If forEnabler IsNot Nothing Then
             forEnabler.EnableInputs()
         End If

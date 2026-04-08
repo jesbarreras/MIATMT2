@@ -11,6 +11,7 @@
     Private forEnabler As InputEnabler
     Private forAutoStock As forAutoStock
     Private forEdit As EdiyHourly
+    Dim tmtLine As String
     Public Sub New()
 
         ' This call is required by the designer.
@@ -37,7 +38,6 @@
             New TableColumn() With {.ColumnName = "Stock Number", .FieldName = "fldStockNum", .Width = 130, .IsVisible = True, .IsReadOnly = True}
         })
 
-
         readyGrid()
 
         employeeLeader = New EmployeeLoader()
@@ -54,7 +54,6 @@
         Dim CheckedBy As DataTable = Slipknot.dbSelect("SP_SelectProdOutputLoadDropDown")
 
         employeeLeader.LoadDropDown(ddlCheckedBy, CheckedBy, "fldCheckedBy", "fldCheckedBy")
-
     End Sub
 
     Private Sub readyGrid()
@@ -78,11 +77,13 @@
         ddlCheckedBy.Text = ""
         txtBarcode.Text = ""
         txtActual.Select()
+        tmtLine = globalVariables.tmtLine
 
     End Sub
     Private Sub rgvHourlyStat_Click(sender As Object, e As EventArgs) Handles rgvHourlyStat.Click
-        HourlyStatType = "XRAY"
-
+        HourlyStatType = "URETHANE"
+        mcbTimeShift.Text = rgvHourlyStat.CurrentRow.Cells("fldShift").Value.ToString()
+        hourlyIdUrethane = rgvHourlyStat.CurrentRow.Cells("fldTmtHourlyId").Value
         If forEnabler IsNot Nothing Then
             forEnabler.EnableInputs()
         End If
@@ -114,11 +115,13 @@
     Private Sub btnDeleteLateOverTime_Click(sender As Object, e As EventArgs) Handles btnDeleteLateOT.Click
         HourlyStatType = "URETHANE"
         forOt.overTime("3", rgvHourlyStat.Rows.Count - 1, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "del", rlOvertimeCount)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
 
     Private Sub btnDeleteEarlyOverTime_Click(sender As Object, e As EventArgs) Handles btnDeleteEarlyOT.Click
         HourlyStatType = "URETHANE"
         forOt.overTime("1", 0, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "del", rlOvertimeCount)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
 
     Private Sub btnLotAdd_Click(sender As Object, e As EventArgs) Handles btnLotAdd.Click
@@ -129,11 +132,13 @@
     Private Sub btnEarlyOvertime_Click(sender As Object, e As EventArgs) Handles btnEarlyOT.Click
         HourlyStatType = "URETHANE"
         forOt.overTime("1", 0, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "add", rlOvertimeCount)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
 
     Private Sub btnLateOvertime_Click(sender As Object, e As EventArgs) Handles btnLateOT.Click
         HourlyStatType = "URETHANE"
         forOt.overTime("3", rgvHourlyStat.Rows.Count - 1, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "add", rlOvertimeCount)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
     Private Sub btnSummary_Click(sender As Object, e As EventArgs) Handles btnSummary.Click
         HourlyStatType = "URETHANE"
@@ -161,7 +166,13 @@
     End Sub
 
     Private Sub btnReport_Click(sender As Object, e As EventArgs) Handles btnReport.Click
-        globalVariables.reportType = "UrethaneOvenCuring"
+
+        If tmtLine = "TMT003 Line 1" Or tmtLine = "TMT003 Line 2" Then
+            globalVariables.reportType = "UrethaneOvenCuring"
+        Else
+            globalVariables.reportType = "Urethane Line 3"
+        End If
+
         HourlyStatType = "URETHANE"
         hourlyType = "OVEN CURING"
         Dim frm As New FrmReport
@@ -171,6 +182,7 @@
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         HourlyStatType = "URETHANE"
         ForBSS.addStat(txtActual, rgvHourlyStat, ddlCheckedBy.Text, "", txtBarcode.Text + txtDefaultBarcode.Text, txtStockNumber.Text)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
 
 

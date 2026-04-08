@@ -22,10 +22,10 @@ Partial Class ucMiddleProcess
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ucMiddleProcess))
-        Dim TableViewDefinition5 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition6 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.frmProdUrethane = New Telerik.WinControls.UI.RadPanel()
         Me.txtDefaultBarcode = New Telerik.WinControls.UI.RadTextBox()
         Me.txtBarcode = New Telerik.WinControls.UI.RadTextBox()
@@ -60,6 +60,7 @@ Partial Class ucMiddleProcess
         Me.btnReport = New Telerik.WinControls.UI.CommandBarButton()
         Me.btnOverTime = New Telerik.WinControls.UI.CommandBarButton()
         Me.CommandBarButton27 = New Telerik.WinControls.UI.CommandBarButton()
+        Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         Me.rlOvertimeCount = New Telerik.WinControls.UI.RadLabel()
         Me.RadLabel9 = New Telerik.WinControls.UI.RadLabel()
         Me.txtIdRemarks = New Telerik.WinControls.UI.RadTextBox()
@@ -69,7 +70,6 @@ Partial Class ucMiddleProcess
         Me.RadLabel7 = New Telerik.WinControls.UI.RadLabel()
         Me.RadPanel3 = New Telerik.WinControls.UI.RadPanel()
         Me.rgvStock = New Telerik.WinControls.UI.RadGridView()
-        Me.CommandBarRowElement1 = New Telerik.WinControls.UI.CommandBarRowElement()
         CType(Me.frmProdUrethane, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.frmProdUrethane.SuspendLayout()
         CType(Me.txtDefaultBarcode, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -162,7 +162,6 @@ Partial Class ucMiddleProcess
         '
         'ddlCheckedBy
         '
-        Me.ddlCheckedBy.DropDownAnimationEnabled = True
         Me.ddlCheckedBy.Location = New System.Drawing.Point(729, 11)
         Me.ddlCheckedBy.Name = "ddlCheckedBy"
         Me.ddlCheckedBy.Size = New System.Drawing.Size(200, 24)
@@ -217,7 +216,7 @@ Partial Class ucMiddleProcess
         Me.mcbTimeShift.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbTimeShift.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbTimeShift.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbTimeShift.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition4
+        Me.mcbTimeShift.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
         Me.mcbTimeShift.EditorControl.Name = "NestedRadGridView"
         Me.mcbTimeShift.EditorControl.ReadOnly = True
         Me.mcbTimeShift.EditorControl.ShowGroupPanel = False
@@ -245,7 +244,7 @@ Partial Class ucMiddleProcess
         Me.ButtonBar.Location = New System.Drawing.Point(0, 80)
         Me.ButtonBar.Name = "ButtonBar"
         Me.ButtonBar.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement3, Me.CommandBarRowElement1})
-        Me.ButtonBar.Size = New System.Drawing.Size(1058, 112)
+        Me.ButtonBar.Size = New System.Drawing.Size(1058, 82)
         Me.ButtonBar.TabIndex = 122
         Me.ButtonBar.ThemeName = "CrystalDark"
         '
@@ -469,6 +468,11 @@ Partial Class ucMiddleProcess
         Me.CommandBarButton27.UseCompatibleTextRendering = False
         Me.CommandBarButton27.Visibility = Telerik.WinControls.ElementVisibility.Hidden
         '
+        'CommandBarRowElement1
+        '
+        Me.CommandBarRowElement1.MinSize = New System.Drawing.Size(25, 25)
+        Me.CommandBarRowElement1.Name = "CommandBarRowElement1"
+        '
         'rlOvertimeCount
         '
         Me.rlOvertimeCount.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -528,7 +532,7 @@ Partial Class ucMiddleProcess
         Me.rgvHourlyStat.MasterTemplate.AllowRowHeaderContextMenu = False
         Me.rgvHourlyStat.MasterTemplate.AllowRowResize = False
         Me.rgvHourlyStat.MasterTemplate.EnableSorting = False
-        Me.rgvHourlyStat.MasterTemplate.ViewDefinition = TableViewDefinition5
+        Me.rgvHourlyStat.MasterTemplate.ViewDefinition = TableViewDefinition2
         Me.rgvHourlyStat.Name = "rgvHourlyStat"
         Me.rgvHourlyStat.Size = New System.Drawing.Size(774, 430)
         Me.rgvHourlyStat.TabIndex = 1
@@ -566,16 +570,11 @@ Partial Class ucMiddleProcess
         Me.rgvStock.MasterTemplate.AllowRowHeaderContextMenu = False
         Me.rgvStock.MasterTemplate.AllowRowResize = False
         Me.rgvStock.MasterTemplate.EnableSorting = False
-        Me.rgvStock.MasterTemplate.ViewDefinition = TableViewDefinition6
+        Me.rgvStock.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.rgvStock.Name = "rgvStock"
         Me.rgvStock.Size = New System.Drawing.Size(214, 185)
         Me.rgvStock.TabIndex = 2
         Me.rgvStock.ThemeName = "CrystalDark"
-        '
-        'CommandBarRowElement1
-        '
-        Me.CommandBarRowElement1.MinSize = New System.Drawing.Size(25, 25)
-        Me.CommandBarRowElement1.Name = "CommandBarRowElement1"
         '
         'ucMiddleProcess
         '

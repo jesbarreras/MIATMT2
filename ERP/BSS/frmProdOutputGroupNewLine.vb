@@ -1,4 +1,5 @@
 ﻿Imports System.ComponentModel
+Imports Telerik.WinControls
 Imports Telerik.WinControls.Data
 Imports Telerik.WinControls.UI
 
@@ -12,6 +13,8 @@ Public Class FrmProdOutputGroupNewLine
     Private tableSchema As TableSchema
     Private employeeLeader As EmployeeLoader
     Private forMessage As MsgBoxInfo
+    Dim dtInsert As New DataTable
+    Dim lastInsertId As Integer
     Public Sub New()
 
         ' This call is required by the designer.
@@ -31,7 +34,7 @@ Public Class FrmProdOutputGroupNewLine
             New TableColumn() With {.ColumnName = "Warehouse", .FieldName = "whse", .Width = 150, .IsVisible = True, .IsReadOnly = True},
             New TableColumn() With {.ColumnName = "Date Added", .FieldName = "fldDateAdded", .Width = 150, .IsVisible = True, .IsReadOnly = True, .formatString = "{0:MM/dd/yyyy HH:mm}"},
             New TableColumn() With {.ColumnName = "Added By", .FieldName = "fldAddedBy", .Width = 100, .IsVisible = True, .IsReadOnly = True},
-            New TableColumn() With {.ColumnName = "Last Updated Date", .FieldName = "fldLastDateUpdate", .Width = 170, .IsVisible = True, .IsReadOnly = True, .formatString = "{0:MM/dd/yyyy}"},
+            New TableColumn() With {.ColumnName = "Last Updated Date", .FieldName = "fldLastEdittedDate", .Width = 170, .IsVisible = True, .IsReadOnly = True, .formatString = "{0:MM/dd/yyyy}"},
             New TableColumn() With {.ColumnName = "Last Update By", .FieldName = "fldLastUpdatedBy", .Width = 150, .IsVisible = True, .IsReadOnly = True}
         })
 
@@ -72,7 +75,6 @@ Public Class FrmProdOutputGroupNewLine
         cbXray.Checked = True
         cbMiddle.Checked = True
         cbPost.Checked = True
-
     End Sub
     Private Sub miEnableFiltering_Click(sender As Object, e As EventArgs) Handles miEnableFiltering.Click
         If miEnableFiltering.IsChecked Then
@@ -91,9 +93,8 @@ Public Class FrmProdOutputGroupNewLine
     End Sub
     Private Sub loadItemMaster()
 
-        Dim dtProduct As DataTable = Slipknot.dbSelect("SP_SelectAllItemMasterData")
-
-        Dim dtProdLinq = (From x In dtProduct.AsEnumerable() Where x.Field(Of String)("fldItemCode").Contains("FG") Select x).ToList()
+        Dim dtProduct As DataTable = Slipknot.dbSelect("SP_SelectTmtMasterDatav2")
+        'Dim dtProdLinq = (From x In dtProduct.AsEnumerable() Where x.Field(Of String)("fldItemCode").Contains("FG") Select x).ToList()
 
         Dim fldPartName As New GridViewTextBoxColumn("PART NAME")
         fldPartName.FieldName = "fldPartName"
@@ -105,7 +106,7 @@ Public Class FrmProdOutputGroupNewLine
         fldItemCode.Width = 160
         mcbPartName.MultiColumnComboBoxElement.Columns.Add(fldItemCode)
 
-        mcbPartName.DataSource = dtProdLinq.CopyToDataTable()
+        mcbPartName.DataSource = dtProduct
         mcbPartName.ValueMember = "fldItemCode"
         mcbPartName.DisplayMember = "fldPartName"
         mcbPartName.MultiColumnComboBoxElement.DropDownWidth = 400
@@ -290,7 +291,7 @@ Public Class FrmProdOutputGroupNewLine
                 Slipknot.addParameter("parLine", Convert.ToString(mcbLine.SelectedValue))
                 Slipknot.addParameter("parShift", Convert.ToString(mcbShift.Text))
                 Slipknot.addParameter("parFG", txtItemCode.Text)
-                Dim DuplicateChecker As DataTable = Slipknot.dbSelect("SP_SelectProdNewLineDuplicateCheck")
+                Dim DuplicateChecker As DataTable = Slipknot.dbSelect("SP_SelectProdNewLineDuplicateCheckv2")
 
                 Dim countChecker As Integer = Convert.ToInt32(DuplicateChecker.Rows(0).Item("CountChecker"))
 
@@ -307,7 +308,9 @@ Public Class FrmProdOutputGroupNewLine
                     Slipknot.addParameter("parItemCode", txtItemCode.Text)
                     Slipknot.addParameter("parShift", Convert.ToString(mcbShift.Text))
                     Slipknot.addParameter("parMaterialHandler", txtMaterialHandler.Text)
-                    Slipknot.dbAED("SP_InsertProdOutputGroupNewLine")
+                    dtInsert = Slipknot.dbSelect("SP_InsertProdOutputGroupNewLinev2")
+                    lastInsertId = Convert.ToInt32(dtInsert.Rows(0).Item("fldLastId"))
+
 
 
                     Slipknot.addParameter("parShift", mcbShift.Text)
@@ -344,10 +347,12 @@ Public Class FrmProdOutputGroupNewLine
                             Slipknot.addParameter("parshiftId", row.Item("fldSID"))
                             Slipknot.addParameter("parHourlyStatType", hourly)
                             Slipknot.addParameter("parPlanId", count)
-                            Slipknot.dbAED("SP_InsertHourInProdNewLine")
+                            Slipknot.addParameter("parId", lastInsertId)
+                            Slipknot.dbAED("SP_InsertHourInProdNewLinev2")
                         Next
                         Slipknot.addParameter("parHourlyType", hourly)
-                        Slipknot.dbAED("SP_InsertTotalDefectPerType")
+                        Slipknot.addParameter("parID", lastInsertId)
+                        Slipknot.dbAED("SP_InsertTotalDefectPerTypev2")
                         count = 0
                     Next
 
@@ -359,11 +364,12 @@ Public Class FrmProdOutputGroupNewLine
                         Slipknot.addParameter("parHourlyStatType", dtProcess.Rows(i).Item("fldHourlyStatType"))
                         Slipknot.addParameter("parProccessId", dtProcess.Rows(i).Item("fldProcessId"))
                         Slipknot.addParameter("parForReport", dtProcess.Rows(i).Item("fldForReport"))
-                        Slipknot.dbAED("SP_InsertProdNewLineSummary")
+                        Slipknot.addParameter("parId", lastInsertId)
+                        Slipknot.dbAED("SP_InsertProdNewLineSummaryv2")
 
                     Next
 
-
+                    RadMessageBox.Show("Record Added Successfully", "SUCCESS", MessageBoxButtons.OK, RadMessageIcon.Info)
                     txtTitle.Clear()
                     ddlSubLeader.Text = ""
                     ddlTeamLeader.Text = ""
@@ -443,9 +449,10 @@ Public Class FrmProdOutputGroupNewLine
 
     Private Sub cbbRefresh_Click(sender As Object, e As EventArgs) Handles cbbRefresh.Click
 
-        If bwLoadData.IsBusy = False Then
-            bwLoadData.RunWorkerAsync()
-        End If
+        'If bwLoadData.IsBusy = False Then
+        '    bwLoadData.RunWorkerAsync()
+        'End If
+        ReloadTable()
     End Sub
 
     Private Sub bwDelete_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwDelete.DoWork
@@ -478,18 +485,35 @@ Public Class FrmProdOutputGroupNewLine
 
     End Sub
 
-    Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
+    'Private Sub cbbDelete_Click(sender As Object, e As EventArgs) Handles cbbDelete.Click
 
-        If BulletForMyValentine.isRW("fldModProductionOutputNewLine") = False Then
-            Slapshock.NoAccessToFunctionMessage()
+    '    If BulletForMyValentine.isRW("fldModProductionOutputNewLine") = False Then
+    '        Slapshock.NoAccessToFunctionMessage()
 
-            Exit Sub
-        End If
+    '        Exit Sub
+    '    End If
+    '    ProdOutputId = gvDataNewLine.CurrentRow.Cells("fldId").Value
+    '    Dim result As Integer = MessageBox.Show("Do you want to delete this record?", "Yes or No?", MessageBoxButtons.YesNo)
 
-        ProdOutputId = gvDataNewLine.CurrentRow.Cells("fldId").Value
-        frmProdPass.ShowDialog()
-        ReloadTable()
-    End Sub
+    '    If result = DialogResult.Yes Then
+    '        'frmProdPass.ShowDialog()
+    '        'ReloadTable()
+    '        Slipknot.addParameter("parID", ProdOutputId)
+    '        Slipknot.addParameter("parDate", DateAndTime.Now)
+    '        Slipknot.addParameter("parMatHandler", "")
+    '        Slipknot.addParameter("parSubLead", "")
+    '        Slipknot.addParameter("parTeamLead", "")
+    '        Slipknot.addParameter("parLine", "")
+    '        Slipknot.addParameter("parWhCode", "")
+    '        Slipknot.addParameter("parCode", "2")
+    '        Slipknot.dbAED("SP_UpdateProdNewLine")
+    '        RadMessageBox.Show("Record Deleted!", "INFO", MessageBoxButtons.OK, RadMessageIcon.Info)
+    '    End If
+
+
+
+    '    ReloadTable()
+    'End Sub
 
 
 
@@ -576,16 +600,13 @@ Public Class FrmProdOutputGroupNewLine
 
         shift = gvDataNewLine.CurrentRow.Cells("fldShift").Value
         ProdOutputId = gvDataNewLine.CurrentRow.Cells("fldId").Value
+        globalVariables.tmtId = gvDataNewLine.CurrentRow.Cells("fldId").Value
+        globalVariables.tmtLine = gvDataNewLine.CurrentRow.Cells("line").Value
+        globalVariables.FgNo = gvDataNewLine.CurrentRow.Cells("fldItemCode").Value
+        globalVariables.partName = gvDataNewLine.CurrentRow.Cells("fldPartName").Value
         line = gvDataNewLine.CurrentRow.Cells("line").Value
-        If line = "TMT003 Line 1" Or line = "TMT003 Line 2" Then
-            HourlyStatType = "PCB"
-            FrmProdNewLineBase.ShowDialog(Me)
+        FrmProdNewLineBase.ShowDialog(Me)
 
-        ElseIf line = "TMT003 Line 3" Then
-            HourlyStatType = "PCB"
-            FrmProdNewLineBaseLine3.ShowDialog(Me)
-
-        End If
 
     End Sub
 

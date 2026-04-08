@@ -36,6 +36,7 @@ Partial Class FrmProdNewLineBase
         Me.btnPost = New Telerik.WinControls.UI.RadPageViewPage()
         Me.spPost = New Telerik.WinControls.UI.RadScrollablePanel()
         Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
+        Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         CType(Me.sp, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.sp.SuspendLayout()
         Me.btnPCB.SuspendLayout()
@@ -71,7 +72,7 @@ Partial Class FrmProdNewLineBase
         Me.sp.Dock = System.Windows.Forms.DockStyle.Fill
         Me.sp.Location = New System.Drawing.Point(0, 0)
         Me.sp.Name = "sp"
-        Me.sp.SelectedPage = Me.btnPCB
+        Me.sp.SelectedPage = Me.btnMiddle
         Me.sp.Size = New System.Drawing.Size(1076, 676)
         Me.sp.TabIndex = 2
         Me.sp.ThemeName = "CrystalDark"
@@ -212,6 +213,9 @@ Partial Class FrmProdNewLineBase
         Me.spPost.TabIndex = 1
         Me.spPost.ThemeName = "CrystalDark"
         '
+        'BackgroundWorker1
+        '
+        '
         'FrmProdNewLineBase
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -264,5 +268,6 @@ Partial Class FrmProdNewLineBase
     Friend WithEvents spUrethane As Telerik.WinControls.UI.RadScrollablePanel
     Friend WithEvents spOvenCuring As Telerik.WinControls.UI.RadScrollablePanel
     Friend WithEvents spXray As Telerik.WinControls.UI.RadScrollablePanel
+    Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
 End Class
 

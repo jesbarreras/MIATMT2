@@ -22,8 +22,8 @@ Partial Class FrmProdOutPutNewLineForLotCopy
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim TableViewDefinition1 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
-        Dim TableViewDefinition2 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition3 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
+        Dim TableViewDefinition4 As Telerik.WinControls.UI.TableViewDefinition = New Telerik.WinControls.UI.TableViewDefinition()
         Me.CrystalDarkTheme1 = New Telerik.WinControls.Themes.CrystalDarkTheme()
         Me.RadLabel1 = New Telerik.WinControls.UI.RadLabel()
         Me.btnOk = New Telerik.WinControls.UI.RadButton()
@@ -31,6 +31,8 @@ Partial Class FrmProdOutPutNewLineForLotCopy
         Me.RadLabel3 = New Telerik.WinControls.UI.RadLabel()
         Me.mcbTo = New Telerik.WinControls.UI.RadMultiColumnComboBox()
         Me.mcbFrom = New Telerik.WinControls.UI.RadMultiColumnComboBox()
+        Me.bwCopy = New System.ComponentModel.BackgroundWorker()
+        Me.rpbLotCopy = New Telerik.WinControls.UI.RadProgressBar()
         CType(Me.RadLabel1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnOk, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadLabel2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -41,13 +43,14 @@ Partial Class FrmProdOutPutNewLineForLotCopy
         CType(Me.mcbFrom, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbFrom.EditorControl, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.mcbFrom.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.rpbLotCopy, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'RadLabel1
         '
         Me.RadLabel1.Font = New System.Drawing.Font("Calibri", 20.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.RadLabel1.Location = New System.Drawing.Point(104, 17)
+        Me.RadLabel1.Location = New System.Drawing.Point(111, 17)
         Me.RadLabel1.Name = "RadLabel1"
         Me.RadLabel1.Size = New System.Drawing.Size(112, 38)
         Me.RadLabel1.TabIndex = 18
@@ -56,7 +59,7 @@ Partial Class FrmProdOutPutNewLineForLotCopy
         '
         'btnOk
         '
-        Me.btnOk.Location = New System.Drawing.Point(109, 132)
+        Me.btnOk.Location = New System.Drawing.Point(116, 132)
         Me.btnOk.Name = "btnOk"
         Me.btnOk.Size = New System.Drawing.Size(133, 24)
         Me.btnOk.TabIndex = 3
@@ -65,7 +68,7 @@ Partial Class FrmProdOutPutNewLineForLotCopy
         '
         'RadLabel2
         '
-        Me.RadLabel2.Location = New System.Drawing.Point(62, 75)
+        Me.RadLabel2.Location = New System.Drawing.Point(69, 75)
         Me.RadLabel2.Name = "RadLabel2"
         Me.RadLabel2.Size = New System.Drawing.Size(49, 20)
         Me.RadLabel2.TabIndex = 204
@@ -74,7 +77,7 @@ Partial Class FrmProdOutPutNewLineForLotCopy
         '
         'RadLabel3
         '
-        Me.RadLabel3.Location = New System.Drawing.Point(76, 103)
+        Me.RadLabel3.Location = New System.Drawing.Point(83, 103)
         Me.RadLabel3.Name = "RadLabel3"
         Me.RadLabel3.Size = New System.Drawing.Size(30, 20)
         Me.RadLabel3.TabIndex = 205
@@ -98,15 +101,15 @@ Partial Class FrmProdOutPutNewLineForLotCopy
         Me.mcbTo.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbTo.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbTo.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbTo.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.mcbTo.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition3
         Me.mcbTo.EditorControl.Name = "NestedRadGridView"
         Me.mcbTo.EditorControl.ReadOnly = True
         Me.mcbTo.EditorControl.ShowGroupPanel = False
         Me.mcbTo.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbTo.EditorControl.TabIndex = 0
-        Me.mcbTo.Location = New System.Drawing.Point(109, 102)
+        Me.mcbTo.Location = New System.Drawing.Point(116, 102)
         Me.mcbTo.Name = "mcbTo"
-        Me.mcbTo.Size = New System.Drawing.Size(133, 24)
+        Me.mcbTo.Size = New System.Drawing.Size(151, 24)
         Me.mcbTo.TabIndex = 2
         Me.mcbTo.TabStop = False
         Me.mcbTo.ThemeName = "CrystalDark"
@@ -128,25 +131,37 @@ Partial Class FrmProdOutPutNewLineForLotCopy
         Me.mcbFrom.EditorControl.MasterTemplate.AllowColumnChooser = False
         Me.mcbFrom.EditorControl.MasterTemplate.EnableGrouping = False
         Me.mcbFrom.EditorControl.MasterTemplate.ShowFilteringRow = False
-        Me.mcbFrom.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition2
+        Me.mcbFrom.EditorControl.MasterTemplate.ViewDefinition = TableViewDefinition4
         Me.mcbFrom.EditorControl.Name = "NestedRadGridView"
         Me.mcbFrom.EditorControl.ReadOnly = True
         Me.mcbFrom.EditorControl.ShowGroupPanel = False
         Me.mcbFrom.EditorControl.Size = New System.Drawing.Size(240, 150)
         Me.mcbFrom.EditorControl.TabIndex = 0
-        Me.mcbFrom.Location = New System.Drawing.Point(109, 74)
+        Me.mcbFrom.Location = New System.Drawing.Point(116, 74)
         Me.mcbFrom.Name = "mcbFrom"
-        Me.mcbFrom.Size = New System.Drawing.Size(133, 24)
+        Me.mcbFrom.Size = New System.Drawing.Size(151, 24)
         Me.mcbFrom.TabIndex = 1
         Me.mcbFrom.TabStop = False
         Me.mcbFrom.ThemeName = "CrystalDark"
+        '
+        'bwCopy
+        '
+        '
+        'rpbLotCopy
+        '
+        Me.rpbLotCopy.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.rpbLotCopy.Location = New System.Drawing.Point(0, 185)
+        Me.rpbLotCopy.Name = "rpbLotCopy"
+        Me.rpbLotCopy.Size = New System.Drawing.Size(366, 42)
+        Me.rpbLotCopy.TabIndex = 206
         '
         'FrmProdOutPutNewLineForLotCopy
         '
         Me.AcceptButton = Me.btnOk
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(315, 190)
+        Me.ClientSize = New System.Drawing.Size(366, 227)
+        Me.Controls.Add(Me.rpbLotCopy)
         Me.Controls.Add(Me.mcbTo)
         Me.Controls.Add(Me.RadLabel3)
         Me.Controls.Add(Me.RadLabel2)
@@ -170,6 +185,7 @@ Partial Class FrmProdOutPutNewLineForLotCopy
         CType(Me.mcbFrom.EditorControl.MasterTemplate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbFrom.EditorControl, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.mcbFrom, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.rpbLotCopy, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -183,5 +199,7 @@ Partial Class FrmProdOutPutNewLineForLotCopy
     Friend WithEvents RadLabel3 As Telerik.WinControls.UI.RadLabel
     Friend WithEvents mcbTo As Telerik.WinControls.UI.RadMultiColumnComboBox
     Friend WithEvents mcbFrom As Telerik.WinControls.UI.RadMultiColumnComboBox
+    Friend WithEvents bwCopy As System.ComponentModel.BackgroundWorker
+    Friend WithEvents rpbLotCopy As Telerik.WinControls.UI.RadProgressBar
 End Class
 

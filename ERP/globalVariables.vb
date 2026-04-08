@@ -3,7 +3,7 @@ Imports Telerik.Reporting
 Imports System.Data.SqlClient
 Module globalVariables
 
-    Public ConnString As String = "server=" & My.Settings.setServerHost & ";" & "uid=" & My.Settings.setDBUID & ";" & "pwd=" & My.Settings.setDBPWD & ";" & "Convert Zero Datetime=True;" & "database=" & My.Settings.setDBName & ";"
+    Public ConnString As String = "server=" & My.Settings.setServerHost & ";" & "uid=" & My.Settings.setDBUID & ";" & "pwd=" & My.Settings.setDBPWD & ";" & "Convert Zero Datetime=True;" & "database=" & My.Settings.setDBName & ";SslMode=None"
     Public ConnStringMH As String = "server=192.168.191.252;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbManHour;"
     Public ConnStringLCS As String = "server=192.168.191.252;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbLotProducer;"
     Public ConnStringEmp As String = "server=192.168.191.252;uid=feap;pwd=45|iF$;Convert Zero Datetime=True;database=dbHRMSlive;"
@@ -104,7 +104,7 @@ Module globalVariables
     Public TestDT As DataTable
     Public FWGroup As Integer = 0
     Public ModelLineWelding As Integer
-
+    Public FgNo As String
     'Sales Report
 
     Public SalesReportMonth As Integer
@@ -171,10 +171,13 @@ Module globalVariables
     Public fourM As String
     Public defectName As String
     Public quantity As String
+    Public tmtLine As String
     Public linkTo As String
     Public PreviousValue As Integer
     Public PreviousStock As String
-
+    Public lastDateEdited As DateTime
+    Public tmtId As Integer
+    Public partName As String
     'PostLot
     Public lot As String
     Public lot1 As String
@@ -193,6 +196,7 @@ Module globalVariables
     Public hourlyIdXRay As String
     Public hourlyIdPCB As String
     Public hourlyIdMiddle As String
+    Public hourlyIdPost As String
     Public GetHourlyId As String
     Public GetStockId As String
     Public labelChange As String

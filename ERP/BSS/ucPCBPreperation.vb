@@ -53,7 +53,10 @@
         forAutoStock = New forAutoStock(txtMagazine, txtActual)
 
         ForBSS.ReloadTable("PCB", rgvHourlyStat, 0, "SP_SelectProdOutputHourlyStat")
-        ForBSS.countOverTime(rlOvertimeCount)
+        'Dim dt As New DataTable
+        'dt = Slipknot.dbSelect("SP_SelectProdOutputHourlyStat")
+        'rgvHourlyStat.DataSource = dt
+        'ForBSS.countOverTime(rlOvertimeCount)
 
         Slipknot.addParameter("parHourlyType", "PCB")
         Slipknot.addParameter("parType", "CheckBy")
@@ -151,6 +154,7 @@
     End Sub
 
     Private Sub btnDeleteLateOverTime_Click(sender As Object, e As EventArgs) Handles btnDeleteLateOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "PCB"
         forOt.overTime("3", rgvHourlyStat.Rows.Count - 1, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "del", rlOvertimeCount)
         LoadMagazine()
@@ -158,6 +162,7 @@
     End Sub
 
     Private Sub btnDeleteEarlyOverTime_Click(sender As Object, e As EventArgs) Handles btnDeleteEarlyOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "PCB"
         forOt.overTime("1", 0, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "del", rlOvertimeCount)
         LoadMagazine()
@@ -165,12 +170,14 @@
     End Sub
 
     Private Sub btnEarlyOvertime_Click(sender As Object, e As EventArgs) Handles btnEarlyOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "PCB"
         forOt.overTime("1", 0, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "add", rlOvertimeCount)
 
     End Sub
 
     Private Sub btnLateOvertime_Click(sender As Object, e As EventArgs) Handles btnLateOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "PCB"
         forOt.overTime("3", rgvHourlyStat.Rows.Count - 1, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "add", rlOvertimeCount)
 
@@ -219,6 +226,7 @@
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         HourlyStatType = "PCB"
         ForBSS.addStat(txtActual, rgvHourlyStat, ddlCheckedBy.Text, "", ddlRemarks.Text, txtMagazine.Text)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
 
     'Textbox and DropDown Keydown / Keypress

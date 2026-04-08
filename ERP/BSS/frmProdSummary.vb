@@ -65,8 +65,8 @@ Public Class FrmProdSummary
         txtForNumber()
         txtForNumber()
         rgvSummary_Click(Me, Nothing)
-        rtpTimeFrom_TextChanged(Me, Nothing)
-        rtpTimeFrom_TextChanged(Me, Nothing)
+        'rtpTimeFrom_TextChanged(Me, Nothing)
+        'rtpTimeFrom_TextChanged(Me, Nothing)
         rtpTimeFrom_ValueChanged(Me, Nothing)
         ddlTLStat.Select()
 
@@ -81,14 +81,15 @@ Public Class FrmProdSummary
 
     End Sub
 
-    Private Sub rtpTimeFrom_TextChanged(sender As Object, e As EventArgs) Handles rtpTimeFrom.TextChanged
-        Dim D1 As DateTime = rtpTimeFrom.Value
-        Dim D2 As DateTime = rtpTimeTo.Value
-        Dim ts As TimeSpan = D2 - D1
-        Dim result As Integer = ts.TotalMinutes
+    'Private Sub rtpTimeFrom_TextChanged(sender As Object, e As EventArgs) Handles rtpTimeFrom.TextChanged
+    '    'Dim D1 As DateTime = rtpTimeFrom.Value
+    '    'Dim D2 As DateTime = rtpTimeTo.Value
+    '    'Dim ts As TimeSpan = D2 - D1
+    '    'Dim result As Integer = ts.TotalMinutes
 
-        txtOptTime.Text = result
-    End Sub
+    '    'txtOptTime.Text = result
+    '    timeCalcuation()
+    'End Sub
 
     Private Sub rtpTimeFrom_ValueChanged(sender As Object, e As EventArgs) Handles rtpTimeFrom.ValueChanged, rtpTimeTo.ValueChanged
         timeCalcuation()
@@ -196,6 +197,7 @@ Public Class FrmProdSummary
 
         Slipknot.dbAED("SP_UpdateProdSummary")
         forMessage.GetSuccessMsg("Save")
+        globalVariables.lastDateEdited = DateTime.Now()
     End Sub
 
 

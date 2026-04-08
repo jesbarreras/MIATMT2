@@ -318,7 +318,7 @@ Public Class MsgBoxInfo
 
     Public Function GetSuccessMsg(ByVal splitMsg As String) As DialogResult
         Return RadMessageBox.Show(String.Format("{0} Successfully!", splitMsg),
-                                  "SUCCESS", MessageBoxButtons.YesNo, RadMessageIcon.Question)
+                                  "SUCCESS", MessageBoxButtons.OK, RadMessageIcon.Question)
     End Function
 
 End Class

@@ -294,7 +294,7 @@ Partial Class FrmProdOutputGroupNewLine
         Me.cbPCB.AutoSize = True
         Me.cbPCB.Location = New System.Drawing.Point(827, 15)
         Me.cbPCB.Name = "cbPCB"
-        Me.cbPCB.Size = New System.Drawing.Size(108, 17)
+        Me.cbPCB.Size = New System.Drawing.Size(109, 17)
         Me.cbPCB.TabIndex = 122
         Me.cbPCB.Text = "PCB Preparation"
         Me.cbPCB.UseVisualStyleBackColor = True
@@ -674,6 +674,9 @@ Partial Class FrmProdOutputGroupNewLine
         Me.cbbDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
         Me.cbbDelete.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
         Me.cbbDelete.UseCompatibleTextRendering = False
+        Me.cbbDelete.Visibility = Telerik.WinControls.ElementVisibility.Hidden
+        Me.cbbDelete.VisibleInOverflowMenu = False
+        Me.cbbDelete.VisibleInStrip = False
         '
         'btnEdit
         '

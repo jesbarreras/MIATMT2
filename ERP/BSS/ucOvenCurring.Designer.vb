@@ -162,7 +162,6 @@ Partial Class ucOvenCurring
         '
         'ddlCheckedBy
         '
-        Me.ddlCheckedBy.DropDownAnimationEnabled = True
         Me.ddlCheckedBy.Location = New System.Drawing.Point(730, 12)
         Me.ddlCheckedBy.Name = "ddlCheckedBy"
         Me.ddlCheckedBy.Size = New System.Drawing.Size(176, 24)

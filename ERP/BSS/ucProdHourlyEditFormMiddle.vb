@@ -31,6 +31,7 @@
     End Sub
 
     Private Sub btnSubmit_Click(sender As Object, e As EventArgs) Handles btnSubmit.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         ForBSS.HourlyEdit(txtActual, ddlCheckedBy, txtRemarks, "", txtStockNumber)
         FrmProdOutputEdit.Close()
     End Sub

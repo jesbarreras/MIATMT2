@@ -117,24 +117,29 @@
         rgvHourlyStat_Click(Me, Nothing)
     End Sub
     Private Sub btnDeleteLateOverTime_Click(sender As Object, e As EventArgs) Handles btnDeleteLateOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "XRAY"
         forOt.overTime("3", rgvHourlyStat.Rows.Count - 1, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "del", rlOvertimeCount)
     End Sub
 
     Private Sub btnDeleteEarlyOverTime_Click(sender As Object, e As EventArgs) Handles btnDeleteEarlyOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "XRAY"
         forOt.overTime("1", 0, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "del", rlOvertimeCount)
     End Sub
     Private Sub btnLotAdd_Click(sender As Object, e As EventArgs) Handles btnLotAdd.Click
+
         HourlyStatType = "XRAY"
         FrmProdAllLotNo.ShowDialog(Me)
     End Sub
     Private Sub btnEarlyOvertime_Click(sender As Object, e As EventArgs) Handles btnEarlyOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "XRAY"
         forOt.overTime("1", 0, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "add", rlOvertimeCount)
     End Sub
 
     Private Sub btnLateOvertime_Click(sender As Object, e As EventArgs) Handles btnLateOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "XRAY"
         forOt.overTime("3", rgvHourlyStat.Rows.Count - 1, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "add", rlOvertimeCount)
     End Sub
@@ -172,6 +177,7 @@
     End Sub
 
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "XRAY"
         ForBSS.addStat(txtActual, rgvHourlyStat, ddlCheckedBy.Text, txtBarcode.Text + txtDefaultBarcode.Text, ddlRemarks.Text, txtStockNo.Text)
     End Sub

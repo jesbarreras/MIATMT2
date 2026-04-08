@@ -84,6 +84,8 @@
     Private Sub rgvHourlyStat_Click(sender As Object, e As EventArgs) Handles rgvHourlyStat.Click
 
         HourlyStatType = "POST"
+        mcbTimeShift.Text = rgvHourlyStat.CurrentRow.Cells("fldShift").Value.ToString()
+        hourlyIdPost = rgvHourlyStat.CurrentRow.Cells("fldTmtHourlyId").Value
 
         If forEnabler IsNot Nothing Then
             forEnabler.EnableInputs()
@@ -113,11 +115,13 @@
     End Sub
 
     Private Sub btnDeleteLateOverTime_Click(sender As Object, e As EventArgs) Handles btnDeleteLateOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "POST"
         forOt.overTime("3", rgvHourlyStat.Rows.Count - 1, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "del", rlOvertimeCount)
     End Sub
 
     Private Sub btnDeleteEarlyOverTime_Click(sender As Object, e As EventArgs) Handles btnDeleteEarlyOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "POST"
         forOt.overTime("1", 0, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "del", rlOvertimeCount)
     End Sub
@@ -127,11 +131,13 @@
     End Sub
 
     Private Sub btnEarlyOvertime_Click(sender As Object, e As EventArgs) Handles btnEarlyOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "POST"
         forOt.overTime("1", 0, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "add", rlOvertimeCount)
     End Sub
 
     Private Sub btnLateOvertime_Click(sender As Object, e As EventArgs) Handles btnLateOT.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "POST"
         forOt.overTime("3", rgvHourlyStat.Rows.Count - 1, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "add", rlOvertimeCount)
     End Sub
@@ -170,6 +176,7 @@
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         HourlyStatType = "POST"
         ForBSS.addStat(txtActual, rgvHourlyStat, ddlCheckedBy.Text, "", txtBarcode.Text + txtDefaultBarcode.Text, txtDefaultBoxNo.Text + txtBoxNo.Text.ToUpper)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
 
 

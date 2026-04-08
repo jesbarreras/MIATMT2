@@ -65,6 +65,12 @@ Public Class frmAddProdOutputGroupProc
 
     End Sub
 
+    Private Function GetOperators() As DataTable
+        Dim dt As New DataTable
+        dt = Slipknot.dbSelect("SP_SelectAllBSSOperator")
+        Return dt
+    End Function
+
     Private Sub readAssyProcessName()
 
         Dim fldCode As New GridViewTextBoxColumn("Code")
@@ -79,10 +85,16 @@ Public Class frmAddProdOutputGroupProc
         fldProcessName.ReadOnly = True
         gvAssyProcessName.Columns.Add(fldProcessName)
 
-        Dim fldPICc As New GridViewTextBoxColumn("PIC")
+        Dim fldPICc As New GridViewComboBoxColumn("PIC")
         fldPICc.FieldName = "fldPIC"
         fldPICc.Width = 130
+
+        fldPICc.DataSource = GetOperators()
+        fldPICc.DisplayMember = "fldName"
+        fldPICc.ValueMember = "fldName"
         gvAssyProcessName.Columns.Add(fldPICc)
+
+
 
 
         'Dim fldPIC As New GridViewComboBoxColumn("PIC")

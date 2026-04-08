@@ -8,6 +8,7 @@ Public Class ForProdOutBSS
         Slipknot.addParameter("parID", globalVariables.ProdOutputId)
         Slipknot.addParameter("parHourlyType", HourType)
         rgv.DataSource = Slipknot.dbSelect(query)
+        'MessageBox.Show(index.ToString)
         rgv.CurrentRow = rgv.Rows(index)
     End Sub
 
@@ -80,9 +81,9 @@ Public Class ForProdOutBSS
 
         For i As Integer = 0 To rgv.Rows.Count - 1
 
-            Slipknot.addParameter("parID", i + 1)
-            Slipknot.addParameter("parHourlyID", rgv.Rows(i).Cells("fldTmtHourlyId").Value)
-            Slipknot.dbAED("SP_UpdateProdNewPlan")
+            'Slipknot.addParameter("parID", i + 1)
+            'Slipknot.addParameter("parHourlyID", rgv.Rows(i).Cells("fldTmtHourlyId").Value)
+            'Slipknot.dbAED("SP_UpdateProdNewPlan")
 
             Slipknot.addParameter("parHourlyID", rgv.Rows(i).Cells("fldTmtHourlyId").Value)
             Slipknot.dbAED("SP_UpdateProdDeviation")

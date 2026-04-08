@@ -16,7 +16,7 @@ Public Class UcProdSummaryMiddle
     Dim numOfPerson As Double = 0
     Dim cycleTime As Double = 0
 
-    Private tableSchema, tableSchema2 As TableSchema
+    Private tableSchema, tableSchema2, tableSchema3 As TableSchema
     Private employeeLeader As EmployeeLoader
     Private forMessage As MsgBoxInfo
     Private forBSS As ForProdOutBSS
@@ -28,6 +28,7 @@ Public Class UcProdSummaryMiddle
 
         tableSchema = New TableSchema()
         tableSchema2 = New TableSchema()
+        tableSchema3 = New TableSchema()
         tableSchema.Columns.AddRange({
             New TableColumn() With {.ColumnName = "ID", .FieldName = "fldSummaryId", .Width = 35, .IsVisible = True, .isPinned = False},
             New TableColumn() With {.ColumnName = "Assembly", .FieldName = "fldProcessName", .Width = 300, .IsVisible = True, .IsReadOnly = True}
@@ -46,6 +47,16 @@ Public Class UcProdSummaryMiddle
             New TableColumn() With {.ColumnName = "Kanban", .FieldName = "fldKanban", .Width = 100, .TextAlignment = ContentAlignment.MiddleCenter, .IsVisible = True, .IsReadOnly = False, .ColumnType = ColumnType.TextColumn},
             New TableColumn() With {.ColumnName = "Replacement", .FieldName = "fldReplacement", .Width = 100, .TextAlignment = ContentAlignment.MiddleCenter, .IsVisible = True, .IsReadOnly = False, .ColumnType = ColumnType.TextColumn}
         })
+
+        tableSchema3.Columns.AddRange({
+            New TableColumn() With {.ColumnName = "ID", .FieldName = "fldSummaryId", .Width = 35, .IsVisible = False, .isPinned = False},
+            New TableColumn() With {.ColumnName = "OP TIME", .FieldName = "fldOpTime", .Width = 50, .TextAlignment = ContentAlignment.MiddleCenter, .IsVisible = True, .IsReadOnly = False, .ColumnType = ColumnType.CommandColumn},
+            New TableColumn() With {.ColumnName = "HOTTO", .FieldName = "fldStartUp", .Width = 150, .TextAlignment = ContentAlignment.MiddleCenter, .IsVisible = True, .IsReadOnly = False, .ColumnType = ColumnType.TextColumn},
+            New TableColumn() With {.ColumnName = "PLANNED DOWNTIME", .FieldName = "fldPlannedDowntime", .Width = 150, .TextAlignment = ContentAlignment.MiddleCenter, .IsVisible = True, .IsReadOnly = False, .ColumnType = ColumnType.TextColumn},
+            New TableColumn() With {.ColumnName = "UNPLANNED DOWNTIME", .FieldName = "fldUnplannedDowntime", .Width = 150, .TextAlignment = ContentAlignment.MiddleCenter, .IsVisible = True, .IsReadOnly = False, .ColumnType = ColumnType.TextColumn},
+            New TableColumn() With {.ColumnName = "NO. OF PERSONS", .FieldName = "fldNumOfPersons", .Width = 150, .TextAlignment = ContentAlignment.MiddleCenter, .IsVisible = True, .IsReadOnly = False, .ColumnType = ColumnType.TextColumn},
+            New TableColumn() With {.ColumnName = "CYCLE TIME", .FieldName = "fldCycleTime", .Width = 150, .TextAlignment = ContentAlignment.MiddleCenter, .IsVisible = True, .IsReadOnly = False, .ColumnType = ColumnType.TextColumn},
+            New TableColumn() With {.ColumnName = "MAN SECONDS", .FieldName = "fldManSeconds", .Width = 150, .TextAlignment = ContentAlignment.MiddleCenter, .IsVisible = True, .IsReadOnly = False, .ColumnType = ColumnType.TextColumn}})
 
         readyGrid()
         employeeLeader = New EmployeeLoader()
@@ -90,7 +101,6 @@ Public Class UcProdSummaryMiddle
         timeCalcuation()
 
         mcbCustomer.Text = ""
-        mcbFGNo.Text = ""
         mcbPIC.Select()
     End Sub
 
@@ -127,6 +137,14 @@ Public Class UcProdSummaryMiddle
         Slipknot.addParameter("parHourlyStatType", HourlyStatType)
         Dim summary As DataTable = Slipknot.dbSelect("SP_SelectProdSummaryData")
         Dim summaryDataRow As DataRow = summary.Rows(0)
+        If rgvSummary.SelectedRows(0).Cells("fldProcessName").Value = "Calibration Tester, Function Tester, Terminal Alightment Inspection, Laser Marking, Visual Inspection & Packaging" Then
+            mcbFGNo.Text = globalVariables.FgNo
+            txtModelName.Text = globalVariables.partName
+        Else
+            mcbFGNo.Text = ""
+            txtModelName.Text = ""
+        End If
+
 
         txtGoodQty.Text = GetValueOrDefault(summaryDataRow, "fldGoodQty", 0)
         mcbPIC.Text = GetValueOrDefault(summaryDataRow, "fldOperator", "")
@@ -151,7 +169,7 @@ Public Class UcProdSummaryMiddle
 
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         If txtCusGoodQty.Text <> "" Or IsNumeric(txtCusGoodQty.Text) Then
-
+            globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
             Slipknot.addParameter("parSummaryId", rgvSummary.CurrentRow.Cells("fldSummaryId").Value)
             Slipknot.addParameter("parCustomer", mcbCustomer.Text.ToUpper)
             Slipknot.addParameter("parFG", mcbFGNo.Text.ToUpper)
@@ -253,6 +271,7 @@ Public Class UcProdSummaryMiddle
     End Sub
 
     Private Sub btnSummary_Click(sender As Object, e As EventArgs) Handles btnSummary.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         Dim numericTextBoxes() As RadTextBox = {txtGoodQty, txtOptTime, txtStartup, txtPlanDowntime, txtUnplanDowntime, txtNumPerson}
 
         For Each textBox As RadTextBox In numericTextBoxes

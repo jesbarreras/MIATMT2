@@ -44,9 +44,9 @@ Partial Class FrmProdOutputGroupProc
         Me.RadStatusStrip1 = New Telerik.WinControls.UI.RadStatusStrip()
         Me.RadLabelElement1 = New Telerik.WinControls.UI.RadLabelElement()
         Me.RadLabelElement2 = New Telerik.WinControls.UI.RadLabelElement()
+        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         Me.gvData = New Telerik.WinControls.UI.RadGridView()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.RadProgressBarElement1 = New Telerik.WinControls.UI.RadProgressBarElement()
         CType(Me.RadCommandBar1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStatusStrip1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.gvData, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -60,7 +60,7 @@ Partial Class FrmProdOutputGroupProc
         Me.RadCommandBar1.Location = New System.Drawing.Point(0, 0)
         Me.RadCommandBar1.Name = "RadCommandBar1"
         Me.RadCommandBar1.Rows.AddRange(New Telerik.WinControls.UI.CommandBarRowElement() {Me.CommandBarRowElement1})
-        Me.RadCommandBar1.Size = New System.Drawing.Size(945, 58)
+        Me.RadCommandBar1.Size = New System.Drawing.Size(945, 83)
         Me.RadCommandBar1.TabIndex = 11
         '
         'CommandBarRowElement1
@@ -255,18 +255,6 @@ Partial Class FrmProdOutputGroupProc
         Me.RadLabelElement2.Text = "0"
         Me.RadLabelElement2.TextWrap = True
         '
-        'gvData
-        '
-        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.gvData.Location = New System.Drawing.Point(0, 58)
-        '
-        '
-        '
-        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
-        Me.gvData.Name = "gvData"
-        Me.gvData.Size = New System.Drawing.Size(945, 448)
-        Me.gvData.TabIndex = 13
-        '
         'RadProgressBarElement1
         '
         Me.RadProgressBarElement1.AutoSize = False
@@ -284,6 +272,18 @@ Partial Class FrmProdOutputGroupProc
         Me.RadProgressBarElement1.StepWidth = 14
         Me.RadProgressBarElement1.SweepAngle = 90
         Me.RadProgressBarElement1.Text = ""
+        '
+        'gvData
+        '
+        Me.gvData.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.gvData.Location = New System.Drawing.Point(0, 83)
+        '
+        '
+        '
+        Me.gvData.MasterTemplate.ViewDefinition = TableViewDefinition1
+        Me.gvData.Name = "gvData"
+        Me.gvData.Size = New System.Drawing.Size(945, 423)
+        Me.gvData.TabIndex = 13
         '
         'FrmProdOutputGroupProc
         '

@@ -113,11 +113,13 @@
     Private Sub btnDeleteLateOverTime_Click(sender As Object, e As EventArgs) Handles btnDeleteLateOT.Click
         HourlyStatType = "URETHANE"
         forOt.overTime("3", rgvHourlyStat.Rows.Count - 1, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "del", rlOvertimeCount)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
 
     Private Sub btnDeleteEarlyOverTime_Click(sender As Object, e As EventArgs) Handles btnDeleteEarlyOT.Click
         HourlyStatType = "URETHANE"
         forOt.overTime("1", 0, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "del", rlOvertimeCount)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
 
     Private Sub btnLotAdd_Click(sender As Object, e As EventArgs) Handles btnLotAdd.Click
@@ -128,11 +130,13 @@
     Private Sub btnEarlyOvertime_Click(sender As Object, e As EventArgs) Handles btnEarlyOT.Click
         HourlyStatType = "URETHANE"
         forOt.overTime("1", 0, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "add", rlOvertimeCount)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
 
     Private Sub btnLateOvertime_Click(sender As Object, e As EventArgs) Handles btnLateOT.Click
         HourlyStatType = "URETHANE"
         forOt.overTime("3", rgvHourlyStat.Rows.Count - 1, rgvHourlyStat.CurrentRow.Index, rgvHourlyStat, "add", rlOvertimeCount)
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
     End Sub
     Private Sub btnSummary_Click(sender As Object, e As EventArgs) Handles btnSummary.Click
         HourlyStatType = "URETHANE"
@@ -167,6 +171,7 @@
     End Sub
 
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
+        globalVariables.lastDateEdited = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
         HourlyStatType = "URETHANE"
         ForBSS.addStat(txtActual, rgvHourlyStat, ddlCheckedBy.Text, "", txtBarcode.Text + txtDefaultBarcode.Text, txtStockNumber.Text)
     End Sub
